@@ -9,6 +9,7 @@ import type {
 } from '../../domain/types';
 import { Button, Field } from '../../ui/components';
 import { usePrefs } from '../../ui/preferences';
+import { RedirectEffectEditor } from './RedirectEffectEditor';
 
 export function LocalizedFields({
   label,
@@ -464,7 +465,18 @@ export function AbilityEditor({
               }
             : kind === 'block'
               ? { kind: 'block', target: 'selected', abilityIds: null, duration: 'phase' }
-              : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
+              : kind === 'redirect'
+                ? {
+                    kind: 'redirect',
+                    from: { kind: 'selected', index: 0 },
+                    to: { kind: 'actor' },
+                    abilityIds: null,
+                    limit: 'one-intent',
+                    chaining: 'single-hop',
+                    duration: 'phase',
+                    stacking: 'first-match',
+                  }
+                : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
   const effectChange = (i: number, e: EffectDefinition) =>
     patch({ effects: value.effects.map((old, k) => (k === i ? e : old)) });
   return (
@@ -627,6 +639,7 @@ export function AbilityEditor({
               <option value="observe">{t('مشاهده خصوصی', 'Private observation')}</option>
               <option value="protect">{t('حفاظت', 'Protection')}</option>
               <option value="block">{t('بلاک توانایی', 'Ability block')}</option>
+              <option value="redirect">{t('نگاشت تغییر هدف', 'Target redirection')}</option>
             </select>
           </Field>
           {effect.kind === 'manual' ? (
@@ -635,6 +648,13 @@ export function AbilityEditor({
               long
               value={effect.instruction}
               onChange={(instruction) => effectChange(i, { ...effect, instruction })}
+            />
+          ) : effect.kind === 'redirect' ? (
+            <RedirectEffectEditor
+              value={effect}
+              onChange={(next) => effectChange(i, next)}
+              scenario={scenario}
+              minimumTargets={value.targets.min}
             />
           ) : (
             <div className="builder-grid">

@@ -9,6 +9,7 @@ import {
 import { cloneJson, issue, LIMITS, sameJson, validateJsonSafety, validTimestamp } from './safety';
 import { historyCost, HISTORY_BUDGET_V1 } from './history';
 import { votingPositionIssues } from './voting';
+import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import type {
   AbilityDefinition,
   CommandEnvelope,
@@ -21,6 +22,7 @@ import type {
   GameState,
   Predicate,
   PhaseResolution,
+  PlayerStatus,
   ScenarioDefinition,
   ScenarioValidationResult,
   SetupInput,
@@ -47,6 +49,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-protection.v1',
   'phase-block.v1',
   'phase-voting.v1',
+  'phase-redirect.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -228,10 +231,14 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
         (ability.targets.self === 'only' && ability.targets.max > 1)
       )
         issues.push(issue('TARGET_RANGE', abilityPath));
-      for (const effect of ability.effects) {
+      for (const [effectIndex, effect] of ability.effects.entries()) {
         if (effect.kind === 'change-team') reference(effect.teamId, teams, abilityPath, issues);
-        if (effect.kind === 'block' && effect.abilityIds)
+        if ((effect.kind === 'block' || effect.kind === 'redirect') && effect.abilityIds)
           for (const id of effect.abilityIds) reference(id, abilityIds, abilityPath, issues);
+        if (effect.kind === 'redirect')
+          for (const binding of [effect.from, effect.to])
+            if (binding.kind === 'selected' && binding.index >= ability.targets.min)
+              issues.push(issue('REDIRECT_BINDING_RANGE', [...abilityPath, 'effects', effectIndex]));
       }
     }
   }
@@ -334,6 +341,7 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     [
       ['protect', 'phase-protection.v1'],
       ['block', 'phase-block.v1'],
+      ['redirect', 'phase-redirect.v1'],
     ] as const
   ).filter(
     ([kind, capability]) =>
@@ -469,6 +477,9 @@ function guardTraceIssues(
   const blocks = new Map<string, Map<string, string>>();
   type Shield = { id: string; definition: Extract<EffectDefinition, { kind: 'protect' }>; spent: boolean };
   const protections = new Map<string, Shield[]>();
+  const redirects = new Map<string, RedirectGuard[]>();
+  const redirectsById = new Map<string, RedirectGuard>();
+  const spentRedirects = new Set<string>();
   const startedIntents = new Set<string>();
   const fail = (code: string) => issues.push(issue(code, ['phaseResolution', 'effects']));
   const actualOrder: string[] = [];
@@ -494,7 +505,12 @@ function guardTraceIssues(
     fail('RESOLUTION_EFFECT_ORDER');
   let expectedEffectCount = 0;
   for (const intent of position.intents) {
-    const records = recordsByIntent.get(intent.id) ?? [];
+    const allRecords = recordsByIntent.get(intent.id) ?? [];
+    const routing = allRecords[0]?.effectKind === 'routing' ? allRecords[0] : undefined;
+    if (allRecords.filter((effect) => effect.effectKind === 'routing').length !== (routing ? 1 : 0))
+      fail('RESOLUTION_ROUTING_PROOF');
+    const records = routing ? allRecords.slice(1) : allRecords;
+    const effectiveTargets = routing?.effectiveTargets ?? intent.declaredTargets;
     const ability = abilities.get(intent.abilityId);
     if (intent.decision === 'pass') {
       if (
@@ -513,7 +529,9 @@ function guardTraceIssues(
           ability?.effects.some(
             (definition) =>
               definition.kind !== 'manual' &&
-              (definition.target === 'actor' || intent.declaredTargets.length > 0),
+              (definition.kind === 'redirect' ||
+                definition.target === 'actor' ||
+                effectiveTargets.length > 0),
           ))
       )
         fail('RESOLUTION_INTENT_SHAPE');
@@ -521,9 +539,13 @@ function guardTraceIssues(
       const expected: [number, string][] = [];
       for (const [effectIndex, definition] of ability?.effects.entries() ?? []) {
         if (definition.kind === 'manual') continue;
-        for (const targetId of definition.target === 'actor'
-          ? [intent.actorPlayerId]
-          : intent.declaredTargets) {
+        const recipients =
+          definition.kind === 'redirect'
+            ? [bindPlayer(intent, definition.from) ?? '']
+            : definition.target === 'actor'
+              ? [intent.actorPlayerId]
+              : effectiveTargets;
+        for (const targetId of recipients) {
           expectedEffectCount += 1;
           if (expectedEffectCount > LIMITS.resolvedEffects) {
             fail('RESOLUTION_EFFECT_ORDER');
@@ -542,14 +564,268 @@ function guardTraceIssues(
     }
   }
   let steps = 0;
+  let redirectStepCount = 0;
+  let currentIntentId: string | undefined;
+  type PlayerFacts = {
+    status: PlayerStatus | undefined;
+    teamId: string | null | undefined;
+    roleId: string | null | undefined;
+    mayAct: boolean | undefined;
+    mayBeTargeted: boolean | undefined;
+  };
+  const facts = new Map<string, PlayerFacts>(
+    position.players.map((player) => [
+      player.id,
+      {
+        status: player.status,
+        teamId: player.teamId,
+        roleId: player.roleId,
+        mayAct: player.rights.mayAct,
+        mayBeTargeted: player.rights.mayBeTargeted,
+      },
+    ]),
+  );
+  const useFacts = new Map<string, number | undefined>(
+    position.resources.map((resource) => [`${resource.playerId}/${resource.abilityId}`, resource.uses]),
+  );
+  for (const ruling of position.rulings) {
+    if (ruling.at < result.at) continue;
+    for (const change of ruling.effects) {
+      const player = facts.get(change.playerId);
+      if (!player) continue;
+      if (change.kind === 'set-status') player.status = undefined;
+      if (change.kind === 'set-team') player.teamId = undefined;
+      if (change.kind === 'set-role') player.roleId = undefined;
+      if (change.kind === 'set-rights') {
+        player.mayAct = undefined;
+        player.mayBeTargeted = undefined;
+      }
+      if (change.kind === 'set-uses') useFacts.set(`${change.playerId}/${change.abilityId}`, undefined);
+    }
+  }
+  for (let index = result.effects.length - 1; index >= 0; index -= 1) {
+    const effect = result.effects[index]!;
+    const player = effect.targetId === null ? undefined : facts.get(effect.targetId);
+    if (!player || effect.status !== 'applied') continue;
+    if (
+      (effect.effectKind === 'eliminate' || effect.effectKind === 'revive') &&
+      ['alive', 'eliminated', 'inactive'].includes(effect.beforeValue ?? '')
+    )
+      player.status = effect.beforeValue as PlayerStatus;
+    if (effect.effectKind === 'change-team') player.teamId = effect.beforeValue;
+  }
+  for (const intent of position.intents) {
+    if (intent.decision === 'pass') continue;
+    const ability = abilities.get(intent.abilityId);
+    if (!ability) continue;
+    const body = (recordsByIntent.get(intent.id) ?? []).filter((effect) => effect.effectKind !== 'routing');
+    const first = body[0];
+    const key = `${intent.actorPlayerId}/${intent.abilityId}`;
+    const uses = useFacts.get(key);
+    if (uses === undefined) continue;
+    const blocked = first?.effectKind === 'intent' && first.status === 'blocked';
+    const charged =
+      ability.consumeOn === 'attempt'
+        ? !blocked
+        : ability.consumeOn === 'success' &&
+          body.some((effect) => effect.effectKind !== 'intent' && effect.status === 'applied');
+    if (charged) useFacts.set(key, uses - 1);
+  }
+  const dynamicTargetMayFail = (id: string, ability: AbilityDefinition): boolean => {
+    const player = facts.get(id);
+    return (
+      !player ||
+      player.status === undefined ||
+      player.mayBeTargeted === undefined ||
+      !player.mayBeTargeted ||
+      !ability.targets.statuses.includes(player.status) ||
+      (ability.targets.teams !== null &&
+        (player.teamId === undefined ||
+          player.teamId === null ||
+          !ability.targets.teams.includes(player.teamId)))
+    );
+  };
+  const routedVectorMayFail = (
+    intent: GamePosition['intents'][number],
+    ability: AbilityDefinition,
+    targets: readonly string[],
+  ): boolean =>
+    targets.length < ability.targets.min ||
+    targets.length > ability.targets.max ||
+    (ability.targets.unique && duplicates(targets)) ||
+    targets.some(
+      (id, index) =>
+        (ability.targets.self === 'forbidden' && id === intent.actorPlayerId) ||
+        (ability.targets.self === 'only' && id !== intent.actorPlayerId) ||
+        ((id !== intent.declaredTargets[index] || ability.targets.recheck !== 'submission') &&
+          dynamicTargetMayFail(id, ability)),
+    );
+  const supportedSkip = (
+    intent: GamePosition['intents'][number],
+    ability: AbilityDefinition,
+    record: PhaseResolution['effects'][number],
+    blocker: string | undefined,
+  ): boolean => {
+    const actor = facts.get(intent.actorPlayerId);
+    if (record.explanationKey === 'engine.actor_cannot_act')
+      return (
+        record.status === 'blocked' &&
+        (!actor ||
+          actor.status === undefined ||
+          actor.status !== 'alive' ||
+          actor.mayAct === undefined ||
+          !actor.mayAct ||
+          actor.roleId === undefined ||
+          !scenario.roles
+            .find((role) => role.id === actor.roleId)
+            ?.abilities.some((entry) => entry.id === ability.id))
+      );
+    if (record.explanationKey === 'engine.ability_exhausted') {
+      const uses = useFacts.get(`${intent.actorPlayerId}/${ability.id}`);
+      return (
+        record.status === 'blocked' &&
+        ability.consumeOn !== 'submission' &&
+        ability.maxUses !== null &&
+        (uses === undefined || uses >= ability.maxUses)
+      );
+    }
+    if (record.explanationKey === 'engine.intent_blocked')
+      return record.status === 'blocked' && blocker !== undefined;
+    if (record.explanationKey === 'engine.no_effect_targets')
+      return (
+        record.status === 'no-op' &&
+        !ability.effects.some(
+          (definition) =>
+            definition.kind !== 'manual' &&
+            (definition.kind === 'redirect' ||
+              definition.target === 'actor' ||
+              intent.declaredTargets.length > 0),
+        )
+      );
+    if (record.status !== 'invalid') return false;
+    if (record.explanationKey === 'engine.self_target_forbidden')
+      return ability.targets.self === 'forbidden' && intent.declaredTargets.includes(intent.actorPlayerId);
+    if (record.explanationKey === 'engine.self_target_required')
+      return (
+        ability.targets.self === 'only' && intent.declaredTargets.some((id) => id !== intent.actorPlayerId)
+      );
+    if (record.explanationKey === 'engine.target_count')
+      return (
+        intent.declaredTargets.length < ability.targets.min ||
+        intent.declaredTargets.length > ability.targets.max
+      );
+    if (record.explanationKey === 'engine.duplicate_target')
+      return ability.targets.unique && duplicates(intent.declaredTargets);
+    if (record.explanationKey === 'engine.target_status')
+      return (
+        ability.targets.recheck !== 'submission' &&
+        intent.declaredTargets.some((id) => {
+          const target = facts.get(id);
+          return (
+            !target ||
+            target.status === undefined ||
+            target.mayBeTargeted === undefined ||
+            !target.mayBeTargeted ||
+            !ability.targets.statuses.includes(target.status)
+          );
+        })
+      );
+    if (record.explanationKey === 'engine.target_team')
+      return (
+        ability.targets.recheck !== 'submission' &&
+        ability.targets.teams !== null &&
+        intent.declaredTargets.some((id) => {
+          const team = facts.get(id)?.teamId;
+          return team === undefined || team === null || !ability.targets.teams!.includes(team);
+        })
+      );
+    return false;
+  };
   for (const effect of result.effects) {
     steps += 1;
     const intent = intents.get(effect.intentId);
     const ability = intent ? abilities.get(intent.abilityId) : undefined;
     const definition = effect.effectIndex === null ? undefined : ability?.effects[effect.effectIndex];
     const blocker = intent ? blocks.get(intent.actorPlayerId)?.get(intent.abilityId) : undefined;
+    if (effect.intentId !== currentIntentId) {
+      currentIntentId = effect.intentId;
+      const group = recordsByIntent.get(effect.intentId) ?? [];
+      const routing = group[0]?.effectKind === 'routing' ? group[0] : undefined;
+      const firstBody = group[routing ? 1 : 0];
+      if (
+        scenario.requiredCapabilities.includes('phase-redirect.v1') &&
+        intent &&
+        ability &&
+        intent.decision !== 'pass' &&
+        firstBody?.effectKind === 'intent' &&
+        firstBody.explanationKey !== 'engine.redirect_target_invalid' &&
+        !supportedSkip(intent, ability, firstBody, blocker)
+      )
+        fail('RESOLUTION_ROUTING_PROOF');
+      const skipped =
+        intent?.decision === 'pass' ||
+        blocker !== undefined ||
+        (firstBody?.effectKind === 'intent' && firstBody.explanationKey !== 'engine.redirect_target_invalid');
+      if (!skipped && intent && ability) {
+        try {
+          const expected = routeSelectedTargets(intent, ability, redirects, spentRedirects, () => {
+            steps += 1;
+            if (steps > LIMITS.evaluationSteps) throw new Error('RESOLUTION_GUARD_BUDGET');
+          });
+          redirectStepCount += expected.steps.length;
+          if (redirectStepCount > LIMITS.redirectSteps) fail('RESOLUTION_ROUTING_PROOF');
+          if (expected.steps.length) {
+            if (
+              !routing ||
+              !sameJson(routing.effectiveTargets, expected.targets) ||
+              !sameJson(routing.routingSteps, expected.steps)
+            )
+              fail('RESOLUTION_ROUTING_PROOF');
+            for (const id of expected.usedGuardIds)
+              if (redirectsById.get(id)!.definition.limit === 'one-intent') spentRedirects.add(id);
+          } else if (routing) fail('RESOLUTION_ROUTING_PROOF');
+        } catch {
+          fail('RESOLUTION_ROUTING_PROOF');
+        }
+      } else if (routing) fail('RESOLUTION_ROUTING_PROOF');
+      if (
+        firstBody?.explanationKey === 'engine.redirect_target_invalid' &&
+        (!routing || firstBody.effectKind !== 'intent' || firstBody.status !== 'invalid')
+      )
+        fail('RESOLUTION_ROUTING_PROOF');
+      if (
+        firstBody?.explanationKey === 'engine.redirect_target_invalid' &&
+        routing &&
+        intent &&
+        ability &&
+        !routedVectorMayFail(intent, ability, routing.effectiveTargets)
+      )
+        fail('RESOLUTION_ROUTING_PROOF');
+    }
     if (effect.preventedByEffectId !== undefined && effect.status !== 'blocked')
       fail('RESOLUTION_GUARD_PROOF');
+    if (effect.effectKind === 'routing') {
+      if (
+        effect.status !== 'applied' ||
+        effect.effectIndex !== null ||
+        effect.targetId !== null ||
+        effect.beforeValue !== null ||
+        effect.afterValue !== null ||
+        effect.observationId !== null ||
+        effect.preventedByEffectId !== undefined ||
+        !effect.routingSteps?.length ||
+        effect.explanationKey !== 'engine.targets_redirected'
+      )
+        fail('RESOLUTION_ROUTING_PROOF');
+      continue;
+    }
+    if (effect.routingSteps !== undefined) fail('RESOLUTION_ROUTING_PROOF');
+    if (effect.targetId !== null && effect.status === 'applied') {
+      const player = facts.get(effect.targetId);
+      if (player && (effect.effectKind === 'eliminate' || effect.effectKind === 'revive'))
+        player.status = effect.afterValue as PlayerStatus;
+      if (player && effect.effectKind === 'change-team') player.teamId = effect.afterValue;
+    }
     if (effect.effectKind === 'intent') {
       if (
         blocker &&
@@ -572,6 +848,30 @@ function guardTraceIssues(
     if (blocker && !startedIntents.has(effect.intentId)) fail('RESOLUTION_GUARD_BYPASS');
     startedIntents.add(effect.intentId);
     if (!definition || definition.kind !== effect.effectKind || effect.targetId === null) continue;
+    if (definition.kind === 'redirect') {
+      if (!scenario.requiredCapabilities.includes('phase-redirect.v1')) fail('RESOLUTION_CAPABILITY');
+      const from = intent ? bindPlayer(intent, definition.from) : undefined;
+      const to = intent ? bindPlayer(intent, definition.to) : undefined;
+      if (
+        !from ||
+        !to ||
+        effect.targetId !== from ||
+        effect.beforeValue !== from ||
+        effect.afterValue !== to ||
+        effect.observationId !== null ||
+        (effect.status !== 'applied' && effect.status !== 'no-op') ||
+        (effect.status === 'applied') !== (from !== to)
+      )
+        fail('RESOLUTION_ROUTING_PROOF');
+      if (effect.status === 'applied' && from && to && from !== to) {
+        const installed = redirectGuard(definition, effect.id, from, to);
+        const queue = redirects.get(from) ?? [];
+        queue.push(installed);
+        redirects.set(from, queue);
+        redirectsById.set(installed.id, installed);
+      }
+      continue;
+    }
     if (definition.kind === 'protect') {
       if (!scenario.requiredCapabilities.includes('phase-protection.v1')) fail('RESOLUTION_CAPABILITY');
       if (effect.status === 'applied') {
@@ -866,6 +1166,7 @@ function positionIssues(
     for (const [kind, capability] of [
       ['protect', 'phase-protection.v1'],
       ['block', 'phase-block.v1'],
+      ['redirect', 'phase-redirect.v1'],
     ] as const)
       if (
         !scenario.requiredCapabilities.includes(capability) &&
@@ -891,6 +1192,11 @@ function positionIssues(
       )
         issues.push(issue('RESOLUTION_OBSERVATION', ['phaseResolution']));
     }
+    const routedTargets = new Map(
+      result.effects
+        .filter((effect) => effect.effectKind === 'routing')
+        .map((effect) => [effect.intentId, effect.effectiveTargets]),
+    );
     for (const effect of result.effects) {
       const intent = position.intents.find((entry) => entry.id === effect.intentId);
       const ability = intent ? abilities.get(intent.abilityId) : null;
@@ -904,7 +1210,10 @@ function positionIssues(
         reference(id, players, ['phaseResolution', 'effects'], issues);
       if (effect.targetId !== null)
         reference(effect.targetId, players, ['phaseResolution', 'effects'], issues);
-      if (effect.effectKind === 'intent') {
+      if (effect.effectKind === 'routing') {
+        if (!scenario.requiredCapabilities.includes('phase-redirect.v1'))
+          issues.push(issue('RESOLUTION_CAPABILITY', ['phaseResolution']));
+      } else if (effect.effectKind === 'intent') {
         if (
           effect.effectIndex !== null ||
           effect.targetId !== null ||
@@ -921,9 +1230,11 @@ function positionIssues(
           issues.push(issue('RESOLUTION_EFFECT_REFERENCE', ['phaseResolution', 'effects']));
         if (definition && definition.kind !== 'manual' && intent) {
           const targetMatches =
-            definition.target === 'actor'
-              ? effect.targetId === intent.actorPlayerId
-              : intent.declaredTargets.includes(effect.targetId ?? '');
+            definition.kind === 'redirect'
+              ? effect.targetId === bindPlayer(intent, definition.from)
+              : definition.target === 'actor'
+                ? effect.targetId === intent.actorPlayerId
+                : (routedTargets.get(intent.id) ?? intent.declaredTargets).includes(effect.targetId ?? '');
           if (!targetMatches) issues.push(issue('RESOLUTION_EFFECT_TARGET', ['phaseResolution', 'effects']));
         }
         if (effect.status !== 'applied' && effect.status !== 'no-op' && effect.status !== 'blocked')

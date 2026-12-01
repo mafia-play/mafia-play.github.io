@@ -66,3 +66,31 @@ export function validateTarget(
   }
   return { valid: issues.length === 0, issues };
 }
+
+/** Changed recipients obey current eligibility even for a submission-only policy. */
+export function validateRedirectedTargets(
+  state: GameState,
+  intent: ActionIntent,
+  effectiveTargets: readonly string[],
+): ValidationResult {
+  const ordinary = validateTarget(state, { ...intent, declaredTargets: effectiveTargets }, 'resolution');
+  const issues = [...ordinary.issues];
+  const actor = state.players.find((player) => player.id === intent.actorPlayerId);
+  const ability = state.scenario.roles
+    .find((role) => role.id === actor?.roleId)
+    ?.abilities.find((entry) => entry.id === intent.abilityId);
+  if (!ability || ability.targets.recheck !== 'submission') return { valid: issues.length === 0, issues };
+  for (const [index, id] of effectiveTargets.entries()) {
+    if (id === intent.declaredTargets[index]) continue;
+    const player = state.players.find((entry) => entry.id === id);
+    if (!player) continue;
+    if (!player.rights.mayBeTargeted || !ability.targets.statuses.includes(player.status))
+      issues.push(issue('TARGET_STATUS'));
+    if (
+      ability.targets.teams !== null &&
+      (player.teamId === null || !ability.targets.teams.includes(player.teamId))
+    )
+      issues.push(issue('TARGET_TEAM'));
+  }
+  return { valid: issues.length === 0, issues };
+}

@@ -1,5 +1,6 @@
 import { cloneJson, issue, LIMITS, sameJson } from './safety';
-import { validateTarget } from './targets';
+import { validateRedirectedTargets, validateTarget } from './targets';
+import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import { extractPosition, findAbility, SUPPORTED_CAPABILITIES, validateGameState } from './validation';
 import type {
   ActionIntent,
@@ -92,6 +93,7 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   for (const [kind, capability] of [
     ['protect', 'phase-protection.v1'],
     ['block', 'phase-block.v1'],
+    ['redirect', 'phase-redirect.v1'],
   ] as const)
     if (
       phaseAbilities.some((ability) => ability.effects.some((effect) => effect.kind === kind)) &&
@@ -143,6 +145,10 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   const blocks = new Map<string, Map<string, string>>();
   type Shield = { id: string; definition: Extract<EffectDefinition, { kind: 'protect' }>; spent: boolean };
   const protections = new Map<string, Shield[]>();
+  const redirects = new Map<string, RedirectGuard[]>();
+  const spentRedirects = new Set<string>();
+  const redirectsById = new Map<string, RedirectGuard>();
+  let redirectStepCount = 0;
   let budget = LIMITS.evaluationSteps;
   const charge = (amount = 1): void => {
     budget -= amount;
@@ -226,11 +232,70 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
         warnings.push(...targetCheck.issues.map((entry) => ({ ...entry, severity: 'warning' as const })));
         continue;
       }
+      let effectiveTargets = [...intent.declaredTargets];
+      if (redirects.size) {
+        const routing = routeSelectedTargets(intent, ability, redirects, spentRedirects, charge);
+        redirectStepCount += routing.steps.length;
+        if (redirectStepCount > LIMITS.redirectSteps) throw new Error('REDIRECT_STEP_LIMIT');
+        if (routing.steps.length) {
+          effectiveTargets = routing.targets;
+          for (const id of routing.usedGuardIds)
+            if (redirectsById.get(id)!.definition.limit === 'one-intent') spentRedirects.add(id);
+          append({
+            ...intentEffect(state, intent, effects.length, 'applied', 'engine.targets_redirected'),
+            effectKind: 'routing',
+            effectiveTargets: routing.targets,
+            routingSteps: routing.steps,
+          });
+          const redirectedCheck = validateRedirectedTargets(beforeIntent, intent, effectiveTargets);
+          if (!redirectedCheck.valid) {
+            append(intentEffect(state, intent, effects.length, 'invalid', 'engine.redirect_target_invalid'));
+            warnings.push({
+              ...issue('REDIRECT_TARGET_INVALID', undefined, 'warning'),
+              params: { cause: redirectedCheck.issues[0]!.code },
+            });
+            continue;
+          }
+        }
+      }
       let succeeded = false;
       const startingEffectCount = effects.length;
       for (const [effectIndex, definition] of ability.effects.entries()) {
         if (definition.kind === 'manual') throw new Error('MANUAL_EFFECT_UNSUPPORTED');
-        const selected = definition.target === 'actor' ? [actor.id] : [...intent.declaredTargets];
+        if (definition.kind === 'redirect') {
+          charge();
+          const from = bindPlayer(intent, definition.from),
+            to = bindPlayer(intent, definition.to);
+          if (!from || !to || !players.has(from) || !players.has(to))
+            throw new Error('REDIRECT_BINDING_RANGE');
+          const record: ResolvedEffect = {
+            id: `effect:${state.lastSequence + 1}:${effects.length}`,
+            intentId: intent.id,
+            declaredTargets: [...intent.declaredTargets],
+            effectiveTargets: from === to ? [] : [from],
+            status: from === to ? 'no-op' : 'applied',
+            explanationKey: from === to ? 'engine.redirect_noop' : 'engine.redirect_applied',
+            ruleRefs: [...ability.ruleRefs],
+            disclosure: { audience: 'moderator' },
+            effectKind: 'redirect',
+            effectIndex,
+            targetId: from,
+            beforeValue: from,
+            afterValue: to,
+            observationId: null,
+          };
+          if (from !== to) {
+            const installed = redirectGuard(definition, record.id, from, to);
+            const queue = redirects.get(from) ?? [];
+            queue.push(installed);
+            redirects.set(from, queue);
+            redirectsById.set(installed.id, installed);
+            succeeded = true;
+          }
+          append(record);
+          continue;
+        }
+        const selected = definition.target === 'actor' ? [actor.id] : effectiveTargets;
         for (const targetId of selected) {
           charge();
           const target = players.get(targetId)!;

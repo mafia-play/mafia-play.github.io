@@ -10,6 +10,8 @@ import type {
   ManualStateChange,
   PlayerState,
   PlayerStatus,
+  PlayerBinding,
+  ResolvedEffect,
 } from '../domain/types';
 import { Badge, Button, Empty, Field, Modal } from '../ui/components';
 import { Icon, TeamSymbol } from '../ui/Icons';
@@ -438,6 +440,15 @@ function AbilityAction({
     ruleRefs: ability.ruleRefs,
   };
   const validation = validateTarget(game, intent);
+  const redirects = ability.effects.filter((effect) => effect.kind === 'redirect');
+  const bindingName = (binding: PlayerBinding, selection: readonly string[]) =>
+    binding.kind === 'actor'
+      ? player.name
+      : game.players.find((entry) => entry.id === selection[binding.index])?.name ||
+        t(
+          `هدف انتخابی ${n(binding.index + 1)} هنوز تعیین نشده`,
+          `Selected target ${n(binding.index + 1)} is not set`,
+        );
   return (
     <article className="ability-card">
       <div className="section-heading">
@@ -473,6 +484,14 @@ function AbilityAction({
                   .map((id) => game.players.find((p) => p.id === id)?.name)
                   .join('، ') || t('بدون هدف', 'No target')}
           </div>
+          {existing.decision !== 'pass' &&
+            redirects.map((effect, index) => (
+              <p key={index}>
+                {t('نگاشت ثبت‌شده از', 'Recorded mapping from')}{' '}
+                <bdi>{bindingName(effect.from, existing.declaredTargets)}</bdi> {t('به', 'to')}{' '}
+                <bdi>{bindingName(effect.to, existing.declaredTargets)}</bdi>
+              </p>
+            ))}
           <Button
             variant="ghost"
             icon="undo"
@@ -485,7 +504,8 @@ function AbilityAction({
       ) : (
         <>
           <small className="muted">
-            {t('تعداد هدف مجاز', 'Allowed targets')}: {n(ability.targets.min)}–{n(ability.targets.max)}
+            {t('تعداد هدف مجاز', 'Allowed targets')}: {n(ability.targets.min)} {t('تا', 'to')}{' '}
+            {n(ability.targets.max)}
           </small>
           <div className="target-grid">
             {game.players.map((target) => (
@@ -516,6 +536,43 @@ function AbilityAction({
               </label>
             ))}
           </div>
+          {redirects.length > 0 && (
+            <div className="target-summary">
+              <p>
+                {t(
+                  'جای هدف‌ها در این توانایی مهم است. انتخاب‌ها را پیش از ثبت بررسی کن.',
+                  'Target positions matter for this ability. Check the order before recording.',
+                )}
+              </p>
+              <ol aria-label={t('ترتیب هدف‌های انتخابی', 'Selected target order')}>
+                {targets.map((id, index) => (
+                  <li key={id}>
+                    <bdi>{game.players.find((entry) => entry.id === id)?.name}</bdi>{' '}
+                    <Button
+                      variant="ghost"
+                      disabled={app.saving || game.phase?.resolved || index === 0}
+                      aria-label={`${t('انتقال هدف به جای قبلی', 'Move target earlier')}: ${game.players.find((entry) => entry.id === id)?.name}`}
+                      onClick={() =>
+                        setTargets((current) => {
+                          const next = [...current];
+                          [next[index - 1], next[index]] = [next[index], next[index - 1]];
+                          return next;
+                        })
+                      }
+                    >
+                      {t('جای قبلی', 'Move earlier')}
+                    </Button>
+                  </li>
+                ))}
+              </ol>
+              {redirects.map((effect, index) => (
+                <p key={index}>
+                  {t('تغییر هدف از', 'Redirect from')} <bdi>{bindingName(effect.from, targets)}</bdi>{' '}
+                  {t('به', 'to')} <bdi>{bindingName(effect.to, targets)}</bdi>
+                </p>
+              ))}
+            </div>
+          )}
           {targets.length > 0 && !validation.valid && (
             <p className="help-text danger-text">
               {validation.issues.map((i) => engineMessage(i.code, prefs.language)).join(' · ')}
@@ -554,6 +611,36 @@ function AbilityAction({
         </>
       )}
     </article>
+  );
+}
+
+function EffectSummary({ game, effect }: { game: GameState; effect: ResolvedEffect }) {
+  const { t, n, prefs } = usePrefs();
+  const name = (id: string | null) => game.players.find((player) => player.id === id)?.name || id;
+  return (
+    <div>
+      {effect.effectKind === 'redirect' ? (
+        <>
+          {engineMessage(effect.explanationKey, prefs.language)} {t('از', 'from')}{' '}
+          <bdi>{name(effect.beforeValue)}</bdi> {t('به', 'to')} <bdi>{name(effect.afterValue)}</bdi>
+        </>
+      ) : (
+        <>
+          {effect.targetId && <bdi>{name(effect.targetId)}: </bdi>}
+          {engineMessage(effect.explanationKey, prefs.language)}
+        </>
+      )}
+      {effect.routingSteps?.length ? (
+        <ol>
+          {effect.routingSteps.map((step, index) => (
+            <li key={index}>
+              {t('جای هدف', 'Target position')} {n(step.targetIndex + 1)}: {t('از', 'from')}{' '}
+              <bdi>{name(step.fromPlayerId)}</bdi> {t('به', 'to')} <bdi>{name(step.toPlayerId)}</bdi>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </div>
   );
 }
 
@@ -692,9 +779,7 @@ export function PhaseActions({
             ))}
             {preview.effects.map((effect, i) => (
               <div key={effect.id}>
-                {n(i + 1)}.{' '}
-                {effect.targetId && <bdi>{game.players.find((p) => p.id === effect.targetId)?.name}: </bdi>}
-                {engineMessage(effect.explanationKey, prefs.language)}
+                {n(i + 1)}. <EffectSummary game={game} effect={effect} />
               </div>
             ))}
             {preview.status === 'ready' && (
@@ -711,10 +796,7 @@ export function PhaseActions({
           <ol>
             {game.phaseResolution.effects.map((effect) => (
               <li key={effect.id}>
-                {effect.targetId && (
-                  <bdi>{game.players.find((player) => player.id === effect.targetId)?.name}: </bdi>
-                )}
-                {engineMessage(effect.explanationKey, prefs.language)}
+                <EffectSummary game={game} effect={effect} />
               </li>
             ))}
           </ol>

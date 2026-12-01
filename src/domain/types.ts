@@ -101,6 +101,10 @@ export type Predicate =
   | { readonly op: 'player-status'; readonly playerId: PlayerId; readonly status: PlayerStatus }
   | { readonly op: 'player-team'; readonly playerId: PlayerId; readonly teamId: TeamId };
 
+export type PlayerBinding =
+  | { readonly kind: 'actor' }
+  | { readonly kind: 'selected'; readonly index: number };
+
 export type EffectDefinition =
   | { readonly kind: 'manual'; readonly instruction: LocalizedText }
   | { readonly kind: 'eliminate' | 'revive'; readonly target: 'selected' | 'actor' }
@@ -123,6 +127,16 @@ export type EffectDefinition =
       readonly target: 'selected' | 'actor';
       readonly abilityIds: readonly string[] | null;
       readonly duration: 'phase';
+    }
+  | {
+      readonly kind: 'redirect';
+      readonly from: PlayerBinding;
+      readonly to: PlayerBinding;
+      readonly abilityIds: readonly string[] | null;
+      readonly limit: 'one-intent' | 'all-intents';
+      readonly chaining: 'single-hop' | 'follow';
+      readonly duration: 'phase';
+      readonly stacking: 'first-match';
     };
 
 export interface AbilityDefinition {
@@ -622,6 +636,13 @@ export interface CommandEnvelope {
   readonly command: GameCommand;
 }
 
+export interface RoutingStep {
+  readonly targetIndex: number;
+  readonly effectId: string;
+  readonly fromPlayerId: PlayerId;
+  readonly toPlayerId: PlayerId;
+}
+
 export interface ResolvedEffect {
   readonly id: string;
   readonly intentId: string;
@@ -631,7 +652,16 @@ export interface ResolvedEffect {
   readonly explanationKey: string;
   readonly ruleRefs: readonly string[];
   readonly disclosure: Disclosure;
-  readonly effectKind: 'eliminate' | 'revive' | 'change-team' | 'observe' | 'protect' | 'block' | 'intent';
+  readonly effectKind:
+    | 'eliminate'
+    | 'revive'
+    | 'change-team'
+    | 'observe'
+    | 'protect'
+    | 'block'
+    | 'redirect'
+    | 'routing'
+    | 'intent';
   readonly effectIndex: number | null;
   readonly targetId: PlayerId | null;
   readonly beforeValue: string | null;
@@ -639,6 +669,7 @@ export interface ResolvedEffect {
   readonly observationId: string | null;
   /** Present only for a prevention caused by an earlier applied phase guard. */
   readonly preventedByEffectId?: string;
+  readonly routingSteps?: readonly RoutingStep[];
 }
 
 export interface PhaseResolution {

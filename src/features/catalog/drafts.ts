@@ -10,6 +10,13 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
   if (!validateJsonSafety(input, 1024 * 1024).valid) return false;
   const relaxed = (value: unknown, path: string[]): unknown => {
     const key = path.at(-1);
+    const abilityEffect =
+      path[0] === 'roles' &&
+      /^\d+$/.test(path[1] ?? '') &&
+      path[2] === 'abilities' &&
+      /^\d+$/.test(path[3] ?? '') &&
+      path[4] === 'effects' &&
+      /^\d+$/.test(path[5] ?? '');
     const votingStage =
       path[0] === 'phases' &&
       /^\d+$/.test(path[1] ?? '') &&
@@ -17,6 +24,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
       path[3] === 'stages' &&
       /^\d+$/.test(path[4] ?? '');
     if (typeof value === 'number') {
+      if (abilityEffect && path.length === 8 && (path[6] === 'from' || path[6] === 'to') && key === 'index')
+        return Math.max(0, Math.min(9999, Math.round(value)));
       if (
         path.length === 4 &&
         path[0] === 'phases' &&
@@ -38,6 +47,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
       return value;
     }
     if (Array.isArray(value)) {
+      if (!value.length && abilityEffect && path.length === 7 && key === 'abilityIds')
+        return ['draft-ability'];
       if (
         !value.length &&
         votingStage &&

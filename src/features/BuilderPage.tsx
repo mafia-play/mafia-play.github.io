@@ -218,6 +218,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       ? [
           ...(effects.some((effect) => effect.kind === 'protect') ? ['phase-protection.v1'] : []),
           ...(effects.some((effect) => effect.kind === 'block') ? ['phase-block.v1'] : []),
+          ...(effects.some((effect) => effect.kind === 'redirect') ? ['phase-redirect.v1'] : []),
         ]
       : [];
     patch({ roles, requiredCapabilities: [...new Set([...draft.requiredCapabilities, ...declared])] });

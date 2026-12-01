@@ -285,6 +285,42 @@ const messages: Record<string, [string, string]> = {
     'تعریف نسخه، پشتیبانی لازم برای این اثر را اعلام نکرده است.',
     'This version does not declare the capability required for this effect.',
   ],
+  REDIRECT_BINDING_RANGE: [
+    'جای هدف تغییر مسیر باید با حداقل تعداد هدف توانایی تضمین شده باشد.',
+    'A redirect target position must be guaranteed by the ability’s minimum target count.',
+  ],
+  REDIRECT_CYCLE: [
+    'مسیر تغییر هدف به چرخه رسید؛ هیچ نتیجه‌ای ثبت نشد. با دلیل داوری کن.',
+    'Redirection reached a cycle. No result was committed; record a reasoned ruling.',
+  ],
+  REDIRECT_HOP_LIMIT: [
+    'زنجیره تغییر هدف از سقف این نسخه گذشت؛ داوری لازم است.',
+    'The redirection chain exceeded this version’s hop limit; a ruling is required.',
+  ],
+  REDIRECT_STEP_LIMIT: [
+    'مجموع مسیرهای تغییر هدف از سقف این نسخه گذشت؛ داوری لازم است.',
+    'The redirection paths exceeded this version’s total step limit; a ruling is required.',
+  ],
+  REDIRECT_TARGET_INVALID: [
+    'مقصد تغییر هدف با محدودیت‌های توانایی اصلی سازگار نبود؛ آن تصمیم اجرا نشد.',
+    'The redirected destination did not satisfy the original ability’s restrictions; the intent was not applied.',
+  ],
+  RESOLUTION_ROUTING_PROOF: [
+    'شاهد مسیر تغییر هدف سازگار نیست. فایل یا تاریخچه را بررسی کن.',
+    'The redirection proof is inconsistent. Check the file or recorded history.',
+  ],
+  REDIRECT_APPLIED: [
+    'نگاشت تغییر هدف برای تصمیم‌های بعدی ثبت شد.',
+    'A redirection mapping was installed for later intents.',
+  ],
+  REDIRECT_NOOP: [
+    'مبدا و مقصد یکی بودند؛ نگاشت تازه‌ای ثبت نشد.',
+    'Source and destination were identical; no mapping was installed.',
+  ],
+  TARGETS_REDIRECTED: [
+    'مسیر هدف‌های این تصمیم تغییر کرد.',
+    'This intent’s selected targets were redirected.',
+  ],
 };
 
 export function engineMessage(code: string, language: Language): string {

@@ -162,6 +162,7 @@ function PersonalRole({ role, scenario }: { role: RoleDefinition; scenario: Scen
                     observe: t('استعلام', 'Investigation'),
                     protect: t('حفاظت', 'Protection'),
                     block: t('بلاک توانایی', 'Ability block'),
+                    redirect: t('تغییر هدف', 'Redirection'),
                   })[e.kind],
               )
               .join('، ')}

@@ -9,6 +9,8 @@ export const LIMITS = Object.freeze({
   predicateNodes: 2_000,
   evaluationSteps: 100_000,
   resolvedEffects: 2_000,
+  redirectHops: 16,
+  redirectSteps: 2_000,
   historyCheckpoints: 50,
 });
 

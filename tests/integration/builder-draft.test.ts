@@ -41,6 +41,9 @@ vi.mock('../../src/ui/preferences', () => ({
 }));
 import { BuilderPage } from '../../src/features/BuilderPage';
 import { Modal } from '../../src/ui/components';
+import { RedirectEffectEditor } from '../../src/features/catalog/RedirectEffectEditor';
+import { validScenarioDraft } from '../../src/features/catalog/drafts';
+import { exportScenarioPackage, parseScenarioPackage } from '../../src/features/catalog/packages';
 
 type Props = Record<string, any>;
 function elements(value: ReactNode): ReactElement<Props>[] {
@@ -69,6 +72,50 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('authors explicit redirect bindings and retains its capability through package roundtrip', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    let editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    let tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const effect = elements(tree).find((element) => element.props.label === 'Effect 1')!;
+    (effect.props.children as ReactElement<Props>).props.onChange({ target: { value: 'redirect' } });
+    runner.render();
+    expect(bridge.draft.value.requiredCapabilities).toContain('phase-redirect.v1');
+    expect(bridge.draft.value.roles[0].abilities[0].effects[0]).toMatchObject({
+      kind: 'redirect',
+      from: { kind: 'selected', index: 0 },
+      to: { kind: 'actor' },
+      limit: 'one-intent',
+      chaining: 'single-hop',
+      duration: 'phase',
+      stacking: 'first-match',
+    });
+    editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    tree = AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    const component = elements(tree).find((element) => element.type === RedirectEffectEditor)!;
+    const form = RedirectEffectEditor(component.props as Parameters<typeof RedirectEffectEditor>[0]);
+    const scope = elements(form).find((element) => element.props.label === 'Redirect ability scope')!;
+    (scope.props.children as ReactElement<Props>).props.onChange({ target: { value: 'selected' } });
+    runner.render();
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    expect(validateScenario(bridge.draft.value).valid).toBe(false);
+    expect(() => exportScenarioPackage([bridge.draft.value])).toThrow('INVALID_SCENARIO');
+    const updated = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+    const restored = elements(AbilityEditor(updated.props as Parameters<typeof AbilityEditor>[0])).find(
+      (element) => element.type === RedirectEffectEditor,
+    )!;
+    restored.props.onChange({
+      ...restored.props.value,
+      abilityIds: [bridge.draft.value.roles[1].abilities[0].id],
+      limit: 'all-intents',
+      chaining: 'follow',
+    });
+    runner.render();
+    const roundtrip = parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))[0];
+    expect(roundtrip).toEqual(bridge.draft.value);
+    expect(roundtrip.requiredCapabilities).toContain('phase-redirect.v1');
+  });
+
   it('creates explicit bounded protection from the editor and declares its capability', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();
