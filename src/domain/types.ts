@@ -259,11 +259,17 @@ export interface PublicVotingView {
 }
 
 export type WinCheckpoint = 'after-phase' | 'after-elimination' | 'manual';
+export interface WinnerPlayerSelector {
+  readonly roleIds: readonly RoleId[] | null;
+  readonly teamIds: readonly TeamId[] | null;
+  readonly statuses: readonly PlayerStatus[];
+}
 export interface WinRule {
   readonly id: string;
   readonly when: Predicate;
   readonly checkpoint: WinCheckpoint;
   readonly winnerTeamIds: readonly TeamId[];
+  readonly winnerPlayers?: WinnerPlayerSelector;
   readonly priority: number;
   readonly allowShared: boolean;
   readonly ruleRefs: readonly string[];

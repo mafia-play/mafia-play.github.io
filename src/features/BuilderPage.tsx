@@ -20,6 +20,7 @@ import { usePrefs } from '../ui/preferences';
 import { RoleArtPicker } from '../ui/RoleArtPicker';
 import { VotingPolicyEditor } from './catalog/VotingPolicyEditor';
 import { PhaseActorOrderEditor } from './catalog/PhaseActorOrderEditor';
+import { WinPlayerSelectorEditor } from './catalog/WinPlayerSelectorEditor';
 import {
   AbilityEditor,
   Choices,
@@ -412,11 +413,12 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       draft.roles.some(
         (other) => other.requiresRoleIds.includes(r.id) || other.excludesRoleIds.includes(r.id),
       ) ||
-      draft.presets.some((p) => p.roles.some((x) => x.roleId === r.id))
+      draft.presets.some((p) => p.roles.some((x) => x.roleId === r.id)) ||
+      draft.winRules.some((rule) => rule.winnerPlayers?.roleIds?.includes(r.id))
     ) {
       notify(
-        'ابتدا ارجاع‌های این نقش را از ترتیب‌ها، وابستگی‌ها و ترکیب‌ها بردارید.',
-        'Remove this role from orders, dependencies and presets first.',
+        'ابتدا ارجاع‌های این نقش را از ترتیب‌ها، وابستگی‌ها، ترکیب‌ها و شرط‌های برد بردارید.',
+        'Remove this role from orders, dependencies, presets and win rules first.',
         'warn',
       );
       return;
@@ -1144,6 +1146,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                   })
                 }
               />
+              <WinPlayerSelectorEditor scenario={draft} ruleId={rule.id} onChange={(next) => patch(next)} />
               <div className="builder-grid">
                 <Field label={t('زمان بررسی برد', 'Win checkpoint')}>
                   <select
@@ -1177,6 +1180,14 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                   />
                 </Field>
               </div>
+              {rule.checkpoint !== 'manual' && (
+                <p className="field-hint">
+                  {t(
+                    'پنل پایان بازی فقط شرط‌های «درخواست گرداننده» را بررسی می‌کند. بررسی پس از مرحله یا حذف هنوز کنترل ثبت جدا در رابط ندارد.',
+                    'The finish dialog checks moderator-request rules. After-phase and after-elimination rules do not yet have a separate commit control in the interface.',
+                  )}
+                </p>
+              )}
               <label className="builder-check">
                 <input
                   type="checkbox"
@@ -1189,12 +1200,25 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                     })
                   }
                 />
-                {t('پیروزی مشترک مجاز است', 'Allow shared victory')}
+                {t(
+                  'هم‌زمانی با شرط‌های هم‌اولویت مجاز است',
+                  'Allow other winning rules at the same priority',
+                )}
               </label>
               <Button
                 type="button"
                 variant="ghost"
-                onClick={() => patch({ winRules: draft.winRules.filter((x) => x.id !== rule.id) })}
+                onClick={() => {
+                  const winRules = draft.winRules.filter((x) => x.id !== rule.id);
+                  patch({
+                    winRules,
+                    requiredCapabilities: winRules.some((entry) => entry.winnerPlayers)
+                      ? draft.requiredCapabilities
+                      : draft.requiredCapabilities.filter(
+                          (capability) => capability !== 'individual-winners.v1',
+                        ),
+                  });
+                }}
               >
                 {t('حذف شرط برد', 'Remove win rule')}
               </Button>

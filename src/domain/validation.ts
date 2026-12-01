@@ -51,6 +51,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-voting.v1',
   'phase-redirect.v1',
   'phase-actor-order.v1',
+  'individual-winners.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -315,6 +316,12 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     const path = ['winRules', index];
     for (const id of rule.winnerTeamIds) reference(id, teams, path, issues);
     checkUnique(rule.winnerTeamIds, [...path, 'winnerTeamIds'], issues);
+    if (rule.winnerPlayers) {
+      for (const id of rule.winnerPlayers.roleIds ?? [])
+        reference(id, roles, [...path, 'winnerPlayers', 'roleIds'], issues);
+      for (const id of rule.winnerPlayers.teamIds ?? [])
+        reference(id, teams, [...path, 'winnerPlayers', 'teamIds'], issues);
+    }
     validatePredicate(rule.when, teams, null, path, issues);
   }
   for (const [index, source] of scenario.provenance.sources.entries()) {
@@ -330,6 +337,14 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
   if (unsupported.length) issues.push(issue('UNSUPPORTED_CAPABILITY', ['requiredCapabilities'], 'warning'));
   if (scenario.provenance.unresolved.length)
     issues.push(issue('UNRESOLVED_RULES', ['provenance', 'unresolved'], 'warning'));
+  const missingIndividualWinners =
+    scenario.winRules.some((rule) => rule.winnerPlayers !== undefined) &&
+    !scenario.requiredCapabilities.includes('individual-winners.v1');
+  if (missingIndividualWinners)
+    issues.push({
+      ...issue('MECHANIC_CAPABILITY_REQUIRED', ['winRules'], 'warning'),
+      params: { capability: 'individual-winners.v1' },
+    });
   const completeSequentialOrder = scenario.phases.every((phase) => {
     const expected = abilities
       .filter((ability) => ability.phaseIds.includes(phase.id))
@@ -376,7 +391,8 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     scenario.provenance.unresolved.length === 0 &&
     completeSequentialOrder &&
     supportedEffects &&
-    missingGuardCapabilities.length === 0;
+    missingGuardCapabilities.length === 0 &&
+    !missingIndividualWinners;
   if (
     scenario.execution !== 'manual' &&
     !executable &&

@@ -568,6 +568,17 @@ details[open] > summary::after {
   color: var(--text);
   border-color: transparent;
 }
+.computed-winners {
+  display: grid;
+  gap: 0.75rem;
+}
+.computed-winners > ul {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+}
+.computed-winners > button {
+  justify-self: start;
+}
 .info-callout > svg {
   color: var(--accent);
   margin-top: 0.2rem;

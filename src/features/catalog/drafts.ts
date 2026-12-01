@@ -23,6 +23,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
       path[2] === 'voting' &&
       path[3] === 'stages' &&
       /^\d+$/.test(path[4] ?? '');
+    const winnerSelector =
+      path[0] === 'winRules' && /^\d+$/.test(path[1] ?? '') && path[2] === 'winnerPlayers';
     if (typeof value === 'number') {
       if (abilityEffect && path.length === 8 && (path[6] === 'from' || path[6] === 'to') && key === 'index')
         return Math.max(0, Math.min(9999, Math.round(value)));
@@ -47,6 +49,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
       return value;
     }
     if (Array.isArray(value)) {
+      if (!value.length && winnerSelector && path.length === 4 && (key === 'roleIds' || key === 'teamIds'))
+        return ['draft-winner-filter'];
       if (!value.length && abilityEffect && path.length === 7 && key === 'abilityIds')
         return ['draft-ability'];
       if (

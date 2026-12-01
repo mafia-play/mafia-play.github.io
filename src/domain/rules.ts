@@ -115,6 +115,19 @@ export function evaluateWin(state: GameState, checkpoint: WinCheckpoint = 'manua
   if (!valid.valid) return { status: 'needs-ruling', issues: valid.issues };
   const scenarioValidation = validateScenario(state.scenario);
   if (
+    state.scenario.winRules.some((rule) => rule.winnerPlayers !== undefined) &&
+    !state.scenario.requiredCapabilities.includes('individual-winners.v1')
+  )
+    return {
+      status: 'needs-ruling',
+      issues: [
+        {
+          ...issue('MECHANIC_CAPABILITY_REQUIRED', undefined, 'needs-ruling'),
+          params: { capability: 'individual-winners.v1' },
+        },
+      ],
+    };
+  if (
     state.scenario.provenance.unresolved.length ||
     scenarioValidation.unsupportedCapabilities.length ||
     state.scenario.winRules.length === 0
@@ -134,12 +147,45 @@ export function evaluateWin(state: GameState, checkpoint: WinCheckpoint = 'manua
   if (winners.length > 1 && winners.some((rule) => !rule.allowShared))
     return { status: 'needs-ruling', issues: [issue('CONFLICTING_WIN_RULES', undefined, 'needs-ruling')] };
   const teamIds = [...new Set(winners.flatMap((rule) => rule.winnerTeamIds))].sort();
+  const playerIds = new Set<string>();
+  for (const rule of winners) {
+    const selector = rule.winnerPlayers;
+    if (!selector) continue;
+    budget.remaining -=
+      (selector.roleIds?.length ?? 0) + (selector.teamIds?.length ?? 0) + selector.statuses.length;
+    if (budget.remaining < 0)
+      return { status: 'needs-ruling', issues: [issue('PREDICATE_BUDGET', undefined, 'needs-ruling')] };
+    const roles = selector.roleIds === null ? null : new Set(selector.roleIds);
+    const teams = selector.teamIds === null ? null : new Set(selector.teamIds);
+    const statuses = new Set(selector.statuses);
+    let matches = 0;
+    for (const player of state.players) {
+      budget.remaining -= 1;
+      if (budget.remaining < 0)
+        return { status: 'needs-ruling', issues: [issue('PREDICATE_BUDGET', undefined, 'needs-ruling')] };
+      if (
+        statuses.has(player.status) &&
+        (roles === null || (player.roleId !== null && roles.has(player.roleId))) &&
+        (teams === null || (player.teamId !== null && teams.has(player.teamId)))
+      ) {
+        matches += 1;
+        playerIds.add(player.id);
+      }
+    }
+    if (matches === 0)
+      return {
+        status: 'needs-ruling',
+        issues: [
+          { ...issue('WINNER_PLAYERS_EMPTY', undefined, 'needs-ruling'), params: { ruleId: rule.id } },
+        ],
+      };
+  }
   return {
     status: 'resolved',
     outcome: {
       kind: 'winners',
       winnerTeamIds: teamIds,
-      winnerPlayerIds: [],
+      winnerPlayerIds: [...playerIds].sort(),
       basis: 'rule',
       reason: `rules:${winners
         .map((rule) => rule.id)

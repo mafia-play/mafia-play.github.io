@@ -994,20 +994,46 @@ export function FinishGameDialog({
             )}
       </p>
       {!correction && evaluation?.status === 'resolved' && (
-        <div className="info-callout">
+        <div className="info-callout computed-winners">
           <p>{t('شرط برد تعریف‌شده برقرار است.', 'A defined victory condition is satisfied.')}</p>
+          <p>
+            <strong>{t('برندگان محاسبه‌شده', 'Computed winners')}</strong>
+          </p>
+          <ul>
+            {evaluation.outcome.winnerTeamIds.map((id) => {
+              const name = game.scenario.teams.find((team) => team.id === id)?.name;
+              return (
+                <li key={`team:${id}`}>
+                  {t('تیم', 'Team')}: <bdi>{name?.[prefs.language] || name?.fa || name?.en || id}</bdi>
+                </li>
+              );
+            })}
+            {evaluation.outcome.winnerPlayerIds.map((id) => (
+              <li key={`player:${id}`}>
+                {t('بازیکن', 'Player')}:{' '}
+                <bdi>{game.players.find((player) => player.id === id)?.name ?? id}</bdi>
+              </li>
+            ))}
+          </ul>
           <Button onClick={() => void save(evaluation.outcome)} disabled={app.saving}>
             {t('ثبت برد بر اساس قاعده', 'Record rule-based result')}
           </Button>
         </div>
       )}
       {!correction && evaluation?.status === 'needs-ruling' && (
-        <p className="help-text">
-          {t(
-            'قواعد برد برای تصمیم خودکار کافی نیستند. نتیجه را با دلیل ثبت کن.',
-            'The rules are insufficient for an automatic victory decision. Record the result with a reason.',
-          )}
-        </p>
+        <div className="help-text">
+          <p>
+            {t(
+              'قواعد برد برای تصمیم خودکار کافی نیستند. نتیجه را با دلیل ثبت کن.',
+              'The rules are insufficient for an automatic victory decision. Record the result with a reason.',
+            )}
+          </p>
+          <ul>
+            {evaluation.issues.map((issue, index) => (
+              <li key={index}>{engineMessage(issue.code, prefs.language)}</li>
+            ))}
+          </ul>
+        </div>
       )}
       {!correction && evaluationState.loading && (
         <p role="status">{t('بررسی شرط‌های برد…', 'Checking victory conditions…')}</p>

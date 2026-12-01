@@ -236,6 +236,10 @@ const messages: Record<string, [string, string]> = {
     'شرط‌های برد هم‌اولویت تعارض دارند.',
     'Victory conditions with equal priority conflict.',
   ],
+  WINNER_PLAYERS_EMPTY: [
+    'هیچ بازیکنی با فیلتر این شرط برد منطبق نیست؛ برنده را با داوری مشخص کنید.',
+    'No player matches this winning rule. A ruling is required to determine the winners.',
+  ],
   DISCLOSURE_BARRIER: [
     'بازگردانی از مرز اطلاعات افشاشده عبور نمی‌کند.',
     'Undo cannot cross an information-disclosure barrier.',

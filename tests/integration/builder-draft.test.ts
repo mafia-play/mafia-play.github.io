@@ -53,6 +53,10 @@ import {
 } from '../../src/features/catalog/VotingPolicyEditor';
 import { validScenarioDraft } from '../../src/features/catalog/drafts';
 import { exportScenarioPackage, parseScenarioPackage } from '../../src/features/catalog/packages';
+import {
+  WinPlayerSelectorEditor,
+  changeWinPlayerSelector,
+} from '../../src/features/catalog/WinPlayerSelectorEditor';
 
 type Props = Record<string, any>;
 function elements(value: ReactNode): ReactElement<Props>[] {
@@ -81,6 +85,112 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('keeps a role referenced by winner filters until that reference is explicitly removed', () => {
+    const base = structuredClone(manualScenario);
+    const roleId = base.roles[0].id;
+    const withRule = {
+      ...base,
+      winRules: [
+        {
+          id: 'individual-test',
+          when: { op: 'literal' as const, value: false },
+          checkpoint: 'manual' as const,
+          priority: 1,
+          winnerTeamIds: [base.teams[0].id],
+          allowShared: false,
+          ruleRefs: [],
+        },
+      ],
+    };
+    bridge.draft = {
+      value: changeWinPlayerSelector(withRule, 'individual-test', {
+        roleIds: [roleId],
+        teamIds: null,
+        statuses: ['alive'],
+      }),
+    };
+    const runner = mount();
+    const remove = () => elements(runner.value).find((element) => element.props.children === 'Remove role')!;
+    remove().props.onClick();
+    runner.render();
+    expect(bridge.draft.value.roles.map((role: { id: string }) => role.id)).toContain(roleId);
+    const editor = elements(runner.value).find((element) => element.type === WinPlayerSelectorEditor)!;
+    const toggle = elements(
+      WinPlayerSelectorEditor(editor.props as Parameters<typeof WinPlayerSelectorEditor>[0]),
+    ).find((element) => element.type === 'input')!;
+    toggle.props.onChange({ target: { checked: false } });
+    runner.render();
+    remove().props.onClick();
+    expect(bridge.draft.value.roles.map((role: { id: string }) => role.id)).not.toContain(roleId);
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+  });
+
+  it('requires explicit individual filters, retains intermediate edits and clears without inventing team winners', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const ruleId = bridge.draft.value.winRules[0].id;
+    const form = () => {
+      const editor = elements(runner.value).find(
+        (element) => element.type === WinPlayerSelectorEditor && element.props.ruleId === ruleId,
+      )!;
+      return WinPlayerSelectorEditor(editor.props as Parameters<typeof WinPlayerSelectorEditor>[0]);
+    };
+    const toggle = () => elements(form()).find((element) => element.type === 'input')!;
+    toggle().props.onChange({ target: { checked: true } });
+    runner.render();
+    expect(bridge.draft.value.winRules[0].winnerPlayers).toEqual({
+      roleIds: [],
+      teamIds: null,
+      statuses: [],
+    });
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    expect(validateScenario(bridge.draft.value).valid).toBe(false);
+    expect(bridge.draft.value.requiredCapabilities).toContain('individual-winners.v1');
+    const choices = (label: string) =>
+      elements(form()).find((element) => element.type === Choices && element.props.label === label)!;
+    choices('Individual winner statuses').props.onChange(['eliminated']);
+    runner.render();
+    choices('Individual winner roles').props.onChange([bridge.draft.value.roles[0].id]);
+    runner.render();
+    const teamWinners = () =>
+      elements(runner.value).find(
+        (element) => element.type === Choices && element.props.label === 'Winning teams for this condition',
+      )!;
+    teamWinners().props.onChange([]);
+    runner.render();
+    const selected = bridge.draft.value.winRules[0];
+    expect(selected.winnerTeamIds).toEqual([]);
+    expect(selected.winnerPlayers.statuses).toEqual(['eliminated']);
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))[0]).toEqual(bridge.draft.value);
+    toggle().props.onChange({ target: { checked: false } });
+    runner.render();
+    expect(bridge.draft.value.winRules[0]).not.toHaveProperty('winnerPlayers');
+    expect(bridge.draft.value.winRules[0].winnerTeamIds).toEqual([]);
+    expect(bridge.draft.value.requiredCapabilities).not.toContain('individual-winners.v1');
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    expect(validateScenario(bridge.draft.value).valid).toBe(false);
+    teamWinners().props.onChange([bridge.draft.value.teams[0].id]);
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+  });
+
+  it('keeps the individual capability until the last selector is removed and preserves other declarations', () => {
+    const base = structuredClone(workshopScenario);
+    const configured = {
+      ...base,
+      requiredCapabilities: [...base.requiredCapabilities, 'individual-winners.v1', 'phase-actor-order.v1'],
+      winRules: base.winRules.map((rule) => ({
+        ...rule,
+        winnerPlayers: { roleIds: null, teamIds: null, statuses: ['alive' as const] },
+      })),
+    };
+    const one = changeWinPlayerSelector(configured, configured.winRules[0].id, null);
+    expect(one.requiredCapabilities).toContain('individual-winners.v1');
+    const last = changeWinPlayerSelector(one, one.winRules[1].id, null);
+    expect(last.requiredCapabilities).not.toContain('individual-winners.v1');
+    expect(last.requiredCapabilities).toContain('phase-actor-order.v1');
+    expect(configured.winRules.every((rule) => rule.winnerPlayers)).toBe(true);
+  });
+
   it('keeps a capability used by another phase and keeps unrelated capability declarations', () => {
     const base = structuredClone(workshopScenario);
     const night = { ...base.phases[1], actorOrder: 'seat-ascending' as const };

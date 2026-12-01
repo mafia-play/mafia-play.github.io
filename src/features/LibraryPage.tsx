@@ -19,6 +19,7 @@ import { ResearchDossierPanel } from './catalog/DossierPanel';
 import { researchScenarioName, researchRoleName, researchTeamName } from './catalog/displayNames';
 import { ResearchQuestionsPanel, ResearchQuestionsOverview } from './catalog/QuestionsPanel';
 import { ScenarioGlyph } from './catalog/ScenarioGlyph';
+import { WinPlayerSelectorSummary } from './catalog/WinPlayerSelectorEditor';
 import './catalog/catalog.css';
 
 type Selection = {
@@ -914,7 +915,19 @@ export function LibraryPage({
                   ))}
                   <h3>{t('شرط‌های برد تعریف‌شده', 'Defined win predicates')}</h3>
                   {definition.winRules.length ? (
-                    <pre className="catalog-json">{JSON.stringify(definition.winRules, null, 2)}</pre>
+                    <>
+                      {definition.winRules.map(
+                        (rule) =>
+                          rule.winnerPlayers && (
+                            <WinPlayerSelectorSummary
+                              key={rule.id}
+                              scenario={definition}
+                              value={rule.winnerPlayers}
+                            />
+                          ),
+                      )}
+                      <pre className="catalog-json">{JSON.stringify(definition.winRules, null, 2)}</pre>
+                    </>
                   ) : (
                     <p>
                       {t(
