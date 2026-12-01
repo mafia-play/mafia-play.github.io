@@ -3,10 +3,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import questionnaire from '../../research/user-questionnaire-map-2026-11-23.json';
 import firstReview from '../../research/reviews/questions-001-090-2026-12-01.json';
+import secondReview from '../../research/reviews/questions-091-178-2026-12-01.json';
 import {
   latestQuestionReview,
   questionReviewAsOf,
   questionReviews,
+  questionReviewHistory,
   reviewedQuestionSource,
   selectQuestionReviews,
   selectQuestionReviewSources,
@@ -35,6 +37,31 @@ afterEach(() => {
 });
 
 describe('numbered research findings', () => {
+  it('selects pass two on the same date and retains every original review as history', () => {
+    expect(questionReviewHistory).toHaveLength(356);
+    expect(questionReviews.every((review) => review.reviewPass === 2)).toBe(true);
+    for (const old of [...firstReview.questions, ...secondReview.questions]) {
+      const preserved = questionReviewHistory.find(
+        (review) => review.number === old.number && review.reviewPass === 1,
+      )!;
+      expect(preserved.answerFa).toBe(old.answerFa);
+      expect(preserved.verificationState).toBe(old.verificationState);
+      const current = questionReviews.find((review) => review.number === old.number)!;
+      expect(current.questionIds).toEqual(old.questionIds);
+      if (old.verificationState !== 'verified')
+        expect(current.searchAttempts?.length, String(old.number)).toBeGreaterThan(0);
+    }
+    expect(
+      questionReviewHistory.find((review) => review.number === 38 && review.reviewPass === 1)
+        ?.verificationState,
+    ).toBe('partial');
+    expect(questionReviews.find((review) => review.number === 38)).toMatchObject({
+      questionIds: ['CORE-Q020'],
+      verificationState: 'verified',
+      reviewId: 'verification-001-090-2026-12-01',
+    });
+  });
+
   it('preserves all 178 question numbers, identities and exact original wording', () => {
     expect(questionReviews.map((review) => review.number)).toEqual(
       Array.from({ length: 178 }, (_, index) => index + 1),
@@ -94,6 +121,12 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
+    expect(output.reviewHistory).toHaveLength(356);
+    expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
+      new Set(
+        questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
+      ),
+    );
     expect(
       output.latestReviews
         .filter((review: { scenarioId: string | null }) => !review.scenarioId)
@@ -115,13 +148,41 @@ describe('numbered research findings', () => {
     expect(output.latestReviews.map((review: { number: number }) => review.number)).toEqual(
       Array.from({ length: 20 }, (_, index) => index + 1),
     );
+    const scopedSourceIds = new Set(
+      selectQuestionReviews(dadestanId).flatMap((review) =>
+        review.evidence.map((evidence) => evidence.sourceId),
+      ),
+    );
+    expect(output.reviewSources.every((source: { id: string }) => scopedSourceIds.has(source.id))).toBe(true);
+    expect(output.reviewHistory).toHaveLength(40);
     expect(
-      output.reviewSources.every((source: { originalId: string }) => source.originalId.startsWith('DAD-')),
+      output.reviewHistory.every((review: { scenarioId: string }) => review.scenarioId === dadestanId),
     ).toBe(true);
   });
 });
 
 describe.each(['fa', 'en'] as const)('scoped research reader (%s)', (language) => {
+  it('shows the current pass and dedicated searches from both research bundle shapes', () => {
+    for (const number of [2, 108]) {
+      const review = questionReviews.find((entry) => entry.number === number)!;
+      const query = review.searchAttempts!.flatMap((attempt) =>
+        attempt.query ? [attempt.query] : (attempt.queries ?? []),
+      )[0]!;
+      const html = renderWithLanguage(
+        createElement(ResearchQuestionsPanel, { scenarioId: review.scenarioId!, defaultOpen: true }),
+        language,
+      );
+      expect(html).toContain(language === 'fa' ? 'دور بررسی' : 'Review pass');
+      expect(html).toContain(renderToStaticMarkup(query));
+      expect(html).toContain(
+        language === 'fa'
+          ? 'ثبت جست‌وجو، اثبات درستی پاسخ نیست'
+          : 'A recorded search does not establish the answer',
+      );
+      if (review.evidenceLimitsFa) expect(html).toContain(renderToStaticMarkup(review.evidenceLimitsFa));
+    }
+  });
+
   it('shows findings, exact profile, remaining issue and source location offline', () => {
     const review = latestQuestionReview('CLD-O02', dadestanId)!;
     const evidence = review.evidence[0]!;

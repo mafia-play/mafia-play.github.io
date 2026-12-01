@@ -1,5 +1,7 @@
 import firstReview from '../../../research/reviews/questions-001-090-2026-12-01.json';
 import secondReview from '../../../research/reviews/questions-091-178-2026-12-01.json';
+import firstVerification from '../../../research/verification/questions-001-090-2026-12-01.json';
+import secondVerification from '../../../research/verification/questions-091-178-2026-12-01.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -31,6 +33,8 @@ interface ReviewedQuestionInput {
   answerFa: string;
   remainingFa: string;
   evidence: ReviewEvidenceInput[];
+  searchAttempts?: { query?: string; queries?: string[]; [key: string]: unknown }[];
+  evidenceLimitsFa?: string;
 }
 
 interface ReviewBundleInput {
@@ -51,12 +55,15 @@ export interface QuestionReviewEvidence extends ReviewEvidenceInput {
 export interface QuestionReview extends Omit<ReviewedQuestionInput, 'evidence'> {
   reviewId: string;
   reviewedAt: string;
+  reviewPass: number;
   evidence: QuestionReviewEvidence[];
 }
 
-const bundles: { id: string; data: ReviewBundleInput }[] = [
-  { id: 'questions-001-090-2026-12-01', data: firstReview as ReviewBundleInput },
-  { id: 'questions-091-178-2026-12-01', data: secondReview as ReviewBundleInput },
+const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
+  { id: 'questions-001-090-2026-12-01', pass: 1, data: firstReview as ReviewBundleInput },
+  { id: 'questions-091-178-2026-12-01', pass: 1, data: secondReview as ReviewBundleInput },
+  { id: 'verification-001-090-2026-12-01', pass: 2, data: firstVerification as ReviewBundleInput },
+  { id: 'verification-091-178-2026-12-01', pass: 2, data: secondVerification as ReviewBundleInput },
 ];
 
 const sourceKey = (reviewId: string, sourceId: string) => `${reviewId}:${sourceId}`;
@@ -70,12 +77,13 @@ export const questionReviewSources: readonly QuestionReviewSource[] = bundles.fl
   })),
 );
 
-export const questionReviews: readonly QuestionReview[] = bundles
-  .flatMap(({ id, data }) =>
+export const questionReviewHistory: readonly QuestionReview[] = bundles
+  .flatMap(({ id, pass, data }) =>
     data.questions.map((question) => ({
       ...question,
       reviewId: id,
       reviewedAt: data.reviewDate,
+      reviewPass: pass,
       evidence: question.evidence.map((evidence) => ({
         ...evidence,
         sourceId: sourceKey(id, evidence.sourceId),
@@ -84,6 +92,12 @@ export const questionReviews: readonly QuestionReview[] = bundles
     })),
   )
   .sort((left, right) => left.number - right.number);
+
+// A later registered pass replaces the same numbered question even on the same date.
+// Historical reviews keep their original answer, identity and source namespace.
+export const questionReviews: readonly QuestionReview[] = [
+  ...new Map(questionReviewHistory.map((review) => [review.number, review])).values(),
+].sort((left, right) => left.number - right.number);
 
 export const questionReviewAsOf = bundles
   .map(({ data }) => data.reviewDate)
@@ -111,6 +125,10 @@ export function reviewedQuestionSource(sourceId: string): QuestionReviewSource |
 
 export function selectQuestionReviews(scenarioId?: string): readonly QuestionReview[] {
   return questionReviews.filter((review) => !scenarioId || review.scenarioId === scenarioId);
+}
+
+export function selectQuestionReviewHistory(scenarioId?: string): readonly QuestionReview[] {
+  return questionReviewHistory.filter((review) => !scenarioId || review.scenarioId === scenarioId);
 }
 
 export function selectQuestionReviewSources(reviews: readonly QuestionReview[]): QuestionReviewSource[] {

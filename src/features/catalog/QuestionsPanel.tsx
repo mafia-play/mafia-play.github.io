@@ -11,6 +11,7 @@ import {
   reviewedQuestionSource,
   selectQuestionReviews,
   selectQuestionReviewSources,
+  selectQuestionReviewHistory,
   type QuestionReview,
   type QuestionVerificationState,
 } from './questionReviews';
@@ -47,6 +48,7 @@ export function downloadResearchReview(scenarioId?: string) {
     ...Object.values(aliases).map((alias) => alias.sourceId),
   ]);
   const latestReviews = selectQuestionReviews(scenarioId);
+  const reviewHistory = selectQuestionReviewHistory(scenarioId);
   const review = {
     format: 'mafia-research-review',
     version: 1,
@@ -56,6 +58,8 @@ export function downloadResearchReview(scenarioId?: string) {
     questions,
     latestReviews,
     reviewSources: selectQuestionReviewSources(latestReviews),
+    reviewHistory,
+    reviewHistorySources: selectQuestionReviewSources(reviewHistory),
     fieldGaps: research.researchAudit.gaps.filter((gap) => !scenarioId || gap.scenarioId === scenarioId),
     auditMethod: research.researchAudit.method,
     scenarios,
@@ -73,7 +77,11 @@ export function downloadResearchReview(scenarioId?: string) {
 }
 
 function ReviewAnswer({ review }: { review: QuestionReview }) {
-  const { t } = usePrefs();
+  const { t, n } = usePrefs();
+  const queries =
+    review.searchAttempts?.flatMap((attempt) =>
+      attempt.query ? [attempt.query] : (attempt.queries ?? []),
+    ) ?? [];
   return (
     <div className="question-review">
       <div className="catalog-badges">
@@ -82,6 +90,8 @@ function ReviewAnswer({ review }: { review: QuestionReview }) {
         </Badge>
         <span className="catalog-meta">
           {t('بازبینی', 'Reviewed')} <time dateTime={review.reviewedAt}>{review.reviewedAt}</time>
+          {' · '}
+          {t('دور بررسی', 'Review pass')} {n(review.reviewPass)}
         </span>
       </div>
       <p dir="auto">{review.answerFa}</p>
@@ -91,6 +101,31 @@ function ReviewAnswer({ review }: { review: QuestionReview }) {
       <p className="question-next-step" dir="auto">
         <strong>{t('برای تعیین تکلیف:', 'To resolve:')}</strong> {review.remainingFa}
       </p>
+      {review.evidenceLimitsFa && (
+        <p className="field-hint" dir="auto">
+          {review.evidenceLimitsFa}
+        </p>
+      )}
+      {queries.length > 0 && (
+        <details>
+          <summary>
+            {t('جست‌وجوهای این بررسی', 'Searches in this review')} ({n(queries.length)})
+          </summary>
+          <p>
+            {t(
+              'ثبت جست‌وجو، اثبات درستی پاسخ نیست. نتیجه و حدود شاهد را در بالا بررسی کن.',
+              'A recorded search does not establish the answer. Check the finding and its evidence limits above.',
+            )}
+          </p>
+          <ul>
+            {queries.map((query, index) => (
+              <li key={index} dir="auto">
+                {query}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {review.evidence.length === 0 && (
         <p className="field-hint">
           {t('شاهد مستقیم کافی پیدا نشده است.', 'Sufficient direct evidence has not been found.')}
