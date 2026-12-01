@@ -204,8 +204,12 @@ const messages: Record<string, [string, string]> = {
     'The phase does not order every available ability’s effects.',
   ],
   AMBIGUOUS_ACTOR_ORDER: [
-    'چند بازیکن از یک توانایی استفاده کرده‌اند و تقدم آنها مشخص نیست.',
-    'Multiple actors use the same ability without a defined relative order.',
+    'چند بازیکن از یک توانایی استفاده کرده‌اند؛ ترتیب صندلی در نسخه سناریو تعیین نشده و داوری لازم است.',
+    'Multiple actors share an ability. This scenario version has no seat order, so a ruling is required.',
+  ],
+  ACTOR_ORDER_REQUIRES_SEQUENTIAL: [
+    'ترتیب بازیکنان فقط در مرحله ترتیبی بدون رای‌گیری اجرا می‌شود.',
+    'Actor order requires a sequential phase without voting.',
   ],
   MISSING_ACTION_DECISION: [
     'برای این بازیکن و توانایی، اقدام یا صرف‌نظر ثبت نشده است.',

@@ -184,6 +184,7 @@ export interface PhaseDefinition {
   readonly transitions: readonly PhaseTransition[];
   readonly requiresAnnouncement: boolean;
   readonly voting?: VotingPolicyV1;
+  readonly actorOrder?: 'seat-ascending' | 'seat-descending';
 }
 
 export interface VotingEligibility {

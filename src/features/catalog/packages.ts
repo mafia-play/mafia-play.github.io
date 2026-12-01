@@ -145,6 +145,22 @@ export function phaseSupport(s: ScenarioDefinition, p: PhaseDefinition): PhaseSu
   if (p.resolution !== 'sequential')
     reasons.push(p.resolution === 'manual' ? 'MANUAL_PHASE' : 'SIMULTANEOUS_UNSUPPORTED');
   const abilities = s.roles.flatMap((r) => r.abilities).filter((a) => a.phaseIds.includes(p.id));
+  const mechanics: [string, string][] = [
+    ['protect', 'phase-protection.v1'],
+    ['block', 'phase-block.v1'],
+    ['redirect', 'phase-redirect.v1'],
+  ];
+  if (
+    (p.actorOrder && !s.requiredCapabilities.includes('phase-actor-order.v1')) ||
+    mechanics.some(
+      ([kind, capability]) =>
+        !s.requiredCapabilities.includes(capability) &&
+        abilities.some((ability) => ability.effects.some((effect) => effect.kind === kind)),
+    )
+  )
+    reasons.push('MECHANIC_CAPABILITY_REQUIRED');
+  if (p.actorOrder && (p.resolution !== 'sequential' || p.voting))
+    reasons.push('ACTOR_ORDER_REQUIRES_SEQUENTIAL');
   const expected = abilities.map((a) => a.id).sort(),
     actual = [...p.effectOrder].sort();
   if (expected.length !== actual.length || expected.some((id, i) => id !== actual[i]))

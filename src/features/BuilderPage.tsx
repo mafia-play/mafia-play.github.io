@@ -19,6 +19,7 @@ import { Button, Badge, Field, Modal, PageTitle } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
 import { RoleArtPicker } from '../ui/RoleArtPicker';
 import { VotingPolicyEditor } from './catalog/VotingPolicyEditor';
+import { PhaseActorOrderEditor } from './catalog/PhaseActorOrderEditor';
 import {
   AbilityEditor,
   Choices,
@@ -107,6 +108,10 @@ function issueText(issue: EngineIssue, t: (fa: string, en: string) => string): s
     MECHANIC_CAPABILITY_REQUIRED: [
       'قابلیت لازم برای یکی از قواعد اعلام نشده است؛ آن قاعده را در ویرایشگر تنظیم کنید.',
       'A rule is missing its required capability. Edit that rule to declare it.',
+    ],
+    ACTOR_ORDER_REQUIRES_SEQUENTIAL: [
+      'ترتیب بازیکنان فقط در مرحله ترتیبی بدون رای‌گیری اجرا می‌شود.',
+      'Actor order requires a sequential phase without voting.',
     ],
     PRESET_SIZE_MISMATCH: [
       'جمع کارت‌ها با تعداد بازیکنان برابر نیست.',
@@ -917,10 +922,12 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
               />
               <Badge
                 tone={
-                  p.voting || phaseSupport(draft, p).status === 'sequential-candidate' ? 'accent' : 'warn'
+                  (p.voting && !p.actorOrder) || phaseSupport(draft, p).status === 'sequential-candidate'
+                    ? 'accent'
+                    : 'warn'
                 }
               >
-                {p.voting
+                {p.voting && !p.actorOrder
                   ? t('قواعد رای‌گیری نسخه‌دار', 'Versioned voting policy')
                   : phaseSupport(draft, p).status === 'sequential-candidate'
                     ? t('تعریف سازگار با محاسبه ترتیبی', 'Definition supports sequential calculation')
@@ -993,6 +1000,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                 value={p.effectOrder}
                 onChange={(effectOrder) => phasePatch(p.id, { effectOrder })}
               />
+              <PhaseActorOrderEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
               <VotingPolicyEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
               <h4>{t('مسیرهای بعدی', 'Next paths')}</h4>
               {p.transitions.map((edge, i) => (
@@ -1068,12 +1076,11 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                     const phases = draft.phases.filter((x) => x.id !== p.id);
                     patch({
                       phases,
-                      requiredCapabilities:
-                        p.voting && !phases.some((phase) => phase.voting)
-                          ? draft.requiredCapabilities.filter(
-                              (capability) => capability !== 'phase-voting.v1',
-                            )
-                          : draft.requiredCapabilities,
+                      requiredCapabilities: draft.requiredCapabilities.filter(
+                        (capability) =>
+                          (capability !== 'phase-voting.v1' || phases.some((phase) => phase.voting)) &&
+                          (capability !== 'phase-actor-order.v1' || phases.some((phase) => phase.actorOrder)),
+                      ),
                     });
                   }}
                 >

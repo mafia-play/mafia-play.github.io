@@ -877,14 +877,30 @@ export function LibraryPage({
                           }[p.resolution]
                         }
                       </p>
+                      <p>
+                        {t('بازیکنان با توانایی مشترک', 'Actors sharing one ability')}:{' '}
+                        {p.actorOrder === 'seat-ascending'
+                          ? t('شماره صندلی از کم به زیاد', 'Seat number from low to high')
+                          : p.actorOrder === 'seat-descending'
+                            ? t('شماره صندلی از زیاد به کم', 'Seat number from high to low')
+                            : t(
+                                'بدون ترتیب؛ چند اقدام نیازمند داوری است',
+                                'No order; multiple actions require a ruling',
+                              )}
+                      </p>
                       <Badge
                         tone={
-                          phaseSupport(definition, p).status === 'sequential-candidate' ? 'accent' : 'warn'
+                          (p.voting && !p.actorOrder) ||
+                          phaseSupport(definition, p).status === 'sequential-candidate'
+                            ? 'accent'
+                            : 'warn'
                         }
                       >
-                        {phaseSupport(definition, p).status === 'sequential-candidate'
-                          ? t('اثرهای این مرحله قابل محاسبه‌اند', 'This phase admits effect calculation')
-                          : t('داوری لازم است', 'Ruling required')}
+                        {p.voting && !p.actorOrder
+                          ? t('قواعد رای‌گیری نسخه‌دار', 'Versioned voting policy')
+                          : phaseSupport(definition, p).status === 'sequential-candidate'
+                            ? t('اثرهای این مرحله قابل محاسبه‌اند', 'This phase admits effect calculation')
+                            : t('داوری لازم است', 'Ruling required')}
                       </Badge>
                       <p>
                         {t('عنوان عمومی', 'Public title')}:{' '}

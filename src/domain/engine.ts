@@ -568,8 +568,16 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       );
     }
     case 'resolve-phase': {
-      if (state.scenario.phases.find((phase) => phase.id === state.phase?.phaseId)?.voting)
-        return rejected('VOTE_CLOSURE_REQUIRED');
+      const phaseDefinition = state.scenario.phases.find((phase) => phase.id === state.phase?.phaseId);
+      if (
+        phaseDefinition?.actorOrder !== undefined &&
+        (phaseDefinition.resolution !== 'sequential' || phaseDefinition.voting)
+      )
+        return {
+          status: 'needs-ruling',
+          issues: [issue('ACTOR_ORDER_REQUIRES_SEQUENTIAL', undefined, 'needs-ruling')],
+        };
+      if (phaseDefinition?.voting) return rejected('VOTE_CLOSURE_REQUIRED');
       const plan = planSequentialResolution(state, envelope.at);
       if (plan.preview.status === 'rejected') return { status: 'rejected', issues: plan.preview.issues };
       if (plan.preview.status !== 'ready' || !plan.position)

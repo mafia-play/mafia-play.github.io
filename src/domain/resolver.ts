@@ -84,6 +84,10 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   if (state.scenario.requiredCapabilities.some((capability) => !SUPPORTED_CAPABILITIES.includes(capability)))
     errors.push(issue('UNSUPPORTED_CAPABILITY'));
   if (state.scenario.provenance.unresolved.length) errors.push(issue('UNRESOLVED_RULES'));
+  if (phase.actorOrder !== undefined && (phase.resolution !== 'sequential' || phase.voting))
+    errors.push(issue('ACTOR_ORDER_REQUIRES_SEQUENTIAL'));
+  if (phase.actorOrder !== undefined && !state.scenario.requiredCapabilities.includes('phase-actor-order.v1'))
+    errors.push({ ...issue('MECHANIC_CAPABILITY_REQUIRED'), params: { capability: 'phase-actor-order.v1' } });
   if (!sameJson([...phase.effectOrder].sort(), phaseAbilities.map((ability) => ability.id).sort()))
     errors.push(issue('INCOMPLETE_EFFECT_ORDER'));
   if (phaseAbilities.some((ability) => ability.effects.some((effect) => effect.kind === 'manual')))
@@ -105,9 +109,13 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
     if (!abilityMap.has(intent.abilityId)) errors.push(issue('ABILITY_PHASE'));
     grouped.set(intent.abilityId, [...(grouped.get(intent.abilityId) ?? []), intent]);
   }
-  for (const group of grouped.values())
-    if (group.filter((intent) => intent.decision !== 'pass').length > 1)
+  const seatByActor = new Map(state.seats.map((seat) => [seat.playerId, seat.number]));
+  for (const group of grouped.values()) {
+    if (phase.actorOrder === undefined && group.filter((intent) => intent.decision !== 'pass').length > 1)
       errors.push(issue('AMBIGUOUS_ACTOR_ORDER'));
+    if (phase.actorOrder !== undefined && group.some((intent) => !seatByActor.has(intent.actorPlayerId)))
+      errors.push(issue('ACTOR_SEAT_REQUIRED'));
+  }
   const roleMap = new Map(state.scenario.roles.map((role) => [role.id, role]));
   const resources = new Map(
     state.resources.map((resource) => [`${resource.playerId}/${resource.abilityId}`, cloneJson(resource)]),
@@ -166,306 +174,316 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
     for (const abilityId of phase.effectOrder) {
       const ability = abilityMap.get(abilityId)!;
       const group = grouped.get(abilityId) ?? [];
-      // Pass order has no effect on state. Only one acting intent is permitted for an ability.
+      // Pass order has no effect on state. Acting order is a separate explicit policy.
       for (const pass of group
         .filter((intent) => intent.decision === 'pass')
         .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))) {
         charge();
         append(intentEffect(state, pass, effects.length, 'no-op', 'engine.explicit_pass'));
       }
-      const intent = group.find((entry) => entry.decision !== 'pass');
-      if (!intent) continue;
-      charge();
-      const actor = players.get(intent.actorPlayerId)!;
-      if (
-        actor.status !== 'alive' ||
-        !actor.rights.mayAct ||
-        !roleMap.get(actor.roleId ?? '')?.abilities.some((entry) => entry.id === abilityId)
-      ) {
-        append(intentEffect(state, intent, effects.length, 'blocked', 'engine.actor_cannot_act'));
-        warnings.push(issue('ACTOR_CANNOT_ACT', undefined, 'warning'));
-        continue;
-      }
-      const blocker = blocks.get(actor.id)?.get(abilityId);
-      if (blocker) {
-        append({
-          ...intentEffect(state, intent, effects.length, 'blocked', 'engine.intent_blocked'),
-          preventedByEffectId: blocker,
-        });
-        warnings.push(issue('INTENT_BLOCKED', undefined, 'warning'));
-        continue;
-      }
-      const key = `${actor.id}/${abilityId}`;
-      const resource = resources.get(key)!;
-      if (
-        ability.consumeOn !== 'submission' &&
-        ability.maxUses !== null &&
-        resource.uses >= ability.maxUses
-      ) {
-        append(intentEffect(state, intent, effects.length, 'blocked', 'engine.ability_exhausted'));
-        warnings.push(issue('ABILITY_EXHAUSTED', undefined, 'warning'));
-        continue;
-      }
-      if (ability.consumeOn === 'attempt') increment(key);
-      charge(
-        players.size * Math.max(1, intent.declaredTargets.length) +
-          resources.size +
-          state.scenario.roles.length,
-      );
-      const beforeIntent: GameState = {
-        ...state,
-        ...position,
-        players: [...players.values()],
-        resources: [...resources.values()],
-      };
-      const targetCheck = validateTarget(beforeIntent, intent, 'resolution');
-      if (!targetCheck.valid) {
-        append(
-          intentEffect(
-            state,
-            intent,
-            effects.length,
-            'invalid',
-            `engine.${targetCheck.issues[0]!.code.toLowerCase()}`,
-          ),
+      const actions = group.filter((entry) => entry.decision !== 'pass');
+      if (phase.actorOrder !== undefined) {
+        const direction = phase.actorOrder === 'seat-ascending' ? 1 : -1;
+        actions.sort(
+          (left, right) =>
+            direction * (seatByActor.get(left.actorPlayerId)! - seatByActor.get(right.actorPlayerId)!),
         );
-        warnings.push(...targetCheck.issues.map((entry) => ({ ...entry, severity: 'warning' as const })));
-        continue;
       }
-      let effectiveTargets = [...intent.declaredTargets];
-      if (redirects.size) {
-        const routing = routeSelectedTargets(intent, ability, redirects, spentRedirects, charge);
-        redirectStepCount += routing.steps.length;
-        if (redirectStepCount > LIMITS.redirectSteps) throw new Error('REDIRECT_STEP_LIMIT');
-        if (routing.steps.length) {
-          effectiveTargets = routing.targets;
-          for (const id of routing.usedGuardIds)
-            if (redirectsById.get(id)!.definition.limit === 'one-intent') spentRedirects.add(id);
-          append({
-            ...intentEffect(state, intent, effects.length, 'applied', 'engine.targets_redirected'),
-            effectKind: 'routing',
-            effectiveTargets: routing.targets,
-            routingSteps: routing.steps,
-          });
-          const redirectedCheck = validateRedirectedTargets(beforeIntent, intent, effectiveTargets);
-          if (!redirectedCheck.valid) {
-            append(intentEffect(state, intent, effects.length, 'invalid', 'engine.redirect_target_invalid'));
-            warnings.push({
-              ...issue('REDIRECT_TARGET_INVALID', undefined, 'warning'),
-              params: { cause: redirectedCheck.issues[0]!.code },
-            });
-            continue;
-          }
-        }
-      }
-      let succeeded = false;
-      const startingEffectCount = effects.length;
-      for (const [effectIndex, definition] of ability.effects.entries()) {
-        if (definition.kind === 'manual') throw new Error('MANUAL_EFFECT_UNSUPPORTED');
-        if (definition.kind === 'redirect') {
-          charge();
-          const from = bindPlayer(intent, definition.from),
-            to = bindPlayer(intent, definition.to);
-          if (!from || !to || !players.has(from) || !players.has(to))
-            throw new Error('REDIRECT_BINDING_RANGE');
-          const record: ResolvedEffect = {
-            id: `effect:${state.lastSequence + 1}:${effects.length}`,
-            intentId: intent.id,
-            declaredTargets: [...intent.declaredTargets],
-            effectiveTargets: from === to ? [] : [from],
-            status: from === to ? 'no-op' : 'applied',
-            explanationKey: from === to ? 'engine.redirect_noop' : 'engine.redirect_applied',
-            ruleRefs: [...ability.ruleRefs],
-            disclosure: { audience: 'moderator' },
-            effectKind: 'redirect',
-            effectIndex,
-            targetId: from,
-            beforeValue: from,
-            afterValue: to,
-            observationId: null,
-          };
-          if (from !== to) {
-            const installed = redirectGuard(definition, record.id, from, to);
-            const queue = redirects.get(from) ?? [];
-            queue.push(installed);
-            redirects.set(from, queue);
-            redirectsById.set(installed.id, installed);
-            succeeded = true;
-          }
-          append(record);
+      for (const intent of actions) {
+        charge();
+        const actor = players.get(intent.actorPlayerId)!;
+        if (
+          actor.status !== 'alive' ||
+          !actor.rights.mayAct ||
+          !roleMap.get(actor.roleId ?? '')?.abilities.some((entry) => entry.id === abilityId)
+        ) {
+          append(intentEffect(state, intent, effects.length, 'blocked', 'engine.actor_cannot_act'));
+          warnings.push(issue('ACTOR_CANNOT_ACT', undefined, 'warning'));
           continue;
         }
-        const selected = definition.target === 'actor' ? [actor.id] : effectiveTargets;
-        for (const targetId of selected) {
-          charge();
-          const target = players.get(targetId)!;
-          const record: ResolvedEffect = {
-            id: `effect:${state.lastSequence + 1}:${effects.length}`,
-            intentId: intent.id,
-            declaredTargets: [...intent.declaredTargets],
-            effectiveTargets: [],
-            status: 'no-op',
-            explanationKey: 'engine.no_state_change',
-            ruleRefs: [...ability.ruleRefs],
-            disclosure: { audience: 'moderator' },
-            effectKind: definition.kind,
-            effectIndex,
-            targetId,
-            beforeValue: null,
-            afterValue: null,
-            observationId: null,
-          };
-          if (definition.kind === 'protect') {
-            const queue = protections.get(targetId) ?? [];
-            queue.push({ id: record.id, definition, spent: false });
-            protections.set(targetId, queue);
-            append({
-              ...record,
-              status: 'applied',
-              effectiveTargets: [targetId],
-              explanationKey: 'engine.protection_applied',
-            });
-            succeeded = true;
-            continue;
-          }
-          if (definition.kind === 'block') {
-            const scope = definition.abilityIds ?? abilityIds;
-            charge(scope.length);
-            const coverage = blocks.get(targetId) ?? new Map<string, string>();
-            let applies = false;
-            for (const id of scope)
-              if (!coverage.has(id)) {
-                coverage.set(id, record.id);
-                applies = true;
-              }
-            blocks.set(targetId, coverage);
-            append({
-              ...record,
-              status: applies ? 'applied' : 'no-op',
-              effectiveTargets: applies ? [targetId] : [],
-              explanationKey: applies ? 'engine.block_applied' : 'engine.block_noop',
-            });
-            succeeded ||= applies;
-            continue;
-          }
-          const applicable =
-            definition.kind === 'observe' ||
-            (definition.kind === 'eliminate' && target.status === 'alive') ||
-            (definition.kind === 'revive' && target.status === 'eliminated') ||
-            (definition.kind === 'change-team' && target.teamId !== definition.teamId);
-          let shield: Shield | undefined;
-          if (applicable)
-            for (const candidate of protections.get(targetId) ?? []) {
-              charge();
-              if (!candidate.spent && candidate.definition.against.includes(definition.kind)) {
-                shield = candidate;
-                break;
-              }
-            }
-          if (shield) {
-            if (shield.definition.limit === 'one-effect') shield.spent = true;
-            const unchanged =
-              definition.kind === 'observe'
-                ? null
-                : definition.kind === 'change-team'
-                  ? target.teamId
-                  : target.status;
-            append({
-              ...record,
-              status: 'blocked',
-              beforeValue: unchanged,
-              afterValue: unchanged,
-              preventedByEffectId: shield.id,
-              explanationKey: 'engine.effect_protected',
-            });
-            warnings.push(issue('EFFECT_PROTECTED', undefined, 'warning'));
-            continue;
-          }
-          if (definition.kind === 'eliminate') {
-            const applies = target.status === 'alive';
-            if (applies) players.set(targetId, { ...target, status: 'eliminated' });
-            append({
-              ...record,
-              status: applies ? 'applied' : 'no-op',
-              effectiveTargets: applies ? [targetId] : [],
-              beforeValue: target.status,
-              afterValue: applies ? 'eliminated' : target.status,
-              explanationKey: applies ? 'engine.player_eliminated' : 'engine.eliminate_noop',
-            });
-            succeeded ||= applies;
-          } else if (definition.kind === 'revive') {
-            const applies = target.status === 'eliminated';
-            if (applies) players.set(targetId, { ...target, status: 'alive' });
-            append({
-              ...record,
-              status: applies ? 'applied' : 'no-op',
-              effectiveTargets: applies ? [targetId] : [],
-              beforeValue: target.status,
-              afterValue: applies ? 'alive' : target.status,
-              explanationKey: applies ? 'engine.player_revived' : 'engine.revive_noop',
-            });
-            succeeded ||= applies;
-          } else if (definition.kind === 'change-team') {
-            const applies = target.teamId !== definition.teamId;
-            if (applies) players.set(targetId, { ...target, teamId: definition.teamId });
-            append({
-              ...record,
-              status: applies ? 'applied' : 'no-op',
-              effectiveTargets: applies ? [targetId] : [],
-              beforeValue: target.teamId,
-              afterValue: definition.teamId,
-              explanationKey: applies ? 'engine.team_changed' : 'engine.change_team_noop',
-            });
-            succeeded ||= applies;
-          } else if (definition.kind === 'observe') {
-            let fact: ObservationFact;
-            let text: string;
-            let value: string;
-            if (definition.observation === 'role') {
-              const role = roleMap.get(target.roleId!)!;
-              fact = { kind: 'role', roleId: role.id, label: cloneJson(role.name) };
-              text = role.name.fa;
-              value = role.id;
-            } else if (definition.observation === 'team') {
-              const team = state.scenario.teams.find((entry) => entry.id === target.teamId)!;
-              fact = { kind: 'team', teamId: team.id, label: cloneJson(team.name) };
-              text = team.name.fa;
-              value = team.id;
-            } else {
-              fact = { kind: 'status', status: target.status };
-              text = target.status;
-              value = target.status;
-            }
-            const observationId = `observation:${state.lastSequence + 1}:${effects.length}`;
-            if (observations.some((observation) => observation.id === observationId))
-              throw new Error('OBSERVATION_ID_COLLISION');
-            observations.push({
-              id: observationId,
-              playerId: actor.id,
-              subjectPlayerId: targetId,
-              text,
-              ruleRefs: [...ability.ruleRefs],
-              fact,
-              phaseInstanceId: state.phase.id,
-              intentId: intent.id,
-              at,
-            });
-            observationIds.push(observationId);
-            append({
-              ...record,
-              status: 'applied',
-              effectiveTargets: [targetId],
-              afterValue: value,
-              observationId,
-              explanationKey: `engine.observe_${definition.observation}`,
-            });
-            succeeded = true;
-          } else throw new Error('UNSUPPORTED_EFFECT');
+        const blocker = blocks.get(actor.id)?.get(abilityId);
+        if (blocker) {
+          append({
+            ...intentEffect(state, intent, effects.length, 'blocked', 'engine.intent_blocked'),
+            preventedByEffectId: blocker,
+          });
+          warnings.push(issue('INTENT_BLOCKED', undefined, 'warning'));
+          continue;
         }
+        const key = `${actor.id}/${abilityId}`;
+        const resource = resources.get(key)!;
+        if (
+          ability.consumeOn !== 'submission' &&
+          ability.maxUses !== null &&
+          resource.uses >= ability.maxUses
+        ) {
+          append(intentEffect(state, intent, effects.length, 'blocked', 'engine.ability_exhausted'));
+          warnings.push(issue('ABILITY_EXHAUSTED', undefined, 'warning'));
+          continue;
+        }
+        if (ability.consumeOn === 'attempt') increment(key);
+        charge(
+          players.size * Math.max(1, intent.declaredTargets.length) +
+            resources.size +
+            state.scenario.roles.length,
+        );
+        const beforeIntent: GameState = {
+          ...state,
+          ...position,
+          players: [...players.values()],
+          resources: [...resources.values()],
+        };
+        const targetCheck = validateTarget(beforeIntent, intent, 'resolution');
+        if (!targetCheck.valid) {
+          append(
+            intentEffect(
+              state,
+              intent,
+              effects.length,
+              'invalid',
+              `engine.${targetCheck.issues[0]!.code.toLowerCase()}`,
+            ),
+          );
+          warnings.push(...targetCheck.issues.map((entry) => ({ ...entry, severity: 'warning' as const })));
+          continue;
+        }
+        let effectiveTargets = [...intent.declaredTargets];
+        if (redirects.size) {
+          const routing = routeSelectedTargets(intent, ability, redirects, spentRedirects, charge);
+          redirectStepCount += routing.steps.length;
+          if (redirectStepCount > LIMITS.redirectSteps) throw new Error('REDIRECT_STEP_LIMIT');
+          if (routing.steps.length) {
+            effectiveTargets = routing.targets;
+            for (const id of routing.usedGuardIds)
+              if (redirectsById.get(id)!.definition.limit === 'one-intent') spentRedirects.add(id);
+            append({
+              ...intentEffect(state, intent, effects.length, 'applied', 'engine.targets_redirected'),
+              effectKind: 'routing',
+              effectiveTargets: routing.targets,
+              routingSteps: routing.steps,
+            });
+            const redirectedCheck = validateRedirectedTargets(beforeIntent, intent, effectiveTargets);
+            if (!redirectedCheck.valid) {
+              append(
+                intentEffect(state, intent, effects.length, 'invalid', 'engine.redirect_target_invalid'),
+              );
+              warnings.push({
+                ...issue('REDIRECT_TARGET_INVALID', undefined, 'warning'),
+                params: { cause: redirectedCheck.issues[0]!.code },
+              });
+              continue;
+            }
+          }
+        }
+        let succeeded = false;
+        const startingEffectCount = effects.length;
+        for (const [effectIndex, definition] of ability.effects.entries()) {
+          if (definition.kind === 'manual') throw new Error('MANUAL_EFFECT_UNSUPPORTED');
+          if (definition.kind === 'redirect') {
+            charge();
+            const from = bindPlayer(intent, definition.from),
+              to = bindPlayer(intent, definition.to);
+            if (!from || !to || !players.has(from) || !players.has(to))
+              throw new Error('REDIRECT_BINDING_RANGE');
+            const record: ResolvedEffect = {
+              id: `effect:${state.lastSequence + 1}:${effects.length}`,
+              intentId: intent.id,
+              declaredTargets: [...intent.declaredTargets],
+              effectiveTargets: from === to ? [] : [from],
+              status: from === to ? 'no-op' : 'applied',
+              explanationKey: from === to ? 'engine.redirect_noop' : 'engine.redirect_applied',
+              ruleRefs: [...ability.ruleRefs],
+              disclosure: { audience: 'moderator' },
+              effectKind: 'redirect',
+              effectIndex,
+              targetId: from,
+              beforeValue: from,
+              afterValue: to,
+              observationId: null,
+            };
+            if (from !== to) {
+              const installed = redirectGuard(definition, record.id, from, to);
+              const queue = redirects.get(from) ?? [];
+              queue.push(installed);
+              redirects.set(from, queue);
+              redirectsById.set(installed.id, installed);
+              succeeded = true;
+            }
+            append(record);
+            continue;
+          }
+          const selected = definition.target === 'actor' ? [actor.id] : effectiveTargets;
+          for (const targetId of selected) {
+            charge();
+            const target = players.get(targetId)!;
+            const record: ResolvedEffect = {
+              id: `effect:${state.lastSequence + 1}:${effects.length}`,
+              intentId: intent.id,
+              declaredTargets: [...intent.declaredTargets],
+              effectiveTargets: [],
+              status: 'no-op',
+              explanationKey: 'engine.no_state_change',
+              ruleRefs: [...ability.ruleRefs],
+              disclosure: { audience: 'moderator' },
+              effectKind: definition.kind,
+              effectIndex,
+              targetId,
+              beforeValue: null,
+              afterValue: null,
+              observationId: null,
+            };
+            if (definition.kind === 'protect') {
+              const queue = protections.get(targetId) ?? [];
+              queue.push({ id: record.id, definition, spent: false });
+              protections.set(targetId, queue);
+              append({
+                ...record,
+                status: 'applied',
+                effectiveTargets: [targetId],
+                explanationKey: 'engine.protection_applied',
+              });
+              succeeded = true;
+              continue;
+            }
+            if (definition.kind === 'block') {
+              const scope = definition.abilityIds ?? abilityIds;
+              charge(scope.length);
+              const coverage = blocks.get(targetId) ?? new Map<string, string>();
+              let applies = false;
+              for (const id of scope)
+                if (!coverage.has(id)) {
+                  coverage.set(id, record.id);
+                  applies = true;
+                }
+              blocks.set(targetId, coverage);
+              append({
+                ...record,
+                status: applies ? 'applied' : 'no-op',
+                effectiveTargets: applies ? [targetId] : [],
+                explanationKey: applies ? 'engine.block_applied' : 'engine.block_noop',
+              });
+              succeeded ||= applies;
+              continue;
+            }
+            const applicable =
+              definition.kind === 'observe' ||
+              (definition.kind === 'eliminate' && target.status === 'alive') ||
+              (definition.kind === 'revive' && target.status === 'eliminated') ||
+              (definition.kind === 'change-team' && target.teamId !== definition.teamId);
+            let shield: Shield | undefined;
+            if (applicable)
+              for (const candidate of protections.get(targetId) ?? []) {
+                charge();
+                if (!candidate.spent && candidate.definition.against.includes(definition.kind)) {
+                  shield = candidate;
+                  break;
+                }
+              }
+            if (shield) {
+              if (shield.definition.limit === 'one-effect') shield.spent = true;
+              const unchanged =
+                definition.kind === 'observe'
+                  ? null
+                  : definition.kind === 'change-team'
+                    ? target.teamId
+                    : target.status;
+              append({
+                ...record,
+                status: 'blocked',
+                beforeValue: unchanged,
+                afterValue: unchanged,
+                preventedByEffectId: shield.id,
+                explanationKey: 'engine.effect_protected',
+              });
+              warnings.push(issue('EFFECT_PROTECTED', undefined, 'warning'));
+              continue;
+            }
+            if (definition.kind === 'eliminate') {
+              const applies = target.status === 'alive';
+              if (applies) players.set(targetId, { ...target, status: 'eliminated' });
+              append({
+                ...record,
+                status: applies ? 'applied' : 'no-op',
+                effectiveTargets: applies ? [targetId] : [],
+                beforeValue: target.status,
+                afterValue: applies ? 'eliminated' : target.status,
+                explanationKey: applies ? 'engine.player_eliminated' : 'engine.eliminate_noop',
+              });
+              succeeded ||= applies;
+            } else if (definition.kind === 'revive') {
+              const applies = target.status === 'eliminated';
+              if (applies) players.set(targetId, { ...target, status: 'alive' });
+              append({
+                ...record,
+                status: applies ? 'applied' : 'no-op',
+                effectiveTargets: applies ? [targetId] : [],
+                beforeValue: target.status,
+                afterValue: applies ? 'alive' : target.status,
+                explanationKey: applies ? 'engine.player_revived' : 'engine.revive_noop',
+              });
+              succeeded ||= applies;
+            } else if (definition.kind === 'change-team') {
+              const applies = target.teamId !== definition.teamId;
+              if (applies) players.set(targetId, { ...target, teamId: definition.teamId });
+              append({
+                ...record,
+                status: applies ? 'applied' : 'no-op',
+                effectiveTargets: applies ? [targetId] : [],
+                beforeValue: target.teamId,
+                afterValue: definition.teamId,
+                explanationKey: applies ? 'engine.team_changed' : 'engine.change_team_noop',
+              });
+              succeeded ||= applies;
+            } else if (definition.kind === 'observe') {
+              let fact: ObservationFact;
+              let text: string;
+              let value: string;
+              if (definition.observation === 'role') {
+                const role = roleMap.get(target.roleId!)!;
+                fact = { kind: 'role', roleId: role.id, label: cloneJson(role.name) };
+                text = role.name.fa;
+                value = role.id;
+              } else if (definition.observation === 'team') {
+                const team = state.scenario.teams.find((entry) => entry.id === target.teamId)!;
+                fact = { kind: 'team', teamId: team.id, label: cloneJson(team.name) };
+                text = team.name.fa;
+                value = team.id;
+              } else {
+                fact = { kind: 'status', status: target.status };
+                text = target.status;
+                value = target.status;
+              }
+              const observationId = `observation:${state.lastSequence + 1}:${effects.length}`;
+              if (observations.some((observation) => observation.id === observationId))
+                throw new Error('OBSERVATION_ID_COLLISION');
+              observations.push({
+                id: observationId,
+                playerId: actor.id,
+                subjectPlayerId: targetId,
+                text,
+                ruleRefs: [...ability.ruleRefs],
+                fact,
+                phaseInstanceId: state.phase.id,
+                intentId: intent.id,
+                at,
+              });
+              observationIds.push(observationId);
+              append({
+                ...record,
+                status: 'applied',
+                effectiveTargets: [targetId],
+                afterValue: value,
+                observationId,
+                explanationKey: `engine.observe_${definition.observation}`,
+              });
+              succeeded = true;
+            } else throw new Error('UNSUPPORTED_EFFECT');
+          }
+        }
+        if (effects.length === startingEffectCount)
+          append(intentEffect(state, intent, effects.length, 'no-op', 'engine.no_effect_targets'));
+        if (ability.consumeOn === 'success' && succeeded) increment(key);
       }
-      if (effects.length === startingEffectCount)
-        append(intentEffect(state, intent, effects.length, 'no-op', 'engine.no_effect_targets'));
-      if (ability.consumeOn === 'success' && succeeded) increment(key);
     }
   } catch (error) {
     return needsRuling(state, [issue(error instanceof Error ? error.message : 'RESOLUTION_FAILED')]);

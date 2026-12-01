@@ -42,6 +42,15 @@ vi.mock('../../src/ui/preferences', () => ({
 import { BuilderPage } from '../../src/features/BuilderPage';
 import { Modal } from '../../src/ui/components';
 import { RedirectEffectEditor } from '../../src/features/catalog/RedirectEffectEditor';
+import {
+  changePhaseActorOrder,
+  PhaseActorOrderEditor,
+} from '../../src/features/catalog/PhaseActorOrderEditor';
+import {
+  changeVotingPolicy,
+  createVotingStage,
+  VotingPolicyEditor,
+} from '../../src/features/catalog/VotingPolicyEditor';
 import { validScenarioDraft } from '../../src/features/catalog/drafts';
 import { exportScenarioPackage, parseScenarioPackage } from '../../src/features/catalog/packages';
 
@@ -72,6 +81,111 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('keeps a capability used by another phase and keeps unrelated capability declarations', () => {
+    const base = structuredClone(workshopScenario);
+    const night = { ...base.phases[1], actorOrder: 'seat-ascending' as const };
+    const scenario = {
+      ...base,
+      requiredCapabilities: [...base.requiredCapabilities, 'phase-actor-order.v1', 'phase-redirect.v1'],
+      phases: [...base.phases.slice(0, 1), night, { ...night, id: 'another-night' }],
+    };
+    const cleared = changePhaseActorOrder(scenario, 'night', null);
+    expect(cleared.phases[1]).not.toHaveProperty('actorOrder');
+    expect(cleared.phases[2].actorOrder).toBe('seat-ascending');
+    expect(cleared.requiredCapabilities).toContain('phase-actor-order.v1');
+    const last = changePhaseActorOrder(cleared, 'another-night', null);
+    expect(last.requiredCapabilities).not.toContain('phase-actor-order.v1');
+    expect(last.requiredCapabilities).toContain('phase-redirect.v1');
+    expect(scenario.phases[1].actorOrder).toBe('seat-ascending');
+  });
+
+  it('requires clearing actor order before authoring voting while allowing imported policies to disable', () => {
+    const base = structuredClone(manualScenario);
+    const phase = {
+      ...base.phases[0],
+      resolution: 'sequential' as const,
+      actorOrder: 'seat-descending' as const,
+    };
+    const scenario = {
+      ...base,
+      phases: [phase, ...base.phases.slice(1)],
+      requiredCapabilities: [...base.requiredCapabilities, 'phase-actor-order.v1'],
+    };
+    const onChange = vi.fn();
+    const form = VotingPolicyEditor({ scenario, phaseId: phase.id, onChange });
+    const toggle = elements(form).find(
+      (element) => element.type === 'input' && element.props.type === 'checkbox',
+    )!;
+    expect(toggle.props.disabled).toBe(true);
+    toggle.props.onChange({ target: { checked: true } });
+    expect(onChange).not.toHaveBeenCalled();
+    const voting = { version: 1 as const, stages: [createVotingStage('test-stage')] };
+    expect(() => changeVotingPolicy(scenario, phase.id, voting)).toThrow('ACTOR_ORDER_REQUIRES_SEQUENTIAL');
+    const imported = {
+      ...scenario,
+      requiredCapabilities: [...scenario.requiredCapabilities, 'phase-voting.v1'],
+      phases: [{ ...phase, resolution: 'manual' as const, voting }, ...base.phases.slice(1)],
+    };
+    const repaired = changeVotingPolicy(imported, phase.id, null);
+    expect(repaired.phases[0]).not.toHaveProperty('voting');
+    expect(repaired.phases[0].actorOrder).toBe('seat-descending');
+    expect(repaired.requiredCapabilities).toContain('phase-actor-order.v1');
+  });
+
+  it('authors seat direction explicitly and removes the optional field when cleared', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const selectOrder = (value: string) => {
+      const editor = elements(runner.value).find(
+        (element) => element.type === PhaseActorOrderEditor && element.props.phaseId === 'night',
+      )!;
+      const field = elements(
+        PhaseActorOrderEditor(editor.props as Parameters<typeof PhaseActorOrderEditor>[0]),
+      ).find((element) => element.props.label === 'Actors sharing one ability')!;
+      (field.props.children as ReactElement<Props>).props.onChange({ target: { value } });
+      runner.render();
+    };
+    expect(bridge.draft.value.phases[1]).not.toHaveProperty('actorOrder');
+    selectOrder('seat-descending');
+    expect(bridge.draft.value.phases[1].actorOrder).toBe('seat-descending');
+    expect(bridge.draft.value.requiredCapabilities).toContain('phase-actor-order.v1');
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))[0]).toEqual(bridge.draft.value);
+    const capabilities = bridge.draft.value.requiredCapabilities.filter(
+      (capability: string) => capability !== 'phase-actor-order.v1',
+    );
+    selectOrder('');
+    expect(bridge.draft.value.phases[1]).not.toHaveProperty('actorOrder');
+    expect(bridge.draft.value.requiredCapabilities).toEqual(capabilities);
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+  });
+
+  it('preserves an imported incompatible actor order and offers a clear action', () => {
+    bridge.draft = {
+      value: {
+        ...structuredClone(manualScenario),
+        requiredCapabilities: [...manualScenario.requiredCapabilities, 'phase-actor-order.v1'],
+        phases: manualScenario.phases.map((phase, index) =>
+          index === 0 ? { ...phase, actorOrder: 'seat-ascending' } : phase,
+        ),
+      },
+    };
+    const runner = mount();
+    const editor = elements(runner.value).find((element) => element.type === PhaseActorOrderEditor)!;
+    const form = PhaseActorOrderEditor(editor.props as Parameters<typeof PhaseActorOrderEditor>[0]);
+    expect(text(form)).toContain('Actor order runs only in a sequential phase without voting');
+    const select = elements(form).find((element) => element.type === 'select')!;
+    expect(select.props.disabled).toBe(false);
+    expect(select.props.value).toBe('seat-ascending');
+    expect(
+      elements(select).filter((element) => element.type === 'option' && element.props.disabled),
+    ).toHaveLength(2);
+    expect(bridge.draft.value.phases[0].actorOrder).toBe('seat-ascending');
+    select.props.onChange({ target: { value: '' } });
+    runner.render();
+    expect(bridge.draft.value.phases[0]).not.toHaveProperty('actorOrder');
+  });
+
   it('authors explicit redirect bindings and retains its capability through package roundtrip', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();

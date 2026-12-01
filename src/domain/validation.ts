@@ -50,6 +50,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-block.v1',
   'phase-voting.v1',
   'phase-redirect.v1',
+  'phase-actor-order.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -255,6 +256,15 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     checkUnique(phase.wakeOrder, [...path, 'wakeOrder'], issues);
     checkUnique(phase.collectionOrder, [...path, 'collectionOrder'], issues);
     checkUnique(phase.effectOrder, [...path, 'effectOrder'], issues);
+    if (phase.actorOrder !== undefined) {
+      if (!scenario.requiredCapabilities.includes('phase-actor-order.v1'))
+        issues.push({
+          ...issue('MECHANIC_CAPABILITY_REQUIRED', [...path, 'actorOrder'], 'warning'),
+          params: { capability: 'phase-actor-order.v1' },
+        });
+      if (phase.resolution !== 'sequential' || phase.voting)
+        issues.push(issue('ACTOR_ORDER_REQUIRES_SEQUENTIAL', [...path, 'actorOrder'], 'warning'));
+    }
     for (const transition of phase.transitions) {
       reference(transition.to, phases, path, issues);
       validatePredicate(transition.when, teams, null, path, issues);
@@ -325,6 +335,13 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
       .filter((ability) => ability.phaseIds.includes(phase.id))
       .map((ability) => ability.id)
       .sort();
+    if (
+      phase.actorOrder !== undefined &&
+      (phase.resolution !== 'sequential' ||
+        phase.voting ||
+        !scenario.requiredCapabilities.includes('phase-actor-order.v1'))
+    )
+      return false;
     if (phase.voting)
       return (
         phase.resolution === 'manual' &&
@@ -491,6 +508,7 @@ function guardTraceIssues(
     recordsByIntent.set(effect.intentId, records);
   }
   const phase = scenario.phases.find((entry) => entry.id === position.phase?.phaseId);
+  const seatByActor = new Map(position.seats.map((seat) => [seat.playerId, seat.number]));
   const expectedOrder: string[] = [];
   for (const abilityId of phase?.effectOrder ?? []) {
     const group = intentsByAbility.get(abilityId) ?? [];
@@ -498,7 +516,18 @@ function guardTraceIssues(
       .filter((intent) => intent.decision === 'pass')
       .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     const actions = group.filter((intent) => intent.decision !== 'pass');
-    if (actions.length > 1) fail('RESOLUTION_EFFECT_ORDER');
+    if (phase?.actorOrder === undefined) {
+      if (actions.length > 1) fail('RESOLUTION_EFFECT_ORDER');
+    } else {
+      if (actions.some((intent) => !seatByActor.has(intent.actorPlayerId))) fail('RESOLUTION_EFFECT_ORDER');
+      else {
+        const direction = phase.actorOrder === 'seat-ascending' ? 1 : -1;
+        actions.sort(
+          (left, right) =>
+            direction * (seatByActor.get(left.actorPlayerId)! - seatByActor.get(right.actorPlayerId)!),
+        );
+      }
+    }
     expectedOrder.push(...passes.map((intent) => intent.id), ...actions.map((intent) => intent.id));
   }
   if (expectedOrder.length !== position.intents.length || !sameJson(actualOrder, expectedOrder))
@@ -1149,6 +1178,12 @@ function positionIssues(
     issues.push(issue('CORRECTION_RULING_REQUIRED', ['phase']));
   if (position.phaseResolution) {
     const result = position.phaseResolution;
+    const phaseDefinition = scenario.phases.find((phase) => phase.id === position.phase?.phaseId);
+    if (
+      phaseDefinition?.actorOrder !== undefined &&
+      (!scenario.requiredCapabilities.includes('phase-actor-order.v1') || phaseDefinition.voting)
+    )
+      issues.push(issue('RESOLUTION_CAPABILITY', ['phaseResolution']));
     issues.push(...guardTraceIssues(result, position, scenario));
     if (
       !position.phase?.resolved ||

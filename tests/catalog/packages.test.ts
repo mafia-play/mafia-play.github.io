@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import { validateScenario } from '../../src/domain/validation';
+import type { EffectDefinition } from '../../src/domain/types';
 import {
   parseScenarioPackage,
   exportScenarioPackage,
@@ -105,6 +106,78 @@ describe('bounded scenario package boundary', () => {
   });
 });
 describe('phase support remains separate from source authority', () => {
+  it('requires the declared actor-order capability without assigning a default to old versions', () => {
+    const original = structuredClone(workshopScenario);
+    expect(original.phases[1]).not.toHaveProperty('actorOrder');
+    const ordered = {
+      ...original,
+      phases: original.phases.map((phase) =>
+        phase.id === 'night' ? { ...phase, actorOrder: 'seat-ascending' as const } : phase,
+      ),
+    };
+    expect(validateScenario(ordered).valid).toBe(true);
+    expect(phaseSupport(ordered, ordered.phases[1]!).reasons).toContain('MECHANIC_CAPABILITY_REQUIRED');
+    const declared = {
+      ...ordered,
+      requiredCapabilities: [...ordered.requiredCapabilities, 'phase-actor-order.v1'],
+    };
+    expect(phaseSupport(declared, declared.phases[1]!).status).toBe('sequential-candidate');
+    expect(phaseSupport(declared, declared.phases[0]!).status).toBe('ruling-required');
+    expect(parseScenarioPackage(exportScenarioPackage([declared]))[0]).toEqual(declared);
+    const simultaneous = {
+      ...declared,
+      phases: declared.phases.map((phase) =>
+        phase.id === 'night' ? { ...phase, resolution: 'simultaneous' as const } : phase,
+      ),
+    };
+    expect(phaseSupport(simultaneous, simultaneous.phases[1]!).reasons).toContain(
+      'ACTOR_ORDER_REQUIRES_SEQUENTIAL',
+    );
+  });
+
+  it('requires capabilities only for mechanics used in the inspected phase', () => {
+    const effects: EffectDefinition[] = [
+      {
+        kind: 'protect',
+        target: 'selected',
+        against: ['eliminate'],
+        limit: 'one-effect',
+        duration: 'phase',
+        stacking: 'queue',
+      },
+      { kind: 'block', target: 'selected', abilityIds: null, duration: 'phase' },
+      {
+        kind: 'redirect',
+        from: { kind: 'selected', index: 0 },
+        to: { kind: 'actor' },
+        abilityIds: null,
+        limit: 'one-intent',
+        chaining: 'single-hop',
+        duration: 'phase',
+        stacking: 'first-match',
+      },
+    ];
+    for (const effect of effects) {
+      const base = structuredClone(workshopScenario);
+      const scenario = {
+        ...base,
+        roles: base.roles.map((role, index) =>
+          index === 0
+            ? {
+                ...role,
+                abilities: role.abilities.map((ability) => ({ ...ability, effects: [effect] })),
+              }
+            : role,
+        ),
+      };
+      const night = scenario.phases.find((phase) => phase.id === 'night')!;
+      expect(phaseSupport(scenario, night).reasons).toContain('MECHANIC_CAPABILITY_REQUIRED');
+      const empty = { ...night, id: 'empty-phase', collectionOrder: [], effectOrder: [] };
+      const withEmpty = { ...scenario, phases: [...scenario.phases, empty] };
+      expect(phaseSupport(withEmpty, empty).status).toBe('sequential-candidate');
+    }
+  });
+
   it('recognizes a supported sequential night without calling the manual day or whole scenario automatic', () => {
     expect(phaseSupport(workshopScenario, workshopScenario.phases[0]!).status).toBe('ruling-required');
     expect(phaseSupport(workshopScenario, workshopScenario.phases[1]!)).toEqual({

@@ -57,6 +57,7 @@ export function changeVotingPolicy(
   if (!phase) throw new Error('UNKNOWN_PHASE');
   if (voting && votingPhaseHasActions(scenario, phase))
     throw new Error('VOTING_ACTIONS_REQUIRE_SEPARATE_PHASES');
+  if (voting && phase.actorOrder) throw new Error('ACTOR_ORDER_REQUIRES_SEQUENTIAL');
   const phases: readonly PhaseDefinition[] = scenario.phases.map((entry) => {
     if (entry.id !== phaseId) return entry;
     const { voting: _previous, ...rest } = entry;
@@ -479,11 +480,12 @@ export function VotingPolicyEditor({
   const phase = scenario.phases.find((entry) => entry.id === phaseId)!;
   const policy = phase.voting;
   const hasActions = votingPhaseHasActions(scenario, phase);
+  const hasActorOrder = !!phase.actorOrder;
   const invalidStageId = (stage: VotingStageV1, index: number) =>
     !/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(stage.id) ||
     policy!.stages.some((other, at) => at !== index && other.id === stage.id);
   const update = (voting: VotingPolicyV1 | null) => {
-    if (voting && hasActions) return;
+    if (voting && (hasActions || hasActorOrder)) return;
     onChange(changeVotingPolicy(scenario, phaseId, voting));
   };
   const stagePatch = (index: number, next: VotingStageV1) =>
@@ -500,7 +502,7 @@ export function VotingPolicyEditor({
         <input
           type="checkbox"
           checked={!!policy}
-          disabled={!policy && hasActions}
+          disabled={!policy && (hasActions || hasActorOrder)}
           onChange={(event) =>
             update(
               event.target.checked
@@ -516,6 +518,14 @@ export function VotingPolicyEditor({
           {t(
             'رای‌گیری به مرحله جدا بدون توانایی و ترتیب اکشن نیاز دارد. توانایی‌ها را خودتان به مرحله دیگری منتقل کنید؛ هیچ موردی حذف نمی‌شود.',
             'Voting needs a separate phase without abilities or action orders. Move them to another phase first. Nothing is deleted.',
+          )}
+        </p>
+      )}
+      {hasActorOrder && (
+        <p role="alert">
+          {t(
+            'پیش از فعال کردن یا ویرایش رای‌گیری، ترتیب بازیکنان با توانایی مشترک را پاک کنید.',
+            'Clear the shared-ability actor order before enabling or editing voting.',
           )}
         </p>
       )}
@@ -555,7 +565,7 @@ export function VotingPolicyEditor({
               'Moving or removing stages changes which stage is previous. The first stage must be explicit, and elimination is allowed only in the final stage.',
             )}
           </p>
-          <fieldset disabled={hasActions}>
+          <fieldset disabled={hasActions || hasActorOrder}>
             <legend>{t('ردیف‌های رای‌گیری', 'Voting stages')}</legend>
             {policy.stages.map((stage, index) => (
               <details className="builder-item" key={index} open>
