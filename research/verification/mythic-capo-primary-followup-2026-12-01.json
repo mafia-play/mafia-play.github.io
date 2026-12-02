@@ -1,0 +1,659 @@
+{
+  "reviewDate": "2026-12-01",
+  "reviewedNumbers": [42, 43, 44, 45, 46, 48, 49, 97, 98],
+  "scope": "Additive fourth pass for materially clearer primary narration boundaries; original question identity and all previous bundles are preserved.",
+  "sourcePolicy": "Paraphrases and caption locators only. Native export results, visible auto captions, audio verification and later-game review are separate facts.",
+  "counts": {
+    "totalQuestions": 9,
+    "verified": 0,
+    "partial": 7,
+    "unresolved": 0,
+    "version-dependent": 2
+  },
+  "baselineChanged": false,
+  "scenarioSupportChanged": false,
+  "statusCountsChanged": false,
+  "frozenInputSha256": {
+    "research/reviews/questions-001-090-2026-12-01.json": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+    "research/reviews/questions-091-178-2026-12-01.json": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+    "research/verification/questions-001-090-2026-12-01.json": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+    "research/verification/questions-091-178-2026-12-01.json": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+    "research/verification/one-night-primary-followup-2026-12-01.json": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930"
+  },
+  "sources": [
+    {
+      "id": "P4-MYTHIC-FINAL",
+      "url": "https://www.youtube.com/watch?v=XttT0e_FkTA",
+      "title": "روایت نقش‌های میتیک در فینال اول لجندری (۲۰۲۶)",
+      "relationship": "program-rules-narration",
+      "accessedAt": "2026-12-01",
+      "publishedAt": "2026-08-12",
+      "access": "in-session-browser-caption-panel-read",
+      "reviewedScope": "Persian automatic captions, intro 00:00-05:42 only. Twelve-player statement 00:09-00:23; roster 00:58-02:24; role narration 02:31-05:42. Description text separately calls the scenario ten-player.",
+      "limits": "The coordinating reviewer read the visible caption panel, not verified audio or the later game. The native export error did not prevent the panel from loading. No independent ten-player deck is established. The description date is not a rules-edition number.",
+      "channel": "Mafia Legendary",
+      "captionKind": "automatic-Persian",
+      "audioVerified": false,
+      "nativeExportResult": "No transcript is available for this YouTube video",
+      "captionPanelResult": "Visible Show transcript panel loaded and the stated intro range was read.",
+      "transcriptFile": null,
+      "transcriptSha256": null,
+      "origin": "new-scoped-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "P4-CAPO-NARRATION",
+      "url": "https://www.youtube.com/watch?v=96U_uQMmnMQ",
+      "title": "روایت قوانین کاپو با شرح مسابقه مافیا دن در فیلم‌نت (۲۰۲۵)",
+      "relationship": "program-rules-narration",
+      "accessedAt": "2026-12-01",
+      "publishedAt": "2025-01-27",
+      "access": "in-session-browser-caption-panel-read",
+      "reviewedScope": "Complete narrated section 00:00-04:16 of a 04:28 video, visible Persian automatic captions. Description identifies Filmnet Mafia Don and narrator Kikavous Yakideh.",
+      "limits": "The coordinating reviewer read captions without audio verification. NetFilma was a verified channel; its badge alone does not establish Filmnet ownership. The separately read official announcement corroborates a same-titled narration, not byte-identical media. This 2025 profile is not merged with the 2024 Don event, Rofagha PDF, Gorgine or other implementations.",
+      "channel": "NetFilma",
+      "channelBadgeObserved": "Verified",
+      "captionKind": "automatic-Persian",
+      "audioVerified": false,
+      "captionPanelResult": "Visible Show transcript panel loaded; the full narrated section was read.",
+      "transcriptFile": null,
+      "transcriptSha256": null,
+      "origin": "new-scoped-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "P4-FILMNET-8582",
+      "url": "https://t.me/filmnetofficial/8582",
+      "title": "اعلان روایت قوانین کاپو در کانال رسمی فیلم‌نت",
+      "relationship": "publisher-announcement",
+      "accessedAt": "2026-12-01",
+      "publishedAt": null,
+      "access": "public-channel-announcement-text-read",
+      "reviewedScope": "Announcement body at https://t.me/s/filmnetofficial?after=8581, lines 48-54, with the stable media-post locator resolved to post 8582. The visible media label is 04:27 and the text identifies the Capo narration for Mafia Don.",
+      "limits": "Only the written announcement and media label were read through search. No caption or audio was read from the Telegram video, and no identical-file claim is made about the YouTube upload.",
+      "origin": "new-announcement-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "P4-CAPO-DON2024",
+      "url": "https://www.youtube.com/watch?v=LhuB7gyFAaI",
+      "title": "آموزش اصلی کاپو دن، بخش نقش‌ها و تفنگ (۲۰۲۴)",
+      "relationship": "publisher-teaching-caption",
+      "accessedAt": "2026-12-01",
+      "publishedAt": "2024-10-21",
+      "access": "in-session-browser-caption-panel-read",
+      "reviewedScope": "Visible Persian automatic captions, role tutorial 07:57-14:18 and moderator gun instructions 34:20-35:41. The transcript was searched for these sections; the full match and player chatter were not reviewed.",
+      "limits": "The coordinating reviewer read captions without independent audio verification. A previous native export error is not treated as caption absence. The 2024 Don lesson remains a separate profile from the 2025 program narration and Rofagha PDF. No complete collision, consumption-failure or victory-timing table is inferred.",
+      "channel": "Don Complex",
+      "captionKind": "automatic-Persian",
+      "audioVerified": false,
+      "nativeExportResult": "An earlier native export reported no transcript; the visible Show transcript panel later loaded.",
+      "captionPanelResult": "The stated role and gun-instruction ranges were read in the visible panel.",
+      "transcriptFile": null,
+      "transcriptSha256": null,
+      "origin": "new-scoped-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "CAPO-PDF",
+      "url": "https://t.me/Rofagha_Kanal/629",
+      "title": "اعلان فایل کاپو رفقا",
+      "relationship": "club-publisher",
+      "accessedAt": "2026-12-01",
+      "access": "attachment-metadata-only",
+      "reviewedScope": "متن اعلان و نام فایل در نمای https://t.me/s/Rofagha_Kanal/640",
+      "limits": "فایل 1.6 MB دیده شد؛ خود PDF خوانده نشده است.",
+      "officialEditionNumber": null,
+      "inheritedFrom": "verification-001-090-2026-12-01",
+      "evidencePass": "inherited-first-pass",
+      "freshContentRead": false,
+      "origin": "inherited-verification",
+      "reviewedInThisPass": false
+    }
+  ],
+  "questions": [
+    {
+      "number": 42,
+      "questionIds": ["CORE-Q025"],
+      "scenarioId": "fa_capo",
+      "questionFa": "برای کاپو، نسخه مسابقه دن مدنظر است یا اصلاحیه رفقا؟ فایل کامل یا لینک آموزش همان نسخه را دارید؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "capo-don-2024-vs-filmnet-2025-vs-rofagha",
+      "answerFa": "متن معرفی قوانین فیلم‌نت با تاریخ ۲۷ ژانویه ۲۰۲۵ و بخش‌های نقش‌ها و تفنگ آموزش اصلی دن با تاریخ ۲۱ اکتبر ۲۰۲۴ اکنون جداگانه خوانده شده‌اند. این دو شاهد، انتخاب نسخه هدف کاربر یا همسانی با فایل اختصاصی رفقا را تعیین نمی‌کنند.",
+      "remainingFa": "فایل رفقا هنوز خوانده نشده و تطبیق بندبه‌بند سه پروفایل انجام نشده است. انتخاب نسخه هدف همچنان باید آشکار بماند.",
+      "implementationImplicationFa": "قواعد روایت فیلم‌نت در پروفایل جدا نگه داشته شوند؛ عنوان مشترک کاپو مجوز انتقال حکم تساوی، جادو یا وراثت میان نسخه‌ها نیست.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "عنوان، تاریخ 2025-01-27 و متن معرفی00:00-04:16",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-FILMNET-8582",
+          "locator": "متن اعلان روایت کاپو؛ پست 8582، نه محتوای صوتی آن",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "CAPO-PDF",
+          "locator": "شاهد به‌ارث‌رسیده: اعلان فایل رفقا؛ متن PDF خوانده نشده",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "07:57-14:18 آموزش نقش‌ها؛34:20-35:41 دستور گرداننده برای تفنگ؛ نسخه 2024-10-21",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q42",
+      "reviewBasis": {
+        "kind": "edition-separation",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "عنوان، تاریخ 2025-01-27 و متن معرفی00:00-04:16",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-FILMNET-8582",
+          "locator": "متن اعلان روایت کاپو؛ پست 8582، نه محتوای صوتی آن",
+          "accessedAt": "2026-12-01",
+          "kind": "announcement-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "07:57-14:18 آموزش نقش‌ها؛34:20-35:41 دستور گرداننده برای تفنگ؛ نسخه 2024-10-21",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "questionIds": ["CORE-Q026"],
+      "scenarioId": "fa_capo",
+      "questionFa": "آیا ترکیب‌های وایت‌شو با نسخه اصلی یکسان‌اند؟ نقش کارآگاهِ موجود در این ترکیب چه قواعدی دارد و ترکیب دقیق ۱۵ نفر چیست؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "روایت ۲۰۲۵ ده بازیکن با سه مافیا و هفت شهروند معرفی می‌کند: دن، جلاد و جادوگر؛ کارآگاه، زره‌ساز، عطار، مظنون، وارث و دو شهروند ساده. کارآگاه هر شب استعلام یک نفر را می‌گیرد و مظنون شهروندی با استعلام مثبت است. در آموزش دن ۲۰۲۴ نیز منفی‌بودن استعلام دن و خریدپذیری دو شهروند ساده و مظنون گفته می‌شود؛ این همپوشانی، یکسانی همه قواعد دو نسخه نیست.",
+      "remainingFa": "این دک ده‌نفره، ترکیب پانزده‌نفره یا همسانی وایت‌شو با نسخه اصلی را ثابت نمی‌کند. قواعد نقش‌های افزوده آن ترکیب‌ها جدا لازم‌اند.",
+      "implementationImplicationFa": "این ترکیب فقط به همین روایت ده‌نفره نسبت داده شود؛ تعداد یا نقش اضافی برای پانزده نفر از آن ساخته نشود.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "00:39 ترکیب 3 مافیا/7 شهر و2 شهروند ساده؛00:47 کارآگاه؛01:25 مظنون؛ معرفی نقش‌ها تا03:26",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "11:48-12:12 استعلام دن و دو شهروند ساده؛13:59-14:18 مظنون مثبت و خریدپذیر",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q43",
+      "reviewBasis": {
+        "kind": "source-specific-roster",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "00:39 ترکیب 3 مافیا/7 شهر و2 شهروند ساده؛00:47 کارآگاه؛01:25 مظنون؛ معرفی نقش‌ها تا03:26",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "11:48-12:12 استعلام دن و دو شهروند ساده؛13:59-14:18 مظنون مثبت و خریدپذیر",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "questionIds": ["CORE-Q027"],
+      "scenarioId": "fa_capo",
+      "questionFa": "تساوی رای معتمد، امکان خودرای، مرگ معتمد و ترتیب دفاع/شلیک/اعلام سمت در روز اول چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "روایت ۲۰۲۵ روند روز اول را از بیشترین رای اعتماد، انتخاب دو هدف، تعیین تیر واقعی توسط مافیا و دفاع تا شلیک بدون صحبت توضیح می‌دهد. آموزش دن ۲۰۲۴ جداگانه می‌گوید دارنده، هدف اول را انتخاب می‌کند؛ قربانی تیر واقعی وصیت می‌کند و سپس سایدش اعلام می‌شود. اگر تیر اول مشقی باشد، تیر واقعی دوم هم می‌تواند به هوا زده شود تا کسی خارج نشود. روایت ۲۰۲۵ نیز حداکثر یک تیر هوایی و ممنوعیت هدف تکراری را می‌گوید.",
+      "remainingFa": "تساوی اعتماد، خودرای و جانشینی دارنده مرده مشخص نشده‌اند. درس ۲۰۲۴ تکلیف قطعی تیر دوم پس از واقعی‌بودن تیر اول و حد دقیق صحبت دارنده را نمی‌گوید؛ حکم روزهای بعد یا قواعد منابع دیگر به آن افزوده نشود.",
+      "implementationImplicationFa": "شلیک کاپو خروج اجباری ایجاد نکند. در پروفایل دن۲۰۲۴ ترتیب وصیت و سپس افشای ساید حفظ شود؛ دستور کوتاه۲۰۲۵ به‌تنهایی زمان‌بندی همه اعلان‌ها را تعیین نمی‌کند.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "03:28-04:16؛ به‌ویژه04:09 منع هدف تکراری و سقف یک تیر هوایی،04:16 افشای ساید",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "34:20-35:41؛ رای اعتماد، دو هدف، تعیین ترتیب تیرها، وصیت سپس ساید و امکان هوایی‌زدن تیر واقعی دوم",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q44",
+      "reviewBasis": {
+        "kind": "partial-day-one-procedure",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "03:28-04:16؛ به‌ویژه04:09 منع هدف تکراری و سقف یک تیر هوایی،04:16 افشای ساید",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "34:20-35:41؛ رای اعتماد، دو هدف، تعیین ترتیب تیرها، وصیت سپس ساید و امکان هوایی‌زدن تیر واقعی دوم",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "questionIds": ["CORE-Q028"],
+      "scenarioId": "fa_capo",
+      "questionFa": "زهر عطار، پادزهر دون و عطار، حفاظت زره‌ساز و بازتاب جادوگر به چه ترتیب حل می‌شوند و هرکدام چندبار قابل استفاده‌اند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "روایت ۲۰۲۵ زره شبانه، یک خودنجات زره‌ساز، یک سم عطار، تصمیم پادزهر در شب بعد و جادوی اجباری با بازگشت عمل نقش‌دار شهر به خودش را شرح می‌دهد. درس دن ۲۰۲۴ جداگانه روند رای مشورتی پادزهر را روشن می‌کند: عطار و مسموم در رای‌دهندگان و مخرج نیستند؛ موافقت بیش از نصف لازم است و تساوی یا نرسیدن به آن مخالفت محسوب می‌شود. با این حال تصمیم نهایی با عطار است و ندادن پادزهر خروج فوری مسموم را در پی دارد.",
+      "remainingFa": "روند آموزشی پادزهر در روز و شب بعد توضیح داده شده، اما جدول کامل برخورد زره، سم و جادو، اثر مرگ عاملان و همه مصرف‌ها معلوم نیست. رای پادزهر این درس، نصاب رای اعتماد یا خروج عادی نیست.",
+      "implementationImplicationFa": "در پروفایل دن۲۰۲۴ رای پادزهر مشورتی باشد، عطار و هدف از رای‌دهندگان و مخرج حذف شوند و نظر عطار جدا ثبت شود؛ آستانه آن به دیگر رای‌ها یا نسخه۲۰۲۵ تعمیم داده نشود.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "00:55 زره‌ساز؛01:10 عطار؛02:24-02:56 جادوی اجباری و نمونه‌ها؛02:57-03:26 دن و شرط خاص پادزهر",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "12:21-13:54 روند سم و تصمیم عطار؛13:38-13:54 حذف عطار و مسموم از رای‌دهندگان و مخرج؛11:22-11:48 زره‌ساز؛09:17-09:43 جادو",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q45",
+      "reviewBasis": {
+        "kind": "partial-effects-and-limits",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "00:55 زره‌ساز؛01:10 عطار؛02:24-02:56 جادوی اجباری و نمونه‌ها؛02:57-03:26 دن و شرط خاص پادزهر",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "12:21-13:54 روند سم و تصمیم عطار؛13:38-13:54 حذف عطار و مسموم از رای‌دهندگان و مخرج؛11:22-11:48 زره‌ساز؛09:17-09:43 جادو",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "questionIds": ["CORE-Q029"],
+      "scenarioId": "fa_capo",
+      "questionFa": "جلاد دقیقا چه اطلاعاتی را حدس می‌زند، با شات تیم جمع می‌شود یا جای آن است و خطا یا هدف محافظت‌شده چه نتیجه‌ای دارد؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "در روایت ۲۰۲۵ جلاد یک فرصت حدس نقش شهروند نقش‌دار دارد و این عمل جای شات تیم همان شب را می‌گیرد. درس دن ۲۰۲۴ جداگانه خروج ناشی از حدس جلاد را به‌صورت کشته شب شرح می‌دهد و می‌گوید زره‌ساز نمی‌تواند آن را نجات دهد.",
+      "remainingFa": "مصرف فرصت در حدس غلط و برخورد با دیگر حفاظت‌ها یا مصونیت‌ها مشخص نشده‌اند. نجات‌ناپذیری در برابر زره‌ساز در درس۲۰۲۴، حکم همه دفاع‌های نسخه۲۰۲۵ نیست.",
+      "implementationImplicationFa": "جایگزینی شات و سقف یک فرصت در همین پروفایل ثبت شود؛ شکست حدس یا برخورد با حفاظت بدون حکم مستقل حل نشود.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "02:02-02:23؛ یک حدس نقش شهروند نقش‌دار و جایگزینی شات تیم",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "08:54-09:16؛ یک فرصت جلاد، اعلام قربانی به‌صورت کشته شب و ناتوانی زره‌ساز در نجات",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q46",
+      "reviewBasis": {
+        "kind": "partial-executioner-procedure",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "02:02-02:23؛ یک حدس نقش شهروند نقش‌دار و جایگزینی شات تیم",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "08:54-09:16؛ یک فرصت جلاد، اعلام قربانی به‌صورت کشته شب و ناتوانی زره‌ساز در نجات",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "questionIds": ["CORE-Q031"],
+      "scenarioId": "fa_capo",
+      "questionFa": "وارث چه نقش‌هایی را می‌تواند انتخاب کند، چه نوع مرگی ارث را فعال می‌کند و کدام مصرف‌ها یا محدودیت‌ها منتقل می‌شوند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "آموزش دن ۲۰۲۴ می‌گوید وارث در معارفه هدف می‌گیرد و با خروج او توانایی را می‌گیرد؛ سابقه و مصرف‌ها تازه نمی‌شوند. مثال صریح عطارِ سم‌مصرف‌کرده است که وارث دوباره حق سم ندارد. این درس هنگام بقای هدف از نامیرایی شبانه وارث و با انتخاب مافیا از دست‌رفتن آن می‌گوید. روایت ۲۰۲۵ جداگانه مصونیت در برابر شات مافیا، از دست رفتن مصونیت پس از خروج هدف شهروند و از دست رفتن توانایی با انتخاب مافیا را بیان می‌کند.",
+      "remainingFa": "مصرف قبلی در درس۲۰۲۴ صریحا حفظ می‌شود، اما همه انواع خروج و جزئیات سابقه هدف، محدودیت‌ها و برخوردهای مصونیت مشخص نیستند. عبارت مصونیت شبانه۲۰۲۴ با توصیف شات مافیا در۲۰۲۵ یک حکم اجرایی مشترک فرض نشود.",
+      "implementationImplicationFa": "در پروفایل دن۲۰۲۴ انتقال توانایی همان منابع و سابقه را حفظ کند؛ وارث منبع تازه برای سم مصرف‌شده نگیرد. دامنه مصونیت و نوع خروج به نسخه انتخابی وابسته بماند.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "01:33-02:01؛ انتخاب در معارفه، مصونیت در برابر شات مافیا، خروج هدف و انتخاب مافیا",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "10:18-11:12؛ به‌ویژه10:35-10:57 حفظ تاریخچه و مصرف، مثال سم مصرف‌شده عطار",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q48",
+      "reviewBasis": {
+        "kind": "partial-inheritance-procedure",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "01:33-02:01؛ انتخاب در معارفه، مصونیت در برابر شات مافیا، خروج هدف و انتخاب مافیا",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "10:18-11:12؛ به‌ویژه10:35-10:57 حفظ تاریخچه و مصرف، مثال سم مصرف‌شده عطار",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "questionIds": ["CORE-Q032"],
+      "scenarioId": "fa_capo",
+      "questionFa": "سوداگری دون چه پیش‌شرط و بهایی دارد، چه اهدافی مجازند و برد پس از جذب، زهر یا ارث در چه مرحله‌ای سنجیده می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-don2024-and-filmnet2025-separated",
+      "answerFa": "روایت ۲۰۲۵ شات تیم یا قربانی‌کردن یار برای خرید شهروند ساده یا مظنون را شرح می‌دهد. درس دن ۲۰۲۴ نیز این خرید، استعلام منفی دن و پادزهر شخصی او را بیان می‌کند. هر دو بخش خوانده‌شده، انتقال پادزهر به جادوگر را برای خروج دن با تفنگ کاپو در روز اول توضیح می‌دهند؛ این شرط خاص است، نه حکم هر مرگ دن.",
+      "remainingFa": "خودقربانی دن تنها، شکست خرید، مصرف یا بازپرداخت فرصت، تقدم مرگ قربانی و زمان بررسی برد پس از خرید، سم یا وراثت هنوز معلوم نیستند. انتقال پادزهر به دیگر انواع خروج دن تعمیم داده نشود.",
+      "implementationImplicationFa": "قربانی، تبدیل تیم و منابع مستقل ثبت شوند. شرط روز اول و تفنگ کاپو از انتقال عمومی پس از هر مرگ دن جدا باشد؛ زمان برد حدس زده نشود.",
+      "evidenceLimitsFa": "شاهدهای تازه، رونوشت خودکار فارسی دو ویدیو هستند و صدا مستقلا بررسی نشده است. بندهای آموزش دن۲۰۲۴ و روایت فیلم‌نت۲۰۲۵ جدا نسبت داده شده‌اند؛ فایل رفقا خوانده نشده و یکسانی نسخه‌ها ادعا نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "02:57-03:11 شات یا قربانی و خرید؛03:12-03:26 خروج خاص دن با تفنگ کاپو در روز اول",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "07:57-08:54؛ خرید شهروند ساده/مظنون، پادزهر شخصی و انتقال فقط در خروج روز اول با تفنگ کاپو",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q49",
+      "reviewBasis": {
+        "kind": "partial-recruitment-and-specific-transfer",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-CAPO-NARRATION",
+          "locator": "02:57-03:11 شات یا قربانی و خرید؛03:12-03:26 خروج خاص دن با تفنگ کاپو در روز اول",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        },
+        {
+          "sourceId": "P4-CAPO-DON2024",
+          "locator": "07:57-08:54؛ خرید شهروند ساده/مظنون، پادزهر شخصی و انتقال فقط در خروج روز اول با تفنگ کاپو",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["\"روایت قوانین سناریوی کاپو\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-CAPO-NARRATION", "P4-CAPO-DON2024"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 97,
+      "questionIds": ["EXT-Q-MY12-07"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "اگر اسنایپر اولین تیر را اشتباه بزند، همان شب حذف می‌شود یا شب بعد؟ نجات هدف یا برخورد با بادیگارد چه اثری بر تیر دوم دارد؟",
+      "verificationState": "partial",
+      "ruleProfile": "mythic12-legendary-final-intro-2026-08-12",
+      "answerFa": "در معرفی فینال لجندری، اسنایپر حداکثر دو شلیک دارد؛ اگر شلیک اول مافیا را بکشد، شلیک دوم در شب بعد مجاز می‌شود. کشتن شهروند، اطلاع در شب بعد و خودکشی با اعلان عمومی را در پی دارد.",
+      "remainingFa": "این معرفی استحقاق تیر دوم پس از شلیک بی‌خروج، نقش نجات پزشک در آن، و همه برخوردهای بادیگارد را تعیین نمی‌کند. روایت مدرس مستقل قبلی، بدون تطبیق نسخه به این معرفی افزوده نشود.",
+      "implementationImplicationFa": "شرط کشتن مافیا و شب بعد برای تیر دوم در همین پروفایل ثبت شود؛ اصابت بدون خروج موفق فرض نشود و زمان دقیق اثر معوق از تعداد فازهای دلخواه موتور استخراج نشود.",
+      "evidenceLimitsFa": "فقط رونوشت خودکار معرفی تا 05:42 خوانده شد؛ صدا و ادامه مسابقه بررسی نشد. متن معرفی دوازده‌نفره و برچسب ده‌نفره توضیحات جدا ثبت شده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "P4-MYTHIC-FINAL",
+          "locator": "04:33-05:14؛ سقف دو تیر، شرط قتل مافیا برای تیر دوم شب بعد و پیامد قتل شهروند",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q97",
+      "reviewBasis": {
+        "kind": "partial-sniper-timing",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-MYTHIC-FINAL",
+          "locator": "04:33-05:14؛ سقف دو تیر، شرط قتل مافیا برای تیر دوم شب بعد و پیامد قتل شهروند",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["site:youtube.com/@MafiaLegendary \"میتیک\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-MYTHIC-FINAL"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    },
+    {
+      "number": 98,
+      "questionIds": ["EXT-Q-MY10-01"],
+      "scenarioId": "fa_mythic10",
+      "questionFa": "ده کارت دقیق میتیک ۱۰ نفره لجندری در نسخه مدنظر کدام‌اند؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "mythic-description-ten-vs-narrated-twelve-2026-08-12",
+      "answerFa": "شرح صفحه فینال اول لجندری در ۱۲ اوت ۲۰۲۶ میتیک را ده‌نفره می‌نامد، اما راوی در 00:09-00:23 صریحا از دورهای دوازده‌نفره می‌گوید. معرفی بعدی چهار نقش مرتبط با مافیا، چهار شهروند نقش‌دار و چهار شهروند ساده دارد. بنابراین از این معرفی نمی‌توان دک ده‌نفره استخراج کرد.",
+      "remainingFa": "برای نسخه مستقل ده‌نفره هنوز ده کارت و قواعد هم‌نسخه لازم است. اختلاف شرح صفحه و بدنه این ویدیو، اثبات نبودن نسخه ده‌نفره در همه منابع نیست.",
+      "implementationImplicationFa": "برچسب تبلیغاتی ده‌نفره از محتوای معرفی دوازده‌نفره جدا بماند؛ نه دو کارت خودسرانه حذف شوند و نه نبود نسخه ده‌نفره قطعی اعلام شود.",
+      "evidenceLimitsFa": "فقط رونوشت خودکار معرفی تا 05:42 خوانده شد؛ صدا و ادامه مسابقه بررسی نشد. متن معرفی دوازده‌نفره و برچسب ده‌نفره توضیحات جدا ثبت شده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "P4-MYTHIC-FINAL",
+          "locator": "شرح صفحه: ده‌نفره؛00:09-00:23: دوازده‌نفره؛00:58-02:24: معرفی 12 خانه و ترکیب 4/4/4",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q98",
+      "reviewBasis": {
+        "kind": "description-body-edition-conflict",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P4-MYTHIC-FINAL",
+          "locator": "شرح صفحه: ده‌نفره؛00:09-00:23: دوازده‌نفره؛00:58-02:24: معرفی 12 خانه و ترکیب 4/4/4",
+          "accessedAt": "2026-12-01",
+          "kind": "caption-panel-reading"
+        }
+      ],
+      "searchAttempts": [
+        {
+          "method": "in-session-web-search",
+          "accessedAt": "2026-12-01",
+          "queries": ["site:youtube.com/@MafiaLegendary \"میتیک\""],
+          "limits": "This query found the source lead. The answer comes from the separately read caption ranges, not the search metadata."
+        }
+      ],
+      "accessAttempts": [
+        {
+          "method": "in-app-browser-visible-caption-panel",
+          "accessedAt": "2026-12-01",
+          "sourceIds": ["P4-MYTHIC-FINAL"],
+          "audioVerified": false,
+          "fullLaterGameReviewed": false
+        }
+      ]
+    }
+  ]
+}

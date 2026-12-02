@@ -3,6 +3,7 @@ import secondReview from '../../../research/reviews/questions-091-178-2026-12-01
 import firstVerification from '../../../research/verification/questions-001-090-2026-12-01.json';
 import secondVerification from '../../../research/verification/questions-091-178-2026-12-01.json';
 import oneNightPrimary from '../../../research/verification/one-night-primary-followup-2026-12-01.json';
+import mythicCapoPrimary from '../../../research/verification/mythic-capo-primary-followup-2026-12-01.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -66,6 +67,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
   { id: 'verification-001-090-2026-12-01', pass: 2, data: firstVerification as ReviewBundleInput },
   { id: 'verification-091-178-2026-12-01', pass: 2, data: secondVerification as ReviewBundleInput },
   { id: 'verification-onuw-primary-2026-12-01', pass: 3, data: oneNightPrimary as ReviewBundleInput },
+  {
+    id: 'verification-mythic-capo-primary-2026-12-01',
+    pass: 4,
+    data: mythicCapoPrimary as ReviewBundleInput,
+  },
 ];
 
 const sourceKey = (reviewId: string, sourceId: string) => `${reviewId}:${sourceId}`;

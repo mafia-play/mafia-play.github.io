@@ -7,6 +7,7 @@ import secondReview from '../../research/reviews/questions-091-178-2026-12-01.js
 import firstVerification from '../../research/verification/questions-001-090-2026-12-01.json';
 import secondVerification from '../../research/verification/questions-091-178-2026-12-01.json';
 import oneNightPrimary from '../../research/verification/one-night-primary-followup-2026-12-01.json';
+import mythicCapoPrimary from '../../research/verification/mythic-capo-primary-followup-2026-12-01.json';
 import {
   latestQuestionReview,
   questionReviewAsOf,
@@ -41,14 +42,18 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(359);
+    expect(questionReviewHistory).toHaveLength(368);
     expect(
       questionReviews.filter((review) => review.reviewPass === 3).map((review) => review.number),
     ).toEqual([158, 159, 161]);
-    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(175);
+    expect(
+      questionReviews.filter((review) => review.reviewPass === 4).map((review) => review.number),
+    ).toEqual([42, 43, 44, 45, 46, 48, 49, 97, 98]);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(166);
     for (const [pass, originals] of [
       [1, [...firstReview.questions, ...secondReview.questions]],
       [2, [...firstVerification.questions, ...secondVerification.questions]],
+      [3, oneNightPrimary.questions],
     ] as const) {
       for (const old of originals) {
         const preserved = questionReviewHistory.find(
@@ -145,6 +150,86 @@ describe('numbered research findings', () => {
     }
   });
 
+  it('adds nine clearer narration answers without promoting any question or scenario', () => {
+    expect(mythicCapoPrimary.questions.map((review) => review.number)).toEqual([
+      42, 43, 44, 45, 46, 48, 49, 97, 98,
+    ]);
+    const previous = [...firstVerification.questions, ...secondVerification.questions];
+    for (const review of mythicCapoPrimary.questions) {
+      expect(review.verificationState).toBe(
+        previous.find((entry) => entry.number === review.number)?.verificationState,
+      );
+      expect(questionReviews.find((entry) => entry.number === review.number)).toMatchObject({
+        reviewPass: 4,
+        ruleProfile: review.ruleProfile,
+        answerFa: review.answerFa,
+        remainingFa: review.remainingFa,
+      });
+    }
+    expect(mythicCapoPrimary.baselineChanged).toBe(false);
+    expect(mythicCapoPrimary.scenarioSupportChanged).toBe(false);
+    expect(mythicCapoPrimary.statusCountsChanged).toBe(false);
+    const counts = Object.fromEntries(
+      ['verified', 'partial', 'unresolved', 'version-dependent'].map((state) => [
+        state,
+        questionReviews.filter((review) => review.verificationState === state).length,
+      ]),
+    );
+    expect(counts).toEqual({ verified: 19, partial: 109, unresolved: 25, 'version-dependent': 25 });
+    expect(latestQuestionReview('CORE-Q030', 'fa_capo')?.reviewPass).toBe(2);
+    expect(latestQuestionReview('EXT-Q-MY10-02', 'fa_mythic10')).toMatchObject({
+      reviewPass: 2,
+      verificationState: 'unresolved',
+    });
+  });
+
+  it('distinguishes available caption text from export failure and unverified audio', () => {
+    expect(mythicCapoPrimary.sources.find((source) => source.id === 'P4-MYTHIC-FINAL')).toMatchObject({
+      publishedAt: '2026-08-12',
+      relationship: 'program-rules-narration',
+      access: 'in-session-browser-caption-panel-read',
+      captionKind: 'automatic-Persian',
+      audioVerified: false,
+      nativeExportResult: 'No transcript is available for this YouTube video',
+      transcriptFile: null,
+      transcriptSha256: null,
+    });
+    expect(mythicCapoPrimary.sources.find((source) => source.id === 'P4-CAPO-NARRATION')).toMatchObject({
+      publishedAt: '2025-01-27',
+      channel: 'NetFilma',
+      channelBadgeObserved: 'Verified',
+      relationship: 'program-rules-narration',
+      audioVerified: false,
+    });
+    expect(mythicCapoPrimary.sources.find((source) => source.id === 'CAPO-PDF')).toMatchObject({
+      access: 'attachment-metadata-only',
+      reviewedInThisPass: false,
+    });
+    expect(mythicCapoPrimary.sources.find((source) => source.id === 'P4-CAPO-DON2024')).toMatchObject({
+      publishedAt: '2024-10-21',
+      relationship: 'publisher-teaching-caption',
+      access: 'in-session-browser-caption-panel-read',
+      audioVerified: false,
+      transcriptSha256: null,
+    });
+    expect(
+      mythicCapoPrimary.sources.filter((source) => source.access === 'in-session-browser-caption-panel-read'),
+    ).toHaveLength(3);
+    const sourceIds = new Set(mythicCapoPrimary.sources.map((source) => source.id));
+    expect(sourceIds.size).toBe(mythicCapoPrimary.sources.length);
+    for (const review of mythicCapoPrimary.questions) {
+      expect(review.evidence.every((entry) => sourceIds.has(entry.sourceId))).toBe(true);
+      expect(review.reviewBasis.statusPromoted).toBe(false);
+    }
+    expect(latestQuestionReview('EXT-Q-MY10-01', 'fa_mythic10')).toMatchObject({
+      verificationState: 'version-dependent',
+      ruleProfile: 'mythic-description-ten-vs-narrated-twelve-2026-08-12',
+    });
+    expect(latestQuestionReview('CORE-Q032', 'fa_capo')?.ruleProfile).toBe(
+      'capo-don2024-and-filmnet2025-separated',
+    );
+  });
+
   it('preserves all 178 question numbers, identities and exact original wording', () => {
     expect(questionReviews.map((review) => review.number)).toEqual(
       Array.from({ length: 178 }, (_, index) => index + 1),
@@ -204,7 +289,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(359);
+    expect(output.reviewHistory).toHaveLength(368);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -282,6 +367,21 @@ describe.each(['fa', 'en'] as const)('scoped research reader (%s)', (language) =
     }
     expect(html).toContain('https://boardgamegeek.com/thread/2598353/article/36959809');
     expect(html).toContain('https://boardgamegeek.com/thread/1067944/article/13938954');
+  });
+
+  it('renders the distinct Capo and Mythic narration profiles with their open questions', () => {
+    for (const scenarioId of ['fa_capo', 'fa_mythic12', 'fa_mythic10']) {
+      const html = renderWithLanguage(
+        createElement(ResearchQuestionsPanel, { scenarioId, defaultOpen: true }),
+        language,
+      );
+      for (const review of mythicCapoPrimary.questions.filter((entry) => entry.scenarioId === scenarioId)) {
+        expect(html).toContain(renderToStaticMarkup(review.answerFa));
+        expect(html).toContain(renderToStaticMarkup(review.remainingFa));
+        expect(html).toContain(renderToStaticMarkup(review.evidenceLimitsFa));
+        expect(html).toContain(review.ruleProfile);
+      }
+    }
   });
 
   it('shows the current pass and dedicated searches from both research bundle shapes', () => {
