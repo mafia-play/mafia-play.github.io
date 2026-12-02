@@ -1,0 +1,88 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-guide';
+import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
+import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
+import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
+import { Button } from '../../src/ui/components';
+import { HookHarness } from './hookHarness';
+
+const locale = vi.hoisted(() => ({ language: 'en' as 'en' | 'fa' }));
+vi.mock('react', async () => ({
+  ...(await vi.importActual<typeof import('react')>('react')),
+  ...(await import('./hookHarness')).mockReactHooks,
+}));
+vi.mock('../../src/ui/preferences', () => ({
+  usePrefs: () => ({
+    prefs: { language: locale.language },
+    t: (fa: string, en: string) => (locale.language === 'fa' ? fa : en),
+  }),
+}));
+
+type Props = Record<string, any>;
+function elements(value: ReactNode): ReactElement<Props>[] {
+  if (Array.isArray(value)) return value.flatMap(elements);
+  return isValidElement<Props>(value) ? [value, ...elements(value.props.children)] : [];
+}
+function text(value: ReactNode): string {
+  if (typeof value === 'string' || typeof value === 'number') return String(value);
+  if (Array.isArray(value)) return value.map(text).join(' ');
+  return isValidElement<Props>(value) ? text(value.props.children) : '';
+}
+function mount() {
+  const navigate = vi.fn();
+  const runner = new HookHarness(() => BundledScenarioGuides({ navigate }));
+  runner.render();
+  const choose = (title: string) => {
+    const button = elements(runner.value).find((node) => node.type === Button && text(node) === title);
+    if (!button) throw new Error('Guide choice missing');
+    button.props.onClick();
+    runner.render();
+  };
+  const content = () => elements(runner.value).find((node) => node.type === ScenarioGuideContent)!;
+  return { runner, navigate, choose, content };
+}
+
+beforeEach(() => {
+  locale.language = 'en';
+});
+
+describe('bundled guide choices', () => {
+  it('opens the additional base-role guide as physical-card play without a setup action', () => {
+    const view = mount();
+    view.choose('One Night Ultimate Werewolf: additional base roles');
+    expect(view.content().props.guide).toBe(oneNightBaseGuideEntry.guide);
+    expect(text(view.runner.value)).toContain('Physical-card play');
+    expect(text(view.runner.value)).toContain('three center cards');
+    expect(text(view.runner.value)).not.toContain('Set up a game');
+    expect(view.navigate).not.toHaveBeenCalled();
+    const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
+    expect(selected).toHaveLength(1);
+    expect(text(selected[0])).toBe('One Night Ultimate Werewolf: additional base roles');
+  });
+
+  it('keeps the selected profile when the interface language changes', () => {
+    const view = mount();
+    view.choose('One Night Ultimate Werewolf: additional base roles');
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(oneNightBaseGuideEntry.guide);
+    expect(text(view.runner.value)).toContain('بازی با کارت فیزیکی');
+    const selected = elements(view.runner.value).find((node) => node.props['aria-pressed'] === true)!;
+    expect(text(selected)).toBe(oneNightBaseGuideEntry.guide.title.fa);
+    const html = renderToStaticMarkup(createElement(ScenarioGuideContent, view.content().props as any));
+    expect(html).toContain(oneNightBaseGuideEntry.guide.sections[0].title.fa);
+    expect(html).not.toContain(oneNightBaseGuideEntry.guide.sections[0].title.en);
+  });
+
+  it('returns to the original starter rules without replacing that guide', () => {
+    const view = mount();
+    view.choose('One Night Ultimate Werewolf: additional base roles');
+    view.choose('One Night Ultimate Werewolf: starter decks');
+    expect(view.content().props.guide).toBe(oneNightStarterGuideEntry.guide);
+    expect(view.content().props.guide.sections).toHaveLength(22);
+    expect(view.content().props.sources).toBe(oneNightStarterGuideEntry.sources);
+    expect(view.navigate).not.toHaveBeenCalled();
+  });
+});

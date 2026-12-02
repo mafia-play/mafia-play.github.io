@@ -101,7 +101,7 @@
       "rulesEditionEstablished": "artifact_pinned_official_edition_date_unknown",
       "proposedLabel": "One Night Ultimate Werewolf ، Bezier English base, pinned publisher files",
       "current": {
-        "researchLevel": "L1 with fully read primary files and structured guide draft",
+        "researchLevel": "L1 with scoped primary-file guides",
         "statementFa": "۲۰فیلد و نقش‌های پایه ثبت‌اند؛ تعارض‌ها و تفسیرهای ترکیبی بازند.",
         "executableDefinition": false,
         "independentGoldenTests": false,
@@ -112,6 +112,21 @@
           "runtimeDefinition": false,
           "sourceReview": "research/verification/one-night-starter-2026-12-02.md",
           "reviewedAt": "2026-12-02T18:22:56.000Z"
+        },
+        "baseRoleGuide": {
+          "path": "src/data/guides/one-night-base-guide.ts",
+          "playerCounts": [3, 4, 5, 6, 7, 8, 9, 10],
+          "support": "physical-card guide with explicit profile choices and exclusions",
+          "runtimeDefinition": false,
+          "sourceReview": "research/verification/one-night-base-roles-2026-12-02.md",
+          "excludedCombinations": [
+            ["minion", "tanner"],
+            ["minion", "doppelganger"]
+          ],
+          "profileChoices": [
+            "onuw-publisher-2021-02-09-minion-survival-context",
+            "onuw-designer-2013-11-08-uncopied-center-doppelganger"
+          ]
         }
       },
       "conditionalTarget": {

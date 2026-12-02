@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { oneNightBaseGuideEntry } from '../data/guides/one-night-base-guide';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -19,13 +20,13 @@ const guides = [
         ]
       : [],
   ),
-  {
-    id: oneNightStarterGuideEntry.id,
-    name: oneNightStarterGuideEntry.guide.title,
-    guide: oneNightStarterGuideEntry.guide,
-    sources: oneNightStarterGuideEntry.sources,
+  ...[oneNightStarterGuideEntry, oneNightBaseGuideEntry].map((entry) => ({
+    id: entry.id,
+    name: entry.guide.title,
+    guide: entry.guide,
+    sources: entry.sources,
     physical: true,
-  },
+  })),
 ];
 
 export function BundledScenarioGuides({ navigate }: { navigate: (path: string) => void }) {
