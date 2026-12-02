@@ -4,6 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import questionnaire from '../../research/user-questionnaire-map-2026-11-23.json';
 import firstReview from '../../research/reviews/questions-001-090-2026-12-01.json';
 import secondReview from '../../research/reviews/questions-091-178-2026-12-01.json';
+import firstVerification from '../../research/verification/questions-001-090-2026-12-01.json';
+import secondVerification from '../../research/verification/questions-091-178-2026-12-01.json';
+import oneNightPrimary from '../../research/verification/one-night-primary-followup-2026-12-01.json';
 import {
   latestQuestionReview,
   questionReviewAsOf,
@@ -37,18 +40,33 @@ afterEach(() => {
 });
 
 describe('numbered research findings', () => {
-  it('selects pass two on the same date and retains every original review as history', () => {
-    expect(questionReviewHistory).toHaveLength(356);
-    expect(questionReviews.every((review) => review.reviewPass === 2)).toBe(true);
+  it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
+    expect(questionReviewHistory).toHaveLength(359);
+    expect(
+      questionReviews.filter((review) => review.reviewPass === 3).map((review) => review.number),
+    ).toEqual([158, 159, 161]);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(175);
+    for (const [pass, originals] of [
+      [1, [...firstReview.questions, ...secondReview.questions]],
+      [2, [...firstVerification.questions, ...secondVerification.questions]],
+    ] as const) {
+      for (const old of originals) {
+        const preserved = questionReviewHistory.find(
+          (review) => review.number === old.number && review.reviewPass === pass,
+        )!;
+        expect(preserved.answerFa).toBe(old.answerFa);
+        expect(preserved.verificationState).toBe(old.verificationState);
+        expect(preserved.questionFa).toBe(old.questionFa);
+        expect(preserved.questionIds).toEqual(old.questionIds);
+        expect(preserved.evidence.map((entry) => entry.originalSourceId)).toEqual(
+          old.evidence.map((entry) => entry.sourceId),
+        );
+      }
+    }
     for (const old of [...firstReview.questions, ...secondReview.questions]) {
-      const preserved = questionReviewHistory.find(
-        (review) => review.number === old.number && review.reviewPass === 1,
-      )!;
-      expect(preserved.answerFa).toBe(old.answerFa);
-      expect(preserved.verificationState).toBe(old.verificationState);
       const current = questionReviews.find((review) => review.number === old.number)!;
       expect(current.questionIds).toEqual(old.questionIds);
-      if (old.verificationState !== 'verified')
+      if (old.verificationState !== 'verified' && current.reviewPass === 2)
         expect(current.searchAttempts?.length, String(old.number)).toBeGreaterThan(0);
     }
     expect(
@@ -60,6 +78,71 @@ describe('numbered research findings', () => {
       verificationState: 'verified',
       reviewId: 'verification-001-090-2026-12-01',
     });
+  });
+
+  it('keeps publisher contradictions, contextual inference and designer clarification distinct', () => {
+    expect(oneNightPrimary.questions.map((review) => review.number)).toEqual([158, 159, 161]);
+    expect(latestQuestionReview('EN-ONUW-O01', 'onuw_base_2015')).toMatchObject({
+      reviewPass: 3,
+      verificationState: 'version-dependent',
+      ruleProfile: 'onuw-publisher-2021-02-09-vs-designer-2013-11-12',
+    });
+    expect(oneNightPrimary.questions.find((review) => review.number === 158)?.reviewBasis).toMatchObject({
+      kind: 'conflicting-primary-profiles',
+      automaticPrecedenceEstablished: false,
+    });
+    expect(latestQuestionReview('EN-ONUW-O02', 'onuw_base_2015')).toMatchObject({
+      reviewPass: 3,
+      verificationState: 'partial',
+    });
+    expect(oneNightPrimary.questions.find((review) => review.number === 159)?.reviewBasis).toMatchObject({
+      kind: 'contextual-inference',
+      dedicatedSimultaneousDeathExampleRead: false,
+      squireEquatedWithDoppelgangerMinion: false,
+    });
+    expect(latestQuestionReview('EN-ONUW-O03', 'onuw_base_2015')).toMatchObject({
+      reviewPass: 2,
+      verificationState: 'unresolved',
+    });
+    expect(latestQuestionReview('EN-ONUW-O04', 'onuw_base_2015')).toMatchObject({
+      reviewPass: 3,
+      verificationState: 'verified',
+      ruleProfile: 'onuw-designer-2013-11-08-uncopied-center-doppelganger',
+    });
+    expect(oneNightPrimary.questions.find((review) => review.number === 161)?.reviewBasis).toMatchObject({
+      kind: 'direct-designer-clarification',
+      laterPdfRevisionEstablished: false,
+    });
+    expect(oneNightPrimary.baselineChanged).toBe(false);
+    expect(oneNightPrimary.scenarioSupportChanged).toBe(false);
+  });
+
+  it('retains exact primary authority and separate inherited evidence in the third pass', () => {
+    const sources = oneNightPrimary.sources;
+    expect(sources.find((source) => source.id === 'P3-ONUW-2021-A')).toMatchObject({
+      publishedAt: '2021-02-09',
+      relationship: 'publisher-forum-response',
+      access: 'in-session-browser-thread-text-read',
+      author: { displayName: 'Bezier Games', handle: 'Bezier_Games', observedBadge: 'Verified Publisher' },
+      reviewedInThisPass: true,
+    });
+    expect(sources.find((source) => source.id === 'P3-ONUW-DRUNK-A')).toMatchObject({
+      publishedAt: '2013-11-08',
+      relationship: 'designer-forum-response',
+      author: { displayName: 'Ted Alspach', handle: 'toulouse' },
+      reviewedInThisPass: true,
+    });
+    expect(sources.find((source) => source.id === 'V2-ONUW-2013')).toMatchObject({
+      access: 'search-index-thread-text-read',
+      origin: 'inherited-verification',
+      reviewedInThisPass: false,
+    });
+    const sourceIds = new Set(sources.map((source) => source.id));
+    for (const review of oneNightPrimary.questions) {
+      expect(review.accessAttempts).toHaveLength(1);
+      expect(review.searchAttempts).toEqual([]);
+      expect(review.evidence.every((entry) => sourceIds.has(entry.sourceId))).toBe(true);
+    }
   });
 
   it('preserves all 178 question numbers, identities and exact original wording', () => {
@@ -121,7 +204,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(356);
+    expect(output.reviewHistory).toHaveLength(359);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -159,9 +242,48 @@ describe('numbered research findings', () => {
       output.reviewHistory.every((review: { scenarioId: string }) => review.scenarioId === dadestanId),
     ).toBe(true);
   });
+
+  it('exports all One Night primary updates with both historical passes and source closure', async () => {
+    const download = vi.spyOn(utilities, 'downloadBlob').mockImplementation(() => {});
+    downloadResearchReview('onuw_base_2015');
+    const [blob] = download.mock.calls[0]!;
+    const output = JSON.parse(await blob.text());
+    expect(output.latestReviews).toHaveLength(7);
+    expect(output.reviewHistory).toHaveLength(17);
+    expect(
+      output.latestReviews
+        .filter((review: { reviewPass: number }) => review.reviewPass === 3)
+        .map((review: { number: number }) => review.number),
+    ).toEqual([158, 159, 161]);
+    const sourceIds = new Set(output.reviewHistorySources.map((source: { id: string }) => source.id));
+    expect(
+      output.reviewHistory.every((review: { evidence: { sourceId: string }[] }) =>
+        review.evidence.every((entry) => sourceIds.has(entry.sourceId)),
+      ),
+    ).toBe(true);
+    expect(
+      output.reviewHistory.every((review: { scenarioId: string }) => review.scenarioId === 'onuw_base_2015'),
+    ).toBe(true);
+  });
 });
 
 describe.each(['fa', 'en'] as const)('scoped research reader (%s)', (language) => {
+  it('renders primary updates with their exact profiles and visible evidence limits', () => {
+    const html = renderWithLanguage(
+      createElement(ResearchQuestionsPanel, { scenarioId: 'onuw_base_2015', defaultOpen: true }),
+      language,
+    );
+    for (const number of [158, 159, 161]) {
+      const review = questionReviews.find((entry) => entry.number === number)!;
+      expect(html).toContain(renderToStaticMarkup(review.answerFa));
+      expect(html).toContain(renderToStaticMarkup(review.remainingFa));
+      expect(html).toContain(renderToStaticMarkup(review.evidenceLimitsFa!));
+      expect(html).toContain(review.ruleProfile);
+    }
+    expect(html).toContain('https://boardgamegeek.com/thread/2598353/article/36959809');
+    expect(html).toContain('https://boardgamegeek.com/thread/1067944/article/13938954');
+  });
+
   it('shows the current pass and dedicated searches from both research bundle shapes', () => {
     for (const number of [2, 108]) {
       const review = questionReviews.find((entry) => entry.number === number)!;

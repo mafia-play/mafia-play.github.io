@@ -1,0 +1,257 @@
+{
+  "reviewDate": "2026-12-01",
+  "reviewedNumbers": [158, 159, 161],
+  "scope": "Additive third pass from directly read primary forum posts; original question text and frozen reviews are preserved.",
+  "sourcePolicy": "Paraphrases and exact post locators only. No full thread text, browser identifiers, credentials or third-party contacts are included.",
+  "counts": {
+    "totalQuestions": 3,
+    "verified": 1,
+    "partial": 1,
+    "unresolved": 0,
+    "version-dependent": 1
+  },
+  "baselineChanged": false,
+  "scenarioSupportChanged": false,
+  "frozenInputSha256": {
+    "research/reviews/questions-001-090-2026-12-01.json": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+    "research/reviews/questions-091-178-2026-12-01.json": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+    "research/verification/questions-001-090-2026-12-01.json": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+    "research/verification/questions-091-178-2026-12-01.json": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411"
+  },
+  "sources": [
+    {
+      "id": "P3-ONUW-2021-A",
+      "url": "https://boardgamegeek.com/thread/2598353/article/36959809",
+      "title": "پاسخ حساب ناشر درباره برد دباغ و دستیار (۲۰۲۱)",
+      "relationship": "publisher-forum-response",
+      "accessedAt": "2026-12-01",
+      "access": "in-session-browser-thread-text-read",
+      "reviewedScope": "Post 36959809, dated 2021-02-09, by Bezier Games @Bezier_Games. The full six-post thread loaded; this evidence concerns the named post.",
+      "limits": "The observed badge is Verified Publisher. The post is not attributed to Ted Alspach. It conflicts with the inherited 2013 answer; no precedence or later rulebook revision is established.",
+      "publishedAt": "2021-02-09",
+      "author": {
+        "displayName": "Bezier Games",
+        "handle": "Bezier_Games",
+        "observedBadge": "Verified Publisher"
+      },
+      "origin": "new-primary-reading",
+      "reviewedInThisPass": true,
+      "accessMethod": "The coordinating reviewer read the named posts in the in-app browser."
+    },
+    {
+      "id": "P3-ONUW-2021-B",
+      "url": "https://boardgamegeek.com/thread/2598353/article/36959943",
+      "title": "پاسخ حساب ناشر درباره شرط بقای دستیار و اسکوایر (۲۰۲۱)",
+      "relationship": "publisher-forum-response",
+      "accessedAt": "2026-12-01",
+      "access": "in-session-browser-thread-text-read",
+      "reviewedScope": "Post 36959943, dated 2021-02-09, by Bezier Games @Bezier_Games: the wolfless Squire/Minion comparison and their individual survival conditions.",
+      "limits": "This is an adjacent Squire/Minion discussion, not a dedicated example of simultaneous Minion and Villager deaths. Squire is not treated as Doppelganger-Minion. Separate Traitor discussion is excluded.",
+      "publishedAt": "2021-02-09",
+      "author": {
+        "displayName": "Bezier Games",
+        "handle": "Bezier_Games",
+        "observedBadge": "Verified Publisher"
+      },
+      "origin": "new-primary-reading",
+      "reviewedInThisPass": true,
+      "accessMethod": "The coordinating reviewer read the named posts in the in-app browser."
+    },
+    {
+      "id": "P3-ONUW-DRUNK-A",
+      "url": "https://boardgamegeek.com/thread/1067944/article/13938954",
+      "title": "پاسخ طراح درباره مست و همزاد کپی‌نشده مرکز (۲۰۱۳)",
+      "relationship": "designer-forum-response",
+      "accessedAt": "2026-12-01",
+      "access": "in-session-browser-thread-text-read",
+      "reviewedScope": "Thread doppelganger-in-middle-taken-by-drunk, post 13938954 dated 2013-11-08, Ted Alspach @toulouse: the starting-center uncopied Doppelganger taken by the Drunk.",
+      "limits": "The named designer answer was read after the complete four-post thread loaded. It resolves this historical clarified profile, not every printing or a Doppelganger that already copied another role.",
+      "publishedAt": "2013-11-08",
+      "author": {
+        "displayName": "Ted Alspach",
+        "handle": "toulouse",
+        "observedBadge": "Verified Designer/Publisher"
+      },
+      "origin": "new-primary-reading",
+      "reviewedInThisPass": true,
+      "accessMethod": "The coordinating reviewer read the named posts in the in-app browser."
+    },
+    {
+      "id": "P3-ONUW-DRUNK-B",
+      "url": "https://boardgamegeek.com/thread/1067944/article/14008258",
+      "title": "توضیح طراح درباره شفاف‌سازی تیم در چاپ بعدی (۲۰۱۳)",
+      "relationship": "designer-forum-response",
+      "accessedAt": "2026-12-01",
+      "access": "in-session-browser-thread-text-read",
+      "reviewedScope": "Same thread, edited post 14008258 dated 2013-11-15, Ted Alspach @toulouse: acknowledgement of team-clarity feedback and a promised next edition.",
+      "limits": "An intention to clarify a future edition does not prove that a later PDF actually changed, identify its printing or settle the 2021 Minion/Tanner conflict.",
+      "publishedAt": "2013-11-15",
+      "author": {
+        "displayName": "Ted Alspach",
+        "handle": "toulouse",
+        "observedBadge": "Verified Designer/Publisher"
+      },
+      "origin": "new-primary-reading",
+      "reviewedInThisPass": true,
+      "accessMethod": "The coordinating reviewer read the named posts in the in-app browser."
+    },
+    {
+      "id": "V2-ONUW-2013",
+      "url": "https://boardgamegeek.com/thread/1069779/minion-effect-with-no-werewolves",
+      "title": "پاسخ سال ۲۰۱۳ Ted Alspach درباره دستیار و دباغ",
+      "relationship": "designer-forum-response",
+      "access": "search-index-thread-text-read",
+      "reviewedScope": "دو پرسش آغاز رشته، پاسخ مورخ 2013-11-12 و نقل‌های منتسب به @toulouse در همان رشته",
+      "accessedAt": "2026-12-01",
+      "limits": "متن قابل خواندن از نمایه جستجو بود؛ صفحه زنده ۴۰۳ داد. این پاسخ قدیمی جای اصل پاسخ منتسب به ۲۰۲۱ نیست.",
+      "origin": "inherited-verification",
+      "reviewedInThisPass": false,
+      "inheritedFrom": "verification-091-178-2026-12-01"
+    }
+  ],
+  "questions": [
+    {
+      "number": 158,
+      "questionIds": ["EN-ONUW-O01"],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "بدون گرگ میان بازیکنان، مرگ دباغ آیا به برد هم‌زمان دستیار می‌انجامد؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "onuw-publisher-2021-02-09-vs-designer-2013-11-12",
+      "answerFa": "حساب تاییدشده ناشر Bezier Games در ۹ فوریه ۲۰۲۱ می‌گوید اگر گرگ‌ها در مرکز باشند و دباغ بمیرد، دباغ و دستیار هر دو می‌برند. این پاسخ با حکم طراح در ۱۲ نوامبر ۲۰۱۳ که در بررسی پیشین خوانده شد اختلاف دارد.",
+      "remainingFa": "اصل پاسخ ۲۰۲۱ اکنون خوانده شده است، اما تقدم آن بر حکم ۲۰۱۳ یا ارتباطش با چاپ مشخصی از دفترچه ثابت نشده است. پروفایل انتخابی باید پیش از بازی روشن باشد.",
+      "implementationImplicationFa": "حکم ۲۰۲۱ به نام حساب ناشر ثبت شود، نه به نام Ted Alspach. هیچ برنده خودکار یا نشان پشتیبانی سناریو از این اختلاف ساخته نشود.",
+      "evidenceLimitsFa": "پاسخ ۲۰۲۱ شاهد اولیه تازه است. پاسخ ۲۰۱۳ از شاهد پیشین به ارث رسیده و در این مرحله دوباره باز نشده است. اختلاف دو پاسخ حفظ شده است.",
+      "evidence": [
+        {
+          "sourceId": "P3-ONUW-2021-A",
+          "locator": "پست 36959809؛ Bezier Games @Bezier_Games؛ 2021-02-09؛ نبود گرگ میان بازیکنان و مرگ دباغ",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "V2-ONUW-2013",
+          "locator": "شاهد به‌ارث‌رسیده: پاسخ 2013-11-12 در رشته 1069779؛ متن نمایه‌شده، نه بازخوانی زنده تازه",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q158",
+      "reviewBasis": {
+        "kind": "conflicting-primary-profiles",
+        "automaticPrecedenceEstablished": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P3-ONUW-2021-A",
+          "locator": "پست 36959809؛ Bezier Games @Bezier_Games؛ 2021-02-09؛ نبود گرگ میان بازیکنان و مرگ دباغ",
+          "accessedAt": "2026-12-01",
+          "kind": "new-primary-reading"
+        }
+      ],
+      "searchAttempts": [],
+      "accessAttempts": [
+        {
+          "method": "in-session-browser-primary-thread-reading",
+          "sourceIds": ["P3-ONUW-2021-A"],
+          "accessedAt": "2026-12-01",
+          "limits": "Known-source thread access and named passages read. No exact new search query is reconstructed."
+        }
+      ]
+    },
+    {
+      "number": 159,
+      "questionIds": ["EN-ONUW-O02"],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "بدون گرگ، اگر دستیار و بازیکن غیرگرگ دیگری با هم بمیرند، آیا دستیار می‌برد؟",
+      "verificationState": "partial",
+      "ruleProfile": "onuw-publisher-2021-02-09-minion-survival-context",
+      "answerFa": "حساب ناشر در پاسخ ۹ فوریه ۲۰۲۱، برای برد دستیار در حالت بدون گرگ، مرگ بازیکن دیگر و زنده‌ماندن خود دستیار را شرط می‌داند. از این شرط در همان پروفایل نتیجه می‌شود دستیار مرده، حتی همراه بازیکن دیگر، برنده نمی‌شود؛ این استنتاج از شرط بقا است، نه نقل یک مثال اختصاصی مرگ هم‌زمان.",
+      "remainingFa": "متن خوانده‌شده در بحث دستیار و اسکوایر است. مثال مستقلی برای مرگ هم‌زمان دستیار و روستایی ارائه نشده و حکم همه چاپ‌ها یا نتیجه دیگر بازیکنان از آن تعیین نمی‌شود.",
+      "implementationImplicationFa": "پاسخ در محدوده شرط بقای حساب ناشر نمایش داده شود؛ نتیجه کامل بازی یا تعمیم به دو دستیار خودکار ساخته نشود.",
+      "evidenceLimitsFa": "شاهد، شرط صریح بقا در زمینه مجاور را می‌دهد. کاربرد آن در صورت سوال یک استنتاج زمینه‌ای است؛ اسکوایر معادل همزادِ دستیار فرض نشده است.",
+      "evidence": [
+        {
+          "sourceId": "P3-ONUW-2021-B",
+          "locator": "پست 36959943؛ Bezier Games @Bezier_Games؛ 2021-02-09؛ شرط بقای فرد در بحث دستیار و اسکوایر بدون گرگ",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q159",
+      "reviewBasis": {
+        "kind": "contextual-inference",
+        "dedicatedSimultaneousDeathExampleRead": false,
+        "squireEquatedWithDoppelgangerMinion": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P3-ONUW-2021-B",
+          "locator": "پست 36959943؛ Bezier Games @Bezier_Games؛ 2021-02-09؛ شرط بقای فرد در بحث دستیار و اسکوایر بدون گرگ",
+          "accessedAt": "2026-12-01",
+          "kind": "new-primary-reading"
+        }
+      ],
+      "searchAttempts": [],
+      "accessAttempts": [
+        {
+          "method": "in-session-browser-primary-thread-reading",
+          "sourceIds": ["P3-ONUW-2021-B"],
+          "accessedAt": "2026-12-01",
+          "limits": "Known-source thread access and named passages read. No exact new search query is reconstructed."
+        }
+      ]
+    },
+    {
+      "number": 161,
+      "questionIds": ["EN-ONUW-O04"],
+      "scenarioId": "onuw_base_2015",
+      "questionFa": "اگر کارت همزاد از ابتدا در مرکز بوده و کسی را کپی نکرده، مست با گرفتن آن چه نقش/تیمی دارد؟",
+      "verificationState": "verified",
+      "ruleProfile": "onuw-designer-2013-11-08-uncopied-center-doppelganger",
+      "answerFa": "Ted Alspach در پاسخ صریح ۸ نوامبر ۲۰۱۳ می‌گوید اگر همزاد از ابتدا در مرکز بوده و کسی را کپی نکرده باشد، مست با گرفتن آن روستایی ساده می‌شود و در تیم روستا است. این پاسخ به همان همزاد کپی‌نشده محدود است.",
+      "remainingFa": "این روشن‌سازی، پروفایل تاریخی پاسخ طراح را مستند می‌کند. وعده اصلاح چاپ بعدی در پست ۱۵ نوامبر، انتشار یا متن یک PDF بعدی و تطبیق چاپ نامعلوم کاربر را ثابت نمی‌کند.",
+      "implementationImplicationFa": "در صورت انتخاب همین پروفایل، نقش نهایی مست روستایی ساده ثبت شود. این حکم به همزادِ ازپیش‌کپی‌کرده یا همه چاپ‌ها تعمیم داده نشود.",
+      "evidenceLimitsFa": "هر دو پست نام‌برده با نشان Verified Designer/Publisher در مرورگر خوانده شدند. پاسخ صریح و وعده ویرایش بعدی از یکدیگر جدا هستند.",
+      "evidence": [
+        {
+          "sourceId": "P3-ONUW-DRUNK-A",
+          "locator": "رشته doppelganger-in-middle-taken-by-drunk؛ پست 13938954؛ Ted Alspach @toulouse؛ 2013-11-08",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "P3-ONUW-DRUNK-B",
+          "locator": "همان رشته؛ پست ویرایش‌شده 14008258؛ 2013-11-15؛ شفاف‌سازی تیم و وعده چاپ بعدی",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q161",
+      "reviewBasis": {
+        "kind": "direct-designer-clarification",
+        "laterPdfRevisionEstablished": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P3-ONUW-DRUNK-A",
+          "locator": "رشته doppelganger-in-middle-taken-by-drunk؛ پست 13938954؛ Ted Alspach @toulouse؛ 2013-11-08",
+          "accessedAt": "2026-12-01",
+          "kind": "new-primary-reading"
+        },
+        {
+          "sourceId": "P3-ONUW-DRUNK-B",
+          "locator": "همان رشته؛ پست ویرایش‌شده 14008258؛ 2013-11-15؛ شفاف‌سازی تیم و وعده چاپ بعدی",
+          "accessedAt": "2026-12-01",
+          "kind": "new-primary-reading"
+        }
+      ],
+      "searchAttempts": [],
+      "accessAttempts": [
+        {
+          "method": "in-session-browser-primary-thread-reading",
+          "sourceIds": ["P3-ONUW-DRUNK-A", "P3-ONUW-DRUNK-B"],
+          "accessedAt": "2026-12-01",
+          "limits": "Known-source thread access and named passages read. No exact new search query is reconstructed."
+        }
+      ]
+    }
+  ]
+}
