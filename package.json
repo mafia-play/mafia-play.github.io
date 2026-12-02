@@ -15,6 +15,7 @@
     "build": "node scripts/sync-research.mjs && node scripts/collect-licenses.mjs && tsc --noEmit && vite build && node scripts/build-offline.mjs",
     "check:release": "node scripts/release-gate.mjs",
     "check:pages-source": "node scripts/check-pages-source.mjs",
+    "check:pages-paths": "node scripts/check-pages-paths.mjs",
     "check:assets": "node scripts/check-assets.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 5173",
     "format": "prettier --write src tests scripts *.ts *.json docs quality/*.md",
