@@ -1,6 +1,12 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `303e168`, artifact/deployment commit `67187c7` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `b65dd2b`, artifact/deployment commit `cc60575` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
+
+## Verified additional-base guide live update, 2026-12-02
+
+Source `b65dd2b`, exact snapshot `cc60575`, build `a796487cfcfff011a488` and manual [Pages run 46981574956](https://github.com/mafia-play/mafia-play.github.io/actions/runs/46981574956) passed the approved publication path. All 49 snapshot hashes were checked; no build/test CI ran. A rejected disable-request parameter was removed and Actions is confirmed disabled. [The live report](../quality/one-night-base-live-2026-12-02.md) and [receipt](../quality/one-night-base-live-2026-12-02.json) record exact scope.
+
+The actual HTTPS origin activated the new entry through ordinary client closure/reopening. The four-guide picker retained the new 23-section guide across language changes. Six older collections remained listed, and encrypted gzip restore added one new encrypted collection containing one finished game, zero personal scenarios and four events. Worker replay verified revision four before/after hash refresh/unlock; the two individual winners remained. Public display omitted roles/private controls. All 46 essential files reported ready and checked diagnostics were empty. The collection closed and the root tab shows normal Persian startup. No source question or full-release gate was promoted; live network loss, installation, device/human and cold-process acceptance remain pending.
 
 ## Additional One Night base roles, 2026-12-02
 
