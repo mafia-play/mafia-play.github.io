@@ -1,0 +1,81 @@
+name: Publish verified public test
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_commit:
+        description: Locally verified source commit
+        required: true
+        type: string
+      build_id:
+        description: Locally verified offline build ID
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'mafia-play/mafia-play.github.io' && github.ref == 'refs/heads/main' && github.actor == 'Imanm02' && github.triggering_actor == 'Imanm02'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      EXPECTED_SOURCE: ${{ inputs.source_commit }}
+      EXPECTED_BUILD: ${{ inputs.build_id }}
+    steps:
+      - name: Read the selected main snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check the reviewed deployment files
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/verify-pages-artifact.mjs
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const receipt = JSON.parse(readFileSync('deployment/pages-manifest.json', 'utf8'));
+          if (receipt.sourceCommit !== process.env.EXPECTED_SOURCE || receipt.offlineBuildId !== process.env.EXPECTED_BUILD)
+            throw new Error('The dispatch does not match the reviewed artifact');
+          NODE
+          git merge-base --is-ancestor "$EXPECTED_SOURCE" HEAD
+          while IFS= read -r file; do
+            case "$file" in
+              deployment/*|.github/workflows/pages.yml|scripts/verify-pages-artifact.mjs|tests/app/pages-artifact.test.ts|README.md|AGENTS.md|START_HERE.fa.md|CODEX_CONTINUE_PROMPT.fa.md|docs/*.md|handoff/*.md|quality/*) ;;
+              *) echo "Unreviewed source change: $file" >&2; exit 1 ;;
+            esac
+          done < <(git diff --name-only "$EXPECTED_SOURCE" HEAD)
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+      - name: Upload the checked static site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          name: github-pages
+          path: deployment/site
+          retention-days: 1
+          include-hidden-files: true
+
+      - name: Confirm main still matches
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+
+      - name: Publish this run's Pages artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        with:
+          artifact_name: github-pages
