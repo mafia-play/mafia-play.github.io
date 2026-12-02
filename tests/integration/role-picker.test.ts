@@ -13,6 +13,8 @@ import { RolePicker } from '../../src/features/setup/RolePicker';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import type { ScenarioDefinition } from '../../src/domain/types';
+import { collidingOriginScenario, originScenario } from '../domain/composition-origin-fixtures';
+import { validateScenario } from '../../src/domain';
 
 type Props = Record<string, any>;
 function elements(value: ReactNode): ReactElement<Props>[] {
@@ -47,6 +49,59 @@ function mount(scenario = manualScenario, initial = { citizen: 7, mafia: 3 } as 
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('role selection controls', () => {
+  it('distinguishes equal composed role and source names with exact origin labels and control identities', () => {
+    const { runner, state } = mount(originScenario(), { 'a-citizen': 1, 'b-citizen': 2 });
+    const a = 'Citizen · Same source name · TEST_ONLY_source_a · 1.0.0 · citizen · Definition ID: a-citizen';
+    const b = 'Citizen · Same source name · TEST_ONLY_source_b · 1.0.0 · citizen · Definition ID: b-citizen';
+    expect(text(runner.value)).toContain(
+      'Derived from: Same source name · TEST_ONLY_source_a · 1.0.0 · citizen',
+    );
+    expect(text(runner.value)).toContain(
+      'Derived from: Same source name · TEST_ONLY_source_b · 1.0.0 · citizen',
+    );
+    expect(labelled(runner.value, `Role count: ${a}`).props.value).toBe('1');
+    expect(labelled(runner.value, `Role count: ${b}`).props.value).toBe('2');
+    labelled(runner.value, `Add one card: ${b}`).props.onClick();
+    runner.render();
+    expect(state.counts).toEqual({ 'a-citizen': 1, 'b-citizen': 3 });
+    labelled(runner.value, `Remove one card: ${a}`).props.onClick();
+    runner.render();
+    expect(state.counts).toEqual({ 'a-citizen': 0, 'b-citizen': 3 });
+  });
+
+  it('keeps control identities unique when an admitted local fallback exactly copies a derived origin', () => {
+    const scenario = collidingOriginScenario();
+    expect(validateScenario(scenario)).toMatchObject({ valid: true, issues: [] });
+    const { runner, state } = mount(scenario, { 'a-citizen': 1, citizen: 2 });
+    const names = elements(runner.value)
+      .filter((node) => node.props.type === 'number')
+      .map((node) => node.props['aria-label']);
+    expect(new Set(names).size).toBe(scenario.roles.length);
+    const shared = 'Citizen · Same source name · TEST_ONLY_source_a · 1.0.0 · citizen';
+    expect(labelled(runner.value, `Role count: ${shared} · Definition ID: a-citizen`).props.value).toBe('1');
+    expect(labelled(runner.value, `Role count: ${shared} · Definition ID: citizen`).props.value).toBe('2');
+    labelled(runner.value, `Add one card: ${shared} · Definition ID: citizen`).props.onClick();
+    runner.render();
+    expect(state.counts).toEqual({ 'a-citizen': 1, citizen: 3 });
+  });
+
+  it('searches pinned source identity and version while preserving hidden card counts', () => {
+    const scenario = structuredClone(originScenario()) as any;
+    scenario.composition.sources[1].version = '2.0.0';
+    const { runner, state, onChange } = mount(scenario, { 'a-citizen': 1, 'b-citizen': 2 });
+    const search = () => elements(runner.value).find((node) => node.props.type === 'search')!;
+    search().props.onChange({ target: { value: 'TEST_ONLY_source_b' } });
+    runner.render();
+    expect(elements(runner.value).filter((node) => node.props.type === 'number')).toHaveLength(3);
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_a');
+    search().props.onChange({ target: { value: '1.0.0' } });
+    runner.render();
+    expect(elements(runner.value).filter((node) => node.props.type === 'number')).toHaveLength(3);
+    expect(text(runner.value)).toContain('TEST_ONLY_source_a');
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_b');
+    expect(state.counts).toEqual({ 'a-citizen': 1, 'b-citizen': 2 });
+    expect(onChange).not.toHaveBeenCalled();
+  });
   it('changes one card with a stepper and reports missing and extra slots without altering other roles', () => {
     const { runner, state } = mount();
     labelled(runner.value, 'Add one card: Mafia member').props.onClick();

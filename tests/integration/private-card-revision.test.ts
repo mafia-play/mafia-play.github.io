@@ -6,6 +6,7 @@ import { run } from '../domain/fixtures';
 import type { GameState } from '../../src/domain';
 import { PrivateCards } from '../../src/features/PrivateCards';
 import { Button } from '../../src/ui/components';
+import { originGame } from '../domain/composition-origin-fixtures';
 
 const bridge = vi.hoisted(() => ({ command: vi.fn(), saving: false }));
 vi.mock('react', async () => ({
@@ -57,6 +58,77 @@ afterEach(() => {
 });
 
 describe('private role card revision concealment', () => {
+  it('shows only the accepted current role origin and conceals it on hide, next and blur', async () => {
+    game = originGame();
+    const runner = mount();
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
+    game = run(game, { type: 'record-role-disclosure', playerId: 'p1' }).state;
+    bridge.command.mockResolvedValueOnce(game);
+    button(runner, 'Reveal my role').props.onClick();
+    await runner.settle();
+    expect(text(runner.value)).toContain('TEST_ONLY_source_a');
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_b');
+    button(runner, 'Hide card').props.onClick();
+    runner.render();
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
+    game = run(game, { type: 'record-role-disclosure', playerId: 'p1' }).state;
+    bridge.command.mockResolvedValueOnce(game);
+    button(runner, 'Reveal my role').props.onClick();
+    await runner.settle();
+    button(runner, 'Hide & next player').props.onClick();
+    runner.render();
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
+    game = run(game, { type: 'record-role-disclosure', playerId: 'p2' }).state;
+    bridge.command.mockResolvedValueOnce(game);
+    button(runner, 'Reveal my role').props.onClick();
+    await runner.settle();
+    expect(text(runner.value)).toContain('TEST_ONLY_source_b');
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_a');
+    window.dispatchEvent(new Event('blur'));
+    runner.render();
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
+  });
+
+  it('removes origin text on the first frame after an external role change', async () => {
+    game = originGame();
+    const frames: ReactNode[] = [];
+    const runner = mount(frames);
+    game = run(game, { type: 'record-role-disclosure', playerId: 'p1' }).state;
+    bridge.command.mockResolvedValueOnce(game);
+    button(runner, 'Reveal my role').props.onClick();
+    await runner.settle();
+    expect(text(runner.value)).toContain('TEST_ONLY_source_a');
+    game = run(game, { type: 'start-game' }).state;
+    game = run(game, {
+      type: 'record-manual-ruling',
+      rulingId: 'TEST_ONLY_role_origin_change',
+      reason: 'TEST_ONLY changed role',
+      issueCodes: [],
+      effects: [{ kind: 'set-role', playerId: 'p1', roleId: 'b-citizen' }],
+      resolvesPhase: false,
+    }).state;
+    const before = frames.length;
+    runner.render();
+    for (const frame of frames.slice(before)) expect(text(frame)).not.toContain('TEST_ONLY_source_');
+  });
+
+  it('does not expose an origin from a delayed reveal older than the visible game revision', async () => {
+    game = originGame();
+    const runner = mount();
+    const old = run(game, { type: 'record-role-disclosure', playerId: 'p1' }).state;
+    let release!: (value: GameState) => void;
+    bridge.command.mockReturnValueOnce(
+      new Promise<GameState>((resolve) => {
+        release = resolve;
+      }),
+    );
+    button(runner, 'Reveal my role').props.onClick();
+    game = run(old, { type: 'rename-game', name: 'TEST_ONLY newer origin revision' }).state;
+    runner.render();
+    release(old);
+    await runner.settle();
+    expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
+  });
   it('omits the stale card from the first render before passive cleanup runs', async () => {
     const frames: ReactNode[] = [];
     const runner = mount(frames);

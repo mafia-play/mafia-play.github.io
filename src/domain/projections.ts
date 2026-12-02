@@ -1,5 +1,6 @@
 import { cloneJson } from './safety';
 import { playerAbilities } from './abilities';
+import { roleOrigin } from './composition';
 import type { GameState, PrivateObservationView, PrivateRoleView, PublicGameView } from './types';
 
 const genericPhaseLabels = {
@@ -79,11 +80,14 @@ export function projectPrivateRole(state: GameState, playerId: string): PrivateR
   if (!player) return null;
   const role = state.scenario.roles.find((entry) => entry.id === player.roleId);
   const team = state.scenario.teams.find((entry) => entry.id === player.teamId);
+  const origin = role ? roleOrigin(state.scenario, role.id) : null;
   return cloneJson({
     playerId: player.id,
     playerName: player.name,
     seat: state.seats.find((seat) => seat.playerId === player.id)!.number,
-    role: role ? { name: role.name, description: role.description, iconId: role.iconId } : null,
+    role: role
+      ? { name: role.name, description: role.description, iconId: role.iconId, ...(origin ? { origin } : {}) }
+      : null,
     team: team?.name ?? null,
     abilities: playerAbilities(state, player.id).map(({ ability }) => ({
       name: ability.name,

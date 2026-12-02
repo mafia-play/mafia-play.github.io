@@ -989,9 +989,18 @@ export interface PrivateRoleView {
     readonly name: LocalizedText;
     readonly description: LocalizedText;
     readonly iconId: string;
+    readonly origin?: RoleOrigin;
   } | null;
   readonly team: LocalizedText | null;
   readonly abilities: readonly { readonly name: LocalizedText; readonly description: LocalizedText }[];
+}
+
+export interface RoleOrigin {
+  readonly kind: 'derived' | 'custom';
+  readonly name: LocalizedText;
+  readonly scenarioId: string;
+  readonly version: string;
+  readonly roleId: RoleId;
 }
 
 export interface PrivateObservationView {

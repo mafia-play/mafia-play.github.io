@@ -7,6 +7,7 @@ import { Button, Modal } from '../ui/components';
 import { Icon } from '../ui/Icons';
 import { RoleGlyph } from '../ui/RoleGlyph';
 import { usePrefs } from '../ui/preferences';
+import { roleOriginCaption } from '../ui/role-origin';
 
 export function PrivateCards({ game, onClose }: { game: GameState; onClose: () => void }) {
   const { command, saving } = useApp();
@@ -110,6 +111,7 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
             </div>
             <span className="eyebrow">{visibleCard.team?.[prefs.language]}</span>
             <h2>{visibleCard.role?.name[prefs.language]}</h2>
+            {roleOriginCaption(visibleCard.role?.origin, prefs.language)}
             <p>{visibleCard.role?.description[prefs.language]}</p>
             {visibleCard.abilities.length > 0 && (
               <div className="role-abilities">
@@ -323,6 +325,7 @@ export function PrintCards({ game, onClose }: { game: GameState; onClose: () => 
                   size={64}
                 />
                 <h2>{view.role?.name[prefs.language]}</h2>
+                {roleOriginCaption(view.role?.origin, prefs.language)}
                 <strong>{view.team?.[prefs.language]}</strong>
                 <p>{view.role?.description[prefs.language]}</p>
                 {view.abilities.map((a, i) => (

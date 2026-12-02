@@ -25,6 +25,8 @@ import { ItemRegistryEditor } from './catalog/ItemRegistryEditor';
 import { AbilityOwnershipEditor } from './catalog/AbilityOwnershipEditor';
 import { CompositionEditor } from './catalog/CompositionEditor';
 import { canonicalJson } from '../storage/json';
+import { roleOrigin } from '../domain/composition';
+import { roleControlText, roleOriginCaption } from '../ui/role-origin';
 import {
   AbilityEditor,
   Choices,
@@ -405,9 +407,13 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
   const titlePresent = !!(draft.name.fa.trim() || draft.name.en.trim());
   const comparison = scenarios.find((s) => s.id === compareId)?.value ?? findProjectScenario(compareId);
   const diff = comparison ? scenarioDiff(comparison, draft) : [];
-  const roleOptions = draft.roles.map((r) => ({ id: r.id, label: label(r.name) }));
+  const roleLabel = (role: RoleDefinition) => {
+    const origin = roleOrigin(draft, role.id);
+    return roleControlText(label(role.name), origin, role.id, prefs.language);
+  };
+  const roleOptions = draft.roles.map((r) => ({ id: r.id, label: roleLabel(r) }));
   const abilityOptions = draft.roles.flatMap((r) =>
-    r.abilities.map((a) => ({ id: a.id, label: `${label(r.name)} · ${label(a.name)}` })),
+    r.abilities.map((a) => ({ id: a.id, label: `${roleLabel(r)} · ${label(a.name)}` })),
   );
   const save = async () => {
     if (!result.valid || !titlePresent || exists) {
@@ -938,6 +944,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                 {label(
                   draft.teams.find((team) => team.id === r.teamId)?.name ?? { fa: r.teamId, en: r.teamId },
                 )}
+                {roleOriginCaption(roleOrigin(draft, r.id), prefs.language)}
               </summary>
               <LocalizedFields
                 label={['نام نقش', 'Role name']}
@@ -1060,7 +1067,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
               />
               <div className="builder-grid">
                 {draft.roles.map((r) => (
-                  <Field key={r.id} label={label(r.name)}>
+                  <Field key={r.id} label={roleLabel(r)}>
                     <input
                       type="number"
                       min={0}

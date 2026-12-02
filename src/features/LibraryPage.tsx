@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { useApp } from '../app/AppProvider';
 import { downloadBlob } from '../app/utilities';
 import type { RoleDefinition, ScenarioDefinition } from '../domain/types';
+import { roleOrigin } from '../domain/composition';
+import { roleControlText, roleOriginCaption, roleOriginText } from '../ui/role-origin';
 import { Button, Badge, Empty, Field, Modal, PageTitle, Search, Confirm, safeLink } from '../ui/components';
 import { Icon } from '../ui/Icons';
 import { RoleGlyph, resolveRoleGlyph } from '../ui/RoleGlyph';
@@ -114,6 +116,7 @@ function PersonalRole({ role, scenario }: { role: RoleDefinition; scenario: Scen
           size={88}
         />
       </div>
+      {roleOriginCaption(roleOrigin(scenario, role.id), prefs.language)}
       <p>{label(role.description)}</p>
       <p>
         {t('تیم', 'Team')}:{' '}
@@ -234,9 +237,9 @@ export function LibraryPage({
     [query],
   );
   const personalRoles = scenarios
-    .flatMap((s) => s.value.roles.map((role) => ({ doc: s, role })))
+    .flatMap((s) => s.value.roles.map((role) => ({ doc: s, role, origin: roleOrigin(s.value, role.id) })))
     .filter(
-      ({ doc, role }) =>
+      ({ doc, role, origin }) =>
         (scenarioFilter === 'all' || doc.value.id === scenarioFilter) &&
         (teamFilter === 'all' || role.teamId === teamFilter) &&
         matchesSearch(
@@ -247,6 +250,7 @@ export function LibraryPage({
           role.description.en,
           doc.value.name.fa,
           doc.value.name.en,
+          ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
         ),
     );
   const researchRoles = research.roles.filter(
@@ -265,9 +269,9 @@ export function LibraryPage({
     matchesSearch(query, s.name.fa, s.name.en, s.description.fa, s.description.en, s.id),
   );
   const projectRoles = projectScenarios
-    .flatMap((s) => s.roles.map((role) => ({ scenario: s, role })))
+    .flatMap((s) => s.roles.map((role) => ({ scenario: s, role, origin: roleOrigin(s, role.id) })))
     .filter(
-      ({ scenario: s, role }) =>
+      ({ scenario: s, role, origin }) =>
         (scenarioFilter === 'all' || s.id === scenarioFilter) &&
         (teamFilter === 'all' || role.teamId === teamFilter) &&
         matchesSearch(
@@ -278,6 +282,7 @@ export function LibraryPage({
           role.description.en,
           s.name.fa,
           s.name.en,
+          ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
         ),
     );
   const showResearch = origin === 'all' || origin === 'research',
@@ -499,7 +504,7 @@ export function LibraryPage({
           ))}
         {kind === 'roles' &&
           showProject &&
-          projectRoles.slice(0, projectLimit).map(({ scenario: s, role }) => (
+          projectRoles.slice(0, projectLimit).map(({ scenario: s, role, origin }) => (
             <article className="catalog-card" key={`${projectBuilderId(s)}/${role.id}`}>
               <div className="catalog-card-head">
                 <div className="catalog-emblem">
@@ -513,6 +518,7 @@ export function LibraryPage({
                 </div>
                 <h2>{label(role.name)}</h2>
               </div>
+              {roleOriginCaption(origin, prefs.language)}
               <div className="catalog-badges">
                 <Badge>{t('آموزشی', 'Teaching')}</Badge>
                 <Badge>{label(s.teams.find((team) => team.id === role.teamId)!.name)}</Badge>
@@ -523,6 +529,11 @@ export function LibraryPage({
               </p>
               <Button
                 variant="secondary"
+                aria-label={
+                  origin
+                    ? `${t('شرح و محدودیت‌ها', 'Description and limits')}: ${roleControlText(label(role.name), origin, role.id, prefs.language)}`
+                    : undefined
+                }
                 onClick={() =>
                   setSelected({
                     type: 'role',
@@ -607,7 +618,7 @@ export function LibraryPage({
           ))}
         {kind === 'roles' &&
           showPersonal &&
-          personalRoles.slice(0, personalLimit).map(({ doc: s, role }) => (
+          personalRoles.slice(0, personalLimit).map(({ doc: s, role, origin }) => (
             <article className="catalog-card" key={`${s.id}/${role.id}`}>
               <div className="catalog-card-head">
                 <div className="catalog-emblem">
@@ -621,6 +632,7 @@ export function LibraryPage({
                 </div>
                 <h2>{label(role.name)}</h2>
               </div>
+              {roleOriginCaption(origin, prefs.language)}
               <div className="catalog-badges">
                 <Badge>{t('شخصی', 'Personal')}</Badge>
                 <Badge>
@@ -639,6 +651,11 @@ export function LibraryPage({
               <div className="actions">
                 <Button
                   variant="secondary"
+                  aria-label={
+                    origin
+                      ? `${t('شرح و محدودیت‌ها', 'Description and limits')}: ${roleControlText(label(role.name), origin, role.id, prefs.language)}`
+                      : undefined
+                  }
                   onClick={() => setSelected({ type: 'role', personal: true, id: s.id, roleId: role.id })}
                 >
                   {t('شرح و محدودیت‌ها', 'Description and limits')}
@@ -870,7 +887,10 @@ export function LibraryPage({
                   )}
                   {definition.roles.map((role) => (
                     <details key={role.id} className="builder-item">
-                      <summary>{label(role.name)}</summary>
+                      <summary>
+                        {label(role.name)}
+                        {roleOriginCaption(roleOrigin(definition, role.id), prefs.language)}
+                      </summary>
                       <PersonalRole role={role} scenario={definition} />
                     </details>
                   ))}

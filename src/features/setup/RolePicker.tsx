@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ScenarioDefinition } from '../../domain/types';
+import { roleOrigin } from '../../domain/composition';
+import { roleControlText, roleOriginCaption, roleOriginText } from '../../ui/role-origin';
 import { Icon, TeamSymbol } from '../../ui/Icons';
 import { RoleGlyph } from '../../ui/RoleGlyph';
 import { usePrefs } from '../../ui/preferences';
@@ -56,15 +58,27 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
   const total = Object.values(counts).reduce((sum, count) => sum + count, 0);
   const remaining = playerCount - total;
   const teams = useMemo(() => new Map(scenario.teams.map((team) => [team.id, team])), [scenario]);
+  const origins = useMemo(
+    () => new Map(scenario.roles.map((role) => [role.id, roleOrigin(scenario, role.id)])),
+    [scenario],
+  );
   const searchableRoles = useMemo(
     () =>
       scenario.roles.map((role) => ({
         role,
         search: normalizeSearch(
-          [role.name.fa, role.name.en, role.description.fa, role.description.en].join(' '),
+          [
+            role.name.fa,
+            role.name.en,
+            role.description.fa,
+            role.description.en,
+            ...(origins.get(role.id)
+              ? [roleOriginText(origins.get(role.id)!, 'fa'), roleOriginText(origins.get(role.id)!, 'en')]
+              : []),
+          ].join(' '),
         ),
       })),
-    [scenario],
+    [scenario, origins],
   );
   const search = normalizeSearch(query);
   const visibleRoles = searchableRoles.filter(
@@ -161,6 +175,8 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
           const count = counts[role.id] || 0;
           const team = teams.get(role.teamId);
           const name = role.name[prefs.language];
+          const origin = origins.get(role.id);
+          const controlName = roleControlText(name, origin, role.id, prefs.language);
           const description = role.description[prefs.language];
           const preview = excerpt(description);
           // The engine enforces copy limits in custom and standard modes alike.
@@ -194,12 +210,17 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                 </span>
                 <div className="role-choice-copy">
                   <strong>{name}</strong>
+                  {roleOriginCaption(origin, prefs.language)}
                   <span className="role-choice-team">
                     {team && <TeamSymbol symbol={team.symbol} size={13} />}
                     {team?.name[prefs.language]}
                   </span>
                 </div>
-                <div className="role-stepper" role="group" aria-label={`${t('تعداد', 'Count')}: ${name}`}>
+                <div
+                  className="role-stepper"
+                  role="group"
+                  aria-label={`${t('تعداد', 'Count')}: ${controlName}`}
+                >
                   <button
                     type="button"
                     className="role-stepper-button"
@@ -208,7 +229,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                       count > maximum
                         ? t('اصلاح تعداد کارت', 'Set allowed card count')
                         : t('کم کردن یک کارت', 'Remove one card')
-                    }: ${name}`}
+                    }: ${controlName}`}
                     onClick={() => change(decrement)}
                   >
                     <span aria-hidden="true">−</span>
@@ -216,7 +237,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                   <input
                     type="number"
                     inputMode="numeric"
-                    aria-label={`${t('تعداد نقش', 'Role count')}: ${name}`}
+                    aria-label={`${t('تعداد نقش', 'Role count')}: ${controlName}`}
                     min={minimum}
                     max={maximum}
                     step={1}
@@ -250,7 +271,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                       count + 1 < minimum
                         ? t('اصلاح تعداد کارت', 'Set allowed card count')
                         : t('افزودن یک کارت', 'Add one card')
-                    }: ${name}`}
+                    }: ${controlName}`}
                     onClick={() => change(increment)}
                   >
                     <Icon name="plus" size={17} />

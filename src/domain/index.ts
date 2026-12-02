@@ -19,3 +19,4 @@ export {
   abilityResourceKey,
 } from './abilities';
 export type { AbilityAccess } from './abilities';
+export { roleOrigin } from './composition';
