@@ -485,3 +485,18 @@
 .research-scenario-review > .research-questions {
   margin-block-start: 0;
 }
+.composition-editor fieldset {
+  min-inline-size: 0;
+}
+.composition-editor select,
+.composition-editor input:not([type='checkbox']) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.composition-editor p,
+.composition-editor li,
+.composition-editor strong,
+.composition-editor h3 {
+  overflow-wrap: anywhere;
+}

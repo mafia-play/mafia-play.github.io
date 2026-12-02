@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../app/AppProvider';
 import { downloadBlob, newId } from '../app/utilities';
 import { useDraft } from '../app/useDraft';
@@ -23,6 +23,8 @@ import { PhaseActorOrderEditor } from './catalog/PhaseActorOrderEditor';
 import { WinPlayerSelectorEditor } from './catalog/WinPlayerSelectorEditor';
 import { ItemRegistryEditor } from './catalog/ItemRegistryEditor';
 import { AbilityOwnershipEditor } from './catalog/AbilityOwnershipEditor';
+import { CompositionEditor } from './catalog/CompositionEditor';
+import { canonicalJson } from '../storage/json';
 import {
   AbilityEditor,
   Choices,
@@ -161,7 +163,7 @@ export function BuilderPage(props: { scenarioId?: string; navigate: (path: strin
   return <BuilderEditor key={`${session?.workspaceId ?? 'guest'}:${props.scenarioId ?? 'new'}`} {...props} />;
 }
 function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate: (path: string) => void }) {
-  const { scenarios, saveDocument, session, saving, notify, report } = useApp();
+  const { scenarios, saveDocument, store, session, saving, notify, report } = useApp();
   const { t, prefs, n } = usePrefs();
   const personalSource =
     scenarioId && !scenarioId.startsWith('project:')
@@ -171,13 +173,37 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
   const source =
     personalSource ??
     (projectSource ? { id: projectBuilderId(projectSource), value: projectSource } : undefined);
+  const builderDraftKey = `draft.builder.${scenarioId ?? 'new'}`;
   const persisted = useDraft<ScenarioDefinition>(
-    `draft.builder.${scenarioId ?? 'new'}`,
+    builderDraftKey,
     () => draftOf(source?.value, !!projectSource),
     validScenarioDraft,
   );
   const draft = persisted.value;
   const [dirty, setDirty] = useState(false);
+  const [compositionOpen, setCompositionOpen] = useState(false);
+  const [compositionStored, setCompositionStored] = useState(false);
+  const [compositionStarting, setCompositionStarting] = useState(false);
+  const compositionStartingRef = useRef(false);
+  const currentBuilder = useRef({ draft, persisted, store, session, scenarios });
+  currentBuilder.current = { draft, persisted, store, session, scenarios };
+  const compositionTarget = useRef<{
+    store: NonNullable<typeof store>;
+    session: NonNullable<typeof session>;
+    fingerprint: string;
+    revision: number;
+  } | null>(null);
+  const composerAvailable = useMemo(
+    () => [manualScenario, ...projectScenarios, ...scenarios.map((entry) => entry.value)],
+    [scenarios],
+  );
+  const builderAlive = useRef(true);
+  useEffect(() => {
+    builderAlive.current = true;
+    return () => {
+      builderAlive.current = false;
+    };
+  }, []);
   const [stage, setStage] = useState<ScenarioDefinition[] | null>(null),
     [stageSaved, setStageSaved] = useState<string[]>([]),
     [stageError, setStageError] = useState(''),
@@ -186,6 +212,119 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
     [compareId, setCompareId] = useState(''),
     [showDiff, setShowDiff] = useState(false);
   const label = (x: LocalizedText) => x[prefs.language] || x.fa || x.en;
+  const openComposition = async () => {
+    if (!store || !session || persisted.conflict || !persisted.ready || compositionStartingRef.current)
+      return;
+    compositionStartingRef.current = true;
+    setCompositionStarting(true);
+    const captured = { store, session, fingerprint: canonicalJson(draft) };
+    const isCurrent = () =>
+      builderAlive.current &&
+      currentBuilder.current.store === captured.store &&
+      currentBuilder.current.session === captured.session &&
+      canonicalJson(currentBuilder.current.draft) === captured.fingerprint &&
+      !currentBuilder.current.persisted.conflict;
+    try {
+      // Persist the baseline first so the final replacement has an exact CAS revision.
+      if (!persisted.update(draft) || !(await persisted.flush()) || !isCurrent()) return;
+      const record = await store.read<ScenarioDefinition>(session, 'settings', builderDraftKey);
+      if (!isCurrent() || !record || canonicalJson(record.value) !== captured.fingerprint) return;
+      compositionTarget.current = { ...captured, revision: record.revision };
+      setCompositionOpen(true);
+    } catch (error) {
+      if (
+        builderAlive.current &&
+        currentBuilder.current.store === captured.store &&
+        currentBuilder.current.session === captured.session
+      )
+        report(error);
+    } finally {
+      compositionStartingRef.current = false;
+      if (builderAlive.current) setCompositionStarting(false);
+    }
+  };
+  const useComposition = async (generated: ScenarioDefinition): Promise<boolean> => {
+    const target = compositionTarget.current;
+    if (!target) return false;
+    const isCurrent = () =>
+      builderAlive.current &&
+      currentBuilder.current.store === target.store &&
+      currentBuilder.current.session === target.session &&
+      canonicalJson(currentBuilder.current.draft) === target.fingerprint &&
+      !currentBuilder.current.persisted.conflict;
+    if (!isCurrent() || !(await currentBuilder.current.persisted.flush()) || !isCurrent()) {
+      if (builderAlive.current)
+        notify(
+          'پیش‌نویس سازنده تغییر کرده است. ورودی ترکیب حفظ شد؛ صفحه تازه را بررسی کنید.',
+          'The Builder draft changed. Composition inputs were retained; review the latest draft.',
+          'warn',
+        );
+      return false;
+    }
+    if (
+      !validateScenario(generated).valid ||
+      currentBuilder.current.scenarios.some((entry) => entry.id === scenarioKey(generated))
+    ) {
+      notify(
+        'این نسخه قابل استفاده نیست یا قبلا ذخیره شده است. شماره نسخه خروجی را تغییر دهید.',
+        'The generated version is invalid or already saved. Change its output version number.',
+        'warn',
+      );
+      return false;
+    }
+    let replacementStored = false;
+    try {
+      await target.store.put(target.session, 'settings', builderDraftKey, generated, {
+        expectedRevision: target.revision,
+      });
+      replacementStored = true;
+      if (!isCurrent()) return false;
+      setCompositionStored(true);
+      const recovered = await currentBuilder.current.persisted.reload();
+      if (
+        !builderAlive.current ||
+        currentBuilder.current.store !== target.store ||
+        currentBuilder.current.session !== target.session
+      )
+        return false;
+      if (
+        !recovered ||
+        !recovered.ready ||
+        recovered.conflict ||
+        canonicalJson(recovered.value) !== canonicalJson(generated)
+      ) {
+        notify(
+          'پیش‌نویس ساخته‌شده ذخیره شد، اما نمایش آن بازیابی نشد. سازنده را دوباره باز کنید؛ ورودی ترکیب حفظ شده است.',
+          'The generated draft was saved, but this view could not reload it. Reopen Builder; composition inputs were retained.',
+          'warn',
+        );
+        return false;
+      }
+      setCompositionStored(false);
+      setCompositionOpen(false);
+      setDirty(true);
+      notify(
+        'پیش‌نویس شخصی ساخته شد. برای افزودن به کتابخانه، نسخه جدید را ذخیره کنید.',
+        'The custom draft is ready. Save the new version to add it to the library.',
+      );
+      return true;
+    } catch (error) {
+      if (
+        builderAlive.current &&
+        currentBuilder.current.store === target.store &&
+        currentBuilder.current.session === target.session
+      ) {
+        report(error);
+        if (replacementStored)
+          notify(
+            'پیش‌نویس ساخته‌شده ذخیره شد، اما نمایش آن بازیابی نشد. سازنده را دوباره باز کنید؛ ورودی ترکیب حفظ شده است.',
+            'The generated draft was saved, but this view could not reload it. Reopen Builder; composition inputs were retained.',
+            'warn',
+          );
+      }
+      return false;
+    }
+  };
   useEffect(() => {
     setCompareId(source?.id ?? '');
   }, [scenarioId]);
@@ -464,10 +603,15 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
     return (
       <p role="status">
         {persisted.conflict
-          ? t(
-              'پیش‌نویس قابل بازیابی نیست. داده قبلی بازنویسی نشد.',
-              'The draft could not be recovered. Stored data was not overwritten.',
-            )
+          ? compositionStored
+            ? t(
+                'پیش‌نویس ساخته‌شده ذخیره شد، اما نمایش آن بازیابی نشد. سازنده را دوباره باز کنید؛ ورودی ترکیب حفظ شده است.',
+                'The generated draft was saved, but this view could not reload it. Reopen Builder; composition inputs were retained.',
+              )
+            : t(
+                'پیش‌نویس قابل بازیابی نیست. داده قبلی بازنویسی نشد.',
+                'The draft could not be recovered. Stored data was not overwritten.',
+              )
           : t('در حال بازیابی پیش‌نویس…', 'Restoring the draft…')}
       </p>
     );
@@ -487,11 +631,72 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
           'Build teams, roles and a game flow with data. Each save creates an independent version.',
         )}
         actions={
-          <Button variant="secondary" icon="book" onClick={() => navigate('/scenarios')}>
-            {t('کتابخانه', 'Library')}
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              icon="plus"
+              disabled={!session || !store || persisted.conflict || compositionStarting}
+              onClick={() => void openComposition()}
+            >
+              {t('ترکیب نقش از چند سناریو', 'Compose roles from scenarios')}
+            </Button>
+            <Button variant="secondary" icon="book" onClick={() => navigate('/scenarios')}>
+              {t('کتابخانه', 'Library')}
+            </Button>
+          </>
         }
       />
+      {compositionStored && (
+        <p role="status">
+          {t(
+            'پیش‌نویس ساخته‌شده در حافظه محلی ذخیره شد. پیش از ذخیره نسخه سناریو، نمایش تازه آن را بازیابی کنید.',
+            'The generated draft is stored locally. Reload its saved view before saving a scenario version.',
+          )}
+        </p>
+      )}
+      {compositionOpen && (
+        <CompositionEditor
+          draftKey={builderDraftKey}
+          available={composerAvailable}
+          onUse={useComposition}
+          onClose={() => setCompositionOpen(false)}
+        />
+      )}
+      {draft.composition && (
+        <details className="catalog-notice">
+          <summary>{t('منابع نسخه ترکیبی شخصی', 'Custom composition origins')}</summary>
+          <p>
+            {t(
+              'این فهرست، ریشه اولیه تعریف‌ها را ثبت می‌کند؛ تغییرهای بعدی شما ممکن است با منبع متفاوت باشند. اثر انگشت، اعتبار ناشر یا آزمون قواعد نیست.',
+              'This records the definitions’ initial origins. Your later edits can differ from the source. Fingerprints do not certify publisher authority or rule tests.',
+            )}
+          </p>
+          <ul>
+            {draft.composition.sources.map((origin) => (
+              <li key={origin.sha256}>
+                {label(origin.name)} ·{' '}
+                <bdi>
+                  {origin.scenarioId} · {origin.version} · {origin.sha256}
+                </bdi>
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {draft.composition.derivations
+              .filter((origin) => origin.kind === 'role')
+              .map((origin) => (
+                <li key={`${origin.sourceHash}:${origin.sourceId}`}>
+                  <bdi>{origin.outputId}</bdi> ←{' '}
+                  <bdi>
+                    {origin.sourceId} ·{' '}
+                    {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.scenarioId} ·{' '}
+                    {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.version}
+                  </bdi>
+                </li>
+              ))}
+          </ul>
+        </details>
+      )}
       <div className="catalog-notice">
         {t(
           'سناریوی شخصی خودت را بساز. توانایی‌های پشتیبانی‌شده در مراحل ترتیبی و رای‌گیری نسخه‌دار هنگام بستن رای در اجرای کمکی محاسبه می‌شوند. مراحل دستی دیگر، اثرهای هم‌زمان و قواعد نامشخص به تصمیم گرداننده نیاز دارند.',
