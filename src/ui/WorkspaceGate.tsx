@@ -5,6 +5,7 @@ import { Button, Field } from './components';
 import { Icon } from './Icons';
 import { ThemePicker } from './ThemePicker';
 import { StorageLocationInfo } from './StorageLocationInfo';
+import { PublicTestNotice } from './PublicTestNotice';
 
 export function WorkspaceGate() {
   const app = useApp(),
@@ -55,6 +56,7 @@ export function WorkspaceGate() {
         </div>
       </div>
       <section className="welcome-panel">
+        <PublicTestNotice />
         <h2>
           {creating ? t('برای یک بازی خوب آماده‌ای؟', 'Ready for a game?') : t('خوش برگشتی', 'Welcome back')}
         </h2>

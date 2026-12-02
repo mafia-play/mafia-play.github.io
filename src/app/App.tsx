@@ -15,6 +15,7 @@ import { Button, Empty } from '../ui/components';
 import { Icon, type IconName } from '../ui/Icons';
 import { ThemePicker } from '../ui/ThemePicker';
 import { UsageModePicker } from '../ui/UsageModePicker';
+import { PublicTestNotice } from '../ui/PublicTestNotice';
 import { getOfflineStatus, type OfflineStatus } from '../offline/client';
 import { Dashboard } from '../features/Dashboard';
 import { setupRouteKey } from './setup';
@@ -434,6 +435,7 @@ function Shell({
           </div>
         </header>
         <main id="main-content" ref={mainRef} tabIndex={-1} className="main-content">
+          <PublicTestNotice />
           {!path.startsWith('/settings') && (
             <div className="page-mode-bar">
               <UsageModePicker compact />
