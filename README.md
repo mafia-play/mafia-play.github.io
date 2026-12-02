@@ -14,6 +14,8 @@ The published source checkpoint is `303e168`, with 1,350 tests in 104 files, Typ
 
 Use Node 24 LTS for local development and verification. GitHub CI is not used. The folder containing this file and `package.json` is the repository root.
 
+Keep project files inside this folder. I keep private research, downloaded sources, backups, QA output and scratch scripts under ignored `.local-work/`, separate from the source and published site. Vitest writes temporary fixtures to `.local-work/tmp/`. Other local tools should use that temporary directory too. Move any project export saved by a browser into `.local-work/downloads/` immediately. The [folder consolidation record](quality/project-files-2026-12-02.md) maps the earlier layout without changing historical source hashes.
+
 GitHub Actions is disabled again after the successful manual Pages run. `.github/workflows/pages.yml` only accepts an explicit dispatch for a reviewed static artifact; source pushes do not deploy. Before pushing, run `npm run check:pages-source` and inspect Actions and workflow triggers. Builds and tests stay local. Only free Pages deployment is permitted for an approved live update or an accepted full release. The hosting address is the domain root, not a project subdirectory.
 
 ```sh

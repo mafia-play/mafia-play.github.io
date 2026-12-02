@@ -12,6 +12,8 @@ The source and continuation records are present. The product has not passed ever
 
 Use the supported Node 24 release and npm. Run from the directory containing `package.json`:
 
+The checkout now occupies the project folder directly, with `.git` beside `package.json`. Keep every project artifact inside that folder. Private inputs, source downloads, backups, scratch work and QA packets belong under ignored `.local-work/`; temporary fixtures belong in `.local-work/tmp/`. See the [consolidation record](quality/project-files-2026-12-02.md) for current locations and preserved provenance.
+
 ```sh
 npm ci
 npm run dev

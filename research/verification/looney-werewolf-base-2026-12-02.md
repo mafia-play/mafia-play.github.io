@@ -8,6 +8,8 @@ The root integrator opened the [official rules page](https://www.looneylabs.com/
 
 `C:/Users/imanm/AppData/Local/Temp/browser-use/assets/1ee0f7e9-52bb-4937-a269-d1382c7c6bd7/58d2f85574806ffb.pdf`
 
+The project-folder consolidation later on 2026-12-02 moved that same file to `.local-work/sources/browser-assets/looney-fresh-2026-12-02/58d2f85574806ffb.pdf`, the cached copy to `.local-work/research-tmp/verification-091-178/AYAW-Rules.pdf` and the rendered images to `.local-work/review-probes/looney-source-review/`. The original paths below record where the source was read, not current external storage. Relocation verified the source bytes against their existing hashes; PDFs and renders remain ignored inside the project folder. See the [folder record](../../quality/project-files-2026-12-02.md).
+
 The guide author independently hashed the fresh file, compared it byte for byte with the cached primary and rendered both pages with Poppler. Both complete fresh pages were visually read, including all columns, the moderator script, recommendations, play-style descriptions and colophon. The root integrator then independently read both complete fresh rendered pages before approving this guide scope. No desktop browser was used. The child in-session browser inventory had no available browsers; page and FAQ observations were relayed by the root reader, while PDF bytes and images were read directly by the guide author.
 
 | Property                         | Observed result                                                             |

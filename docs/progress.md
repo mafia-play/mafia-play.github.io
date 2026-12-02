@@ -2,6 +2,12 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `303e168`, artifact/deployment commit `67187c7` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
 
+## Project files kept inside the project folder, 2026-12-02
+
+The owner requested a single project folder. The existing checkout now occupies that folder directly, with `.git` beside `package.json`; its history, main and remote were preserved. Private research, QA files, source downloads, archive inputs and browser exports moved under ignored `.local-work/`. All 2,216 relocated original files, totaling 198,973,267 bytes, passed hash verification. Twenty-four local helper paths and three dependency junctions were repaired while keeping original helper bytes. Vitest now selects `.local-work/tmp/` for temporary fixtures. [The folder record](../quality/project-files-2026-12-02.md) preserves the location mapping and check boundaries.
+
+All 1,350 tests in 104 files passed on Node 24.23.0 from the consolidated root, followed by the production build and 46 asset checks. All 49 rebuilt site files match the reviewed deployment manifest, including unchanged build `7da84c9c13fd2cdb37ae`. Actions remains disabled and Pages uses manual workflow publishing. No deployment or new browser/device acceptance occurred. Scenario research and all existing release findings remain open.
+
 ## Looney guide, Classic source boundary and live update, 2026-12-02 UTC
 
 `303e168` adds the distinct manual Looney Labs app adaptation and its 17-section bilingual guide. Its 7-through-13 dealt-player restriction and 7/9/11 examples are explicit app choices plus a separate moderator. Source equality, terminal overrun and surviving personal winners stay intact; the count/voting ambiguities remain open. The author, root and independent reviewer read both fresh primary PDF pages and verified their pin. The independent comparison found no actionable source drift. Final-result and attribution copy now give practical session guidance. [Source memo](../research/verification/looney-werewolf-base-2026-12-02.md) and [local implementation evidence](../quality/looney-guide-2026-12-02.md) preserve scope.

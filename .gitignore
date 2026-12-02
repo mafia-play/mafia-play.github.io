@@ -4,6 +4,7 @@ public/licenses/
 coverage/
 .sites-runtime/
 .env*
+.local-work/
 *.log
 qa/screenshots/
 quality/test-runs/*.tmp
