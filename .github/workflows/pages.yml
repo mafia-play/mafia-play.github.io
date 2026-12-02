@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -54,19 +55,27 @@ jobs:
           git merge-base --is-ancestor "$EXPECTED_SOURCE" HEAD
           while IFS= read -r file; do
             case "$file" in
-              deployment/*|.github/workflows/pages.yml|scripts/verify-pages-artifact.mjs|tests/app/pages-artifact.test.ts|README.md|AGENTS.md|START_HERE.fa.md|CODEX_CONTINUE_PROMPT.fa.md|docs/*.md|handoff/*.md|quality/*) ;;
+              deployment/*|.github/workflows/pages.yml|scripts/verify-pages-artifact.mjs|scripts/wait-pages-artifact.mjs|tests/app/pages-artifact.test.ts|tests/app/pages-artifact-readiness.test.mjs|README.md|AGENTS.md|START_HERE.fa.md|CODEX_CONTINUE_PROMPT.fa.md|docs/*.md|handoff/*.md|quality/*) ;;
               *) echo "Unreviewed source change: $file" >&2; exit 1 ;;
             esac
           done < <(git diff --name-only "$EXPECTED_SOURCE" HEAD)
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
 
       - name: Upload the checked static site
+        id: upload
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
         with:
           name: github-pages
           path: deployment/site
           retention-days: 1
           include-hidden-files: true
+
+      - name: Wait for this run's uploaded artifact
+        shell: bash
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/wait-pages-artifact.mjs
 
       - name: Confirm main still matches
         shell: bash
