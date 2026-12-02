@@ -20,6 +20,10 @@ Contract drafting, code, tests, fixes, checkpoints and documentation are authori
 
 Later user instructions require main only, commits using only the user's identity, no coauthor line, and local verification with GitHub CI disabled. Engineering and handoff documentation is written in English. These execution constraints do not waive the publication gates.
 
+On 2026-12-01, the user approved MIT for their own code and original artwork; third-party material retains its existing terms. The user also confirmed access to the required Android/iOS devices and experienced/novice testers. Availability does not establish a test result.
+
+The user then clarified the hosting exception: "Allow only free Pages deployment after all gates pass; keep build/test CI off". Until the release conditions pass, repository Actions stays disabled. Afterward, only a free Pages deployment of the locally verified static artifact may run. This does not authorize build/test CI, paid runners, spending changes, another host or an early public preview. See the [Pages release procedure](github-pages-release.md).
+
 ## Recovered baseline
 
 The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.
