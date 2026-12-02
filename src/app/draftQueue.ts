@@ -1,3 +1,5 @@
+import { sameJson } from '../domain/safety';
+
 /** One controller owns exactly one document/session context. It never switches
  * keys while work is queued; React creates a new controller for a new context. */
 export interface DraftSnapshot<T> {
@@ -20,6 +22,14 @@ export interface DraftQueueOptions<T> {
   readonly onError: (error: unknown) => void;
 }
 
+export type DraftReplacementResult =
+  | { readonly status: 'saved'; readonly adopted: boolean; readonly revision: number }
+  | { readonly status: 'stale' | 'busy' | 'failed' };
+export interface DraftReplacementReview<T> {
+  readonly value: T;
+  readonly revision: number | null;
+}
+
 export class DraftQueue<T> {
   readonly #options: DraftQueueOptions<T>;
   #value: T;
@@ -32,6 +42,7 @@ export class DraftQueue<T> {
   #savedVersion = 0;
   #loading: Promise<void> | null = null;
   #tail: Promise<void> = Promise.resolve();
+  #replacementPending = false;
 
   constructor(options: DraftQueueOptions<T>) {
     this.#options = options;
@@ -118,6 +129,69 @@ export class DraftQueue<T> {
       if (!this.#active || this.#blocked) return false;
       // A new edit can append a job while flush is awaiting an earlier tail.
       if (observed === this.#tail && this.#pending === 0) return true;
+    }
+  }
+
+  /** Write an explicitly reviewed whole value before adopting it in this queue. */
+  async replaceReviewed(next: T, review: DraftReplacementReview<T>): Promise<DraftReplacementResult> {
+    if (this.#replacementPending) return { status: 'busy' };
+    if (!this.#active || this.#blocked) return { status: 'failed' };
+    this.#replacementPending = true;
+    try {
+      const captured = structuredClone(review);
+      const candidate = structuredClone(next);
+      if (!(await this.flush())) return { status: 'failed' };
+      if (!this.#active || this.#revision !== captured.revision || !sameJson(this.#value, captured.value))
+        return { status: 'stale' };
+      let replacement: T;
+      try {
+        if (!this.#options.valid(candidate)) throw new Error('INVALID_DRAFT');
+        replacement = candidate;
+      } catch (error) {
+        this.#fail(error);
+        return { status: 'failed' };
+      }
+      const version = this.#version;
+      let result: DraftReplacementResult = { status: 'stale' };
+      this.#pending++;
+      this.#publish();
+      const task = this.#tail
+        .then(async () => {
+          if (
+            !this.#active ||
+            this.#blocked ||
+            this.#version !== version ||
+            this.#revision !== captured.revision ||
+            !sameJson(this.#value, captured.value)
+          )
+            return;
+          const adoptedValue = structuredClone(replacement);
+          const saved = await this.#options.persistence.write(replacement, this.#revision);
+          this.#revision = saved.revision;
+          const adopted = this.#active && this.#version === version;
+          if (adopted) {
+            this.#value = adoptedValue;
+            this.#version++;
+            this.#savedVersion = this.#version;
+          }
+          result = { status: 'saved', adopted, revision: saved.revision };
+        })
+        .catch((error) => {
+          this.#fail(error);
+          result = { status: 'failed' };
+        })
+        .finally(() => {
+          this.#pending--;
+          this.#publish();
+        });
+      this.#tail = task;
+      await task;
+      return result;
+    } catch (error) {
+      this.#fail(error);
+      return { status: 'failed' };
+    } finally {
+      this.#replacementPending = false;
     }
   }
 

@@ -8,9 +8,19 @@ export function setupRouteKey(copyId?: string, favoriteId?: string, task?: 'dist
 }
 
 export function setupDraftId(copyId?: string, favoriteId?: string, task?: 'distributor'): string {
+  if (copyId) return `draft.setup-v2.copy.${copyId}`;
+  if (favoriteId) return `draft.setup-v2.favorite.${favoriteId}`;
+  return task ? `draft.task.setup.${task}` : 'draft.setup-v2.new';
+}
+
+export function legacySetupDraftId(
+  copyId?: string,
+  favoriteId?: string,
+  task?: 'distributor',
+): string | null {
   if (copyId) return `draft.setup.${copyId}`;
   if (favoriteId) return `draft.setup.favorite.${favoriteId}`;
-  return task ? `draft.task.setup.${task}` : 'draft.setup.new';
+  return task ? null : 'draft.setup.new';
 }
 
 export function makeAllocation(
@@ -18,11 +28,14 @@ export function makeAllocation(
   counts: Readonly<Record<string, number>>,
   method: 'random' | 'ordered',
 ): AllocationEntry[] {
-  const deck = Object.entries(counts).flatMap(([roleId, count]) => {
+  const entries = Object.entries(counts);
+  let total = 0;
+  for (const [, count] of entries) {
     if (!Number.isSafeInteger(count) || count < 0 || count > 1000) throw new Error('INVALID_ROLE_COUNT');
-    return Array<string>(count).fill(roleId);
-  });
-  if (deck.length !== players.length) throw new Error('DECK_SIZE_MISMATCH');
+    total += count;
+  }
+  if (total !== players.length) throw new Error('DECK_SIZE_MISMATCH');
+  const deck = entries.flatMap(([roleId, count]) => Array<string>(count).fill(roleId));
   const assigned = method === 'random' ? shuffle(deck) : deck;
   return players.map((player, index) => ({ playerId: player.id, roleId: assigned[index] }));
 }

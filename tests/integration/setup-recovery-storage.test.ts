@@ -1,0 +1,255 @@
+import { describe, expect, it, vi } from 'vitest';
+import { DraftQueue } from '../../src/app/draftQueue';
+import { legacySetupDraftId, setupDraftId } from '../../src/app/setup';
+import {
+  copyReviewedSetup,
+  prepareSetupRecovery,
+  validRecoveryCandidate,
+  validSetupDraft,
+  type SetupDraft,
+  type SetupRecoveryContext,
+  type SetupRecoveryDraft,
+} from '../../src/features/setup/setupRecovery';
+import { makeStore } from '../storage/helpers';
+import { validateDocument } from '../../src/app/validation';
+import type { LocalStore } from '../../src/storage';
+
+const value = (name: string): SetupDraft => ({
+  name,
+  scenarioKey: 'TEST_ONLY_rules@1.0.0',
+  mode: 'custom',
+  presetId: null,
+  players: [{ id: 'TEST_ONLY_player', name: 'TEST_ONLY roster' }],
+  counts: { TEST_ONLY_role: 1 },
+  method: 'ordered',
+  favoriteId: 'TEST_ONLY_favorite',
+  favoriteRevision: 3,
+});
+async function fixture(stored = true, protection: 'plain' | 'encrypted' = 'plain') {
+  const db = await makeStore({ validateDocument });
+  const session = await db.store.createWorkspace({
+    label: 'TEST_ONLY recovery collection',
+    protection:
+      protection === 'plain'
+        ? { mode: 'plain' }
+        : { mode: 'encrypted', passphrase: 'TEST_ONLY collection phrase' },
+  });
+  const legacyId = 'draft.setup.new',
+    draftId = 'draft.setup-v2.new';
+  const old = value('TEST_ONLY older source'),
+    current = value('TEST_ONLY current input');
+  await db.store.put(session, 'settings', legacyId, old, { expectedRevision: null });
+  if (stored) await db.store.put(session, 'settings', draftId, current, { expectedRevision: null });
+  const onError = vi.fn();
+  const persistence = {
+    read: () => db.store.read<SetupDraft>(session, 'settings', draftId),
+    write: (next: SetupDraft, expectedRevision: number | null) =>
+      db.store.put(session, 'settings', draftId, next, { expectedRevision }),
+  };
+  const queue = new DraftQueue({
+    initial: current,
+    valid: validSetupDraft,
+    persistence,
+    onError,
+    onChange: vi.fn(),
+  });
+  await queue.load();
+  let active = true;
+  const handle = (): SetupRecoveryDraft | null =>
+    active
+      ? {
+          ...queue.snapshot,
+          flush: () => queue.flush(),
+          reload: async () => null,
+          replaceReviewed: (next, review) => queue.replaceReviewed(next, review),
+        }
+      : null;
+  const context: SetupRecoveryContext = { store: db.store, session, originKey: 'new', draftId, legacyId };
+  return {
+    ...db,
+    session,
+    legacyId,
+    draftId,
+    old,
+    current,
+    context,
+    queue,
+    handle,
+    onError,
+    persistence,
+    stop() {
+      active = false;
+      queue.dispose();
+    },
+  };
+}
+
+describe('typed setup keys and reviewed source storage', () => {
+  it('separates every new route key from old aliases without changing the Distributor key', () => {
+    expect(legacySetupDraftId('new')).toBe(legacySetupDraftId());
+    expect(legacySetupDraftId('favorite.foo')).toBe(legacySetupDraftId(undefined, 'foo'));
+    const keys = [
+      setupDraftId(),
+      setupDraftId('new'),
+      setupDraftId('favorite.foo'),
+      setupDraftId(undefined, 'foo'),
+      setupDraftId('a'.repeat(128)),
+    ];
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys.every((key) => !key.startsWith('draft.setup.') && key.length <= 256)).toBe(true);
+    expect(setupDraftId(undefined, undefined, 'distributor')).toBe('draft.task.setup.distributor');
+    expect(legacySetupDraftId(undefined, undefined, 'distributor')).toBeNull();
+  });
+
+  it('previews an absent destination without writing a baseline and copies exact reviewed IDs and metadata', async () => {
+    const f = await fixture(false);
+    const before = await f.store.read(f.session, 'settings', f.legacyId);
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    expect(review.destination).toEqual({ value: f.current, revision: null });
+    expect(await f.store.read(f.session, 'settings', f.draftId)).toBeNull();
+    expect(f.queue.snapshot.value).toEqual(f.current);
+    expect(await copyReviewedSetup(f.context, review, f.handle)).toEqual({
+      status: 'saved',
+      adopted: true,
+      revision: 1,
+    });
+    expect(f.queue.snapshot.value).toEqual(f.old);
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(f.old);
+    expect(await f.store.read(f.session, 'settings', f.legacyId)).toEqual(before);
+  });
+
+  it('refuses a source revision or content change after preview without replacing the current form', async () => {
+    const f = await fixture();
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    const newer = value('TEST_ONLY changed source');
+    await f.store.put(f.session, 'settings', f.legacyId, newer, { expectedRevision: 1 });
+    await expect(copyReviewedSetup(f.context, review, f.handle)).rejects.toMatchObject({
+      code: 'source-changed',
+    });
+    expect(f.queue.snapshot.value).toEqual(f.current);
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(f.current);
+    expect((await f.store.read(f.session, 'settings', f.legacyId))!.value).toEqual(newer);
+  });
+
+  it('copies the reviewed revision if the source changes after the final check, without overwriting that newer source', async () => {
+    const f = await fixture();
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    const newer = value('TEST_ONLY source changed after final check');
+    const current = () => ({
+      ...f.handle()!,
+      replaceReviewed: async (next: SetupDraft, target: { value: SetupDraft; revision: number | null }) => {
+        await f.store.put(f.session, 'settings', f.legacyId, newer, { expectedRevision: 1 });
+        return f.queue.replaceReviewed(next, target);
+      },
+    });
+    expect(await copyReviewedSetup(f.context, review, current)).toEqual({
+      status: 'saved',
+      adopted: true,
+      revision: 2,
+    });
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(f.old);
+    expect((await f.store.read(f.session, 'settings', f.legacyId))!.value).toEqual(newer);
+  });
+
+  it('refuses local input changes and invalid legacy shapes without silently choosing another scenario', async () => {
+    const f = await fixture();
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    f.queue.update(value('TEST_ONLY newer local input'));
+    await expect(copyReviewedSetup(f.context, review, f.handle)).rejects.toMatchObject({ code: 'stale' });
+    await f.queue.flush();
+    expect(f.queue.snapshot.value.name).toBe('TEST_ONLY newer local input');
+    await f.store.put(
+      f.session,
+      'settings',
+      f.legacyId,
+      { players: [null], scenarioKey: 'missing@9' },
+      { expectedRevision: 1 },
+    );
+    await expect(prepareSetupRecovery(f.context, f.handle)).rejects.toMatchObject({ code: 'invalid-source' });
+    expect(validRecoveryCandidate({ players: [null] })).toBe(false);
+    expect(f.queue.snapshot.value.scenarioKey).toBe('TEST_ONLY_rules@1.0.0');
+  });
+
+  it('uses real target CAS if another connection writes after the final source and destination reads', async () => {
+    const f = await fixture();
+    const rival = await makeStore({ validateDocument, name: f.name });
+    const rivalSession = await rival.store.unlockWorkspace(f.session.workspaceId);
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    const remote = value('TEST_ONLY other tab input');
+    const current = () => ({
+      ...f.handle()!,
+      replaceReviewed: async (next: SetupDraft, target: { value: SetupDraft; revision: number | null }) => {
+        await rival.store.put(rivalSession, 'settings', f.draftId, remote, { expectedRevision: 1 });
+        return f.queue.replaceReviewed(next, target);
+      },
+    });
+    expect(await copyReviewedSetup(f.context, review, current)).toEqual({ status: 'failed' });
+    expect(f.queue.snapshot).toMatchObject({ value: f.current, conflict: true });
+    expect(f.onError).toHaveBeenCalledWith(expect.objectContaining({ code: 'REVISION_CONFLICT' }));
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(remote);
+    expect((await f.store.read(f.session, 'settings', f.legacyId))!.value).toEqual(f.old);
+  });
+
+  it('keeps both stored versions and visible input after a replacement write fails', async () => {
+    const f = await fixture();
+    const review = await prepareSetupRecovery(f.context, f.handle);
+    const write = vi
+      .spyOn(f.persistence, 'write')
+      .mockRejectedValueOnce(Object.assign(new Error('TEST_ONLY quota'), { code: 'QUOTA_EXCEEDED' }));
+    expect(await copyReviewedSetup(f.context, review, f.handle)).toEqual({ status: 'failed' });
+    expect(f.queue.snapshot.value).toEqual(f.current);
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(f.current);
+    expect((await f.store.read(f.session, 'settings', f.legacyId))!.value).toEqual(f.old);
+    expect(write).toHaveBeenCalledTimes(1);
+  });
+
+  it('discards late preview reads after the caller context ends', async () => {
+    const f = await fixture();
+    let release!: () => void;
+    const wait = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const context = {
+      ...f.context,
+      store: {
+        read: async (...args: Parameters<LocalStore['read']>) => {
+          await wait;
+          return f.store.read(...args);
+        },
+      } as LocalStore,
+    };
+    const operation = prepareSetupRecovery(context, f.handle);
+    f.stop();
+    release();
+    await expect(operation).rejects.toMatchObject({ code: 'stale' });
+    expect((await f.store.read(f.session, 'settings', f.draftId))!.value).toEqual(f.current);
+  });
+
+  it.each(['plain', 'encrypted'] as const)(
+    'preserves legacy and typed keys through %s workspace Backup/Restore',
+    async (protection) => {
+      const f = await fixture(false, protection);
+      const review = await prepareSetupRecovery(f.context, f.handle);
+      await copyReviewedSetup(f.context, review, f.handle);
+      const backup = await f.store.exportBackup(
+        { kind: 'collections', session: f.session, collections: ['settings'] },
+        { compression: 'gzip', passphrase: 'TEST_ONLY portable setup phrase' },
+      );
+      const staged = await f.store.stageImport(backup, { passphrase: 'TEST_ONLY portable setup phrase' });
+      const restored = await f.store.restoreImport(staged, {
+        protection:
+          protection === 'plain'
+            ? { mode: 'plain' }
+            : { mode: 'encrypted', passphrase: 'TEST_ONLY restored setup phrase' },
+      });
+      expect(restored[0]!.id).not.toBe(f.session.workspaceId);
+      const fresh = await f.store.unlockWorkspace(
+        restored[0]!.id,
+        protection === 'plain' ? undefined : 'TEST_ONLY restored setup phrase',
+      );
+      expect((await f.store.read(fresh, 'settings', f.legacyId))!.value).toEqual(f.old);
+      expect((await f.store.read(fresh, 'settings', f.draftId))!.value).toEqual(f.old);
+      expect((await f.store.read(f.session, 'settings', f.legacyId))!.revision).toBe(1);
+    },
+  );
+});

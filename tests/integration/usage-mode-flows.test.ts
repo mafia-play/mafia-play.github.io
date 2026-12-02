@@ -13,6 +13,7 @@ import { GameWorkflowGuide, type GameWorkflowTarget } from '../../src/features/G
 import { PinnedScenarioGuide } from '../../src/features/PinnedScenarioGuide';
 import { TaskLauncher } from '../../src/features/TaskLauncher';
 import { SetupPage } from '../../src/features/SetupPage';
+import { SetupDraftRecovery } from '../../src/features/setup/SetupDraftRecovery';
 import { GamePage } from '../../src/features/GamePage';
 import {
   FinishGameDialog,
@@ -342,7 +343,7 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     await normal.settle();
     change(normal, 'Game name', 'TEST_ONLY retained normal setup');
     await normal.settle();
-    const storedNormal = bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new');
+    const storedNormal = bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new');
     expect(storedNormal.value).toMatchObject({ name: 'TEST_ONLY retained normal setup', mode: 'custom' });
     normal.unmount();
     const distributor = mount(() => SetupPage({ navigate: vi.fn(), task: 'distributor' }));
@@ -366,7 +367,7 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     await normal.settle();
     change(normal, 'Game name', 'TEST_ONLY saved legacy copy');
     await normal.settle();
-    const legacy = clone(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new'));
+    const legacy = clone(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new'));
     bridge.records.set('TEST_ONLY_workspace/settings/draft.setup.distributor', legacy);
     normal.unmount();
     const task = mount(() => SetupPage({ navigate: vi.fn(), task: 'distributor' }));
@@ -382,7 +383,9 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     bridge.app.games = [{ ...started(), id: 'distributor' }];
     const copied = mount(() => SetupPage({ navigate: vi.fn(), copyId: 'distributor' }));
     await copied.settle();
-    expect(field(copied.value, 'Game name').props.value).toBe('TEST_ONLY saved legacy copy');
+    expect(field(copied.value, 'Game name').props.value).toBe('Copy Synthetic session');
+    expect(child(copied.value, SetupDraftRecovery).props.legacyId).toBe('draft.setup.distributor');
+    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.distributor')).toEqual(legacy);
   });
 
   it('gives copy and favorite initialization precedence over a distributor task', async () => {
@@ -470,7 +473,7 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     await runner.settle();
     change(runner, 'Game name', 'TEST_ONLY unfinished setup');
     await runner.settle();
-    const before = clone(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new'));
+    const before = clone(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new'));
     for (const mode of ['quick', 'beginner', 'expert']) {
       const picker = UsageModePicker({ compact: true });
       elements(picker)
@@ -479,7 +482,7 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
       runner.render();
       await runner.settle();
       expect(field(runner.value, 'Game name').props.value).toBe('TEST_ONLY unfinished setup');
-      expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new')).toEqual(before);
+      expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new')).toEqual(before);
     }
     bridge.app.session = { workspaceId: 'TEST_ONLY_other_workspace' };
     runner.render();
@@ -487,13 +490,128 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     expect(field(runner.value, 'Game name').props.value).toBe('New game');
     change(runner, 'Game name', 'TEST_ONLY other setup');
     await runner.settle();
-    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new')).toEqual(before);
+    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new')).toEqual(before);
     bridge.app.session = { workspaceId: 'TEST_ONLY_workspace' };
     runner.render();
     await runner.settle();
     expect(field(runner.value, 'Game name').props.value).toBe('TEST_ONLY unfinished setup');
     expect(bridge.app.create).not.toHaveBeenCalled();
     expect(bridge.app.command).not.toHaveBeenCalled();
+  });
+
+  it('blocks legacy recovery while a game creation still holds the current setup payload', async () => {
+    const setup = mount(() => SetupPage({ navigate: vi.fn() }));
+    await setup.settle();
+    const initial = clone(child(setup.value, SetupDraftRecovery).props.draft.value);
+    bridge.records.set('TEST_ONLY_workspace/settings/draft.setup.new', {
+      revision: 3,
+      value: { ...initial, name: 'TEST_ONLY different older draft' },
+    });
+    const recovery = mount(() =>
+      SetupDraftRecovery(
+        child(setup.value, SetupDraftRecovery).props as Parameters<typeof SetupDraftRecovery>[0],
+      ),
+    );
+    await recovery.settle();
+    const staleReviewAction = button(recovery.value, 'Review older setup');
+    let release!: () => void;
+    const pause = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const create = bridge.app.create.getMockImplementation();
+    bridge.app.create.mockImplementationOnce(async (input: unknown) => {
+      await pause;
+      return create(input);
+    });
+    button(setup.value, 'Create game').props.onClick();
+    await setup.settle();
+    expect(bridge.app.create).toHaveBeenCalledTimes(1);
+    staleReviewAction.props.onClick();
+    await recovery.settle();
+    recovery.render();
+    expect(button(recovery.value, 'Review older setup').props.disabled).toBe(true);
+    expect(elements(recovery.value).some((node) => node.props.title === 'Review setup draft copy')).toBe(
+      false,
+    );
+    expect(child(setup.value, SetupDraftRecovery).props.draft.value).toEqual(initial);
+    expect(bridge.app.store.put).not.toHaveBeenCalled();
+    release();
+    await setup.settle();
+    expect(bridge.game!.name).toBe(initial.name);
+    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new').value.name).toBe(
+      'TEST_ONLY different older draft',
+    );
+  });
+
+  it('repairs hostile unknown counts only by explicit action, preserving known counts, roster, selected rules and legacy data', async () => {
+    const source = {
+      name: 'TEST_ONLY recovered large counts',
+      scenarioKey: 'custom-manual@1.0.0',
+      mode: 'custom',
+      presetId: null,
+      players: [{ id: 'TEST_ONLY_stable_player', name: 'TEST_ONLY retained player' }],
+      method: 'ordered',
+      counts: {
+        citizen: 1,
+        mafia: 0,
+        ...Object.fromEntries(Array.from({ length: 10000 }, (_, index) => [`unknown-${index}`, 1000])),
+      },
+    };
+    const legacy = { revision: 9, value: clone(source) };
+    bridge.records.set('TEST_ONLY_workspace/settings/draft.setup.new', legacy);
+    bridge.records.set('TEST_ONLY_workspace/settings/draft.setup-v2.new', {
+      revision: 1,
+      value: clone(source),
+    });
+    const runner = mount(() => SetupPage({ navigate: vi.fn() }));
+    await runner.settle();
+    const preview = elements(runner.value).find(
+      (node) => node.props['aria-label'] === 'Unrecognized role counts',
+    )!;
+    expect(elements(preview).filter((node) => node.type === 'li')).toHaveLength(5);
+    expect(text(preview)).toContain('10000');
+    expect(text(preview)).toContain('10000000');
+    expect(button(runner.value, 'Create game').props.disabled).toBe(true);
+    expect(bridge.app.store.put).not.toHaveBeenCalled();
+    button(runner.value, 'Remove unrecognized role counts').props.onClick();
+    await runner.settle();
+    const retained = bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new').value;
+    expect(retained).toEqual({ ...source, counts: { citizen: 1, mafia: 0 } });
+    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup.new')).toEqual(legacy);
+    expect(button(runner.value, 'Create game').props.disabled).toBe(false);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+  });
+
+  it('does not run count repair while the parent or recovery owns the setup operation', async () => {
+    const source = {
+      name: 'TEST_ONLY unknown count',
+      scenarioKey: 'custom-manual@1.0.0',
+      mode: 'custom',
+      presetId: null,
+      players: [{ id: 'TEST_ONLY_stable_player', name: 'TEST_ONLY retained player' }],
+      method: 'ordered',
+      counts: { citizen: 1, unknown: 2 },
+    };
+    bridge.records.set('TEST_ONLY_workspace/settings/draft.setup-v2.new', {
+      revision: 1,
+      value: clone(source),
+    });
+    const runner = mount(() => SetupPage({ navigate: vi.fn() }));
+    await runner.settle();
+    bridge.app.saving = true;
+    runner.render();
+    expect(button(runner.value, 'Remove unrecognized role counts').props.disabled).toBe(true);
+    button(runner.value, 'Remove unrecognized role counts').props.onClick();
+    await runner.settle();
+    bridge.app.saving = false;
+    runner.render();
+    child(runner.value, SetupDraftRecovery).props.onBusyChange(true);
+    runner.render();
+    expect(button(runner.value, 'Remove unrecognized role counts').props.disabled).toBe(true);
+    button(runner.value, 'Remove unrecognized role counts').props.onClick();
+    await runner.settle();
+    expect(bridge.app.store.put).not.toHaveBeenCalled();
+    expect(bridge.records.get('TEST_ONLY_workspace/settings/draft.setup-v2.new').value).toEqual(source);
   });
 });
 

@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, type Preset } from '../app/AppProvider';
 import { useDraft } from '../app/useDraft';
-import { countRoles, defaultCounts, makeAllocation, setupDraftId, setupRouteKey } from '../app/setup';
+import {
+  countRoles,
+  defaultCounts,
+  makeAllocation,
+  setupDraftId,
+  setupRouteKey,
+  legacySetupDraftId,
+} from '../app/setup';
 import { newId } from '../app/utilities';
 import { manualScenario } from '../data/manual-scenario';
 import { validateSetup } from '../domain';
-import type { GameMode, PlayerInput, ScenarioDefinition } from '../domain/types';
+import type { GameMode, ScenarioDefinition } from '../domain/types';
 import type { StoredDocument } from '../storage/types';
 import { Badge, Button, Field, PageTitle } from '../ui/components';
 import { Icon, TeamSymbol } from '../ui/Icons';
@@ -13,37 +20,8 @@ import { usePrefs } from '../ui/preferences';
 import { engineMessage, issueContext } from '../ui/engineMessages';
 import { RolePicker } from './setup/RolePicker';
 import { findProjectScenario } from './catalog/builtins';
-
-interface SetupDraft {
-  name: string;
-  scenarioKey: string;
-  mode: GameMode;
-  presetId: string | null;
-  players: PlayerInput[];
-  counts: Record<string, number>;
-  method: 'random' | 'ordered';
-  favoriteId?: string | null;
-  favoriteRevision?: number | null;
-}
-function validDraft(value: unknown): value is SetupDraft {
-  const d = value as SetupDraft;
-  return (
-    !!d &&
-    typeof d.name === 'string' &&
-    typeof d.scenarioKey === 'string' &&
-    ['standard', 'custom', 'distributor'].includes(d.mode) &&
-    Array.isArray(d.players) &&
-    d.players.length <= 1000 &&
-    d.players.every((p) => typeof p.id === 'string' && typeof p.name === 'string') &&
-    !!d.counts &&
-    Object.values(d.counts).every((v) => Number.isSafeInteger(v) && v >= 0 && v <= 1000) &&
-    ['random', 'ordered'].includes(d.method) &&
-    (d.favoriteId === undefined || d.favoriteId === null || typeof d.favoriteId === 'string') &&
-    (d.favoriteRevision === undefined ||
-      d.favoriteRevision === null ||
-      (Number.isSafeInteger(d.favoriteRevision) && d.favoriteRevision > 0))
-  );
-}
+import { SetupDraftRecovery } from './setup/SetupDraftRecovery';
+import { validSetupDraft, type SetupDraft } from './setup/setupRecovery';
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
 
 export function SetupPage({
@@ -63,8 +41,10 @@ export function SetupPage({
   const requestedFavorite =
     !copyId && favoriteId ? app.presets.find((preset) => preset.id === favoriteId) : undefined;
   const originKey = setupRouteKey(copyId, favoriteId, task);
+  const draftId = setupDraftId(copyId, favoriteId, task);
+  const legacyId = legacySetupDraftId(copyId, favoriteId, task);
   const draft = useDraft<SetupDraft>(
-    setupDraftId(copyId, favoriteId, task),
+    draftId,
     () => ({
       name: source
         ? `${t('کپی', 'Copy')} ${source.name}`
@@ -91,9 +71,11 @@ export function SetupPage({
       favoriteId: requestedFavorite?.id ?? null,
       favoriteRevision: requestedFavorite?.revision ?? null,
     }),
-    validDraft,
+    validSetupDraft,
   );
   const [busy, setBusy] = useState(false);
+  const [recovering, setRecovering] = useState(false);
+  const recoveringRef = useRef(false);
   const [quickStep, setQuickStep] = useState<'rules' | 'players' | 'review'>('rules');
   const quick = prefs.usageMode === 'quick';
   const beginner = prefs.usageMode === 'beginner';
@@ -112,6 +94,10 @@ export function SetupPage({
     };
   }, []);
   const isCurrent = () => mounted.current && current.current === scope;
+  useEffect(() => {
+    recoveringRef.current = false;
+    setRecovering(false);
+  }, [scope]);
   const d = draft.value;
   const available = useMemo(() => {
     // A recovered draft keeps its exact definition and deck. Retired exercises
@@ -129,6 +115,11 @@ export function SetupPage({
   }, [app.scenarios, source, d.scenarioKey]);
   const scenario = available.find((entry) => keyOf(entry) === d.scenarioKey) || manualScenario;
   const scenarioMissing = keyOf(scenario) !== d.scenarioKey;
+  const knownRoleIds = new Set(scenario.roles.map((role) => role.id));
+  const unrecognizedCounts = scenarioMissing
+    ? []
+    : Object.entries(d.counts).filter(([id]) => !knownRoleIds.has(id));
+  const unrecognizedTotal = unrecognizedCounts.reduce((sum, [, copies]) => sum + copies, 0);
   const favorite = app.presets.find((preset) => preset.id === d.favoriteId);
   const favoriteStale = !!d.favoriteId && (!favorite || favorite.revision !== d.favoriteRevision);
   const requestedMissing = !!favoriteId && !copyId && !requestedFavorite && !d.favoriteId;
@@ -152,6 +143,7 @@ export function SetupPage({
   });
   const creationBlocked =
     busy ||
+    recovering ||
     app.saving ||
     draft.conflict ||
     requestedMissing ||
@@ -204,7 +196,8 @@ export function SetupPage({
     });
   };
   const create = async () => {
-    if (creationBlocked || inFlight.current || (quick && quickStep !== 'review')) return;
+    if (creationBlocked || inFlight.current || recoveringRef.current || (quick && quickStep !== 'review'))
+      return;
     inFlight.current = true;
     setBusy(true);
     try {
@@ -245,7 +238,13 @@ export function SetupPage({
     });
   };
   const savePreset = async (update = false) => {
-    if (creationBlocked || inFlight.current || (update && (!favorite || favoriteStale))) return;
+    if (
+      creationBlocked ||
+      inFlight.current ||
+      recoveringRef.current ||
+      (update && (!favorite || favoriteStale))
+    )
+      return;
     inFlight.current = true;
     setBusy(true);
     const preset: Preset = {
@@ -278,7 +277,7 @@ export function SetupPage({
     }
   };
   const replaceFavorite = async (record: StoredDocument<Preset>) => {
-    if (inFlight.current || draft.pending || app.saving) return;
+    if (inFlight.current || recoveringRef.current || draft.pending || app.saving) return;
     inFlight.current = true;
     setBusy(true);
     try {
@@ -314,7 +313,7 @@ export function SetupPage({
           </p>
           <Button
             variant="secondary"
-            disabled={busy || app.saving || draft.pending}
+            disabled={busy || recovering || app.saving || draft.pending}
             onClick={() => void draft.reload()}
           >
             {t('جایگزینی پیش‌نویس با نسخه ذخیره‌شده', 'Replace draft with stored version')}
@@ -386,6 +385,22 @@ export function SetupPage({
           </>
         }
       />
+      {legacyId && (
+        <SetupDraftRecovery
+          draftId={draftId}
+          legacyId={legacyId}
+          originKey={originKey}
+          draft={draft}
+          parentBusy={busy || app.saving}
+          isParentBusy={() => !isCurrent() || inFlight.current || app.saving}
+          onBusyChange={(value) => {
+            if (isCurrent()) {
+              recoveringRef.current = value;
+              setRecovering(value);
+            }
+          }}
+        />
+      )}
       {(quick || beginner) && (
         <section className="panel" aria-label={t('راهنمای آماده‌سازی', 'Setup guidance')}>
           <p>
@@ -436,7 +451,10 @@ export function SetupPage({
           )}
         </section>
       )}
-      <fieldset disabled={busy} className={`setup-grid setup-fieldset${quick ? ' setup-quick' : ''}`}>
+      <fieldset
+        disabled={busy || recovering}
+        className={`setup-grid setup-fieldset${quick ? ' setup-quick' : ''}`}
+      >
         <div className="stack">
           <section className="panel" hidden={quick && quickStep !== 'rules'}>
             <div className="section-heading">
@@ -708,6 +726,60 @@ export function SetupPage({
               locked={d.mode === 'standard'}
               onChange={(roleId, value) => set({ counts: { ...d.counts, [roleId]: value } })}
             />
+            {unrecognizedCounts.length > 0 && (
+              <section
+                className="notice notice-warn"
+                aria-label={t('تعداد نقش‌های ناشناخته', 'Unrecognized role counts')}
+              >
+                <div>
+                  <p>
+                    {t(
+                      'این شناسه‌های نقش در نسخه انتخاب‌شده نیستند.',
+                      'These role IDs are not defined in the selected version.',
+                    )}{' '}
+                    {t('تعداد شناسه', 'Role IDs')}: {n(unrecognizedCounts.length)}. {t('تعداد کارت', 'Cards')}
+                    : {n(unrecognizedTotal)}.
+                  </p>
+                  <ul>
+                    {unrecognizedCounts.slice(0, 5).map(([id, copies]) => (
+                      <li key={id}>
+                        <bdi>{id}</bdi>: {n(copies)}
+                      </li>
+                    ))}
+                  </ul>
+                  {unrecognizedCounts.length > 5 && (
+                    <p>{t('فقط پنج شناسه اول نمایش داده شده است.', 'Only the first five IDs are shown.')}</p>
+                  )}
+                  <p>
+                    {t(
+                      'حذف زیر فقط تعدادهای ناشناخته را از همین فرم پاک می‌کند. نقش‌های شناخته‌شده، شناسه بازیکنان و نسخه قدیمی حفظ می‌شوند.',
+                      'The action below removes only unrecognized counts from this form. Known roles, player IDs and the older record are retained.',
+                    )}
+                  </p>
+                  <Button
+                    variant="secondary"
+                    disabled={busy || recovering || app.saving || draft.pending || draft.conflict}
+                    onClick={() => {
+                      if (
+                        inFlight.current ||
+                        recoveringRef.current ||
+                        app.saving ||
+                        draft.pending ||
+                        draft.conflict
+                      )
+                        return;
+                      set({
+                        counts: Object.fromEntries(
+                          Object.entries(d.counts).filter(([id]) => knownRoleIds.has(id)),
+                        ),
+                      });
+                    }}
+                  >
+                    {t('حذف تعداد نقش‌های ناشناخته', 'Remove unrecognized role counts')}
+                  </Button>
+                </div>
+              </section>
+            )}
             <div className="team-summary">
               {scenario.teams.map((team) => (
                 <span key={team.id}>

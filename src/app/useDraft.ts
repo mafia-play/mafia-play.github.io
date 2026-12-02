@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from './AppProvider';
-import { DraftQueue, type DraftSnapshot } from './draftQueue';
+import {
+  DraftQueue,
+  type DraftSnapshot,
+  type DraftReplacementReview,
+  type DraftReplacementResult,
+} from './draftQueue';
 
 /** Drafts use the workspace's own storage/encryption. Context changes create an
  * independent queue; an old completion cannot change the newly visible draft. */
@@ -59,6 +64,17 @@ export function useDraft<T>(id: string, initial: () => T, valid: (input: unknown
     };
   }, [scope, replaceQueue]);
 
+  const replaceReviewed = useCallback(
+    async (next: T, review: DraftReplacementReview<T>): Promise<DraftReplacementResult> => {
+      if (currentScope.current !== scope || active.current?.scope !== scope) return { status: 'stale' };
+      const result = await active.current.queue.replaceReviewed(next, review);
+      if (result.status === 'saved' && (currentScope.current !== scope || active.current?.scope !== scope))
+        return { ...result, adopted: false };
+      return result;
+    },
+    [scope],
+  );
+
   const update = useCallback(
     (next: T) => {
       if (currentScope.current !== scope || active.current?.scope !== scope) return false;
@@ -105,5 +121,5 @@ export function useDraft<T>(id: string, initial: () => T, valid: (input: unknown
           pending: false,
           conflict: false,
         };
-  return { ...snapshot, update, flush, reload };
+  return { ...snapshot, update, flush, reload, replaceReviewed };
 }
