@@ -1,12 +1,12 @@
 # Static builds and GitHub Pages deployment
 
-The owner's instructions authorized early publication, practical language for real sessions and verified updates at [mafia-play.github.io](https://mafia-play.github.io/). Follow [the publication boundary](public-test-release.md) for manual deployment and [current live evidence](../quality/scenario-guides-live-2026-12-02.md) for actual results. Full-release requirements below remain incomplete; their earlier no-public-test restriction is superseded only within this explicit owner authority.
+The owner's instructions authorized early publication, practical language for real sessions and verified updates at [mafia-play.github.io](https://mafia-play.github.io/). Follow [the publication boundary](public-test-release.md) for manual deployment and [current live evidence](../quality/looney-live-2026-12-02.md) for actual results. Full-release requirements below remain incomplete; their earlier no-public-test restriction is superseded only within this explicit owner authority.
 
 ## Current permission boundary
 
 This checkout is development code in the public repository `mafia-play/mafia-play.github.io`. `quality/release-manifest.json` has `publicReleaseAllowed: false`. GitHub automatically deployed the initial source push from `main`; that deployment was unpublished, and the source was changed to GitHub Actions. The incident and recovery are recorded in `quality/continuation-2026-12-01.md`. A successful build or a locally viewable application does not satisfy the public-release conditions.
 
-Before every push, run `npm run check:pages-source` and inspect the remote workflows. Builds and tests must run locally, with no GitHub CI budget. The committed Pages workflow only accepts manual dispatch and uploads the reviewed `deployment/site/` snapshot. It has no dependency installation, build or test step. Actions is disabled again after run `46946107183` succeeded. Do not restore direct branch publishing. A 404 before a repository's first push did not prevent automatic organization-site publication, so verify settings again after each push.
+Before every push, run `npm run check:pages-source` and inspect the remote workflows. Builds and tests must run locally, with no GitHub CI budget. The committed Pages workflow only accepts manual dispatch and uploads the reviewed `deployment/site/` snapshot. It has no dependency installation, build or test step. Actions is disabled again after run `46955343435` succeeded. Do not restore direct branch publishing. A 404 before a repository's first push did not prevent automatic organization-site publication, so verify settings again after each push.
 
 ## Build contract
 
