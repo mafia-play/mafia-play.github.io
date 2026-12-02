@@ -285,6 +285,14 @@ export interface PublicVotingView {
 }
 
 export type WinCheckpoint = 'after-phase' | 'after-elimination' | 'manual';
+export interface WinCheckpointWindow {
+  readonly id: string;
+  readonly sequence: number;
+  readonly at: Timestamp;
+  readonly phaseInstanceId: string;
+  readonly checkpoints: readonly Exclude<WinCheckpoint, 'manual'>[];
+  readonly eliminatedPlayerIds: readonly PlayerId[];
+}
 export interface WinnerPlayerSelector {
   readonly roleIds: readonly RoleId[] | null;
   readonly teamIds: readonly TeamId[] | null;
@@ -594,6 +602,7 @@ export interface GamePosition {
   readonly deferredResolution?: DeferredResolution;
   readonly inventory?: ItemInventoryV1;
   readonly abilityOwnership?: AbilityOwnershipV1;
+  readonly winCheckpoint?: WinCheckpointWindow;
 }
 
 export interface HistoryCheckpoint {
@@ -770,7 +779,12 @@ export type GameCommand =
   | { readonly type: 'record-role-disclosure'; readonly playerId: PlayerId }
   | { readonly type: 'record-observation-disclosure'; readonly observationId: string }
   | { readonly type: 'set-note'; readonly note: ModeratorNote }
-  | { readonly type: 'finish-game'; readonly outcome: GameOutcome }
+  | {
+      readonly type: 'finish-game';
+      readonly outcome: GameOutcome;
+      readonly checkpoint?: WinCheckpoint;
+      readonly checkpointId?: string;
+    }
   | { readonly type: 'correct-outcome'; readonly outcome: GameOutcome; readonly reason: string }
   | { readonly type: 'undo-command' | 'redo-command' };
 

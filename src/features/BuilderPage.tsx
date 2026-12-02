@@ -1175,6 +1175,10 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
                             ? { ...x, checkpoint: e.target.value as WinRule['checkpoint'] }
                             : x,
                         ),
+                        ...(e.target.value !== 'manual' &&
+                        !draft.requiredCapabilities.includes('win-checkpoints.v1')
+                          ? { requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'] }
+                          : {}),
                       })
                     }
                   >
@@ -1200,8 +1204,18 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
               {rule.checkpoint !== 'manual' && (
                 <p className="field-hint">
                   {t(
-                    'پنل پایان بازی فقط شرط‌های «درخواست گرداننده» را بررسی می‌کند. بررسی پس از مرحله یا حذف هنوز کنترل ثبت جدا در رابط ندارد.',
-                    'The finish dialog checks moderator-request rules. After-phase and after-elimination rules do not yet have a separate commit control in the interface.',
+                    'پس از ثبت پایان مرحله یا حذف، پنل پایان بازی امکان بررسی این قاعده را می‌دهد. نتیجه فقط با تایید گرداننده ثبت می‌شود.',
+                    'After a recorded phase completion or elimination, the finish dialog offers this rule for review. The moderator must confirm the result.',
+                  )}
+                  {!draft.requiredCapabilities.includes('win-checkpoints.v1') && (
+                    <Button
+                      variant="secondary"
+                      onClick={() =>
+                        patch({ requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'] })
+                      }
+                    >
+                      {t('فعال‌سازی ثبت زمان بررسی برد', 'Enable victory checkpoints')}
+                    </Button>
                   )}
                 </p>
               )}

@@ -5,6 +5,7 @@ import { budgetHistory } from './history';
 import { planVotingCommand, type VotingCommand } from './voting';
 import { planDeferredBoundary, planDeferredCancellation } from './deferred';
 import { planItemCommand } from './items';
+import { updateWinCheckpoint } from './win-checkpoints';
 import {
   abilityResourceKey,
   findAbilityResource,
@@ -180,7 +181,7 @@ type HistoryAction = 'record' | 'barrier' | 'undo' | 'redo';
 function accepted(
   state: GameState,
   envelope: CommandEnvelope,
-  position: GamePosition,
+  plannedPosition: GamePosition,
   type: GameEventType,
   disclosures: readonly DisclosureRecord[],
   historyAction: HistoryAction = 'record',
@@ -188,6 +189,10 @@ function accepted(
 ): EngineResult {
   const nextRevision = state.revision + 1;
   const nextSequence = state.lastSequence + 1;
+  const position =
+    historyAction === 'undo' || historyAction === 'redo'
+      ? plannedPosition
+      : updateWinCheckpoint(state, plannedPosition, envelope.at);
   const before = extractPosition(state);
   let undoStack = [...state.undoStack];
   let redoStack = [...state.redoStack];
@@ -794,6 +799,21 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       );
     case 'finish-game': {
       if (!['active', 'paused'].includes(state.lifecycle)) return rejected('GAME_NOT_RUNNING');
+      const checkpoint = command.checkpoint ?? 'manual';
+      if (checkpoint === 'manual' && command.checkpointId !== undefined)
+        return rejected('WIN_CHECKPOINT_MANUAL_ID');
+      if (checkpoint !== 'manual') {
+        if (command.outcome.basis !== 'rule') return rejected('WIN_CHECKPOINT_REQUIRES_RULE_OUTCOME');
+        if (!state.scenario.requiredCapabilities.includes('win-checkpoints.v1'))
+          return rejected('WIN_CHECKPOINT_CAPABILITY_REQUIRED');
+        if (!state.winCheckpoint || command.checkpointId === undefined)
+          return rejected('WIN_CHECKPOINT_REQUIRED');
+        if (
+          state.winCheckpoint.id !== command.checkpointId ||
+          !state.winCheckpoint.checkpoints.includes(checkpoint)
+        )
+          return rejected('WIN_CHECKPOINT_MISMATCH');
+      }
       const outcomeValidation = validateOutcome(
         command.outcome,
         new Set(state.players.map((player) => player.id)),
@@ -801,7 +821,7 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       );
       if (!outcomeValidation.valid) return { status: 'rejected', issues: outcomeValidation.issues };
       if (command.outcome.basis === 'rule') {
-        const evaluated = evaluateWin(state, 'manual');
+        const evaluated = evaluateWin(state, checkpoint);
         if (evaluated.status !== 'resolved' || !sameJson(evaluated.outcome, command.outcome))
           return rejected('UNSUPPORTED_RULE_OUTCOME');
       }

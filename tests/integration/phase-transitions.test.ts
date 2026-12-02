@@ -4,8 +4,10 @@ import { HookHarness } from './hookHarness';
 import { run } from '../domain/fixtures';
 import { decide } from '../domain/sequential-fixtures';
 import { deferredGame } from '../domain/deferred-fixtures';
+import { checkpointGame, eliminateForCheckpoint } from '../domain/win-checkpoint-fixtures';
 import { GamePage } from '../../src/features/GamePage';
 import { Button } from '../../src/ui/components';
+import { FinishGameDialog } from '../../src/features/ModeratorControls';
 
 const bridge = vi.hoisted(() => ({
   command: vi.fn(),
@@ -55,6 +57,23 @@ beforeEach(() => bridge.command.mockReset());
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('phase entry controls and optional disclosure', () => {
+  it('opens a private result review from an accepted checkpoint without submitting any command', () => {
+    const game = eliminateForCheckpoint(checkpointGame());
+    const runner = new HookHarness<ReactNode>(() => GamePage({ game, navigate: vi.fn() }));
+    mounted.push(runner);
+    runner.render();
+    const review = elements(runner.value).find(
+      (node) => node.type === Button && text(node) === 'Review victory after elimination',
+    )!;
+    expect(review).toBeDefined();
+    review.props.onClick();
+    runner.render();
+    const dialog = elements(runner.value).find((node) => node.type === FinishGameDialog)!;
+    expect(dialog.props.initialCheckpoint).toBe('after-elimination');
+    expect(dialog.props.correction).toBe(false);
+    expect(bridge.command).not.toHaveBeenCalled();
+  });
+
   it('enters the due phase without forcing an optional public announcement', async () => {
     const { runner, state } = setup(false);
     const next = elements(runner.value).find(

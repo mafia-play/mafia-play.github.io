@@ -92,6 +92,49 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('opts into recorded victory checkpoints only after an explicit nonmanual choice', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const original = structuredClone(bridge.draft.value);
+    const field = () => elements(runner.value).find((node) => node.props.label === 'Win checkpoint')!;
+    const select = () => field().props.children as ReactElement<Props>;
+    expect(original.requiredCapabilities).not.toContain('win-checkpoints.v1');
+    select().props.onChange({ target: { value: 'after-phase' } });
+    runner.render();
+    expect(bridge.draft.value.winRules[0].checkpoint).toBe('after-phase');
+    expect(bridge.draft.value.requiredCapabilities).toEqual([
+      ...original.requiredCapabilities,
+      'win-checkpoints.v1',
+    ]);
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))).toEqual([bridge.draft.value]);
+    select().props.onChange({ target: { value: 'after-elimination' } });
+    runner.render();
+    expect(
+      bridge.draft.value.requiredCapabilities.filter((cap: string) => cap === 'win-checkpoints.v1'),
+    ).toHaveLength(1);
+    expect(text(runner.value)).toContain('The moderator must confirm the result');
+    expect(bridge.draft.value.roles).toEqual(original.roles);
+  });
+
+  it('preserves an imported nonmanual draft and offers an explicit capability repair', () => {
+    bridge.draft = {
+      value: {
+        ...structuredClone(workshopScenario),
+        winRules: workshopScenario.winRules.map((rule) => ({ ...rule, checkpoint: 'after-elimination' })),
+      },
+    };
+    const original = structuredClone(bridge.draft.value);
+    const runner = mount();
+    expect(bridge.draft.value).toEqual(original);
+    elements(runner.value)
+      .find((node) => text(node) === 'Enable victory checkpoints' && node.props.onClick)!
+      .props.onClick();
+    runner.render();
+    expect(bridge.draft.value.requiredCapabilities).toContain('win-checkpoints.v1');
+    expect(bridge.draft.value.winRules).toEqual(original.winRules);
+  });
+
   it('opts into separate ability ownership explicitly without rewriting role definitions', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();

@@ -2,6 +2,30 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  WIN_CHECKPOINT_CAPABILITY_REQUIRED: [
+    'این نسخه سناریو، ثبت زمان بررسی برد را اعلام نکرده است.',
+    'This scenario version does not declare victory checkpoints.',
+  ],
+  WIN_CHECKPOINT_REQUIRED: [
+    'زمان بررسی برد معتبر نیست یا منقضی شده است.',
+    'The victory checkpoint is missing or has expired.',
+  ],
+  WIN_CHECKPOINT_MISMATCH: [
+    'زمان بررسی برد تغییر کرده است. وضعیت کنونی را دوباره بررسی کن.',
+    'The victory checkpoint changed. Review the current state again.',
+  ],
+  WIN_CHECKPOINT_REQUIRES_RULE_OUTCOME: [
+    'زمان بررسی پس از مرحله یا حذف فقط برای نتیجه مبتنی بر قاعده است.',
+    'An after-phase or after-elimination checkpoint requires a rule-based result.',
+  ],
+  WIN_CHECKPOINT_MANUAL_ID: [
+    'درخواست دستی نباید شناسه زمان بررسی داشته باشد.',
+    'A manual request cannot carry a checkpoint ID.',
+  ],
+  WIN_CHECKPOINT_PROOF: [
+    'مدرک زمان بررسی برد با وضعیت بازی سازگار نیست.',
+    'The victory checkpoint evidence does not match the game state.',
+  ],
   EXPLICIT_PASS: [
     'بازیکن صریحا از این توانایی صرف‌نظر کرد؛ مصرفی ثبت نشد.',
     'The player explicitly passed this ability; no use was charged.',

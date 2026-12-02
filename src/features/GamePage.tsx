@@ -3,7 +3,7 @@ import { useApp } from '../app/AppProvider';
 import { downloadBlob, shuffle } from '../app/utilities';
 import { MODERATOR_NOTE_LIMIT, useModeratorNote, type ModeratorNoteModel } from '../app/useModeratorNote';
 import { swapAllocation } from '../app/setup';
-import type { GameState } from '../domain/types';
+import type { GameState, WinCheckpoint } from '../domain/types';
 import { Badge, Button, Empty, Field, Modal, PageTitle } from '../ui/components';
 import { Icon, type IconName } from '../ui/Icons';
 import { RoleGlyph } from '../ui/RoleGlyph';
@@ -36,6 +36,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       null,
     ),
     [finishing, setFinishing] = useState(false),
+    [finishCheckpoint, setFinishCheckpoint] = useState<WinCheckpoint>('manual'),
     [announcement, setAnnouncement] = useState<string | null>(null),
     [backup, setBackup] = useState(false),
     [showRoles, setShowRoles] = useState(false),
@@ -58,6 +59,10 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
     { id: 'notes', label: t('یادداشت', 'Notes'), icon: 'edit' },
     { id: 'history', label: t('تاریخچه', 'History'), icon: 'file' },
   ];
+  const openFinish = (checkpoint: WinCheckpoint = 'manual') => {
+    setFinishCheckpoint(checkpoint);
+    setFinishing(true);
+  };
   const openPublic = () =>
     window.open(
       `${window.location.href.split('#')[0]}#/public/${encodeURIComponent(app.session!.workspaceId)}/${encodeURIComponent(game.id)}`,
@@ -205,7 +210,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
               {t('چاپ کارت‌ها', 'Print cards')}
             </Button>
             {!setup && !done && (
-              <Button variant="ghost" icon="star" onClick={() => setFinishing(true)}>
+              <Button variant="ghost" icon="star" onClick={() => openFinish()}>
                 {t('پایان بازی', 'Finish game')}
               </Button>
             )}
@@ -225,6 +230,25 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
             )}
           </span>
         </div>
+      )}
+      {!setup && !done && game.winCheckpoint && (
+        <section className="info-callout" aria-label={t('بررسی برد', 'Victory review')}>
+          <p>
+            {t(
+              'یک زمان بررسی برد ثبت شده است. قواعد را خصوصی بررسی کن و نتیجه نهایی را جداگانه تایید کن.',
+              'A victory checkpoint is recorded. Review the rules privately, then confirm the final result separately.',
+            )}
+          </p>
+          <div className="actions">
+            {game.winCheckpoint.checkpoints.map((checkpoint) => (
+              <Button key={checkpoint} variant="secondary" onClick={() => openFinish(checkpoint)}>
+                {checkpoint === 'after-phase'
+                  ? t('بررسی برد پس از مرحله', 'Review victory after phase')
+                  : t('بررسی برد پس از حذف', 'Review victory after elimination')}
+              </Button>
+            ))}
+          </div>
+        </section>
       )}
       {game.outcome && (
         <div className="result-banner">
@@ -246,12 +270,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
             </p>
             <small>{game.outcome.reason}</small>
             {game.lifecycle === 'finished' && (
-              <Button
-                variant="secondary"
-                icon="edit"
-                disabled={app.saving}
-                onClick={() => setFinishing(true)}
-              >
+              <Button variant="secondary" icon="edit" disabled={app.saving} onClick={() => openFinish()}>
                 {t('اصلاح نتیجه نهایی', 'Correct final result')}
               </Button>
             )}
@@ -597,7 +616,14 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       {seating && <SeatingDialog game={game} onClose={() => setSeating(false)} />}
       {print && <PrintCards game={game} onClose={() => setPrint(false)} />}
       {ruling && <ManualRulingDialog game={game} {...ruling} onClose={() => setRuling(null)} />}
-      {finishing && <FinishGameDialog game={game} correction={done} onClose={() => setFinishing(false)} />}
+      {finishing && (
+        <FinishGameDialog
+          game={game}
+          correction={done}
+          initialCheckpoint={finishCheckpoint}
+          onClose={() => setFinishing(false)}
+        />
+      )}
       {announcement !== null && (
         <Modal
           title={t('اعلان عمومی نتیجه', 'Public result announcement')}

@@ -2243,6 +2243,9 @@
         },
         "abilityOwnership": {
           "$ref": "#/$defs/abilityOwnership"
+        },
+        "winCheckpoint": {
+          "$ref": "#/$defs/winCheckpointWindow"
         }
       },
       "required": [
@@ -2543,6 +2546,9 @@
         },
         "abilityOwnership": {
           "$ref": "#/$defs/abilityOwnership"
+        },
+        "winCheckpoint": {
+          "$ref": "#/$defs/winCheckpointWindow"
         }
       },
       "required": [
@@ -2933,6 +2939,16 @@
             },
             "outcome": {
               "$ref": "#/$defs/outcome"
+            },
+            "checkpoint": {
+              "enum": [
+                "after-phase",
+                "after-elimination",
+                "manual"
+              ]
+            },
+            "checkpointId": {
+              "$ref": "#/$defs/id"
             }
           },
           "required": [
@@ -5183,6 +5199,55 @@
       "required": [
         "version",
         "grants"
+      ]
+    },
+    "winCheckpointWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "after-elimination",
+              "after-phase"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "eliminatedPlayerIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 10000,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "sequence",
+        "at",
+        "phaseInstanceId",
+        "checkpoints",
+        "eliminatedPlayerIds"
       ]
     }
   }

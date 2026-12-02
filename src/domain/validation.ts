@@ -12,6 +12,7 @@ import { votingPositionIssues } from './voting';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import { deferredPositionIssues } from './deferred';
 import { itemPositionIssues } from './items';
+import { winCheckpointPositionIssues } from './win-checkpoints';
 import {
   abilityOwnershipPositionIssues,
   abilityResourceKey,
@@ -63,6 +64,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-deferred.v1',
   'item-ownership.v1',
   'ability-ownership.v1',
+  'win-checkpoints.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -368,6 +370,14 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
   const missingIndividualWinners =
     scenario.winRules.some((rule) => rule.winnerPlayers !== undefined) &&
     !scenario.requiredCapabilities.includes('individual-winners.v1');
+  const missingWinCheckpoints =
+    scenario.winRules.some((rule) => rule.checkpoint !== 'manual') &&
+    !scenario.requiredCapabilities.includes('win-checkpoints.v1');
+  if (missingWinCheckpoints)
+    issues.push({
+      ...issue('MECHANIC_CAPABILITY_REQUIRED', ['winRules'], 'warning'),
+      params: { capability: 'win-checkpoints.v1' },
+    });
   const missingItemCapability =
     scenario.items !== undefined && !scenario.requiredCapabilities.includes('item-ownership.v1');
   const missingAbilityOwnershipCapability =
@@ -437,6 +447,7 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     supportedEffects &&
     missingGuardCapabilities.length === 0 &&
     !missingIndividualWinners &&
+    !missingWinCheckpoints &&
     !missingItemCapability &&
     !missingAbilityOwnershipCapability;
   if (
@@ -1052,6 +1063,7 @@ function positionIssues(
   issues.push(...votingPositionIssues(position, scenario));
   issues.push(...deferredPositionIssues(position, state));
   issues.push(...itemPositionIssues(position, state));
+  issues.push(...winCheckpointPositionIssues(position, state));
   issues.push(...abilityOwnershipPositionIssues(position, state));
   const players = new Set(position.players.map((player) => player.id));
   const roles = new Map(scenario.roles.map((role) => [role.id, role]));

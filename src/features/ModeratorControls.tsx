@@ -12,6 +12,7 @@ import type {
   PlayerStatus,
   PlayerBinding,
   ResolvedEffect,
+  WinCheckpoint,
 } from '../domain/types';
 import { Badge, Button, Empty, Field, Modal } from '../ui/components';
 import { Icon, TeamSymbol } from '../ui/Icons';
@@ -1043,10 +1044,12 @@ export function FinishGameDialog({
   game,
   onClose,
   correction = false,
+  initialCheckpoint = 'manual',
 }: {
   game: GameState;
   onClose: () => void;
   correction?: boolean;
+  initialCheckpoint?: WinCheckpoint;
 }) {
   const app = useApp();
   const { t, prefs } = usePrefs();
@@ -1056,12 +1059,28 @@ export function FinishGameDialog({
     [teams, setTeams] = useState<string[]>(correction ? [...(game.outcome?.winnerTeamIds || [])] : []),
     [players, setPlayers] = useState<string[]>(correction ? [...(game.outcome?.winnerPlayerIds || [])] : []),
     [reason, setReason] = useState('');
-  const evaluationState = useGameCalculation(game, 'evaluateWin', !correction),
+  const [checkpoint, setCheckpoint] = useState<WinCheckpoint>(correction ? 'manual' : initialCheckpoint);
+  const [checkpointId, setCheckpointId] = useState(
+    initialCheckpoint === 'manual' || correction ? '' : (game.winCheckpoint?.id ?? ''),
+  );
+  const window = game.winCheckpoint;
+  const checkpointReady =
+    checkpoint === 'manual' ||
+    (!!window &&
+      window.id === checkpointId &&
+      window.checkpoints.includes(checkpoint) &&
+      game.scenario.requiredCapabilities.includes('win-checkpoints.v1'));
+  const evaluationState = useGameCalculation(game, 'evaluateWin', !correction && checkpointReady, checkpoint),
     evaluation = evaluationState.value;
   const save = async (outcome: GameOutcome) => {
+    if (outcome.basis === 'rule' && !checkpointReady) return;
     const command = correction
       ? { type: 'correct-outcome' as const, outcome, reason }
-      : { type: 'finish-game' as const, outcome };
+      : {
+          type: 'finish-game' as const,
+          outcome,
+          ...(outcome.basis === 'rule' && checkpoint !== 'manual' ? { checkpoint, checkpointId } : {}),
+        };
     if (await app.command(game, command)) onClose();
   };
   return (
@@ -1084,7 +1103,66 @@ export function FinishGameDialog({
               'Completion and winners are public. Your decision reason remains in private history.',
             )}
       </p>
-      {!correction && evaluation?.status === 'resolved' && (
+      {!correction && (window || game.scenario.winRules.some((rule) => rule.checkpoint !== 'manual')) && (
+        <>
+          <Field label={t('زمان بررسی قاعده برد', 'Victory rule checkpoint')}>
+            <select
+              value={checkpoint}
+              onChange={(event) => {
+                const next = event.target.value as WinCheckpoint;
+                setCheckpoint(next);
+                setCheckpointId(next === 'manual' ? '' : (window?.id ?? ''));
+              }}
+            >
+              <option value="manual">{t('درخواست گرداننده', 'Moderator request')}</option>
+              {(['after-elimination', 'after-phase'] as const).map((kind) => (
+                <option
+                  key={kind}
+                  value={kind}
+                  disabled={
+                    !window?.checkpoints.includes(kind) ||
+                    !game.scenario.requiredCapabilities.includes('win-checkpoints.v1')
+                  }
+                >
+                  {kind === 'after-phase'
+                    ? t('پس از پایان مرحله', 'After phase completion')
+                    : t('پس از حذف ثبت‌شده', 'After recorded elimination')}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <p className="help-text">
+            {t(
+              'فقط زمان بررسی ثبت‌شده و هنوز معتبر قابل استفاده است. ثبت نتیجه، پایان و برندگان را برای جمع اعلام می‌کند؛ مشاهده این پنجره چیزی را منتشر نمی‌کند.',
+              'Only a recorded checkpoint that remains valid can be used. Recording the result publishes completion and winners; reviewing this dialog publishes nothing.',
+            )}
+          </p>
+          {!checkpointReady && (
+            <p role="alert">
+              {t(
+                'زمان بررسی برد تغییر کرده یا منقضی شده است. انتخاب را دوباره بررسی کن؛ پیش‌نمایش قبلی قابل ثبت نیست.',
+                'The victory checkpoint changed or expired. Review the selection again; the earlier preview cannot be committed.',
+              )}
+            </p>
+          )}
+          {checkpoint !== 'manual' &&
+            window?.checkpoints.includes(checkpoint) &&
+            window.id !== checkpointId && (
+              <Button onClick={() => setCheckpointId(window.id)}>
+                {t('بررسی زمان ثبت‌شده کنونی', 'Review the current checkpoint')}
+              </Button>
+            )}
+          {!window && (
+            <p>
+              {t(
+                'اکنون زمان بررسی پس از مرحله یا حذف ثبت نشده است.',
+                'No after-phase or after-elimination checkpoint is currently recorded.',
+              )}
+            </p>
+          )}
+        </>
+      )}
+      {!correction && checkpointReady && evaluation?.status === 'resolved' && (
         <div className="info-callout computed-winners">
           <p>{t('شرط برد تعریف‌شده برقرار است.', 'A defined victory condition is satisfied.')}</p>
           <p>
@@ -1106,7 +1184,10 @@ export function FinishGameDialog({
               </li>
             ))}
           </ul>
-          <Button onClick={() => void save(evaluation.outcome)} disabled={app.saving}>
+          <Button
+            onClick={() => void save(evaluation.outcome)}
+            disabled={app.saving || evaluationState.loading || !checkpointReady}
+          >
             {t('ثبت برد بر اساس قاعده', 'Record rule-based result')}
           </Button>
         </div>
@@ -1125,6 +1206,11 @@ export function FinishGameDialog({
             ))}
           </ul>
         </div>
+      )}
+      {!correction && checkpointReady && evaluation?.status === 'ongoing' && (
+        <p>
+          {t('در این زمان بررسی، هیچ قاعده بردی برقرار نیست.', 'No victory rule matches this checkpoint.')}
+        </p>
       )}
       {!correction && evaluationState.loading && (
         <p role="status">{t('بررسی شرط‌های برد…', 'Checking victory conditions…')}</p>
