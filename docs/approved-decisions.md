@@ -24,6 +24,8 @@ On 2026-12-01, the user approved MIT for their own code and original artwork; th
 
 The user then clarified the hosting exception: "Allow only free Pages deployment after all gates pass; keep build/test CI off". Until the release conditions pass, repository Actions stays disabled. Afterward, only a free Pages deployment of the locally verified static artifact may run. This does not authorize build/test CI, paid runners, spending changes, another host or an early public preview. See the [Pages release procedure](github-pages-release.md).
 
+Later on 2026-12-01, after the internal packet was prepared, the user explicitly requested launching on github.io to share with friends. This is a new [public-test exception](public-test-release.md) before the unfinished acceptance matrix passes. Only a manual free Pages deployment is allowed; builds/tests remain local. Full-release gates and incomplete scenario/device/human evidence stay open. The prior no-early-preview restriction is superseded for this public test, not silently treated as completed acceptance.
+
 ## Recovered baseline
 
 The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.

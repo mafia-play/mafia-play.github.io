@@ -1,0 +1,50 @@
+{
+  "sourceCommit": "0363d7071f3c7e6cc21d73565b09063c5f60ec96",
+  "verifiedAt": "2026-12-02T03:58:14Z",
+  "nodeVersion": "24.23.0",
+  "tests": {
+    "passed": 1216,
+    "total": 1216,
+    "failed": 0,
+    "pending": 0,
+    "files": 98,
+    "reportSha256": "ab0be5f846cca247dff28a388bac63f1756342e5263a6c0e935ea98288b3076a"
+  },
+  "productionBuild": {
+    "passed": true,
+    "buildId": "e75725c9c55990245e90",
+    "essentialFiles": 45,
+    "essentialBytes": 4314184
+  },
+  "assetHashes": {
+    "passed": true,
+    "count": 45
+  },
+  "themeTokens": {
+    "passed": 300,
+    "total": 300,
+    "lowestTextRatio": "5.041:1"
+  },
+  "staticPathPreflight": {
+    "passed": true,
+    "regressionCases": 13
+  },
+  "browser": {
+    "surface": "in-app Chromium",
+    "root": "http://127.0.0.1:5173/",
+    "nested": "http://127.0.0.1:5174/mafia/",
+    "entryScript": "index-BC4DwcAZ.js",
+    "emptyClientInventoryBeforeOffline": true,
+    "bothHostsStoppedAndHttpUnavailable": true,
+    "nestedReplayAndLazyRoutes": true,
+    "offlineExportAndEncryptedGzipRestore": true,
+    "processTerminated": false,
+    "physicalDevicesTested": false,
+    "evidence": "quality/github-pages-path-2026-12-01.md"
+  },
+  "publication": {
+    "deployed": false,
+    "buildTestCiEnabled": false,
+    "pagesDeploymentOnlyAfterReleaseAcceptance": true
+  }
+}

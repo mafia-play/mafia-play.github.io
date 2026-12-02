@@ -1,6 +1,8 @@
 # Start here
 
-Current continuation checkpoint: `8ecc488` on `main`, 2026-12-01. The latest recorded run passed 1051 tests in 83 files, TypeScript, build, 45 asset checks and 300 contrast checks. Build `21f806fef1ab1e69b389` and [its evidence report](quality/win-checkpoints-2026-12-01.md) record the exact browser, restore and offline replay scope. This documentation translation is not a new device or release certification.
+Latest owner steering: publish a public test at mafia-play.github.io for friends. [The authorization](docs/public-test-release.md) permits only manual free Pages deployment, with builds/tests local and full-release checks still incomplete. This supersedes older no-public-test instructions. Deployment is being prepared; do not claim a live URL before verification.
+
+Current tested code checkpoint: `0363d70` on `main`, 2026-12-01. All 1,216 tests in 98 files, TypeScript, production build, 45 asset checks, 300 contrast checks and static Pages path preflight passed. Build `e75725c9c55990245e90` also passed the actual root/nested browser run, including offline lazy routes, Worker replay, export and encrypted gzip restore. Read [the receipt](quality/integrated-verification-2026-12-01.json), [path evidence](quality/github-pages-path-2026-12-01.md) and [latest handoff](handoff/LATEST_HANDOFF.md). Physical devices, cold process recovery, source commitments and human sessions remain pending.
 
 The selected English name is Mafia Play; the Persian UI name is “مافیابازی”. The existing public repository is [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The final site address is [mafia-play.github.io](https://mafia-play.github.io/), after the publication gates pass. Do not ask again for the owner or repository, create another destination, or publish an incomplete build.
 
@@ -28,7 +30,7 @@ npm run check:themes
 npm run preview
 ```
 
-`dist/` contains the built output. Opening HTML through `file://` does not replace testing the application and PWA over local HTTP or HTTPS. Installing development dependencies requires package downloads; users of the static build do not need Node or npm. GitHub Actions is disabled by user instruction. Do not add, enable or run CI.
+`dist/` contains the built output. Opening HTML through `file://` does not replace testing the application and PWA over local HTTP or HTTPS. Installing development dependencies requires package downloads; users of the static build do not need Node or npm. GitHub Actions stays disabled during development. Build/test CI is prohibited. Only a free Pages deployment is authorized after all release conditions pass.
 
 ## Read before continuing
 

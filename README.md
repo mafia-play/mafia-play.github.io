@@ -4,15 +4,17 @@ I am building Mafia Play (مافیابازی) to run an in-person Mafia game fro
 
 Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The intended site is [mafia-play.github.io](https://mafia-play.github.io/), with publication gated until release checks pass. A public code commit does not mean the application is ready for public play. Required product flows, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
 
+I have now authorized a public test for friends at that address, while the full-release checks remain incomplete. The [public-test record](docs/public-test-release.md) preserves that exception. Research rules and device compatibility are still under review; this is not a completed full release.
+
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
-The latest recorded code checkpoint is `8ecc488`, with 1051 tests in 83 files, TypeScript and a static build passing. It includes protection, blocking, redirection, actor order, staged voting, individual winners, reviewed phase/elimination victory checkpoints, deferred effects, item inventory and ability transfers that preserve uses and target history. These are versioned custom-rule capabilities. They do not certify a named scenario or close the remaining release gates. [The current evidence report](quality/win-checkpoints-2026-12-01.md) records the browser, restore and offline replay scope; [the progress log](docs/progress.md) preserves earlier checkpoints.
+The latest tested code checkpoint is `0363d70`, with 1,216 tests in 98 files, TypeScript and the production build passing. Quick, Beginner and Expert flows share the game model; the recoverable composer mixes pinned roles under explicit manual rules. Reviewed legacy setup recovery and same-name source labels are implemented. Earlier protection, voting, victory review, deferred effects, inventory and ability transfers remain. [The verification receipt](quality/integrated-verification-2026-12-01.json) and [root/nested offline report](quality/github-pages-path-2026-12-01.md) record the actual checks. These results do not certify named scenario rules, real devices or public release. [Progress](docs/progress.md) preserves earlier checkpoints.
 
 ## Run locally
 
 Use Node 24 LTS for local development and verification. GitHub CI is not used. The folder containing this file and `package.json` is the repository root.
 
-GitHub Actions is disabled for this repository, and no build or deployment workflow is installed. Before pushing, run `npm run check:pages-source` and verify that Actions remains disabled. The final hosting address is the domain root, not a project subdirectory. It stays unavailable until the release conditions pass.
+GitHub Actions is disabled for this repository, and no workflow is installed. Before pushing, run `npm run check:pages-source` and verify that Actions remains disabled. Builds and tests stay local. The owner permits only a free Pages deployment after all release conditions pass. The final hosting address is the domain root, not a project subdirectory. No site has been published by this checkpoint.
 
 ```sh
 npm ci
@@ -27,6 +29,7 @@ npm test
 npm run build
 npm run check:assets
 npm run check:themes
+npm run check:pages-paths
 npm run preview
 ```
 

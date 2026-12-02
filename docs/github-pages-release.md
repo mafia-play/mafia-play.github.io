@@ -1,5 +1,7 @@
 # Static build and eventual GitHub Pages release
 
+The owner's latest instruction authorizes an early public test at the same GitHub Pages address for friends. Follow [the public-test boundary](public-test-release.md) for that manual deployment. Full-release requirements below remain incomplete and are not bypassed or marked passed; their earlier no-public-test restriction is superseded only by this explicit new instruction.
+
 ## Current permission boundary
 
 This checkout is development code in the public repository `mafia-play/mafia-play.github.io`. `quality/release-manifest.json` has `publicReleaseAllowed: false`. GitHub automatically deployed the initial source push from `main`; that deployment was unpublished, and the source was changed to GitHub Actions. The incident and recovery are recorded in `quality/continuation-2026-12-01.md`. A successful build or a locally viewable application does not satisfy the public-release conditions.

@@ -30,8 +30,14 @@
     {
       "id": "F04",
       "status": "pending",
-      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
-      "implementationStatus": "partial"
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/composition-core-2026-12-01.md",
+        "quality/composition-editor-2026-12-01.md",
+        "quality/composition-origins-2026-12-01.md"
+      ],
+      "implementationStatus": "internal"
     },
     {
       "id": "F05",
@@ -168,8 +174,13 @@
     {
       "id": "F21",
       "status": "pending",
-      "evidence": ["quality/feature-evidence.md", "docs/progress.md"],
-      "implementationStatus": "partial"
+      "evidence": [
+        "quality/feature-evidence.md",
+        "docs/progress.md",
+        "quality/usage-modes-2026-12-01.md",
+        "quality/setup-recovery-2026-12-01.md"
+      ],
+      "implementationStatus": "internal"
     },
     {
       "id": "F22",
@@ -247,14 +258,14 @@
     {
       "id": "unit-domain",
       "status": "passed",
-      "evidence": ["quality/test-runs/recovery-vitest.json"],
-      "verifiedAt": "2026-11-23T23:41:02Z"
+      "evidence": ["quality/integrated-verification-2026-12-01.json"],
+      "verifiedAt": "2026-12-02T03:58:14Z"
     },
     {
       "id": "unit-storage",
       "status": "passed",
-      "evidence": ["quality/test-runs/recovery-vitest.json"],
-      "verifiedAt": "2026-11-23T23:41:02Z"
+      "evidence": ["quality/integrated-verification-2026-12-01.json"],
+      "verifiedAt": "2026-12-02T03:58:14Z"
     },
     {
       "id": "security-import",
@@ -350,8 +361,12 @@
     },
     {
       "id": "github-pages-path",
-      "status": "pending",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        "quality/github-pages-path-2026-12-01.md",
+        "quality/integrated-verification-2026-12-01.json"
+      ],
+      "verifiedAt": "2026-12-02T03:58:14Z"
     },
     {
       "id": "github-pages-url",
@@ -359,6 +374,6 @@
       "evidence": []
     }
   ],
-  "checkpointDate": "2026-11-23",
-  "offlineBuildId": "8035aeacb27fffb761cf"
+  "checkpointDate": "2026-12-01",
+  "offlineBuildId": "e75725c9c55990245e90"
 }

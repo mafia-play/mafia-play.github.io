@@ -1,6 +1,16 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current committed code is `8ecc488` on main, 2026-12-01.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current tested code is `0363d70` on main, 2026-12-01. Later documentation commits do not change the tested runtime.
+
+## Guided modes, composition, recovery and path acceptance, 2026-12-01
+
+Committed and pushed on main: `707305b` adds shared Quick/Beginner/Expert flows; `fc50a6d` and `69ee640` add and harden pinned manual composition; `0389b62` adds its recoverable editor; `0a9aa7e` adds explicit legacy setup recovery and preflight allocation bounds; `0363d70` adds role-origin labels and private projection limits. Independent review caught and fixed the transient Builder reload dialog, pending-create recovery race, hostile card expansion and valid-import accessible-label collision. Each change retains its scoped evidence.
+
+Research commits `6486222` and `f39572f` retain all 178 original questions and prior bundles. Actual primary post/caption reading now yields 19 profile-scoped documented, 109 partial, 25 unresolved and 25 version-dependent answers, with 368 historical reviews. The 2024 Don, 2025 Filmnet and twelve-player Mythic passages remain separately attributed. Missing interactions and the ten-player deck are not guessed. `a63add0` records the owner's permission for free Pages deployment only after release acceptance; build/test CI remains off.
+
+The combined Node 24.23.0 source passes 1,216 tests in 98 files, TypeScript, production build, 45 local assets, 300 contrast checks and Pages path preflight. Build `e75725c9c55990245e90` has 4,314,184 essential bytes. Root/nested in-app browser checks passed, including all-client closure, both hosts stopped, fresh-tab replay, six unvisited lazy sections, offline export and encrypted gzip restore into a new encrypted workspace. The process stayed running; these are not physical-device or cold-process passes. [Verification receipt](../quality/integrated-verification-2026-12-01.json) and [path acceptance](../quality/github-pages-path-2026-12-01.md) preserve exact scope.
+
+Only `github-pages-path` is newly passed. Unit-domain/storage evidence is refreshed; F04/F21 are internal implementations with acceptance pending. The release command still refuses publication: exact catalog commitments, complete source guides, 30 feature acceptance rows and 12 remaining pre-publication validation rows are open. Required devices/testers are available, with no invented pass. An internal static packet and original Workshop fixture prepare those runs; no synthetic workspace or passphrase enters the site artifact. Actions stays disabled and no site is deployed.
 
 ## Reviewed victory checkpoints and MIT, 2026-12-01
 
