@@ -21,6 +21,8 @@ import { GameHistory } from './GameHistory';
 import { DeferredEffectsPanel } from './DeferredEffectsPanel';
 import { ItemInventoryPanel } from './ItemInventoryPanel';
 import { AbilityOwnershipPanel } from './AbilityOwnershipPanel';
+import { GameWorkflowGuide, type GameWorkflowTarget } from './GameWorkflowGuide';
+import { PinnedScenarioGuide } from './PinnedScenarioGuide';
 
 export function GamePage({ game, navigate }: { game: GameState; navigate: (path: string) => void }) {
   const app = useApp();
@@ -40,6 +42,8 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
     [announcement, setAnnouncement] = useState<string | null>(null),
     [backup, setBackup] = useState(false),
     [showRoles, setShowRoles] = useState(false),
+    [guide, setGuide] = useState(false),
+    [focusRequest, setFocusRequest] = useState<GameWorkflowTarget['kind'] | null>(null),
     [layout, setLayout] = useState<'circle' | 'list'>(() => {
       const narrow =
         typeof window !== 'undefined' &&
@@ -51,6 +55,17 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
     active = game.lifecycle === 'active',
     setup = game.lifecycle === 'setup',
     done = ['finished', 'archived'].includes(game.lifecycle);
+  const controlsRef = useRef<HTMLDivElement>(null),
+    phaseControlsRef = useRef<HTMLElement>(null),
+    tableRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focusRequest) return;
+    const target =
+      focusRequest === 'phase-controls' ? phaseControlsRef.current || controlsRef.current : tableRef.current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    setFocusRequest(null);
+  }, [focusRequest, tab]);
   const tabs: { id: string; label: string; icon: IconName }[] = [
     { id: 'table', label: t('میز بازی', 'Table'), icon: 'users' },
     { id: 'actions', label: t('توانایی‌ها', 'Abilities'), icon: 'moon' },
@@ -63,12 +78,16 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
     setFinishCheckpoint(checkpoint);
     setFinishing(true);
   };
-  const openPublic = () =>
-    window.open(
-      `${window.location.href.split('#')[0]}#/public/${encodeURIComponent(app.session!.workspaceId)}/${encodeURIComponent(game.id)}`,
-      '_blank',
-      'noopener',
-    );
+  const openWorkflow = (target: GameWorkflowTarget) => {
+    if (target.kind === 'learning') navigate('/learn');
+    else if (target.kind === 'scenario-guide') setGuide(true);
+    else if (target.kind === 'cards') setCards(true);
+    else if (target.kind === 'finish') openFinish(target.checkpoint);
+    else {
+      setTab(target.kind === 'phase-controls' ? 'table' : target.kind);
+      if (target.kind === 'table' || target.kind === 'phase-controls') setFocusRequest(target.kind);
+    }
+  };
   const currentSeat = (playerId: string) => game.seats.find((s) => s.playerId === playerId)!.number;
   const rearrange = async () => {
     const roles = shuffle(game.players.map((p) => p.roleId || game.scenario.roles[0].id));
@@ -102,12 +121,29 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
                       ? t('آرشیو', 'Archived')
                       : phase?.name[prefs.language]}
             </Badge>
-            <Button variant="secondary" icon="display" onClick={openPublic}>
+            <a
+              className="button button-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              href={`#/public/${encodeURIComponent(app.session!.workspaceId)}/${encodeURIComponent(game.id)}`}
+            >
+              <Icon name="display" />
               {t('نمای بازیکنان', 'Player display')}
-            </Button>
+            </a>
           </>
         }
       />
+      {setup && game.mode === 'distributor' && (
+        <section className="info-callout" aria-label={t('تقسیم نقش', 'Role distribution')}>
+          <h2>{t('کارت‌ها برای تقسیم نقش آماده‌اند', 'Cards are ready to distribute')}</h2>
+          <p>
+            {t(
+              'کارت‌ها را خصوصی نشان بده یا از ابزارهای بیشتر چاپ کن. همین تخصیص ذخیره می‌ماند. اگر گردانندگی را هم در برنامه می‌خواهی، شروع بازی را جداگانه بزن.',
+              'Reveal the cards privately or print them from More tools. This allocation stays saved. Choose Start game separately if you also want to moderate in the app.',
+            )}
+          </p>
+        </section>
+      )}
       {setup && (
         <section className="game-setup-guide" aria-labelledby="game-setup-guide-title">
           <div className="game-setup-guide-copy">
@@ -137,7 +173,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
           </ol>
         </section>
       )}
-      <div className="moderator-toolbar">
+      <div className="moderator-toolbar" ref={controlsRef} tabIndex={-1}>
         <div className="actions">
           {setup && (
             <Button
@@ -203,6 +239,9 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
         <details className="moderator-secondary-tools">
           <summary>{t('ابزارهای بیشتر', 'More tools')}</summary>
           <div className="actions">
+            <Button variant="ghost" icon="book" onClick={() => setGuide(true)}>
+              {t('قواعد ذخیره‌شده بازی', 'Saved game rules')}
+            </Button>
             <Button variant="ghost" icon="download" onClick={() => setBackup(true)}>
               {t('پشتیبان', 'Backup')}
             </Button>
@@ -220,6 +259,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
           </p>
         </details>
       </div>
+      <GameWorkflowGuide game={game} onOpen={openWorkflow} />
       {game.lifecycle === 'paused' && (
         <div className="notice notice-warn" role="status">
           <Icon name="pause" />
@@ -293,7 +333,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
         ))}
       </nav>
       {tab === 'table' && (
-        <div className="moderator-grid">
+        <div className="moderator-grid" ref={tableRef} tabIndex={-1}>
           <section className="panel table-panel">
             <div className="section-heading">
               <h2>{t('چیدمان میز', 'Table seating')}</h2>
@@ -496,7 +536,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
           <aside className="stack">
             <TimerControls game={game} />
             {game.phase && !done && (
-              <section className="panel phase-progress">
+              <section className="panel phase-progress" ref={phaseControlsRef} tabIndex={-1}>
                 <h2>{t('ادامه بازی', 'Next steps')}</h2>
                 <ol>
                   <li className="completed">{t('ثبت توانایی‌ها', 'Record abilities')}</li>
@@ -616,6 +656,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       {seating && <SeatingDialog game={game} onClose={() => setSeating(false)} />}
       {print && <PrintCards game={game} onClose={() => setPrint(false)} />}
       {ruling && <ManualRulingDialog game={game} {...ruling} onClose={() => setRuling(null)} />}
+      {guide && <PinnedScenarioGuide game={game} onClose={() => setGuide(false)} />}
       {finishing && (
         <FinishGameDialog
           game={game}

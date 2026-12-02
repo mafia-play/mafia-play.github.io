@@ -1,0 +1,17 @@
+# Usage modes and task entry points
+
+Quick, Beginner and Expert are presentation preferences. They share the same saved games, immutable scenario versions, commands and engine. The optional `usageMode` field lives in the existing `mafia-display-preferences` key. Missing or invalid values retain Expert behavior. Theme, language, standard/custom/distributor game mode and usage mode remain distinct concepts.
+
+Quick setup has explicit rules/composition, players, and final composition/review steps. Existing exact-version favorites and groups feed the same setup draft. Creation is refused before the review step. The visible review names the version, player count and dealing method. Explicit creation uses the existing create/allocation operations; it does not reveal a card or start the game. Leaving Quick preserves the current draft rather than recreating it.
+
+Beginner setup explains the order and the existing validation failures. During play, Quick and Beginner derive the next step from the accepted game state. Counts describe act/pass and ballot recording, including current ability ownership and configured voter eligibility. They are not a second resolver, a promise that a ballot can close or a separate saved progress counter. Beginner adds explanations, the saved scenario guide and offline learning. Expert retains direct controls without the guide panel.
+
+The guide opens existing controls only. Cards stay covered until the separate reveal action. Starting, submitting, resolving, announcing, advancing and finishing remain explicit. A phase/elimination victory window offers separate review choices without an inferred priority. The saved guide reads `game.scenario`, including unresolved questions, rather than replacing it from a newer catalog entry. Configured voting guides lead to voting controls before manual-resolution guidance. Manual rulings, correction, Backup and history remain reachable in all modes.
+
+The lobby provides seven task entries: Quick setup, Guided moderation, Expert tools, Distribute roles, Build rules, Show player display and Learn moderation. The last four are existing task flows rather than alternative engines. Public links select a game explicitly and enter the allowlisted public route, which mounts no private provider. Links include only workspace/game identifiers, not roles or passphrases.
+
+The new distributor shortcut initializes only a fresh task draft. Copy and favorite routes keep their own initialization and recovered values. Choosing a preset or favorite within a distributor draft preserves distribution mode; changing Game mode remains explicit. Its new persisted key starts `draft.task.setup.`, which is separate from every deployed `draft.setup.` key. It never falls back to a legacy copy draft. React route keys distinguish copy, favorite, task and new even when opaque IDs match, and asynchronous setup work checks the route origin as well as store/session before navigation.
+
+Existing copy/favorite persisted keys are retained for compatibility. Their historical raw-ID aliasing is not silently migrated or relabeled by this change. A separate recovery design is needed before claiming that every possible imported ID has a distinct legacy draft. No database, encryption AAD, stable game identifier, Backup format or existing storage key is renamed for these modes.
+
+Mode persistence and controlled hook tests do not replace keyboard, RTL, screen-reader, real-device or moderator acceptance. The release procedure and gates remain in effect.

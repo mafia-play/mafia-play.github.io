@@ -14,8 +14,10 @@ import { WorkspaceGate } from '../ui/WorkspaceGate';
 import { Button, Empty } from '../ui/components';
 import { Icon, type IconName } from '../ui/Icons';
 import { ThemePicker } from '../ui/ThemePicker';
+import { UsageModePicker } from '../ui/UsageModePicker';
 import { getOfflineStatus, type OfflineStatus } from '../offline/client';
 import { Dashboard } from '../features/Dashboard';
+import { setupRouteKey } from './setup';
 const SetupPage = lazy(() =>
   import('../features/SetupPage').then((module) => ({ default: module.SetupPage })),
 );
@@ -240,10 +242,15 @@ function Shell({
   else if (path === '/new')
     content = (
       <SetupPage
-        key={parameters.get('copy') || parameters.get('favorite') || 'new'}
+        key={setupRouteKey(
+          parameters.get('copy') || undefined,
+          parameters.get('favorite') || undefined,
+          parameters.get('task') === 'distributor' ? 'distributor' : undefined,
+        )}
         navigate={go}
         copyId={parameters.get('copy') || undefined}
         favoriteId={parameters.get('favorite') || undefined}
+        task={parameters.get('task') === 'distributor' ? 'distributor' : undefined}
       />
     );
   else if (path.startsWith('/game/')) {
@@ -427,6 +434,11 @@ function Shell({
           </div>
         </header>
         <main id="main-content" ref={mainRef} tabIndex={-1} className="main-content">
+          {!path.startsWith('/settings') && (
+            <div className="page-mode-bar">
+              <UsageModePicker compact />
+            </div>
+          )}
           {app.notice && (
             <div
               className={`notice notice-${app.notice.tone}`}

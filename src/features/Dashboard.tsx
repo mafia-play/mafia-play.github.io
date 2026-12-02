@@ -5,6 +5,7 @@ import { Badge, Button, Confirm, Empty, Field, Modal, PageTitle, Search } from '
 import { Icon } from '../ui/Icons';
 import { RoleGlyph } from '../ui/RoleGlyph';
 import { usePrefs } from '../ui/preferences';
+import { TaskLauncher } from './TaskLauncher';
 
 export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
   const app = useApp();
@@ -54,6 +55,7 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
   };
   return (
     <>
+      <TaskLauncher navigate={navigate} />
       <section className="lobby-hero">
         <div className="hero-copy">
           <div className="eyebrow">

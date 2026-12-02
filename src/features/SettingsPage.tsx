@@ -8,6 +8,7 @@ import { usePrefs, type Preferences } from '../ui/preferences';
 import { enableLocalAudio, playLocalTone } from '../ui/Timer';
 import { BackupPanel } from './BackupPanel';
 import { StorageLocationInfo } from '../ui/StorageLocationInfo';
+import { UsageModePicker } from '../ui/UsageModePicker';
 
 export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }) {
   const app = useApp();
@@ -64,6 +65,7 @@ export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }
         <div className="settings-grid">
           <section className="panel">
             <h2>{t('ظاهر برنامه', 'Appearance')}</h2>
+            <UsageModePicker />
             <Field label={t('حالت نمایش', 'Color mode')}>
               <select
                 value={prefs.theme}

@@ -1,6 +1,18 @@
 import type { AllocationEntry, PlayerInput, ScenarioDefinition } from '../domain/types';
 import { shuffle } from './utilities';
 
+export function setupRouteKey(copyId?: string, favoriteId?: string, task?: 'distributor'): string {
+  if (copyId) return `copy:${copyId}`;
+  if (favoriteId) return `favorite:${favoriteId}`;
+  return task ? `task:${task}` : 'new';
+}
+
+export function setupDraftId(copyId?: string, favoriteId?: string, task?: 'distributor'): string {
+  if (copyId) return `draft.setup.${copyId}`;
+  if (favoriteId) return `draft.setup.favorite.${favoriteId}`;
+  return task ? `draft.task.setup.${task}` : 'draft.setup.new';
+}
+
 export function makeAllocation(
   players: readonly PlayerInput[],
   counts: Readonly<Record<string, number>>,

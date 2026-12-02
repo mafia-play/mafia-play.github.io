@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, type Preset } from '../app/AppProvider';
 import { useDraft } from '../app/useDraft';
-import { countRoles, defaultCounts, makeAllocation } from '../app/setup';
+import { countRoles, defaultCounts, makeAllocation, setupDraftId, setupRouteKey } from '../app/setup';
 import { newId } from '../app/utilities';
 import { manualScenario } from '../data/manual-scenario';
 import { validateSetup } from '../domain';
@@ -50,18 +50,21 @@ export function SetupPage({
   navigate,
   copyId,
   favoriteId,
+  task,
 }: {
   navigate: (path: string) => void;
   copyId?: string;
   favoriteId?: string;
+  task?: 'distributor';
 }) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
   const source = app.games.find((g) => g.id === copyId);
   const requestedFavorite =
     !copyId && favoriteId ? app.presets.find((preset) => preset.id === favoriteId) : undefined;
+  const originKey = setupRouteKey(copyId, favoriteId, task);
   const draft = useDraft<SetupDraft>(
-    `draft.setup.${copyId || (favoriteId ? `favorite.${favoriteId}` : 'new')}`,
+    setupDraftId(copyId, favoriteId, task),
     () => ({
       name: source
         ? `${t('کپی', 'Copy')} ${source.name}`
@@ -71,7 +74,7 @@ export function SetupPage({
         : requestedFavorite
           ? `${requestedFavorite.value.scenarioId}@${requestedFavorite.value.scenarioVersion}`
           : keyOf(manualScenario),
-      mode: source?.mode || 'custom',
+      mode: source?.mode || (task === 'distributor' && !copyId && !favoriteId ? 'distributor' : 'custom'),
       presetId: source?.presetId || null,
       players: source
         ? source.players.map(({ id, name }) => ({ id, name }))
@@ -91,7 +94,13 @@ export function SetupPage({
     validDraft,
   );
   const [busy, setBusy] = useState(false);
-  const scope = useMemo(() => ({ store: app.store, session: app.session }), [app.store, app.session]);
+  const [quickStep, setQuickStep] = useState<'rules' | 'players' | 'review'>('rules');
+  const quick = prefs.usageMode === 'quick';
+  const beginner = prefs.usageMode === 'beginner';
+  const scope = useMemo(
+    () => ({ store: app.store, session: app.session, originKey }),
+    [app.store, app.session, originKey],
+  );
   const current = useRef(scope),
     mounted = useRef(true),
     inFlight = useRef(false);
@@ -174,7 +183,11 @@ export function SetupPage({
       favoriteRevision: null,
     });
   };
-  const applyStandard = (id: string, definition = scenario) => {
+  const applyStandard = (
+    id: string,
+    definition = scenario,
+    mode: 'standard' | 'distributor' = d.mode === 'distributor' ? 'distributor' : 'standard',
+  ) => {
     const preset = definition.presets.find((p) => p.id === id);
     if (!preset) return;
     const players = d.players.slice(0, preset.playerCount);
@@ -182,8 +195,8 @@ export function SetupPage({
       players.push({ id: newId('player'), name: `${t('بازیکن', 'Player')} ${players.length + 1}` });
     set({
       scenarioKey: keyOf(definition),
-      presetId: id,
-      mode: 'standard',
+      presetId: mode === 'standard' ? id : null,
+      mode,
       players,
       counts: Object.fromEntries(preset.roles.map((r) => [r.roleId, r.count])),
       favoriteId: null,
@@ -191,7 +204,7 @@ export function SetupPage({
     });
   };
   const create = async () => {
-    if (creationBlocked || inFlight.current) return;
+    if (creationBlocked || inFlight.current || (quick && quickStep !== 'review')) return;
     inFlight.current = true;
     setBusy(true);
     try {
@@ -225,7 +238,7 @@ export function SetupPage({
       scenarioKey: `${record.value.scenarioId}@${record.value.scenarioVersion}`,
       players,
       counts: { ...record.value.roleCounts },
-      mode: 'custom',
+      mode: d.mode === 'distributor' ? 'distributor' : 'custom',
       presetId: null,
       favoriteId: record.id,
       favoriteRevision: record.revision,
@@ -363,15 +376,69 @@ export function SetupPage({
                   : t('در حال ذخیره…', 'Saving…')}
               </Badge>
             )}
-            <Button icon="plus" onClick={() => void create()} disabled={creationBlocked}>
+            <Button
+              icon="plus"
+              onClick={() => void create()}
+              disabled={creationBlocked || (quick && quickStep !== 'review')}
+            >
               {busy ? t('در حال ساخت…', 'Creating…') : t('ساخت بازی', 'Create game')}
             </Button>
           </>
         }
       />
-      <fieldset disabled={busy} className="setup-grid setup-fieldset">
+      {(quick || beginner) && (
+        <section className="panel" aria-label={t('راهنمای آماده‌سازی', 'Setup guidance')}>
+          <p>
+            {t(
+              'نسخه قواعد، بازیکنان و ترکیب را بررسی کن. ساخت بازی، نقش‌ها را با روش انتخابی تقسیم می‌کند؛ کارت‌ها پوشیده می‌مانند و شروع بازی جداست.',
+              'Review the rules version, players and composition. Creating the game deals roles using the selected method; cards remain covered and starting is a separate action.',
+            )}
+          </p>
+          {quick ? (
+            <nav className="actions" aria-label={t('گام‌های آماده‌سازی', 'Setup steps')}>
+              {(['rules', 'players', 'review'] as const).map((step, index) => (
+                <Button
+                  key={step}
+                  variant={quickStep === step ? 'primary' : 'secondary'}
+                  aria-current={quickStep === step ? 'step' : undefined}
+                  onClick={() => setQuickStep(step)}
+                >
+                  {n(index + 1)}.{' '}
+                  {step === 'rules'
+                    ? t('قواعد و ترکیب ذخیره‌شده', 'Rules and saved composition')
+                    : step === 'players'
+                      ? t('بازیکنان', 'Players')
+                      : t('ترکیب و تایید', 'Composition and review')}
+                </Button>
+              ))}
+            </nav>
+          ) : (
+            <ol>
+              <li>
+                {t(
+                  'نسخه دقیق سناریو یا یک ترکیب ذخیره‌شده را انتخاب کن. پژوهشی بودن یک عنوان، به معنی کامل بودن قواعد آن نیست.',
+                  'Choose the exact scenario version or a saved composition. A research entry alone does not establish complete rules.',
+                )}
+              </li>
+              <li>
+                {t(
+                  'نام‌ها و ترتیب صندلی‌ها را بررسی کن؛ گروه ذخیره‌شده هم قابل انتخاب است.',
+                  'Check names and seat order, or choose a saved group.',
+                )}
+              </li>
+              <li>
+                {t(
+                  'تعداد کارت‌ها باید با بازیکنان برابر باشد و وابستگی نقش‌ها رعایت شود. خطاهای کنار ترکیب، دلیل غیرفعال بودن ساخت را نشان می‌دهند.',
+                  'Match the card total to the player count and satisfy role dependencies. Composition messages explain why creation is blocked.',
+                )}
+              </li>
+            </ol>
+          )}
+        </section>
+      )}
+      <fieldset disabled={busy} className={`setup-grid setup-fieldset${quick ? ' setup-quick' : ''}`}>
         <div className="stack">
-          <section className="panel">
+          <section className="panel" hidden={quick && quickStep !== 'rules'}>
             <div className="section-heading">
               <Icon name="cards" size={21} />
               <h2>{t('مشخصات بازی', 'Game details')}</h2>
@@ -385,6 +452,25 @@ export function SetupPage({
                 onChange={(e) => set({ name: e.target.value })}
               />
             </Field>
+            {app.presets.length > 0 && (
+              <Field label={t('شروع از ترکیب ذخیره‌شده', 'Start from a saved composition')}>
+                <select
+                  value={d.favoriteId || ''}
+                  onChange={(event) => {
+                    const saved = app.presets.find((entry) => entry.id === event.target.value);
+                    if (saved) applyFavorite(saved);
+                    else set({ favoriteId: null, favoriteRevision: null });
+                  }}
+                >
+                  <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
+                  {app.presets.map((entry) => (
+                    <option key={entry.id} value={entry.id}>
+                      {entry.value.name} · {entry.value.scenarioVersion} · {n(entry.value.playerCount)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            )}
             <Field label={t('سناریو', 'Scenario')}>
               <select value={d.scenarioKey} onChange={(e) => selectScenario(e.target.value)}>
                 {available.map((s) => (
@@ -461,7 +547,7 @@ export function SetupPage({
                         const preset =
                           scenario.presets.find((entry) => entry.playerCount === count) ||
                           scenario.presets[0];
-                        if (preset) applyStandard(preset.id);
+                        if (preset) applyStandard(preset.id, scenario, 'standard');
                       } else set({ mode, presetId: null });
                     }}
                   >
@@ -491,7 +577,7 @@ export function SetupPage({
               </div>
             </details>
           </section>
-          <section className="panel">
+          <section className="panel" hidden={quick && quickStep !== 'players'}>
             <div className="section-heading">
               <Icon name="users" size={21} />
               <h2>{t('بازیکنان', 'Players')}</h2>
@@ -571,7 +657,19 @@ export function SetupPage({
             </small>
           </section>
         </div>
-        <aside className="stack">
+        <aside className="stack" hidden={quick && quickStep !== 'review'}>
+          {quick && (
+            <p className="info-callout">
+              {t('نسخه انتخاب‌شده', 'Selected version')}: <bdi>{scenario.name[prefs.language]}</bdi> ·{' '}
+              <bdi>{scenario.version}</bdi>. {n(count)} {t('بازیکن', 'players')}.{' '}
+              {t('روش تقسیم', 'Dealing method')}:{' '}
+              {d.method === 'random' ? t('تصادفی', 'Random') : t('به ترتیب صندلی‌ها', 'In seat order')}.{' '}
+              {t(
+                'پیش از ساخت، ترکیب و روش تقسیم را تایید کن.',
+                'Confirm the composition and dealing method before creating.',
+              )}
+            </p>
+          )}
           <section className="panel sticky-panel">
             <div className="section-heading">
               <Icon name="mask" size={21} />
@@ -689,6 +787,23 @@ export function SetupPage({
           </button>
         </aside>
       </fieldset>
+      {quick && (
+        <div className="actions setup-step-actions">
+          {quickStep !== 'rules' && (
+            <Button
+              variant="secondary"
+              onClick={() => setQuickStep(quickStep === 'review' ? 'players' : 'rules')}
+            >
+              {t('گام قبلی', 'Previous step')}
+            </Button>
+          )}
+          {quickStep !== 'review' && (
+            <Button onClick={() => setQuickStep(quickStep === 'rules' ? 'players' : 'review')}>
+              {t('گام بعدی', 'Next step')}
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   );
 }

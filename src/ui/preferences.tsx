@@ -2,6 +2,11 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 export type Language = 'fa' | 'en';
 export type Theme = 'system' | 'light' | 'dark' | 'amoled' | 'contrast-light' | 'contrast-dark';
+export const USAGE_MODES = ['quick', 'beginner', 'expert'] as const;
+export type UsageMode = (typeof USAGE_MODES)[number];
+export function isUsageMode(value: unknown): value is UsageMode {
+  return USAGE_MODES.some((mode) => mode === value);
+}
 export interface Preferences {
   language: Language;
   theme: Theme;
@@ -13,6 +18,7 @@ export interface Preferences {
   sound: boolean;
   volume: number;
   digits: 'fa' | 'en';
+  usageMode: UsageMode;
 }
 const initial: Preferences = {
   language: 'fa',
@@ -25,6 +31,7 @@ const initial: Preferences = {
   sound: false,
   volume: 0.4,
   digits: 'fa',
+  usageMode: 'expert',
 };
 function load(): Preferences {
   try {
@@ -43,6 +50,7 @@ function load(): Preferences {
       sound: p.sound === true,
       volume: typeof p.volume === 'number' && p.volume >= 0 && p.volume <= 1 ? p.volume : 0.4,
       digits: p.digits === 'en' ? 'en' : 'fa',
+      usageMode: isUsageMode(p.usageMode) ? p.usageMode : 'expert',
     };
   } catch {
     return initial;
@@ -67,7 +75,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.lang = prefs.language;
     root.dir = prefs.language === 'fa' ? 'rtl' : 'ltr';
-    document.title = prefs.language === 'fa' ? 'مافیابازی | همراه گرداننده' : 'Mafia Play | Moderator companion';
+    document.title =
+      prefs.language === 'fa' ? 'مافیابازی | همراه گرداننده' : 'Mafia Play | Moderator companion';
     root.dataset.style = prefs.style;
     root.dataset.accent = prefs.accent;
     root.dataset.dense = String(prefs.dense);

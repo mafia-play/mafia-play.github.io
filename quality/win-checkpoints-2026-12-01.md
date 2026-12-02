@@ -24,7 +24,7 @@ An encrypted gzip version-2 fixture was checked with a wrong phrase, which was r
 
 The browser-exported plain version-1 file `mafia-game-TEST_ONLY_WIN_CHECKPOINT_BROWSER (1).json` was 26,133 bytes with SHA-256 `280244db079bd0bc73d8c9c2a9486bf63cf4f0209f06c70f78a45811692f07ce`. Parsing with application validators and complete replay reproduced the stored state. Its fifth event contains `checkpoint: after-phase` and `checkpointId: win-checkpoint:4`; the terminal position has no open checkpoint. The artifact remains outside Git.
 
-All app/public tabs were then closed and the owned preview server stopped. An independent HTTP request confirmed the origin was unavailable. A new in-session tab loaded the cached game route, required unlocking the encrypted workspace, showed the finished result and verified the five-event replay without the server. This is a prepared browser-process reopen test. It is not evidence of browser process termination, device restart, cache eviction, iOS or Android behavior.
+The controlled app/public tabs were closed and the owned preview server stopped. An independent HTTP request confirmed the origin was unavailable. A new in-session tab loaded the cached game route, required unlocking the encrypted workspace, showed the finished result and verified the five-event replay without the server. During the later mode review, a delayed public display window from this test was found still open. This earlier result therefore proves a fresh-tab offline reopen, not closure of every app client or browser process. The [mode review](usage-modes-2026-12-01.md) records a separate later run with an empty tab inventory. Neither run establishes device restart, cache eviction, iOS or Android behavior.
 
 ## Remaining release work
 
