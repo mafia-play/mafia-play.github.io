@@ -4,6 +4,10 @@ On 2026-12-01, after receiving the frozen internal acceptance packet and its rem
 
 This authorizes a public test at `https://mafia-play.github.io/` before the unfinished full-release acceptance matrix is complete. It supersedes the earlier prohibition on early public testing for this deployment. The project goal remains a complete product. No scenario, device study or release gate becomes passed through this permission, and scope is not silently reduced.
 
+## Current product presentation
+
+On 2026-12-02, the owner requested language for real use rather than a test appearance, while continuing scenario verification and requiring verification before live updates. Remove the general test banner and use practical session guidance. Keep scenario support, manual handling and actual storage/privacy limits clear where they affect a player's choice. Historical deployment records and internal receipt channel names remain unchanged. Removing the banner does not mark unperformed full-release checks passed or waive local verification before an update.
+
 ## Verified deployment
 
 The test is live at [mafia-play.github.io](https://mafia-play.github.io/). Manual [Pages run 46811263115](https://github.com/mafia-play/mafia-play.github.io/actions/runs/46811263115) succeeded on 2026-12-02 UTC using source `048cbf5`, artifact commit `0196e86` and offline build `967d0338fd4ead6b9e30`. Actions was then disabled again. No build/test CI ran in this deployment. [The evidence](../quality/public-test-release-2026-12-02.md) records the actual HTTPS checks and pending acceptance.
@@ -16,7 +20,7 @@ Publish locally built, checked static files from the existing repository on main
 
 The deployment must check its exact file set and hashes, offline build ID, reviewed source ancestry and allowed deployment/documentation changes. Upload only the prepared site directory, including `.nojekyll`, with one-day artifact retention. Deploy that same run's Pages artifact. Source pushes must not trigger deployment. One-day artifact retention does not expire the published site.
 
-The interface identifies the public test. Research support limits and manual-rule boundaries remain visible. `quality/release-manifest.json` stays an incomplete full-release record, and `npm run check:release` must continue refusing full-release status until its actual conditions pass. Public-test deployment evidence is recorded separately.
+The interface uses the owner's current product presentation. Research support limits and manual-rule boundaries remain visible. `quality/release-manifest.json` stays an incomplete full-release record, and `npm run check:release` must continue refusing full-release status until its actual conditions pass. Deployment evidence is recorded separately.
 
 Verify the real HTTPS origin after deployment: root startup, assets, hash navigation/refresh, scoped offline preparation, Worker/replay, privacy and Backup/Restore. Keep Android/iOS, actual cold process/device restart, accessibility, performance and moderator/novice studies pending until performed. Friends may report the device/browser versions they actually used when returning observations.
 
@@ -24,7 +28,7 @@ Data at localhost or another origin does not automatically appear on GitHub Page
 
 ## Repeat an approved manual deployment
 
-1. Freeze and locally test the source and production build. Keep the public-test label while full acceptance remains incomplete. Commit and push the source on main with Actions disabled.
+1. Freeze and locally test the source and production build. Use the approved product copy and retain accurate scenario support and operational limits. Commit and push the source on main with Actions disabled.
 2. Prepare an exact static snapshot under `deployment/site/`, without old extra chunks. Record its complete file hashes, source commit, offline build ID and actual local test result in `deployment/pages-manifest.json`.
 3. Run `node scripts/verify-pages-artifact.mjs`, review the workflow and scan the files before committing. Push the artifact only after inspecting Pages source, remote main, Actions and dispatch-only triggers.
 4. Temporarily enable only selected actions, then apply `deployment/actions-policy.json`. The selected-actions API requires Actions enabled; if that policy fails, disable Actions again. Keep default workflow permission read and the main-only Pages environment.

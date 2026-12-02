@@ -6,7 +6,7 @@ For the 2026-12-01 handoff, read START_HERE.fa.md and handoff/REMAINING_WORK.fa.
 
 The selected destination is the existing public repository mafia-play/mafia-play.github.io, with https://mafia-play.github.io/ as the intended release URL. Do not create another organization or repository. Inspect current refs and access before integration. Display branding is implemented as Mafia Play and the Persian UI name “مافیابازی”. Preserve database names, encryption AAD, backup contracts, storage keys and stable identifiers. Documentation changes do not authorize deployment.
 
-- Full-release acceptance is incomplete. The owner's latest instruction authorizes a public test on mafia-play.github.io for friends; follow docs/public-test-release.md without marking unfinished gates passed.
+- Full-release acceptance is incomplete. The owner authorized the live site on mafia-play.github.io, then requested language for real use and verified updates. Follow docs/public-test-release.md: no general test banner, accurate scenario support and no invented acceptance results.
 - Run builds/tests locally, with no build/test CI. The owner permits only manual free Pages deployment for that public test or an accepted full release, without paid runners or spending changes. Keep the Pages source from publishing development pushes directly. No push-triggered workflow is allowed.
 - Runtime is static HTML/CSS/JavaScript only. No backend, cloud database, account, paid API, analytics, CDN, remote font or mandatory network dependency.
 - All game state is browser-local. Never add real player data, dealt roles, keys, tokens or secrets to source or fixtures.

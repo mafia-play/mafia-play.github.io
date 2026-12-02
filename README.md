@@ -2,9 +2,9 @@
 
 I am building Mafia Play (مافیابازی) to run an in-person Mafia game from role allocation to the final result. I want the moderator to keep games, rules and backups on their own device. The application uses React, TypeScript and IndexedDB, with Persian and English interfaces and a static build for offline use after preparation.
 
-The public test is live at [mafia-play.github.io](https://mafia-play.github.io/). Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). Required product flows, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
+Use Mafia Play at [mafia-play.github.io](https://mafia-play.github.io/). Prepare the players and roles, follow your chosen rules and keep the session on your own device. Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io).
 
-I authorized this public test for friends while the full-release checks remain incomplete. The interface labels the test in both languages. The [public-test record](docs/public-test-release.md) preserves that exception and [live verification](quality/public-test-release-2026-12-02.md) records the deployment. Scenario rules and device compatibility are still under review.
+Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/public-test-release-2026-12-02.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
