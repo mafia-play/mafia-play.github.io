@@ -1229,6 +1229,9 @@
         },
         "provenance": {
           "$ref": "#/$defs/provenance"
+        },
+        "items": {
+          "$ref": "#/$defs/itemRegistry"
         }
       },
       "required": [
@@ -2222,6 +2225,9 @@
         },
         "deferredResolution": {
           "$ref": "#/$defs/deferredResolution"
+        },
+        "inventory": {
+          "$ref": "#/$defs/itemInventory"
         }
       },
       "required": [
@@ -2516,6 +2522,9 @@
         },
         "deferredResolution": {
           "$ref": "#/$defs/deferredResolution"
+        },
+        "inventory": {
+          "$ref": "#/$defs/itemInventory"
         }
       },
       "required": [
@@ -3074,6 +3083,126 @@
             "deferredIds",
             "reason"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "create-item"
+            },
+            "itemId": {
+              "$ref": "#/$defs/id"
+            },
+            "ownerPlayerId": {
+              "$ref": "#/$defs/id"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "itemId",
+            "ownerPlayerId",
+            "quantity",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "transfer-item"
+            },
+            "itemInstanceId": {
+              "$ref": "#/$defs/id"
+            },
+            "fromPlayerId": {
+              "$ref": "#/$defs/id"
+            },
+            "toPlayerId": {
+              "$ref": "#/$defs/id"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "itemInstanceId",
+            "fromPlayerId",
+            "toPlayerId",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "consume-item"
+            },
+            "itemInstanceId": {
+              "$ref": "#/$defs/id"
+            },
+            "ownerPlayerId": {
+              "$ref": "#/$defs/id"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "itemInstanceId",
+            "ownerPlayerId",
+            "quantity",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "revoke-item"
+            },
+            "itemInstanceId": {
+              "$ref": "#/$defs/id"
+            },
+            "ownerPlayerId": {
+              "$ref": "#/$defs/id"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "itemInstanceId",
+            "ownerPlayerId",
+            "reason"
+          ]
         }
       ]
     },
@@ -3355,7 +3484,11 @@
             "vote.opened",
             "vote.removed",
             "vote.closed",
-            "effects.deferred-cancelled"
+            "effects.deferred-cancelled",
+            "item.created",
+            "item.transferred",
+            "item.consumed",
+            "item.revoked"
           ]
         },
         "disclosure": {
@@ -4748,6 +4881,137 @@
       "required": [
         "phaseInstanceId",
         "cancellations"
+      ]
+    },
+    "itemDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "ruleRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 0,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "ruleRefs"
+      ]
+    },
+    "itemRegistry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "version",
+        "definitions"
+      ]
+    },
+    "itemLot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "itemId": {
+          "$ref": "#/$defs/id"
+        },
+        "ownerPlayerId": {
+          "$ref": "#/$defs/id"
+        },
+        "createdQuantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "state": {
+          "enum": [
+            "held",
+            "consumed",
+            "revoked"
+          ]
+        },
+        "createdSequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "updatedSequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "itemId",
+        "ownerPlayerId",
+        "createdQuantity",
+        "quantity",
+        "state",
+        "createdSequence",
+        "createdAt",
+        "updatedSequence",
+        "updatedAt"
+      ]
+    },
+    "itemInventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "lots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/itemLot"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "version",
+        "lots"
       ]
     }
   }

@@ -4,6 +4,7 @@ import { planSequentialResolution } from './resolver';
 import { budgetHistory } from './history';
 import { planVotingCommand, type VotingCommand } from './voting';
 import { planDeferredBoundary, planDeferredCancellation } from './deferred';
+import { planItemCommand } from './items';
 import {
   extractPosition,
   findAbility,
@@ -321,6 +322,14 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
   )
     return rejected('GAME_ARCHIVED');
   switch (command.type) {
+    case 'create-item':
+    case 'transfer-item':
+    case 'consume-item':
+    case 'revoke-item': {
+      const plan = planItemCommand(state, position, command, envelope.at);
+      if (plan.status !== 'accepted') return plan;
+      return accept(plan.position, plan.eventType);
+    }
     case 'rename-game':
       if (!command.name.trim()) return rejected('EMPTY_NAME');
       return accept({ ...position, name: command.name.trim() }, 'game.renamed');

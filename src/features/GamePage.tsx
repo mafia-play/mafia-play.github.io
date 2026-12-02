@@ -19,6 +19,7 @@ import {
 import { usePublicProjection } from './PublicDisplay';
 import { GameHistory } from './GameHistory';
 import { DeferredEffectsPanel } from './DeferredEffectsPanel';
+import { ItemInventoryPanel } from './ItemInventoryPanel';
 
 export function GamePage({ game, navigate }: { game: GameState; navigate: (path: string) => void }) {
   const app = useApp();
@@ -257,6 +258,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
         </div>
       )}
       <DeferredEffectsPanel game={game} onObservation={setObservation} />
+      <ItemInventoryPanel game={game} />
       <nav className="tab-bar" aria-label={t('بخش‌های میز گرداننده', 'Moderator sections')}>
         {tabs.map((item) => (
           <button

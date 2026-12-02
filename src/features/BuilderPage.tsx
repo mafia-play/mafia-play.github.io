@@ -21,6 +21,7 @@ import { RoleArtPicker } from '../ui/RoleArtPicker';
 import { VotingPolicyEditor } from './catalog/VotingPolicyEditor';
 import { PhaseActorOrderEditor } from './catalog/PhaseActorOrderEditor';
 import { WinPlayerSelectorEditor } from './catalog/WinPlayerSelectorEditor';
+import { ItemRegistryEditor } from './catalog/ItemRegistryEditor';
 import {
   AbilityEditor,
   Choices,
@@ -705,6 +706,13 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
           </Button>
         </div>
       </details>
+      <ItemRegistryEditor
+        value={draft}
+        onChange={(value) => {
+          persisted.update(value);
+          setDirty(true);
+        }}
+      />
       <details className="builder-section" open>
         <summary>
           {t('۳ · نقش‌ها و توانایی‌ها', '3 · Roles and abilities')} · {n(draft.roles.length)}

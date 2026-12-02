@@ -842,6 +842,23 @@ export function LibraryPage({
                   <p>{label(definition.description)}</p>
                   <h3>{t('تیم‌ها', 'Teams')}</h3>
                   <p>{definition.teams.map((team) => label(team.name)).join(' · ')}</p>
+                  {definition.items && (
+                    <section>
+                      <h3>{t('آیتم‌های نسخه سناریو', 'Items in this scenario version')}</h3>
+                      <p>
+                        {t(
+                          'فقط موجودی خصوصی و ثبت دستی انتقال یا مصرف؛ داشتن آیتم، توانایی خودکار ایجاد نمی‌کند.',
+                          'Private inventory with explicit transfer or consumption; holding an item does not grant an automatic ability.',
+                        )}
+                      </p>
+                      {definition.items.definitions.map((item) => (
+                        <details key={item.id} className="builder-item">
+                          <summary>{label(item.name)}</summary>
+                          <p>{label(item.description)}</p>
+                        </details>
+                      ))}
+                    </section>
+                  )}
                   <h3>{t('نقش‌ها', 'Roles')}</h3>
                   {definition.roles.map((role) => (
                     <details key={role.id} className="builder-item">

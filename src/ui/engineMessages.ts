@@ -2,6 +2,37 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  ITEM_CAPABILITY_REQUIRED: [
+    'این نسخه قرارداد انتقال آیتم را اعلام نکرده است.',
+    'This version does not declare item ownership and transfer.',
+  ],
+  ITEM_REGISTRY_REQUIRED: [
+    'نوع آیتم باید در نسخه سناریوی بازی تعریف شده باشد.',
+    'Item types must be defined in this game’s pinned scenario version.',
+  ],
+  ITEM_UNKNOWN: ['نوع آیتم در این نسخه وجود ندارد.', 'This item type is not defined in this version.'],
+  ITEM_LOT_NOT_FOUND: ['ثبت موجودی انتخاب‌شده وجود ندارد.', 'The selected item lot does not exist.'],
+  ITEM_OWNER_MISMATCH: [
+    'دارنده موجودی تغییر کرده است. ثبت فعلی را بررسی کن.',
+    'The item owner changed. Review the current entry.',
+  ],
+  ITEM_OWNER_UNCHANGED: ['گیرنده باید بازیکن دیگری باشد.', 'Choose a different player as the recipient.'],
+  ITEM_NOT_HELD: [
+    'این ثبت مصرف‌شده یا باطل‌شده و قابل تغییر نیست.',
+    'This entry has been consumed or revoked and cannot be changed.',
+  ],
+  ITEM_QUANTITY: [
+    'مقدار آیتم باید عدد صحیح مثبت در محدوده موجودی باشد.',
+    'Item quantity must be a positive integer within the available amount.',
+  ],
+  ITEM_LOT_LIMIT: [
+    'سقف ۱۰۰۰ ثبت موجودی، شامل مصرف‌شده و باطل‌شده، پر شده است.',
+    'The 1000-lot limit includes consumed and revoked entries.',
+  ],
+  ITEM_PROOF: [
+    'اطلاعات مقدار، مالکیت یا هویت موجودی با قرارداد سازگار نیست.',
+    'Item quantity, ownership or identity does not match the contract.',
+  ],
   DEFERRED_QUEUE_LIMIT: [
     'صف به سقف ۲۵۶ اثر رسیده است. اثرهای موجود را بررسی کن یا با دلیل لغو کن.',
     'The queue reached its 256-effect limit. Review existing effects or cancel them with a reason.',

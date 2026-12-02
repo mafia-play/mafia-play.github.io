@@ -308,6 +308,36 @@ export interface CompositionPreset {
   readonly roles: readonly { readonly roleId: RoleId; readonly count: number }[];
 }
 
+export interface ItemDefinition {
+  readonly id: string;
+  readonly name: LocalizedText;
+  readonly description: LocalizedText;
+  readonly ruleRefs: readonly string[];
+}
+
+export interface ItemRegistryV1 {
+  readonly version: 1;
+  readonly definitions: readonly ItemDefinition[];
+}
+
+export interface ItemLot {
+  readonly id: string;
+  readonly itemId: string;
+  readonly ownerPlayerId: PlayerId;
+  readonly createdQuantity: number;
+  readonly quantity: number;
+  readonly state: 'held' | 'consumed' | 'revoked';
+  readonly createdSequence: number;
+  readonly createdAt: Timestamp;
+  readonly updatedSequence: number;
+  readonly updatedAt: Timestamp;
+}
+
+export interface ItemInventoryV1 {
+  readonly version: 1;
+  readonly lots: readonly ItemLot[];
+}
+
 export interface ScenarioDefinition {
   readonly schemaVersion: typeof DOMAIN_SCHEMA_VERSION;
   readonly engineContract: typeof ENGINE_CONTRACT_VERSION;
@@ -326,6 +356,7 @@ export interface ScenarioDefinition {
   readonly presets: readonly CompositionPreset[];
   readonly winRules: readonly WinRule[];
   readonly provenance: Provenance;
+  readonly items?: ItemRegistryV1;
 }
 
 export interface ScenarioValidationResult extends ValidationResult {
@@ -534,6 +565,7 @@ export interface GamePosition {
   readonly voting?: VotingState;
   readonly deferredEffects?: readonly PendingDeferredEffect[];
   readonly deferredResolution?: DeferredResolution;
+  readonly inventory?: ItemInventoryV1;
 }
 
 export interface HistoryCheckpoint {
@@ -594,6 +626,10 @@ export type GameEventType =
   | 'game.finished'
   | 'game.outcome-corrected'
   | 'effects.deferred-cancelled'
+  | 'item.created'
+  | 'item.transferred'
+  | 'item.consumed'
+  | 'item.revoked'
   | 'history.undone'
   | 'history.redone';
 
@@ -618,6 +654,33 @@ export interface GameEvent {
 export type GameCommand =
   | { readonly type: 'rename-game'; readonly name: string }
   | { readonly type: 'set-category'; readonly category: string | null }
+  | {
+      readonly type: 'create-item';
+      readonly itemId: string;
+      readonly ownerPlayerId: PlayerId;
+      readonly quantity: number;
+      readonly reason: string;
+    }
+  | {
+      readonly type: 'transfer-item';
+      readonly itemInstanceId: string;
+      readonly fromPlayerId: PlayerId;
+      readonly toPlayerId: PlayerId;
+      readonly reason: string;
+    }
+  | {
+      readonly type: 'consume-item';
+      readonly itemInstanceId: string;
+      readonly ownerPlayerId: PlayerId;
+      readonly quantity: number;
+      readonly reason: string;
+    }
+  | {
+      readonly type: 'revoke-item';
+      readonly itemInstanceId: string;
+      readonly ownerPlayerId: PlayerId;
+      readonly reason: string;
+    }
   | {
       readonly type: 'set-players';
       readonly players: readonly PlayerInput[];

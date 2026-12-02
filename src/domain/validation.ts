@@ -11,6 +11,7 @@ import { historyCost, HISTORY_BUDGET_V1 } from './history';
 import { votingPositionIssues } from './voting';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import { deferredPositionIssues } from './deferred';
+import { itemPositionIssues } from './items';
 import type {
   AbilityDefinition,
   CommandEnvelope,
@@ -54,6 +55,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-actor-order.v1',
   'individual-winners.v1',
   'phase-deferred.v1',
+  'item-ownership.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -208,6 +210,12 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     issues,
   );
   reference(scenario.initialPhaseId, phases, ['initialPhaseId'], issues);
+  if (scenario.items)
+    checkUnique(
+      scenario.items.definitions.map((definition) => definition.id),
+      ['items', 'definitions'],
+      issues,
+    );
   for (const [index, role] of scenario.roles.entries()) {
     const path = ['roles', index];
     reference(role.teamId, teams, [...path, 'teamId'], issues);
@@ -353,6 +361,13 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
   const missingIndividualWinners =
     scenario.winRules.some((rule) => rule.winnerPlayers !== undefined) &&
     !scenario.requiredCapabilities.includes('individual-winners.v1');
+  const missingItemCapability =
+    scenario.items !== undefined && !scenario.requiredCapabilities.includes('item-ownership.v1');
+  if (missingItemCapability)
+    issues.push({
+      ...issue('MECHANIC_CAPABILITY_REQUIRED', ['items'], 'warning'),
+      params: { capability: 'item-ownership.v1' },
+    });
   if (missingIndividualWinners)
     issues.push({
       ...issue('MECHANIC_CAPABILITY_REQUIRED', ['winRules'], 'warning'),
@@ -406,7 +421,8 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     completeSequentialOrder &&
     supportedEffects &&
     missingGuardCapabilities.length === 0 &&
-    !missingIndividualWinners;
+    !missingIndividualWinners &&
+    !missingItemCapability;
   if (
     scenario.execution !== 'manual' &&
     !executable &&
@@ -1002,6 +1018,7 @@ function positionIssues(
   const scenario = state.scenario;
   issues.push(...votingPositionIssues(position, scenario));
   issues.push(...deferredPositionIssues(position, state));
+  issues.push(...itemPositionIssues(position, state));
   const players = new Set(position.players.map((player) => player.id));
   const roles = new Map(scenario.roles.map((role) => [role.id, role]));
   const teams = new Set(scenario.teams.map((team) => team.id));
@@ -1632,6 +1649,17 @@ export function validateEvent(input: unknown): ValidationResult {
   if (event.disclosure.audience !== 'moderator')
     return { valid: false, issues: [issue('EVENT_REQUIRES_PRIVATE_STORAGE', ['disclosure'])] };
   const command = event.payload.command as unknown as CommandEnvelope['command'] | undefined;
+  const itemCommands: Readonly<Record<string, string>> = {
+    'item.created': 'create-item',
+    'item.transferred': 'transfer-item',
+    'item.consumed': 'consume-item',
+    'item.revoked': 'revoke-item',
+  };
+  if (
+    (event.type in itemCommands || (command && Object.values(itemCommands).includes(command.type))) &&
+    itemCommands[event.type] !== command?.type
+  )
+    return { valid: false, issues: [issue('EVENT_ITEM_COMMAND', ['type'])] };
   if ((event.type === 'game.outcome-corrected') !== (command?.type === 'correct-outcome'))
     return { valid: false, issues: [issue('EVENT_OUTCOME_CORRECTION', ['type'])] };
   return ok();

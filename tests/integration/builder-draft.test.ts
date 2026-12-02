@@ -43,6 +43,7 @@ import { BuilderPage } from '../../src/features/BuilderPage';
 import { Modal } from '../../src/ui/components';
 import { RedirectEffectEditor } from '../../src/features/catalog/RedirectEffectEditor';
 import { DeferredEffectEditor } from '../../src/features/catalog/DeferredEffectEditor';
+import { ItemRegistryEditor } from '../../src/features/catalog/ItemRegistryEditor';
 import {
   changePhaseActorOrder,
   PhaseActorOrderEditor,
@@ -86,6 +87,43 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('authors explicit item types without granting initial stock or changing existing roles', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const originalRoles = structuredClone(bridge.draft.value.roles);
+    const form = () => {
+      const editor = elements(runner.value).find((element) => element.type === ItemRegistryEditor)!;
+      return ItemRegistryEditor(editor.props as Parameters<typeof ItemRegistryEditor>[0]);
+    };
+    const toggle = () => elements(form()).find((element) => element.type === 'input')!;
+    toggle().props.onChange({ target: { checked: true } });
+    runner.render();
+    expect(bridge.draft.value.items).toEqual({ version: 1, definitions: [] });
+    expect(bridge.draft.value.requiredCapabilities).toContain('item-ownership.v1');
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+    elements(form())
+      .find((element) => text(element) === 'Add item type')!
+      .props.onClick();
+    runner.render();
+    const names = elements(form()).find((element) => element.props.label?.[1] === 'Item name')!;
+    names.props.onChange({ fa: 'ژتون آزمون', en: 'Test token' });
+    runner.render();
+    expect(bridge.draft.value.items.definitions).toMatchObject([
+      { name: { fa: 'ژتون آزمون', en: 'Test token' } },
+    ]);
+    expect(bridge.draft.value.roles).toEqual(originalRoles);
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))).toEqual([bridge.draft.value]);
+    expect(bridge.draft.value).not.toHaveProperty('inventory');
+    expect(
+      validScenarioDraft({ ...bridge.draft.value, items: { ...bridge.draft.value.items, version: 0 } }),
+    ).toBe(false);
+    toggle().props.onChange({ target: { checked: false } });
+    runner.render();
+    expect(bridge.draft.value).not.toHaveProperty('items');
+    expect(bridge.draft.value.requiredCapabilities).not.toContain('item-ownership.v1');
+    expect(bridge.draft.value.requiredCapabilities).toEqual(workshopScenario.requiredCapabilities);
+  });
+
   it('authors deferred timing and eligibility explicitly and exports the declared capability', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();

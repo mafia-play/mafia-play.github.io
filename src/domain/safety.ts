@@ -14,6 +14,8 @@ export const LIMITS = Object.freeze({
   deferredEffects: 256,
   deferredDelay: 100,
   deferredResults: 768,
+  itemLots: 1_000,
+  itemQuantity: 10_000,
   historyCheckpoints: 50,
 });
 
