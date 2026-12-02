@@ -2,6 +2,12 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `303e168`, artifact/deployment commit `67187c7` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
 
+## Persian scenario source follow-up, 2026-12-02
+
+Fresh in-session reading of Mafia Persian post 919, its broken historical tutorial link, the current scenario index and the complete current Bazpors article confirmed the existing source/version boundaries. A newly recorded direct author reply corroborates investigation continuity after the Bazpors dies. The same-night versus next-night recruitment conflict remains; no missing deck, ordinary-vote, night-order or victory rule was invented. The original Don Capo lesson's native automatic-caption panel supplied two additional ballot/recruitment/ending windows, with no independent audio verification or full-video claim. [The source memo](../research/verification/persian-guide-followup-2026-12-02.md) records exact locators and keeps all original question classifications unchanged.
+
+The release catalog now accurately records the existing scoped Don caption reading instead of calling it metadata-only. No executable profile, automatic support or final release commitment was added. All 50 existing research/catalog tests in four files passed locally on Node 24.23.0. Raw sources and logs stay inside ignored `.local-work/`; CI remains off and this evidence change does not update the live site.
+
 ## Project files kept inside the project folder, 2026-12-02
 
 The owner requested a single project folder. The existing checkout now occupies that folder directly, with `.git` beside `package.json`; its history, main and remote were preserved. Private research, QA files, source downloads, archive inputs and browser exports moved under ignored `.local-work/`. All 2,216 relocated original files, totaling 198,973,267 bytes, passed hash verification. Twenty-four local helper paths and three dependency junctions were repaired while keeping original helper bytes. Vitest now selects `.local-work/tmp/` for temporary fixtures. [The folder record](../quality/project-files-2026-12-02.md) preserves the location mapping and check boundaries.

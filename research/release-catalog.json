@@ -216,10 +216,11 @@
       "proposedLabel": "کاپو ، آموزش Don Complex منتشرشده 2024-10-21",
       "current": {
         "researchLevel": "L1",
-        "statementFa": "L1، هویت/منبع؛ قواعد ویدیو خوانده نشده",
+        "statementEn": "Scoped automatic-caption passages were read without independent audio verification. Complete ordinary voting, collisions and victory timing remain open.",
         "executableDefinition": false,
         "independentGoldenTests": false,
-        "metadataOnly": true
+        "metadataOnly": false,
+        "sourceReview": "research/verification/persian-guide-followup-2026-12-02.md"
       },
       "conditionalTarget": {
         "statementFa": "L2 فقط پس از استخراج زمان‌دار، بررسی نسخه و نمونه داوری؛ L4 اکنون قابل تعهد نیست",
@@ -233,8 +234,10 @@
           "id": "D01",
           "url": "https://www.youtube.com/watch?v=LhuB7gyFAaI",
           "title": "ایونت دعوتی / آموزشی سناریو کاپو",
-          "accessedAt": "2026-11-23",
-          "accessType": "metadata عمومی صفحه و توضیحات؛ محتوای صوتی/تصویری و رونوشت خوانده نشده"
+          "accessedAt": "2026-12-02",
+          "accessType": "In-session native automatic-caption panel: role/gun passages on 2026-12-01; ballot/recruitment and ending windows on 2026-12-02. No full-video or independent audio review.",
+          "reviewedRanges": ["07:57-14:18", "34:20-35:41", "58:40-1:03:36", "1:16:59-1:21:05"],
+          "audioVerified": false
         },
         {
           "id": "D02",
