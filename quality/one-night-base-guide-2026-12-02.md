@@ -20,6 +20,12 @@ Research synchronization, local notices, TypeScript, production build, all 46 as
 
 Final build `a796487cfcfff011a488` contains 46 essential files/4,487,623 bytes and 49 complete site files/4,505,554 bytes. Its entry is `index-BW_S3dru.js`; the observed replay Worker is `engine.worker-DPfOiQMn.js`. An earlier UI pass used pre-copy build `f153fc0ded017f1117be`; the full suite and build were repeated after the final clarification-label edit. Only the final build is proposed for publication.
 
+## Reviewed static snapshot
+
+The prepared snapshot names verified source `b65dd2b2a521f96475f86900fb5f42be7cc95f38` and the final build above. The artifact verifier checked every one of its 49 indexed files and exact hashes. The deployment/content scan found no credential or contact-data finding; unchanged upstream license notices retain their original content. The staged line-based prose check flagged two preserved strings inside minified chunks: an existing English card range and a third-party HTML attribute name. Both affected chunks were proven identical to the previously reviewed output after normalizing hashed resource filenames. All newly authored source, guide and evidence text passed the source scan. No runtime text was changed to conceal a finding.
+
+The previous deployment output is retained privately inside the project folder. Only the verified static site is staged for the manual Pages job; no local research artifact, backup, phrase or QA collection is included. This snapshot verification is separate from the publication result recorded afterward.
+
 ## Actual in-session browser checks
 
 The final static build ran at `http://127.0.0.1:5183/`. Normal app-client closure and reopening activated it after the earlier cached build, preserving the synthetic collection without storage clearing or forced worker activation. Learn offered four separate guide choices. The new physical guide rendered all 23 sections, its complete Minion table and the final combined-profile wording. It had no scenario-setup action inside the physical-guide panel. Selection survived language changes. At a 390 by 844 viewport, English LTR and Persian RTL both had client/scroll widths of 375 pixels. The temporary viewport was reset.
