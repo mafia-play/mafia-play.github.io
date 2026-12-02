@@ -1,0 +1,87 @@
+import { useState } from 'react';
+import { oneNightStarterGuideEntry } from '../data/one-night-guide';
+import { Badge, Button } from '../ui/components';
+import { usePrefs } from '../ui/preferences';
+import { projectScenarios } from './catalog/builtins';
+import { ScenarioGuideContent } from './ScenarioGuideContent';
+
+const guides = [
+  ...projectScenarios.flatMap((scenario) =>
+    scenario.guide
+      ? [
+          {
+            id: `${scenario.id}@${scenario.version}`,
+            name: scenario.name,
+            guide: scenario.guide,
+            sources: scenario.provenance.sources,
+            physical: false,
+          },
+        ]
+      : [],
+  ),
+  {
+    id: oneNightStarterGuideEntry.id,
+    name: oneNightStarterGuideEntry.guide.title,
+    guide: oneNightStarterGuideEntry.guide,
+    sources: oneNightStarterGuideEntry.sources,
+    physical: true,
+  },
+];
+
+export function BundledScenarioGuides({ navigate }: { navigate: (path: string) => void }) {
+  const { t, prefs } = usePrefs();
+  const [selected, setSelected] = useState(guides[0].id);
+  const current = guides.find((entry) => entry.id === selected) || guides[0];
+  const label = (value: { fa: string; en: string }) => value[prefs.language] || value.fa || value.en;
+  return (
+    <section className="panel" aria-label={t('راهنمای سناریوها', 'Scenario guides')}>
+      <h2>{t('قواعد میزت را بخوان', 'Read the rules for your table')}</h2>
+      <p>
+        {t(
+          'نسخه دلخواه را انتخاب کن. راهنماهای همراه برنامه بدون اینترنت خوانده می‌شوند؛ پیوندهای منبع به اینترنت نیاز دارند.',
+          'Choose an edition. The bundled guides work offline; source links need internet access.',
+        )}
+      </p>
+      <div className="actions">
+        {guides.map((entry) => (
+          <Button
+            key={entry.id}
+            variant={entry.id === current.id ? 'secondary' : 'ghost'}
+            aria-pressed={entry.id === current.id}
+            onClick={() => setSelected(entry.id)}
+          >
+            {label(entry.name)}
+          </Button>
+        ))}
+      </div>
+      <p>
+        <Badge>
+          {current.physical
+            ? t('بازی با کارت فیزیکی', 'Physical-card play')
+            : t('گردانندگی دستی', 'Manual moderation')}
+        </Badge>
+      </p>
+      {current.physical ? (
+        <p>
+          {t(
+            'کارت‌های بازیکنان و سه کارت مرکز را روی میز بچین. این راهنما برای اجرای بازی با کارت فیزیکی است.',
+            'Prepare the player cards and three center cards on the table. This guide supports play with physical cards.',
+          )}
+        </p>
+      ) : (
+        <>
+          <p>
+            {t(
+              'در آماده‌سازی، این سناریو و تعداد بازیکنان را انتخاب کن. گرداننده جداست و در فهرست بازیکنان قرار نمی‌گیرد.',
+              'In setup, select this scenario and a player preset. Keep the separate moderator outside the player list.',
+            )}
+          </p>
+          <Button icon="plus" onClick={() => navigate('/new')}>
+            {t('آماده‌سازی بازی', 'Set up a game')}
+          </Button>
+        </>
+      )}
+      <ScenarioGuideContent guide={current.guide} sources={current.sources} />
+    </section>
+  );
+}

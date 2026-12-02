@@ -1,7 +1,7 @@
 {
   "format": "mafia-research-release-catalog/1",
   "createdAt": "2026-11-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-12-02",
   "finalized": false,
   "purpose": "فهرست تصمیم مشروط انتشار؛ نه بسته داده اجرایی و نه تعهد عمومی تعداد",
   "publicScenarioCountCommitment": null,
@@ -55,9 +55,15 @@
       "proposedLabel": "Werewolf ، Andrew Plotkin base web text, observed 2026-11-23",
       "current": {
         "researchLevel": "L1",
-        "statementFa": "L1 با متن پایه خوانده‌شده؛ راهنمای داخلی کامل و اعتبارسنجی مستقل هنوز ساخته نشده",
-        "executableDefinition": false,
-        "independentGoldenTests": false
+        "executableDefinition": true,
+        "independentGoldenTests": false,
+        "statementEn": "A source-based manual app profile and bilingual guide are available. Unspecified table procedures remain explicit; no automatic or full-release acceptance is claimed.",
+        "execution": "manual",
+        "definition": "src/data/plotkin-werewolf.ts",
+        "definitionId": "plotkin-werewolf-base@1.0.0",
+        "guide": "src/data/guides/plotkin-base-guide.ts",
+        "sourceReview": "research/verification/plotkin-base-2026-12-02.md",
+        "reviewedAt": "2026-12-02T18:22:56.000Z"
       },
       "conditionalTarget": {
         "statementFa": "L2 سپس L3؛ L4 فقط پس از Golden Test همان قواعد",
@@ -98,7 +104,15 @@
         "researchLevel": "L1 with fully read primary files and structured guide draft",
         "statementFa": "۲۰فیلد و نقش‌های پایه ثبت‌اند؛ تعارض‌ها و تفسیرهای ترکیبی بازند.",
         "executableDefinition": false,
-        "independentGoldenTests": false
+        "independentGoldenTests": false,
+        "starterGuide": {
+          "path": "src/data/one-night-guide.ts",
+          "playerCounts": [3, 4, 5],
+          "support": "physical-card guide",
+          "runtimeDefinition": false,
+          "sourceReview": "research/verification/one-night-starter-2026-12-02.md",
+          "reviewedAt": "2026-12-02T18:22:56.000Z"
+        }
       },
       "conditionalTarget": {
         "level": "L2 then L3 after scoped independent review",

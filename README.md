@@ -39,7 +39,9 @@ npm run preview
 
 Games, groups, favorite compositions, scenario versions and history stay in the selected browser profile. Existing games keep their own ruleset snapshot when the catalog changes. Imported scenario files contain bounded data, never executable rules or scripts.
 
-The descriptive research catalog has 30 scenario records and 202 role/version records. These records are research, not 30 certified automatic scenarios. Unresolved rules stay unresolved, and the current built-in playable catalog is empty. Personal definitions and explicitly manual games remain available. Scenario sources and stable question numbers are in `research/`; engine, storage, worker and statistics contracts are in `docs/`.
+The descriptive research catalog has 30 scenario records and 202 role/version records. These records are research, not 30 certified automatic scenarios. The built-in Plotkin Werewolf profile provides manual moderation, source-based roles, 6/8/10-player presets and a saved bilingual guide. A separate One Night guide covers the publisher's 3/4/5-player starter decks with physical cards, including three center cards. Its card swaps are not represented as automatic app actions. Personal definitions and manual games remain available. Scenario sources and stable question numbers are in `research/`; engine, storage, worker and statistics contracts are in `docs/`.
+
+Read the guides in Learn or open the rules of the Plotkin profile in Scenarios. An existing game keeps its own guide with its rules; a library update does not replace that text. When making a personal version, edit its guide alongside the roles and rules in Builder.
 
 ## Keep a backup
 

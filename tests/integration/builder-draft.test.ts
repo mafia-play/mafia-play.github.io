@@ -4,6 +4,8 @@ import { HookHarness } from './hookHarness';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { validateScenario } from '../../src/domain/validation';
 import { workshopScenario } from '../../src/data/workshop-scenario';
+import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
+import { ScenarioGuideEditor } from '../../src/features/catalog/ScenarioGuideEditor';
 import { AbilityEditor, Choices } from '../../src/features/catalog/BuilderControls';
 
 const bridge = vi.hoisted(() => ({ draft: null as any }));
@@ -92,6 +94,27 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('edits a copied guide without changing its source and removes the optional field cleanly', () => {
+    bridge.draft = { value: structuredClone(plotkinWerewolfBase) };
+    const originalGuide = structuredClone(plotkinWerewolfBase.guide);
+    const runner = mount();
+    const editor = () => elements(runner.value).find((element) => element.type === ScenarioGuideEditor)!;
+    const changed = structuredClone(editor().props.guide);
+    changed.sections[0].body.en = 'Instructions for this personal version';
+    editor().props.onChange(changed);
+    runner.render();
+    expect(bridge.draft.value.guide.sections[0].body.en).toBe('Instructions for this personal version');
+    expect(plotkinWerewolfBase.guide).toEqual(originalGuide);
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    editor().props.onChange(undefined);
+    runner.render();
+    expect(bridge.draft.value).not.toHaveProperty('guide');
+    expect(validScenarioDraft(bridge.draft.value)).toBe(true);
+    expect(validateScenario(bridge.draft.value).valid).toBe(true);
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))[0]).not.toHaveProperty('guide');
+    expect(plotkinWerewolfBase.guide).toEqual(originalGuide);
+  });
+
   it('opts into recorded victory checkpoints only after an explicit nonmanual choice', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();

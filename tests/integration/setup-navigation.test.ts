@@ -169,8 +169,37 @@ describe('game setup interaction flow', () => {
   it('offers no development exercise in a fresh game or the bundled catalog', () => {
     const { runner } = mount();
     const options = elements(fieldControl(runner.value, 'Scenario').props.children);
-    expect(options.map((option) => option.props.value)).toEqual(['custom-manual@1.0.0']);
+    expect(options.map((option) => option.props.value)).toEqual([
+      'custom-manual@1.0.0',
+      'plotkin-werewolf-base@1.0.0',
+    ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
+  });
+
+  it('offers the sourced manual profile and sends its complete guide with the chosen preset', async () => {
+    const { runner, navigate } = mount();
+    const playerIds = bridge.draft.value.players.map((player: { id: string }) => player.id);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'plotkin-werewolf-base@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'plotkin-werewolf-base@1.0.0',
+      mode: 'standard',
+      presetId: 'base-10',
+      counts: { werewolf: 2, seer: 1, villager: 7 },
+    });
+    expect(bridge.draft.value.players.map((player: { id: string }) => player.id)).toEqual(playerIds);
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toMatchObject({ id: 'plotkin-werewolf-base', execution: 'manual' });
+    expect(submitted.scenario.guide.sections).toHaveLength(13);
+    expect(submitted.players).toHaveLength(10);
+    expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
   });
 
   it('retains the exact retired scenario, roster and deck when restoring an existing draft', () => {

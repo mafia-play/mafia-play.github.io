@@ -26,6 +26,8 @@ The user then clarified the hosting exception: "Allow only free Pages deployment
 
 Later on 2026-12-01, after the internal packet was prepared, the user explicitly requested launching on github.io to share with friends. This is a new [public-test exception](public-test-release.md) before the unfinished acceptance matrix passes. Only a manual free Pages deployment is allowed; builds/tests remain local. Full-release gates and incomplete scenario/device/human evidence stay open. The prior no-early-preview restriction is superseded for this public test, not silently treated as completed acceptance.
 
+On 2026-12-02, the user requested practical language for real use instead of a test appearance, and asked to continue source verification, guides and definitions with subagents. The general test banner is removed. Scenario-specific manual/physical-card support and actual data limits remain clear. Updates to the same live site remain authorized after verification, through the existing free manual Pages path with build/test CI off. Historical test evidence and unperformed full-release acceptance are preserved.
+
 ## Recovered baseline
 
 The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.

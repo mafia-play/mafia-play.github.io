@@ -23,6 +23,7 @@ import { ResearchQuestionsPanel, ResearchQuestionsOverview } from './catalog/Que
 import { ScenarioGlyph } from './catalog/ScenarioGlyph';
 import { WinPlayerSelectorSummary } from './catalog/WinPlayerSelectorEditor';
 import { DeferredEffectSummary } from './catalog/DeferredEffectEditor';
+import { ScenarioGuideContent } from './ScenarioGuideContent';
 import './catalog/catalog.css';
 
 type Selection = {
@@ -406,7 +407,7 @@ export function LibraryPage({
                 <option value="all">{t('همه سناریوها', 'All scenarios')}</option>
                 {projectScenarios.map((s) => (
                   <option value={s.id} key={projectBuilderId(s)}>
-                    {label(s.name)} · {t('آموزشی', 'Teaching')}
+                    {label(s.name)} · {t('قواعد همراه برنامه', 'Built-in rules')}
                   </option>
                 ))}
                 {research.scenarios.map((s) => (
@@ -476,7 +477,7 @@ export function LibraryPage({
                 <h2>{label(s.name)}</h2>
               </div>
               <div className="catalog-badges">
-                <Badge>{t('آموزشی', 'Teaching')}</Badge>
+                <Badge>{t('قواعد همراه برنامه', 'Built-in rules')}</Badge>
                 <DefinitionSupport scenario={s} />
               </div>
               <p>{label(s.description)}</p>
@@ -520,7 +521,7 @@ export function LibraryPage({
               </div>
               {roleOriginCaption(origin, prefs.language)}
               <div className="catalog-badges">
-                <Badge>{t('آموزشی', 'Teaching')}</Badge>
+                <Badge>{t('قواعد همراه برنامه', 'Built-in rules')}</Badge>
                 <Badge>{label(s.teams.find((team) => team.id === role.teamId)!.name)}</Badge>
               </div>
               <p>{label(role.description)}</p>
@@ -830,7 +831,9 @@ export function LibraryPage({
               <div className="catalog-badges">
                 <Badge>
                   {selected.project
-                    ? t('مرجع تألیفی پروژه', 'Project-authored reference')
+                    ? definition.provenance.kind === 'project-reference'
+                      ? t('مرجع تألیفی پروژه', 'Project-authored reference')
+                      : t('قواعد منبع‌دار', 'Source-based rules')
                     : t('تعریف شخصی', 'Personal definition')}
                 </Badge>
                 <DefinitionSupport scenario={definition} />
@@ -844,7 +847,7 @@ export function LibraryPage({
                   'Ability calculation does not verify the rules or balance of a scenario. Manual phases, simultaneous effects and unresolved rules need the moderator’s decision.',
                 )}
               </p>
-              {selected.project && (
+              {selected.project && definition.id === 'moderator-workshop' && (
                 <p className="catalog-notice">
                   {t(
                     'در این سناریوی آموزشی، شب محاسبه می‌شود. رای‌گیری، حذف روز و تایید پایان بازی با گرداننده است.',
@@ -857,6 +860,9 @@ export function LibraryPage({
               ) : (
                 <>
                   <p>{label(definition.description)}</p>
+                  {definition.guide && (
+                    <ScenarioGuideContent guide={definition.guide} sources={definition.provenance.sources} />
+                  )}
                   <h3>{t('تیم‌ها', 'Teams')}</h3>
                   <p>{definition.teams.map((team) => label(team.name)).join(' · ')}</p>
                   {definition.items && (
@@ -992,7 +998,7 @@ export function LibraryPage({
               <section>
                 <h3>
                   {selected.project
-                    ? t('منابع تألیف پروژه', 'Project-authored sources')
+                    ? t('منابع این نسخه', 'This version’s sources')
                     : t('منابع ثبت‌شده توسط کاربر', 'User-supplied sources')}
                 </h3>
                 {definition.provenance.sources.map((s) => (

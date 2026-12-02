@@ -24,6 +24,7 @@ import { WinPlayerSelectorEditor } from './catalog/WinPlayerSelectorEditor';
 import { ItemRegistryEditor } from './catalog/ItemRegistryEditor';
 import { AbilityOwnershipEditor } from './catalog/AbilityOwnershipEditor';
 import { CompositionEditor } from './catalog/CompositionEditor';
+import { ScenarioGuideEditor } from './catalog/ScenarioGuideEditor';
 import { canonicalJson } from '../storage/json';
 import { roleOrigin } from '../domain/composition';
 import { roleControlText, roleOriginCaption } from '../ui/role-origin';
@@ -627,7 +628,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
         eyebrow={t('طراحی بازی', 'Game design')}
         title={
           projectSource
-            ? t('کپی شخصی از مرجع آموزشی', 'Personal copy of a teaching reference')
+            ? t('کپی شخصی از قواعد همراه برنامه', 'Personal copy of built-in rules')
             : source
               ? t('ساخت نسخه تازه', 'Create a new version')
               : t('سناریوساز', 'Scenario builder')
@@ -726,7 +727,7 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
               icon="book"
               onClick={() => navigate(`/builder/${encodeURIComponent(projectBuilderId(s))}`)}
             >
-              {t('شروع از مرجع آموزشی: ', 'Start from teaching reference: ')}
+              {t('شروع از قواعد همراه برنامه: ', 'Start from built-in rules: ')}
               {label(s.name)}
             </Button>
           ))}
@@ -824,6 +825,20 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
               )}
             </p>
           )}
+        </div>
+      </details>
+      <details className="builder-section">
+        <summary>{t('راهنمای همین نسخه', 'This edition’s guide')}</summary>
+        <div>
+          <ScenarioGuideEditor
+            guide={draft.guide}
+            sources={draft.provenance.sources}
+            onChange={(guide) => {
+              const { guide: previousGuide, ...withoutGuide } = draft;
+              persisted.update(guide ? { ...withoutGuide, guide } : withoutGuide);
+              setDirty(true);
+            }}
+          />
         </div>
       </details>
       <details className="builder-section">

@@ -19,7 +19,7 @@ import { Icon, TeamSymbol } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
 import { engineMessage, issueContext } from '../ui/engineMessages';
 import { RolePicker } from './setup/RolePicker';
-import { findProjectScenario } from './catalog/builtins';
+import { findProjectScenario, projectScenarios } from './catalog/builtins';
 import { SetupDraftRecovery } from './setup/SetupDraftRecovery';
 import { validSetupDraft, type SetupDraft } from './setup/setupRecovery';
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
@@ -106,6 +106,7 @@ export function SetupPage({
     const map = new Map(
       [
         manualScenario,
+        ...projectScenarios,
         ...(retained ? [retained] : []),
         ...app.scenarios.map((entry) => entry.value),
         ...(source ? [source.scenario] : []),

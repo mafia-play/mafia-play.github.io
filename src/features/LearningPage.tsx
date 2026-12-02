@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Badge, Button, PageTitle } from '../ui/components';
 import { Icon } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
+import { BundledScenarioGuides } from './BundledScenarioGuides';
 
 const lessons = [
   {
@@ -174,6 +175,7 @@ export function LearningPage({ navigate }: { navigate: (path: string) => void })
         )}
         actions={<Badge tone="good">{t('مطالعه آفلاین', 'Available offline')}</Badge>}
       />
+      <BundledScenarioGuides navigate={navigate} />
       <div className="learning-grid">
         <nav className="lesson-nav" aria-label={t('درس‌ها', 'Lessons')}>
           {lessons.map((lesson, index) => (
