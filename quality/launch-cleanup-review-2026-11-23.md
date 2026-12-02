@@ -1,71 +1,68 @@
-# پاک‌سازی رابط و تکمیل تصاویر نقش — ۲۰۲۶/۱۱/۲۳
+# UI cleanup and role artwork completion
 
-## نتیجه و دامنه
+Date: 2026-11-23.
 
-این گذر بر مبنای commit `d571d68e7a8740b748c25a33a7c6d0aa78f6f052` انجام شد. متن‌ها و ورودی‌های نمایشی آزمایشی از مسیر معمول برنامه حذف شدند و مجموعه تصاویر نقش به ۱۲۸ طرح برداری تالیفی رسید. سه بازبین مستقل، پاک‌سازی رابط، طراحی تصاویر و آمادگی واقعی انتشار را بررسی کردند. خروجی استاتیک تازه ساخته و در مرورگر بازبینی شد؛ انتشار عمومی انجام نشد.
+## Result and scope
 
-این تغییر، توسعه موتور یا تایید قواعد پژوهشی نیست. وضعیت واقعی دادستان و سایر سناریوها، منابع، قراردادهای دامنه، ذخیره و Backup حفظ شدند. موانع باقی‌مانده انتشار در `quality/launch-readiness-audit-2026-11-23.md` و `docs/open-issues.md` ثبت هستند.
+Starting from `d571d68e7a8740b748c25a33a7c6d0aa78f6f052`, this pass removed test-facing labels and entries from normal flows and expanded the vector role artwork to 128 designs. Three independent reviewers covered cleanup, artwork and readiness. The fresh static build was inspected in a browser. No public deployment occurred.
 
-## پاک‌سازی تجربه کاربر
+This was not engine or scenario-rule certification. Dadestan and other research status, contracts, storage and Backup formats were preserved. Blockers are recorded in `quality/launch-readiness-audit-2026-11-23.md` and `docs/open-issues.md`.
 
-- برچسب نسخه آزمایشی/پیش‌نمایش داخلی از پوسته برنامه و متن‌های معمول حذف شد. نام صفحه و PWA با «میز مافیا» هماهنگ شد.
-- کارگاه گردانندگی از انتخاب سناریوی بازی تازه، کاتالوگ عمومی و میانبرهای سناریوساز/آموزش کنار رفت. تعریف قبلی فقط برای ادامه بازی‌ها و پیش‌نویس‌های موجود و آزمون‌های مهندسی باقی ماند؛ داده کاربر به صورت خودکار حذف یا تبدیل نمی‌شود.
-- آموزش کاربردی، واژه‌نامه، راهنمای پشتیبان و وضعیت معتبر منابع باقی ماندند. متن خالی «نامشخص — استخراج نشده» از خلاصه کارت‌ها حذف شد؛ اطلاعات کامل و ابهام‌های منبع در شرح نقش موجودند.
-- پیام‌های معمول سناریوساز خواناتر شدند. کد خطا و مسیر فیلد در بخش بسته «جزئیات فنی بررسی» قابل مراجعه‌اند.
-- پیش‌نویس تازه سناریوساز با مدیریت دستی شروع می‌شود؛ هشدار محاسبه ناقص پیش از انتخاب چنین حالتی ظاهر نمی‌شود. روش اجرای پیش‌نویس‌های موجود تغییر نمی‌کند.
-- داده‌های QA مشخص در پروفایل مرورگر پاک شدند. از مجموعه قدیمی شامل چهار بازی و یک گروه، پیش از حذف پشتیبان گرفته شد. بازی و پیش‌نویس موقت همین بررسی نیز در پایان پاک شدند. صفحه اصلی نهایی صفر بازی، صفر گروه و صفر سناریوی شخصی نشان داد. بازکردن سناریوساز فقط قالب عادی تازه را می‌سازد؛ هیچ نمونه‌ای به کتابخانه شخصی اضافه نشد.
+## Interface cleanup
 
-هیچ منطق عمومی برای حذف رکورد براساس نام یا کلمه «تست» اضافه نشد. Reset فقط روی محیط بررسی شناخته‌شده انجام شد. داده محلی مرورگر بخشی از بسته استاتیک نیست.
+- Preview and internal-test labels were removed from the shell and normal copy. The page and PWA used the historical display name Miz Mafia.
+- Workshop was removed from new-game scenario selection, the public catalog and Builder/Learning shortcuts. Its old definition remains for existing games, drafts and engineering tests; no user game is automatically deleted or converted.
+- Practical Learning content, the glossary, Backup guidance and source-validity explanations remain. Empty, unknown or not-yet-extracted summaries were removed from card summaries; complete source uncertainty remains in role details.
+- Builder validation uses clearer copy. Codes and field paths are in collapsed technical validation details.
+- New Builder drafts default to manual resolution. The incomplete-automation warning appears only after automation is selected; existing draft modes are unchanged.
+- Known QA browser data was cleaned up. The old collection of 4 games and 1 group was backed up before deletion. Temporary games and drafts were removed at the end. Home then had 0 games, 0 groups and 0 custom scenarios. Opening Builder created the normal new template, without a personal example in Library.
 
-## تصاویر اختصاصی و محل استفاده
+No general deletion based on a name containing test was implemented. Reset was used only in the identified QA environment. Browser-local data is not part of the static bundle.
 
-۱۲۸ تصویر برداری شامل ۲۴ طرح قبلی و **۱۰۴ طرح تازه** است. تمام **۱۹۹ ردیف نقش/نسخه پژوهشی فعلی** به یک هویت تصویری مشخص نگاشت می‌شوند؛ هیچ‌کدام به کارت خنثی پیش‌فرض نمی‌افتد. این اعداد به معنای ۱۹۹ نقش یکتا یا ۱۹۹ مکانیزم اجرایی تاییدشده نیستند.
+## Custom artwork and its use
 
-نگاشت نام‌ها دقیق و نرمال‌شده است. قاضی و دادستان، بازپرس و کارآگاه، دکتر و واتسون/لکتر/پاسکال/بریجت، و پناه‌بان و محافظ/نگهبان/محافظ مافیا طرح‌های متمایز دارند. نقش‌های شاهنامه، گرگینه یک‌شب و نه هویت دادستان نیز پوشش داده شده‌اند. نشان تیم علاوه بر رنگ، شکل متفاوت دارد. علامت حاشیه نسخه در اندازه بزرگ یک نشانه دیداری است؛ شناسه یکتا یا گواه صحت قوانین نیست.
+The 128 vectors consist of 24 earlier designs and 104 new ones. All 199 current research role/edition rows map to known artwork, with no neutral fallback. This does not mean 199 unique roles or verified mechanics.
 
-تصاویر در کتابخانه، انتخاب ترکیب، نمایش خصوصی کارت، نسخه چاپی، میز خصوصی و ابزار توانایی‌ها متصل شدند. در سناریوساز، انتخابگر جست‌وجوپذیر ۱۲۸ طرح با نام فارسی و انگلیسی وجود دارد. طرح‌ها فقط هنگام باز شدن پنجره انتخابگر به صورت کامل رندر می‌شوند. انتخاب صریح `art:<id>` از شناسه‌های متعلق به برنامه استفاده می‌کند؛ شناسه واردشده اجازه اجرای کد، URL یا SVG دلخواه نمی‌دهد. بازکردن و انصراف، شناسه قبلی را عوض نمی‌کند.
+Explicit normalized-name mapping keeps Judge distinct from Prosecutor, Inspector from Detective, and Doctor from Watson, Lecter, Pascal and Bridget. Panahban, protector, guard and Mafia protector remain distinct. Shahnameh, ONUW and all 9 Dadestan identities have mappings. Team badges use shape as well as color. An edition border is a visual marker, not a unique ID or rules certificate.
 
-همه تصاویر در اندازه‌های ۷۲ و ۲۸ پیکسل روی contact sheet بررسی شدند. فایل‌ها محلی‌اند، وابستگی Runtime جدید اضافه نشده و هیچ تصویر محصول دیگری کپی نشده است. جزییات تالیف و فهرست در `docs/icon-system.md` و `docs/asset-provenance.md` است.
+Artwork is connected to Library, the roster, private cards, printing, the private table and ability tools. Builder offers search across all 128 designs in Persian and English. The full set renders only while the picker is open. Explicit `art:<id>` uses application IDs rather than arbitrary code, URLs or SVG. Opening and cancelling preserves the old ID.
 
-## شواهد خودکار نهایی
+Contact sheets were inspected at 72px and 28px. Assets are local, add no runtime dependency and do not copy another publisher's artwork. See `docs/icon-system.md` and `docs/asset-provenance.md`.
 
-| بررسی              | نتیجه                                                                        | مرز اعتبار                                    |
-| ------------------ | ---------------------------------------------------------------------------- | --------------------------------------------- |
-| Vitest             | **۴۲۲ موفق در ۴۱ فایل، صفر شکست/تعلیق**                                      | رفتارهای پیاده‌شده؛ نه تکمیل تمام دامنه محصول |
-| TypeScript و build | موفق                                                                         | خروجی نهایی پس از همه اصلاحات Runtime         |
-| دارایی‌های آفلاین  | **۴۰ فایل، ۲٬۲۵۵٬۸۷۳ بایت**؛ hashها قبول                                     | اسکن خروجی مشخص؛ نه ماتریس کامل دستگاه        |
-| کنتراست توکن‌ها    | **۳۰۰ از ۳۰۰**؛ کمینه متن ۵٫۰۴۱:۱                                            | جفت‌رنگ opaque مشخص؛ نه گواه WCAG کامل        |
-| محرمانگی آیکون میز | صفر تصویر نقش در حالت پنهان؛ نمایش با اجازه و حذف دوباره با پنهان‌سازی       | آزمون رگرسیون روی میز خصوصی                   |
-| کاتالوگ/انتخابگر   | نگاشت هر ۱۹۹ رکورد، تمایز هویت‌ها، شناسه مخرب/ناشناخته، انتخاب صریح و انصراف | صحت نگاشت و تعامل انتخاب؛ نه صحت قواعد سناریو |
+## Final automated evidence
 
-گزارش‌ها: `quality/test-runs/launch-vitest.json`، `launch-vitest.log`، `launch-build.log`، `launch-assets.log` و `launch-themes.log`.
+| Check                | Recorded result                                                                                | Limit                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Vitest               | 422 tests passed in 41 files, zero failures/skips                                              | The tested cases do not certify the remaining rules.  |
+| TypeScript and build | Passed for the final runtime                                                                   | The main chunk still produced a size warning.         |
+| Offline assets       | 40 files, 2,255,873 bytes, hashes valid                                                        | This is not device acceptance.                        |
+| Theme contrast       | 300/300 token pairs passed; minimum text ratio 5.041:1                                         | Opaque token calculation, not full WCAG conformance.  |
+| Private table art    | Zero role glyphs while hidden; authorized reveal/hide works                                    | No physical-device screenshot or task-switcher claim. |
+| Catalog and picker   | All 199 rows map; distinctions, malicious/unknown IDs, explicit choice and cancellation tested | Artwork does not verify scenario rules.               |
 
-شناسه build: **`9c0ea87c6c31bb35a13a`**. entry جاوااسکریپت ۷۲۸٬۸۷۶ بایت است و هشدار chunk بزرگ در log حفظ شده. کل بسته نسبت به checkpoint قبلی ۱۸٬۸۳۸ بایت بزرگ‌تر شده است؛ برای این گذر ادعای کاهش حجم یا ضریب افزایش سرعت نمی‌شود.
+Reports: `quality/test-runs/launch-vitest.json`, `launch-vitest.log`, `launch-build.log`, `launch-assets.log` and `launch-themes.log`.
 
-## بررسی در مرورگر
+Build: `9c0ea87c6c31bb35a13a`. Its JS entry is 728,876 bytes and retains the chunk-size warning. Total bundle size increased by 18,838 bytes from the preceding checkpoint; no reduction or speed gain is claimed.
 
-مرورگر Chrome در محیط مدیریت‌شده، فایل `assets/index-DahFg1_a.js` را بارگذاری کرد. مشاهدات روی همین build ثبت شدند:
+## Browser observations
 
-۱. بازی شخصی ده‌نفره از مسیر عادی ساخته شد و مستقیم وارد پنل گرداننده شد. پیش از اجازه نمایش نقش، تعداد `.role-glyph` میز صفر بود؛ بعد از اجازه ده و پس از پنهان‌سازی صفر شد.
+Managed Chrome loaded `assets/index-DahFg1_a.js` from that same build.
 
-۲. کارت خصوصی پیش از نمایش صفر تصویر نقش داشت، هنگام نمایش یک تصویر و پس از پنهان‌سازی دوباره صفر. نمای عمومی در تب جدا ده بازیکن و صفر تصویر/ویژگی DOM مربوط به نقش یا تیم داشت.
+1. A custom ten-player game opened directly in the moderator view. `.role-glyph` count was 0 before authorized reveal, 10 after reveal and 0 after hiding.
+2. The private card had 0/1/0 glyphs across hidden/shown/hidden states. The public tab showed ten players with no images or DOM role/team attributes.
+3. Library initially rendered 24 cards and showed the 9 Dadestan designs. A Simorgh artwork choice survived reload; opening, searching and cancelling did not change it.
+4. At CSS iframe widths 320 and 390, content width equaled scrollWidth. At 320 the picker was 265px wide with two columns; 390 in English/light also had no horizontal overflow. These are desktop Chrome frames, not real Android/iPhone devices.
+5. Escape and cancel returned focus to the picker trigger. A native search input may consume the first Escape to clear its text; the next closes the picker. This does not certify every focus flow.
+6. After QA cleanup, a fresh Builder draft showed manual resolution without an incomplete-automation warning. Home was empty. Persian/dark settings were restored.
 
-۳. کتابخانه با ۲۴ کارت نخست باز شد. هر نه نقش دادستان تصویر مربوط داشت. انتخاب تصویر سیمرغ در پیش‌نویس پس از بارگذاری دوباره حفظ شد؛ بازکردن، جست‌وجو و انصراف آن را تغییر نداد.
+## Preview host stopped
 
-۴. در iframeهای با عرض CSS برابر ۳۲۰ و ۳۹۰، عرض محتوای صفحه با scrollWidth برابر بود؛ overflow افقی دیده نشد. در عرض ۳۲۰، پنجره انتخابگر عرض داخلی ۲۶۵ پیکسل و شبکه دو ستونی داشت. در عرض ۳۹۰، انتخابگر انگلیسی/روشن نیز overflow افقی نداشت. این‌ها آزمون viewport در Chrome دسکتاپ‌اند، نه دستگاه واقعی Android/iPhone.
+After cache readiness, `sites-preview stop` stopped the host. A direct HTTP request returned `Connection refused`. Reload in the prepared profile loaded the final entry. Local Library routing showed the 9 Dadestan images; language, theme and the Builder's 128-art picker worked, with one Simorgh search result.
 
-۵. بستن انتخابگر با Escape یا انصراف، فوکوس را به دکمه انتخاب تصویر برگرداند. رفتار ذاتی search input ممکن است Escape اول را برای پاک‌کردن متن مصرف کند؛ Escape بعد پنجره را می‌بندد. این مشاهده گواه کامل همه جریان‌های فوکوس نیست.
+The host was restarted at the same URL. This verifies a prepared profile with its origin unavailable, not a cold browser process, airplane mode, cache deletion, Safari or the full offline matrix. The temporary responsive wrapper was removed from `dist/` before packaging.
 
-۶. پس از پاک‌سازی داده‌های موقت، پیش‌نویس تازه سناریوساز «همه نتایج با داوری دستی» را نشان داد و هشدار محاسبه ناقص نداشت. صفحه اصلی، خالی بودن بازی‌ها/گروه‌ها/سناریوهای شخصی را تایید کرد. زبان فارسی و تم تاریک برای مشاهده نهایی بازگردانده شدند.
+## Release status
 
-## آزمون واقعی با میزبان خاموش
+The release manifest's test/build references were updated without marking every capability or partial scenario passed. `check:release` returned `PUBLIC RELEASE BLOCKED` with exit code 1; see `quality/test-runs/launch-release-gate.log`. Visual and static work does not replace protection/block interactions, multistage voting, edition commitments or actual device/moderator acceptance.
 
-با وجود نشان آمادگی آفلاین، فرایند پیش‌نمایش با `sites-preview stop` خاموش شد. درخواست HTTP مستقیم به همان origin با `Connection refused` پاسخ گرفت. در همان پروفایل آماده، Reload پوسته برنامه را با entry نهایی بالا آورد؛ مسیر کتابخانه از فایل محلی باز شد؛ هر نه تصویر دادستان نمایش یافت؛ تغییر زبان و تم، سناریوساز و انتخابگر **۱۲۸ تصویر** کار کردند و جست‌وجوی سیمرغ یک نتیجه داد.
-
-سپس میزبان روی همان نشانی دوباره راه‌اندازی شد. این بررسی **پروفایل آماده با origin غیرقابل دسترس** است؛ شروع سرد فرایند مرورگر، حالت پرواز دستگاه، حذف Cache/Storage، Safari واقعی و ماتریس کامل آفلاین را تایید نمی‌کند. wrapper موقت بررسی responsive قبل از بسته‌بندی از `dist/` حذف شد.
-
-## وضعیت لانچ
-
-ارجاع گزارش آزمون‌های دامنه/ذخیره و build در release manifest تازه شد؛ وضعیت کل قابلیت‌ها یا سناریوهای ناقص به passed تبدیل نشد. `check:release` با پیام `PUBLIC RELEASE BLOCKED` و کد خروج ۱، موانع واقعی باقی‌مانده را گزارش کرد؛ log در `quality/test-runs/launch-release-gate.log` است. آماده‌سازی ظاهر و بسته استاتیک، جای تکمیل موتور حفاظت/بلاک/تداخل، رای چندمرحله‌ای، تعهد نسخه‌های سناریو و پذیرش واقعی دستگاه/گرداننده را نمی‌گیرد.
-
-هیچ مخزن بیرونی، نشانی GitHub Pages یا استقرار عمومی در این گذر ساخته یا تغییر داده نشد. فایل‌های منبع، خروجی استاتیک و گزارش پیشرفت به‌روز می‌شوند و مبنای ادامه همان پروژه‌اند.
+No external repository, GitHub Pages address or public deployment was created or changed during this pass. Source, static output and progress records were updated in the same project continuation.

@@ -1,106 +1,110 @@
-# ادامه و تکمیل Mafia Play برای سازمان mafia-play
+# Continue and complete Mafia Play for mafia-play
 
-از همین پروژه موجود ادامه بده و آن را تا محصول کامل قابل انتشار پیش ببر. پروژه را از صفر بازنویسی نکن و به یک برنامه، گزارش یا نمونه نمایشی اکتفا نکن. من تکمیل مشخصات اجرایی، تحقیق، پیاده‌سازی، اصلاح، تست و پوش کد به مخزن زیر را مجاز کرده‌ام. برای تصمیم‌های معمول سازگار با این مشخصات، تایید تکراری نگیر.
+Continue the existing project until it is a complete, publishable product. Do not rewrite it from scratch or stop at a plan, report or demonstration. The user has authorized specification completion, research, implementation, fixes, tests and code pushes to the repository below. Routine choices consistent with these specifications do not need repeated approval.
 
-## هویت محصول و مقصد مشخص
+Current code checkpoint: `8ecc488` on main, 2026-12-01, with 1051 tests in 83 files recorded as passing. Read `handoff/LATEST_HANDOFF.md` and `quality/win-checkpoints-2026-12-01.md` for exact build/browser scope. Historical archive statements below are identified as such, not fresh verification. Engineering, handoff and status documentation must be English; existing filenames and stable references remain unchanged.
 
-- نام انگلیسی محصول: Mafia Play
-- نام فارسی پیشنهادی برای اجرا: مافیابازی
-- توضیح کوتاه فارسی: همراه گرداننده، از تقسیم نقش تا پایان بازی
-- سازمان GitHub انتخاب‌شده: mafia-play
-- مخزن موجود: mafia-play/mafia-play.github.io
-- نشانی مخزن: https://github.com/mafia-play/mafia-play.github.io
-- clone URL بدون اعتبارنامه: https://github.com/mafia-play/mafia-play.github.io.git
-- شاخه پیش‌فرض گزارش‌شده: main
-- نشانی هدف انتشار پس از تکمیل شروط: https://mafia-play.github.io/
+## Product identity and fixed destination
 
-در بررسی ۱ دسامبر ۲۰۲۶، GitHub وجود مخزن بالا و عمومی بودن آن را تایید کرد؛ فهرست شاخه‌ها نتیجه‌ای نداشت. این مشاهده، تایید استقرار سایت یا وضعیت همیشگی مخزن نیست. هنگام شروع، وضعیت و دسترسی محیط خودت را دوباره بررسی کن. سازمان یا مخزن دیگری نساز و مالک و مقصد را دوباره از من نپرس. پیشنهاد قدیمی MizMafia و مخزن miz-mafia با این مقصد جایگزین شده است.
+- English product name: Mafia Play.
+- Persian interface name: “مافیابازی”.
+- Proposed Persian tagline: “همراه گرداننده، از تقسیم نقش تا پایان بازی” (a moderator's companion, from role allocation to the final result).
+- Selected GitHub organization: mafia-play.
+- Existing repository: mafia-play/mafia-play.github.io.
+- Repository: https://github.com/mafia-play/mafia-play.github.io.
+- Credential-free clone URL: https://github.com/mafia-play/mafia-play.github.io.git.
+- Working/default branch: main.
+- Conditional publication URL: https://mafia-play.github.io/.
 
-نام فارسی در رابط فارسی و نام انگلیسی در رابط انگلیسی استفاده شود؛ دو نام هم‌معنی را در تمام عنوان‌ها کنار هم تکرار نکن. نام نمایشی را در عنوان صفحه، رابط، manifest، راهنمای آفلاین، چاپ و مستندات جاری هماهنگ کن. نام پوشه mafia-platform لازم نیست صرفا برای تغییر برند عوض شود. فایل‌های پژوهش تاریخی و شواهد قبلی نام و تاریخ خود را حفظ کنند.
+The original 2026-12-01 inspection confirmed the repository and public visibility; the branch listing was then empty. This did not establish a deployed site or permanent state. The continuation initialized the verified empty repository and pushed real changes. Recheck refs, environment and access. Do not create another organization/repository or ask again for owner/destination. Earlier MizMafia and miz-mafia proposals were superseded.
 
-تغییر برند مجوز تغییر قرارداد داده نیست. نام عملیاتی پایگاه در AppProvider.tsx از پیشوند mafia-platform: و pathname ساخته می‌شود؛ mafia-platform-local نیز مقدار پیش‌فرض ذخیره‌ساز و بخشی از قرارداد رمزگذاری است. هر دو را حفظ کن. کلید mafia-display-preferences، شناسه Workspace، سناریو و نقش، قالب Backup، داده همراه رمزگذاری یا AAD و شناسه نصب PWA را با جایگزینی سراسری تغییر نده. تغییر ضروری هرکدام فقط با migration نسخه‌دار و آزمون بازیابی داده قدیمی انجام شود. namespace و scope کش هم تنها با نیاز فنی و آزمون update تغییر کند.
+Use the Persian name in the Persian interface and the English name in the English interface, without repeating equivalent names beside each other in every title. Align page title, interface, manifest display text, offline help, printing and current documentation. The mafia-platform directory need not change for branding. Historical research/evidence keep recorded names and dates. Display rebranding is now implemented; the archive had not yet done it.
 
-## ابتدا وضعیت واقعی را بازیابی کن
+Branding does not authorize data-contract changes. `AppProvider.tsx` constructs the operational database name from `mafia-platform:` and pathname; `mafia-platform-local` is also the storage default and part of encryption identifiers. Preserve both. Do not globally replace `mafia-display-preferences`, workspace/scenario/role IDs, Backup formats, encryption AAD or installed PWA identity. Any necessary change requires a versioned migration and old-data recovery tests. Cache namespace/scope changes need a demonstrated technical reason and update tests.
 
-از پوشه دارای package.json شروع کن. START_HERE.fa.md، AGENTS.md، handoff/REMAINING_WORK.fa.md، docs/approved-decisions.md، docs/implementation-plan.md و docs/open-issues.md را بخوان. پیش از تغییر هر بخش، قرارداد مرتبط موتور، ذخیره، Worker یا آمار و تست‌های آن را بخوان. وضعیت کد را بر گزارش تاریخی مقدم بدان و تناقض را ثبت کن.
+## Recover the actual state first
 
-این تحویل بر پایه snapshot ثبت‌شده با شناسه fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e است. فایل .git داخل زیپ نیست و نباید وانمود کنی تاریخچه آن commit در اختیار توست. اصلاح اجرایی بسته، درست کردن npm run dev برای اجرای سرور توسعه است. بازنگری Mafia Play فقط اسناد تحویل و مقصد را اصلاح کرده و هنوز برند رابط را تغییر نداده است. اصل کد، داده، تست، فونت، آیکون، Schema، خروجی dist، دو سند اولیه پژوهش و لاگ‌های واقعی همراه بسته هستند.
+Start in the directory containing `package.json`. Read `START_HERE.fa.md`, `AGENTS.md`, `handoff/REMAINING_WORK.fa.md`, `docs/approved-decisions.md`, `docs/implementation-plan.md` and `docs/open-issues.md`. Before subsystem changes, read its engine, storage, Worker or statistics contract and tests. Current code takes precedence over an old report; record discrepancies.
 
-اگر مخزن تا زمان شروع تو کد جدیدتری دارد، وضعیت تازه و تغییرهای کاربر را با snapshot مقایسه کن؛ محتوای مخزن را با زیپ قدیمی جایگزین نکن. شمارها و نتیجه تست‌های زیر مربوط به snapshot تحویلی‌اند و باید با وضعیت واقعی کار تو تطبیق داده شوند.
+The archive originated from recorded snapshot `fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e`. It contained no `.git` directory, so that identifier was provenance, not an available checkout history. Its runtime packaging fix made `npm run dev` start the development server. The initial Mafia Play naming revision changed only handoff documents/destination; later continuation changed the display brand. The archive carried code, data, tests, fonts, icons, Schema, dist, two original research documents and real logs.
 
-## هدف و مرزهای ثابت
+Preserve newer repository code, user changes and real history. Compare the archive before using it; never replace current content with an old ZIP. Archive counts/results belong to that snapshot and must be reconciled with the current checkout.
 
-- محصول عمومی رایگان برای بازی حضوری مافیا، ساخت و نگهداری جلسات، تقسیم نقش، گردانندگی، ساخت سناریو، آموزش و آمار است. انتشار یک MVP ناقص و موکول کردن امکانات ضروری به بعد مجاز نیست.
-- میزبانی نهایی GitHub Pages و خروجی استاتیک است. backend اجرایی، پایگاه داده مرکزی، حساب و ورود سروری، پرداخت، API پولی، مدل هوش مصنوعی خارجی، analytics، CDN و فونت آنلاین به قابلیت اصلی اضافه نکن.
-- منطق Client-side و ذخیره محلی IndexedDB، Backup مستقل، PWA و کار آفلاین بعد از آماده‌سازی اولیه حفظ شوند. منابع ضروری داخل خروجی باشند.
-- React، TypeScript، Vite، idb و معماری ماژولار فعلی مبنا هستند. Framework، state manager یا لایه انتزاعی تازه فقط برای مشکل اثبات‌شده و با توجیه متناسب اضافه شود.
-- فارسی RTL و انگلیسی LTR، موبایل و دسکتاپ، صفحه‌کلید، کاهش حرکت و هدف WCAG 2.2 AA حفظ شوند. تم روشن، تاریک، سیستم، مشکی و کنتراست بالا در سربرگ ساده و در دسترس بمانند.
-- نام‌ها و راهنماها کوتاه و روشن باشند. دو ترجمه هم‌معنی را کنار هم تکرار نکن. از em dash و تنوین در متن فارسی استفاده نکن. حس بصری مافیا، آیکون اختصاصی مرتبط، تراز درست و سرعت مهم‌اند.
-- امضای دستیار، اعتبار تولیدکننده یا توضیح فرایند تولید در کامنت، رابط، README یا پیام commit اضافه نکن. کامنت فنی مفید و notices لازم وابستگی‌ها را نگه دار. داده نمایشی و برچسب آزمایشی وارد رابط نکن؛ تست‌های مهندسی و محدودیت واقعی پشتیبانی را حذف نکن.
+## Fixed goals and boundaries
 
-## حقیقت وضعیت snapshot تحویلی را حفظ کن
+- A free public product for in-person Mafia sessions, allocation, moderation, scenario authoring, learning and statistics. A public incomplete MVP with essential features postponed is not authorized.
+- Final hosting is GitHub Pages with static output. Do not add a runtime backend, central database, server accounts/login, payments, paid API, external AI model, analytics, CDN or online font to core functionality.
+- Preserve client-side logic, local IndexedDB, independent Backup, PWA and offline operation after preparation. Required resources belong in the build.
+- React, TypeScript, Vite, idb and existing modules are the baseline. Add a framework, state manager or abstraction only for a demonstrated problem with a proportionate reason.
+- Preserve Persian RTL, English LTR, mobile/desktop use, keyboard access, reduced motion and the WCAG 2.2 AA target. Keep light, dark, system, black and high-contrast options accessible in a simple header.
+- Names/guidance should be short and clear. Do not duplicate equivalent translations. Avoid em dashes and tanwin in authored Persian prose. Related original artwork, correct alignment, Mafia visual identity and responsiveness matter.
+- Do not add assistant signatures, generation credits or production-process explanations to comments, UI, README or commit messages. Keep useful technical comments and required dependency notices. Do not insert demonstration content into ordinary flows; preserve engineering tests and honest support limits.
 
-تعداد ۳۰ پرونده سناریو، تعداد ۲۰۲ ردیف نقش و نسخه، تعداد ۱۹۹ رکورد منبع و تعداد ۱۲۸ تصویر SVG وجود دارد. این‌ها به معنی سناریوی کامل یا خودکار نیستند. projectScenarios در src/features/catalog/builtins.ts خالی است؛ مسیر ساخت دستی و سناریوهای شخصی یا واردشده موجود است. کارگاه قدیمی فقط برای سازگاری داده‌های قبلی نگه داشته شده است.
+## Preserve archive and current implementation facts
 
-موتور فعلی فقط اثرهای manual، eliminate، revive، change-team و observe و حل ترتیبی محدود دارد. این حضور محدود را حفاظت، بلاک، انتقال یا حل هم‌زمان معرفی نکن. تمام F01 تا F30 باید بر اساس معیارشان تکمیل شوند؛ pending بودن انتشار به معنی نبود همه کد آن قابلیت نیست.
+The recovered catalog recorded 30 scenario dossiers, 202 role/version rows, 199 source records and 128 SVG designs. These counts do not establish complete or automatic scenarios. `projectScenarios` in `src/features/catalog/builtins.ts` remains empty. Personal/imported definitions and explicit manual handling exist. The older workshop remains for saved-data compatibility.
 
-فایل research/user-questionnaire-2026-11-23.md شماره‌های ۱ تا ۱۷۸ و فایل نگاشت کنار آن شناسه پایدار سوال‌ها را دارد. تعداد ۱۶۹ پرسش اصلی حل‌نشده، تعداد ۸ پرسش مشترک و یک پرسش مشکل بارگذاری است. سوال حل‌شده را دوباره نپرس. پناهبان سناریوی جدا نیست؛ همان دادستان است و نقش پناه‌بان آن باید بماند.
+The archive engine supported manual, eliminate, revive, change-team and observe with a bounded sequential resolver. Later committed extensions added explicit protection, blocking, redirection, shared-actor seat order, staged single-target voting, individual winners, phase-entry deferred effects, private item inventory and grant-bound ability transfers. Their presence does not imply simultaneous resolution, arbitrary reactions, item powers or a publisher's rules. Unsupported mechanics block automatic support for a committed profile that needs them; ADR-004's explicit manual fallback remains valid. Pending F01 through F30 status does not mean 30 missing implementations. Current product gaps include dedicated use modes, direct cross-scenario role composition and complete catalog definitions/guides, alongside acceptance evidence.
 
-تحقیق منابع و تکمیل بخش‌های مستقل محصول را موازی پیش ببر. منابع اولیه فارسی و انگلیسی، سازنده، rulebook و آموزش ویدیویی را بررسی کن. هر قاعده مهم باید منبع، محل یا timestamp، تاریخ، نسخه و حدود شاهد داشته باشد. دیدن عنوان ویدیو به معنی دیدن آموزش نیست. نسخه‌های مختلف را مخلوط نکن. قواعد ناتمام را حدس نزن؛ پس از جست‌وجوی مشخص، فقط موارد واقعا باقی‌مانده را با شماره و اثرشان بر اجرا از من بپرس. قانون میز شخصی را با قانون ناشر یکی نکن.
+`research/user-questionnaire-2026-11-23.md` and its adjacent map retain numbers 1 through 178 and stable IDs. Originally these covered 169 unresolved scenario questions, eight shared gaps and one loading observation. Do not ask already answered questions again. Panahban is not a separate scenario; it refers to Dadsetan, whose Panah-ban role remains. The second review pass classifies the 178 questions as 18 documented within a profile, 109 partial, 26 unresolved and 25 version-dependent; both passes and provenance remain.
 
-## کارهای ضروری، با این ترتیب
+Research and independent product work should continue in parallel. Read Persian/English primary sources, publisher/creator material, rulebooks and instructional videos. Important rules need a source locator/timestamp, date, version and evidence boundary. Reading a video title is not watching its instruction. Do not merge editions or guess missing rules. After specific searches, ask only genuinely unresolved questions with stable numbers and execution impact. Keep personal table rules separate from publisher rules.
 
-1. نصب و اجرای پروژه را بازتولید کن. npm ci، npm test، npm run build، npm run check:assets و npm run check:themes را اجرا کن. npm run dev برای توسعه و npm run preview برای خروجی ساخته‌شده است. نتایج واقعی را ثبت کن.
-2. مشاهده باز DATABASE_CLOSED و دیده‌نشدن مجموعه قدیمی را بررسی کن. origin، مسیر پایه، نسخه پایگاه، تب‌های قدیمی، termination، upgrade، refresh و بازگشایی را با داده مصنوعی قابل بازیابی آزمایش کن. بدون شاهد علت تعیین نکن. پاک کردن cache یا IndexedDB، Reset خودکار، تغییر نام پایگاه یا ساخت مجموعه تازه را درمان ازدست‌رفتن داده معرفی نکن. داده کاربر را دست‌نخورده نگه دار.
-3. قراردادهای لازم موتور، مدل داده، Schema، اثرها، رای‌گیری و Backup را پیش از مکانیزم پیچیده دقیق کن. ترتیب بیداری و ترتیب اجرای اثر جدا باشند. اثر متقابل، مرگ عامل یا هدف، مصرف، تکرار هدف، لغو و افشا باید معنای روشن و قابل تست داشته باشند.
-4. حفاظت، بلاک، تغییر هدف و کاور، اثر معوق، انتقال نقش/توانایی/آیتم، trigger حذف، شلیک واقعی و مشقی، احیا، تبدیل، حل هم‌زمان و برد مستقل یا مشترک را طبق دامنه و نسخه‌های متعهد کامل کن. برای مکانیزم خارج از پشتیبانی، مسیر دستی معتبر و دلیل ثبت‌شده لازم است. نتیجه ساختگی تولید نکن.
-5. رای‌گیری نسخه‌دار، نامزد، چالش و دفاع، مخرج و نصاب، خودرای و امتناع، تساوی، چند مرحله و قابلیت روز را کامل کن. اصلاح نتیجه نهایی باید رویداد جبرانی با دلیل داشته باشد و آمار، بازپخش و نمایش عمومی با آن هماهنگ شوند.
-6. انتخاب و ترکیب نقش از چند سناریو، تیم مستقل، تعداد دلخواه، تکرار مجاز، اعتبارسنجی با دلیل و پیشنهاد ترکیب را کامل کن. محدودیت یک نسخه رسمی را محدودیت عمومی موتور نکن. ویرایش ترکیب محبوب با revision و انتقال انتخاب از Groups به Setup را تکمیل کن؛ هماهنگی تعداد بازیکن پس از اعمال favorite قبلا اصلاح شده است.
-7. Scenario Builder و Role Builder را برای همه عملیات پشتیبانی‌شده کامل کن. import چند سناریو، نسخه، تشخیص تکرار، مقایسه، نگهداری نسخه قبلی و ثابت ماندن قواعد بازی جاری لازم است. فایل واردشده فقط داده محدود و اعتبارسنجی‌شده باشد؛ eval، کد، module پویا، remote schema و markup فعال مجاز نیست. پس از تغییر Schema، node schemas/generate-validators.mjs را صریح اجرا کن و سازگاری داده قدیمی را بیازما.
-8. ذخیره اتمیک، کنترل revision چند تب، قفل Workspace رمزگذاری‌شده، مدیریت فضا و بازیابی را کامل کن. Backup یک بازی، کل داده، ترکیب، سناریو و آمار و ورودی رمزگذاری‌شده باید round-trip معتبر داشته باشند. مشکل journal بزرگ و سقف فعلی Backup را با راهکار نسخه‌دار، محدود و قابل بازیابی حل کن؛ صرفا بزرگ کردن نامحدود سقف یا حذف تاریخچه پذیرفته نیست. فایل خراب، رمز اشتباه، لغو، کمبود فضا و قطع کار نباید داده قبلی را خراب کنند.
-9. حالت‌های شروع سریع، مبتدی، گرداننده حرفه‌ای، تقسیم نقش، سناریوساز، نمایش عمومی و آموزش را روی همان داده و موتور کامل کن. راهنمای آفلاین نقش، رای، تعامل‌ها و اصطلاحات، آمار واقعی محلی و صدا و تایمر اختیاری را تکمیل کن. تحلیل تعادل بدون داده کافی عدد و قطعیت نسازد. انتقال QR یا ارتباط مستقیم فقط در صورت حفظ مرز بدون سرور و خارج از وابستگی قابلیت اصلی باشد.
-10. تمام ردیف‌های F01 تا F30 در handoff/REMAINING_WORK.fa.md و docs/implementation-plan.md را ببند؛ فهرست بالا جایگزین حذف ردیف‌های دیگر نیست. کاتالوگ انتشار را با نسخه و سطح پشتیبانی دقیق در research/release-catalog.json تثبیت کن. برای هر نسخه خودکار Golden Test مستقل از پیاده‌سازی، قواعد استثنا و مثال دور کامل لازم است. تعداد زیاد رکورد جای صحت را نگیرد.
+## Essential work and order
 
-## کیفیت و امنیت
+1. Reproduce installation and execution. Run `npm ci`, `npm test`, `npm run build`, `npm run check:assets` and `npm run check:themes` locally with supported Node 24. `npm run dev` is development; `npm run preview` serves the static build. Record actual results.
+2. Investigate the open `DATABASE_CLOSED` and missing older workspace observation. Test origin, base path, database version, old tabs, termination, upgrade, refresh and reopening with recoverable synthetic data. Do not assign a cause without evidence. Clearing caches/IndexedDB, automatic Reset, renaming the database or creating another workspace is not demonstrated recovery. Preserve user data.
+3. Specify engine, data, Schema, effect, voting and Backup contracts before complex mechanics. Wake order and effect order are separate. Interactions, source/target death, consumption, repeated targets, cancellation and disclosure need explicit testable meanings.
+4. Complete mechanics required by approved scope and committed editions, including protection, block, redirect/cover, defer, role/ability/item transfer, elimination triggers, real/practice shots, revive, conversion, simultaneous resolution and independent/shared wins where applicable. Continue from implemented contracts. Unsupported mechanics need an honest manual path with a recorded reason, never a fabricated result. Do not invent an unrelated simultaneous or reaction model as a universal release prerequisite.
+5. Complete versioned voting, candidates, challenges/defense, denominator/threshold, self-vote/abstention, ties, stages and day powers. Final corrections require compensating events/reasons and consistent statistics, replay and public display. Preserve completed voting/correction work. Recorded after-phase/elimination victory review now has an optional tested contract; preserve its proof and explicit confirmation safeguards.
+6. Complete cross-scenario role composition, independent teams, flexible counts, allowed copies, dependencies/error reasons and composition guidance. An edition-specific official count is not a universal engine maximum. Preserve completed favorite revision editing and Groups-to-Setup transfer; favorite application already aligns player count.
+7. Complete Scenario Builder and Role Builder for supported operations. Multiple-scenario imports, versions, duplicates, comparison, prior-version retention and live-game pinning are required. Imports contain bounded validated data only, without eval, code, dynamic modules, remote schemas or active markup. After Schema changes, explicitly run `node schemas/generate-validators.mjs` and test old-data compatibility.
+8. Complete atomic storage, multiple-tab revision checks, encrypted-workspace locking, space management and recovery. Game/all/composition/scenario/statistics Backup, including encrypted input, needs valid round trips. Continue from bounded versioned gzip Backup v2 and journal validation. Do not solve limits with unlimited ceilings or deleted history. Corruption, wrong passphrase, cancellation, quota and interruption must preserve existing data.
+9. Complete Quick, Beginner, Expert, Distributor, Builder, Public and Learning flows on one model/engine. Complete offline role/vote/interaction/glossary guidance, local statistics and optional sound/timer. Do not give reliable-looking balance figures without enough data. QR/direct-device transfer is optional, within the no-server boundary and outside essential dependencies.
+10. Close every F01 through F30 row in `handoff/REMAINING_WORK.fa.md` and `docs/implementation-plan.md`; this list does not authorize deleting rows. Finalize exact versions/support levels in `research/release-catalog.json`. Automatic editions need independent Golden expectations, source locators, exceptions and full-round examples. Record counts do not replace rule correctness.
 
-تست‌ها متناسب با ریسک و مستقل از منطق اجرا باشند. برای اصلاح ظاهری کوچک، زیرساخت تست تازه نساز؛ برای قواعد، ذخیره، ورود فایل و محرمانگی تست واقعی ضروری است. بعد از اصلاح، dead code و import و callsiteهای وابسته را بررسی کن تا پاک‌سازی باعث خرابی نشود.
+## Quality and security
 
-کارت خصوصی فقط نقش مجاز جاری را در DOM داشته باشد. نمای عمومی، URL، پیام بین تب‌ها، چاپ عمومی و log نباید نقش و یادداشت محرمانه را افشا کنند. جداسازی Workspace بدون رمزگذاری، امنیت چند کاربر در مرورگر مشترک نیست. کلید رمز در حافظه فعال بماند، نه در مخزن یا خروجی سایت.
+Tests should match risk and use expectations independent of implementation. Small display fixes do not need new test infrastructure; rules, storage, imports and privacy need meaningful checks. Inspect dependent imports/calls and dead code after changes.
 
-ماتریس پذیرش شامل تعدادهای ۴، ۷، ۱۰، ۱۳، ۱۵، ۲۰، ۳۰، ۵۰ و ۱۰۰؛ نقش تکراری و مستقل؛ تغییر تیم و احیا؛ تداخل اکشن؛ مصرف یک‌بار؛ رای ویژه؛ برد چندتیمی؛ چرخه غیرمعمول؛ Refresh حین تقسیم و شب؛ چند بازی و چند تب؛ Backup خراب یا مخرب؛ تغییر زبان و تم؛ کارت خصوصی مشترک؛ Android و iPhone؛ Safari، Chrome، Firefox و Edge؛ صفحه‌کلید و Screen Reader؛ اینترنت ضعیف؛ نصب و update ناقص PWA؛ cold offline؛ مسیر ریشه مقصد GitHub Pages، پشتیبانی زیرمسیر مصوب و migration داده قدیمی باشد.
+Only the authorized current private card belongs in the DOM. Public display, URLs, cross-tab messages, public printing and logs must not expose private roles or notes. Plain-workspace separation is not multiple-user security on a shared browser. Encryption keys stay in active memory, outside source/site output.
 
-آفلاین را با قطع واقعی شبکه پس از آماده‌سازی، بازگشایی، همه صفحه‌های lazy و Worker، ادامه بازی و Backup بررسی کن. نبود asset خارجی را تایید کن. قبولی build یا ۴۴۶ آزمون قدیمی جای این بررسی‌ها نیست. بررسی دستگاه یا گرداننده‌ای که انجام نشده را passed نزن؛ بخش نیازمند مشارکت انسان را مشخص کن و بقیه کار را ادامه بده.
+The acceptance matrix includes 4/7/10/13/15/20/30/50/100 players; repeated/independent roles; conversion/revival; action conflicts; once-only consumption; special voting; multiple winners; unusual cycles; refresh during allocation/night; multiple games/tabs; corrupt/hostile Backup; language/theme changes; shared private-card use; Android/iPhone; Safari/Chrome/Firefox/Edge; keyboard/screen reader; weak networks; interrupted PWA installation/update; cold offline; root Pages hosting, separately approved subpaths and old-data migration.
 
-## GitHub و پوش
+Test offline with actual network interruption after preparation, reopening, lazy routes, Worker, continuation and Backup. Verify required local assets. A build pass or the archive's 446 tests does not replace these checks. Never mark an unperformed device/moderator study passed. Identify human-dependent work and continue independent work.
 
-مقصد مشخص، مخزن عمومی موجود mafia-play/mafia-play.github.io است. دسترسی clone و push، remote، refها، حفاظت شاخه و workflowهای موجود را بررسی کن. دسترسی این جلسه، وجود اعتبارنامه در محیط Codex تو را تضمین نمی‌کند. فهرست خالی یا خطای دسترسی را اثبات نبود مخزن ندان و برای دور زدن مشکل، مقصد تازه یا حساب شخصی دیگری انتخاب نکن.
+Before committing new content, scan for hardcoded tokens, bearer JWTs, API/OAuth secrets, passwords and real third-party emails/phone numbers. Replace secrets with environment references and document variable names; use synthetic contact placeholders. Never commit `.env`, real player data, private backups or account credentials.
 
-اگر مخزن commit دارد، از تاریخچه واقعی آن clone یا worktree مناسب بگیر، شاخه کاری بساز و snapshot را با حفظ تغییرهای کاربر ادغام کن. اگر خالی بودن مخزن و نبود ref اولیه تایید شد، همین پروژه را به عنوان نخستین commit روی main آن آماده و push کن؛ ریپوی دیگری نساز و commit مبدا آرشیو را بازسازی‌شده جا نزن. ریشه مخزن باید پوشه دارای package.json باشد، نه پوشه بیرونی زیپ یا یک لایه اضافی mafia-platform. اگر محیط جاری remote نامرتبط دارد، آن را بی‌بررسی عوض نکن؛ checkout جدا مناسب‌تر است.
+## GitHub and pushes
 
-کد، lockfile، مستندات، پژوهش قابل انتشار و شواهد لازم را با commitهای روشن push کن. node_modules، cache، کلید، .env، داده واقعی بازی و Backup خصوصی را commit نکن. توکن را در فایل، URL، خروجی یا commit ننویس. اصل اسناد آرشیوی خارج از ریشه کد تحویل شده‌اند؛ پیش از عمومی کردن هر سند یا asset، دامنه مجاز آن را بررسی کن. Force push، پاک کردن تاریخچه، تغییر visibility و دور زدن حفاظت شاخه انجام نده. اگر شاخه محافظت‌شده است، از مسیر مجاز PR استفاده کن و نتیجه را گزارش بده.
+Use the existing public repository mafia-play/mafia-play.github.io. Inspect clone/push access, remote, refs, protections and workflows. One session's access does not guarantee another environment's credentials. An empty listing or access error does not prove absence or authorize another destination/account.
 
-اگر دسترسی لازم در محیط تو فراهم نیست، فقط مانع مشخص و اقدام لازم کاربر را بپرس و تکمیل محلی را ادامه بده. انتخاب مجوز کد خود پروژه هنوز باز است؛ رایگان بودن سایت را انتخاب خودکار MIT یا مجوز متن‌باز دیگری فرض نکن. noticeهای معتبر وابستگی‌ها را حفظ کن.
+Current instructions require main only. Preserve real history and user changes. The root integrator makes one accurate commit for each complete logical change, with only the user's author/committer identity and no coauthor line. Messages start with a capital letter, are under 50 characters, have no final period and describe a real change. Do not create branches, rebase, amend existing commits or force-push. The archive's earlier branch suggestion is superseded.
 
-CI مناسب نصب، typecheck، تست و ساخت را اضافه یا تکمیل کن. مخزن عمومی است، بنابراین push کد توسعه آن کد را عمومی می‌کند؛ این کار با انتشار نسخه قابل استفاده سایت فرق دارد. پیش از هر push، هم workflowها و triggerهای آن‌ها و هم Source در تنظیمات GitHub Pages را بررسی کن؛ انتشار مستقیم از شاخه می‌تواند بدون workflow اختصاصی هم فعال باشد. کد ناقص را به منبع انتشار خودکار push نکن. استقرار باید از مسیر مشخصی عبور کند که شروط انتشار را اعمال می‌کند؛ تا آن زمان از شاخه توسعه غیرمنتشرکننده استفاده کن یا تنظیمات استقرار را مطابق همین محدودیت اصلاح کن. پوش کد مجوز عبور از شروط انتشار نیست.
+The directory containing `package.json` is the root, without an outer ZIP directory or another mafia-platform layer. Initial import is complete; do not recreate it or present archive provenance as available local history. Inspect an unrelated remote before changing it.
 
-## انتشار کامل
+Push code, lockfile, authorized research and real evidence with clear commits. Exclude dependencies, caches, secrets, private game data and backups. Original archive documents were outside the code root; check publication rights before adding documents/assets. Do not change visibility, delete history or bypass branch protection. If required access is blocked, report the concrete barrier and continue local work.
 
-quality/release-manifest.json را فقط با شاهد واقعی همان نسخه به‌روز کن. همه امکانات ضروری، نسخه‌های متعهد و آزمون‌های پیش از انتشار باید کامل شوند. gate را حذف یا دور نزن و scope را برای سبز شدن آن کم نکن.
+The user has no GitHub CI budget. Do not add, enable or run CI workflows. This supersedes the archive's CI/development-branch suggestion. Actions stays disabled. Before every push, inspect triggers and Pages Source, run `npm run check:pages-source`, and verify no deployment workflow. Branch-based Pages can publish without a dedicated workflow; source pushes must not accidentally deploy an incomplete build. Publication remains separate from a public code commit.
 
-پس از تکمیل، npm run check:release باید موفق شود. سپس مطابق اختیار مشروط موجود، خروجی استاتیک dist را از mafia-play/mafia-play.github.io روی GitHub Pages منتشر کن. مقصد این مخزن، ریشه https://mafia-play.github.io/ است؛ زیرمسیر /mafia-play/ یا /mafia-play.github.io/ یا /miz-mafia/ را به آن تحمیل نکن. تنظیم نسبی سالم موجود، از جمله base: './'، به خاطر تغییر نام نیاز به بازنویسی ندارد. assetها، hash route، refresh، start_url، manifest id، scope و cache/update را روی مسیر واقعی بررسی کن. آزمون پشتیبانی زیرمسیر، اگر جزو تعهدات فعلی است، جدا حفظ شود؛ آن را با نشانی ریشه این انتشار اشتباه نگیر.
+The user explicitly approved MIT for the project code and original artwork on 2026-12-01; use the root `LICENSE`. Preserve third-party dependency/font notices and research-source rights. The archive's earlier unresolved-license note is historical. Device and tester availability has also been confirmed, but availability is not test execution or a pass.
 
-اطلاعات مرورگر به origin وابسته است. در کد فعلی، نام عملیاتی پایگاه به pathname هم وابسته است، پس تغییر مسیر در همان origin نیز باید بررسی شود. بازی‌های میزبان قبلی یا localhost خودکار در mafia-play.github.io ظاهر نمی‌شوند. مسیر انتقال با Backup و Restore را توضیح بده و بیازما. تغییر نام، دامنه یا مسیر را مهاجرت خودکار داده معرفی نکن. از ساخت سرور یا سرویس پولی خودداری کن.
+## Complete publication
 
-روی نشانی واقعی HTTPS، شروع برنامه، hash route، نصب PWA، cache/update، قطع شبکه، ادامه بازی، محرمانگی و Backup/Restore را بررسی کن. بعد شاهد github-pages-url را ثبت و npm run check:release -- --post-publish را اجرا کن. محدودیت آینده مرورگر، پاک شدن داده و تغییر سیاست میزبان را صادقانه توضیح بده؛ فعالیت ابدی را تضمین نکن.
+Update `quality/release-manifest.json` only with actual evidence for the relevant version. Essential features, committed editions and pre-publication checks must be complete. Do not remove/bypass gates or reduce scope to make a command pass.
 
-## روش ادامه و خروجی هر مرحله
+Once those conditions are met, `npm run check:release` must pass. Under existing conditional authority, publish static dist from mafia-play/mafia-play.github.io to Pages. The destination is https://mafia-play.github.io/, not `/mafia-play/`, `/mafia-play.github.io/` or `/miz-mafia/`. Valid relative configuration such as `base: './'` needs no branding rewrite. Check assets, hash routes, refresh, start_url, manifest ID, scope and cache/update at the real path. Keep separately committed subpath tests distinct from root hosting.
 
-برای تحقیق، موتور، ذخیره و UI می‌توانی کار مستقل را به subagent با مالکیت فایل روشن بدهی. ادغام و تست نهایی یک مسئول داشته باشد. گزارش و ابزارسازی اداری جای پیشرفت کد را نگیرد. از سوال تکراری، بازنویسی بی‌دلیل و معماری بیشتر از نیاز پرهیز کن.
+Data belongs to a browser origin; the current database name also depends on pathname. Old-host/localhost data does not automatically appear at the final host. Explain/test Backup and Restore. Renaming a product/domain/path is not automatic migration. Do not create a server or paid service.
 
-تا جایی که امکان فنی هست ادامه بده. مانع یک سناریو نباید توسعه بخش‌های مستقل را متوقف کند. فقط تغییر دامنه، هزینه، معماری اصلی، تعهد نهایی یا اطلاعات واقعا نامعلوم کاربر نیازمند سوال تازه است.
+At the real HTTPS URL, check startup, hash routes, PWA installation, cache/update, network loss, continuation, privacy and Backup/Restore. Record `github-pages-url` evidence and run `npm run check:release -- --post-publish`. State future browser/host/data-erasure limits honestly; do not promise perpetual operation.
 
-در پایان هر مرحله، تغییر قابل استفاده، تست واقعی، موارد باز، commit و push/PR، و قدم اجرایی بعدی را کوتاه ثبت کن. اگر اجرا قطع شد، یک نقطه ادامه دقیق شامل فایل، شاخه، commit، کار در حال انجام و فرمان بعدی در handoff/LATEST_HANDOFF.md بگذار. کارهای تمام‌شده را از نو تکرار نکن و محصول ناقص را آماده لانچ معرفی نکن.
+## Continuing and reporting each stage
 
-مرجع الگوی نشانی GitHub Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+Independent research, engine, storage and UI work may use subagents with clear file ownership. One integrator owns final integration and tests. Reports/administrative tools do not replace real product changes. Avoid repeated questions, unnecessary rewrites and excess architecture.
 
-مرجع تنظیم منبع انتشار Pages: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+Continue wherever technically possible. One missing scenario rule must not halt unrelated work. Ask only for scope/cost/primary-architecture/final-commitment changes or genuinely unknown information unavailable from connected sources.
+
+At each stage, record usable changes, actual tests, remaining work, commit/push/PR state and next action. If interrupted, leave exact files, branch, commit, unfinished work and next command in `handoff/LATEST_HANDOFF.md`. Do not redo completed work or describe an incomplete product as launch-ready.
+
+Recorded references: [hosting patterns](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages), [Pages source configuration](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). These preserve supplied references; translation is not fresh web verification.

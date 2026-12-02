@@ -1,31 +1,33 @@
-# تصمیم‌های تاییدشده و اختیار اجرا
+# Approved decisions and implementation authority
 
-تاریخ تایید: روز ۲۳ نوامبر سال ۲۰۲۶، به وقت America/Los_Angeles.
+Approval date: 2026-11-23, America/Los_Angeles.
 
-کاربر هر هفت تصمیم گزارش مبنا را تایید کرده و تکمیل مشخصات اجرایی و سپس پیاده‌سازی واقعی را مجاز کرده است. ادامه تحقیق، طراحی موتور و زیرساخت باید تا جای ممکن موازی باشند. هیچ تایید تازه‌ای برای تصمیم فنی جزئی سازگار با این قرارداد لازم نیست.
+The user approved all seven decisions in the baseline report and authorized completion of the executable specifications followed by real implementation. Research, engine design and infrastructure work should proceed in parallel where possible. Routine technical choices consistent with this contract need no repeated approval.
 
-| شناسه   | تصمیم تاییدشده                                               | اثر اجرایی                                                                                  |
-| ------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| ADR-001 | پلتفرم کامل بازی حضوری با هسته محلی و آفلاین                 | هیچ قابلیت ضروری به ارتباط چنددستگاهی یا سرویس آنلاین وابسته نیست.                          |
-| ADR-002 | استقلال بلندمدت از عملیات سازنده و سرور پروژه                | خروجی استاتیک قابل انتقال؛ محدودیت میزبان، مرورگر و امنیت آینده صریح است.                   |
-| ADR-003 | قواعد نسخه‌دار و قابل ردیابی                                 | نشان اجرای خودکار فقط برای همان نسخه و آزمون‌های گذرانده‌شده؛ داده ناقص مجهول باقی می‌ماند. |
-| ADR-004 | موتور مستقل TypeScript و زبان قواعد محدود                    | رابط React و ساخت Vite؛ قابلیت خارج از موتور مسیر دستی آشکار دارد.                          |
-| ADR-005 | IndexedDB، Backup مستقل، کنترل چند تب و رمزگذاری اختیاری     | داده حساس در مخزن/خروجی استاتیک قرار نمی‌گیرد؛ Workspace ساده امنیت حساب نیست.              |
-| ADR-006 | موبایل در اولویت، فارسی و انگلیسی، SVG اختصاصی و WCAG 2.2 AA | تم و حالت استفاده دو مفهوم جدا؛ منطق بازی مشترک است.                                        |
-| ADR-007 | انتشار کامل پس از عبور از شروط کیفیت                         | انتشار MVP عمومی و موکول کردن قابلیت ضروری به بعد مجاز نیست.                                |
+| ID      | Approved decision                                                           | Implementation consequence                                                                                  |
+| ------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| ADR-001 | Complete in-person platform with a local, offline core                      | No essential feature depends on multiple connected devices or an online service.                            |
+| ADR-002 | Long-term independence from the developer's operation and project server    | A portable static output, with host, browser and future security limits stated explicitly.                  |
+| ADR-003 | Versioned, traceable rules                                                  | Automatic support claims apply only to the exact version and tests passed; incomplete rules remain unknown. |
+| ADR-004 | Independent TypeScript engine and a bounded rule language                   | React UI and Vite build; unsupported engine behavior has an explicit manual path.                           |
+| ADR-005 | IndexedDB, independent Backup, multiple-tab control and optional encryption | Sensitive data stays out of the repository and static output; a plain workspace is not account security.    |
+| ADR-006 | Mobile first, Persian and English, original SVG artwork and WCAG 2.2 AA     | Theme and use mode are separate concepts; game logic is shared.                                             |
+| ADR-007 | Complete release after quality gates pass                                   | A public MVP with essential features postponed is not authorized.                                           |
 
-## حدود اختیار
+## Scope of authority
 
-تدوین قرارداد، ساخت کد، آزمون، اصلاح، ثبت checkpoint و مستندات مجاز است. تغییر دامنه، هزینه، معماری اصلی یا تعهدهای نهایی نیازمند تایید دوباره است. انتشار عمومی فقط پس از تکمیل همه قابلیت‌های ضروری، رسیدن نسخه‌های متعهد به سطح اعلام‌شده و قبولی آزمون‌ها مجاز است.
+Contract drafting, code, tests, fixes, checkpoints and documentation are authorized. Changes to scope, cost, primary architecture or final commitments need renewed approval. Public publication is allowed only after all essential capabilities are complete, committed scenario versions reach their declared support levels, and the required tests pass.
 
-## مبنای بازیابی‌شده
+Later user instructions require main only, commits using only the user's identity, no coauthor line, and local verification with GitHub CI disabled. Engineering and handoff documentation is written in English. These execution constraints do not waive the publication gates.
 
-گزارش سی‌صفحه‌ای و دفتر شش‌برگه‌ای قبلی نسخه صفر بازیابی شدند. شناسه‌های پایدار، اندازه و SHA-256 در research/baseline/provenance.json ثبت است. نسخه‌های JSON برگه‌ها استخراج خواندنی همان داده‌اند و ادعای تکمیل قواعد ایجاد نمی‌کنند.
+## Recovered baseline
 
-وضعیت مبنا: تعداد ۳۰ پرونده، تعداد ۱۹۰ ردیف نقش/نسخه، تعداد ۱۳۲ رکورد با مکانیک جزئی، تعداد ۵۸ رکورد شناسایی، تعداد ۳۴ پرسش باز و تعداد ۷۷ شناسه منبع. در مبنای پژوهش هیچ اجرای محصول یا Golden Test انجام نشده بود.
+The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.
 
-## تصمیم‌های فنی سازگار با تایید
+Baseline scope: 30 dossiers, 190 role/version rows, 132 records with partial mechanics, 58 identity records, 34 open questions and 77 source identifiers. No product execution or Golden Test was performed in that research baseline.
 
-انتخاب idb برای لایه IndexedDB به دلیل دسترسی کلیدمحور و تراکنش‌های کوچک پیشنهاد و در قرارداد ذخیره ثبت می‌شود. Dexie به سرویس ابری نیاز ندارد، ولی Query/reactivity اضافی آن فعلا نیاز هسته نیست. نسخه دقیق وابستگی‌ها در package-lock.json قفل می‌شود. Node و ابزار ساخت فقط برای توسعه/ساخت هستند؛ بازدیدکننده به آن‌ها نیاز ندارد.
+## Technical choices consistent with approval
 
-GitHub Pages مقصد انتشار نهایی است. در مرحله داخلی، هیچ Site سرویس‌دار، حساب کاربری برنامه، cloud database یا استقرار عمومی ایجاد نمی‌شود. مخزن محلی و بسته منبع، checkpoint توسعه هستند.
+`idb` was proposed for IndexedDB because the core needs keyed access and small transactions; the storage contract records that choice. Dexie does not require a cloud service, but its extra query/reactivity layer is not currently required by the core. Exact dependencies are pinned in `package-lock.json`. Node and build tools are for development and building; visitors do not need them.
+
+GitHub Pages is the final hosting destination. During internal development, no hosted Site service, application account, cloud database or public deployment is created. The local repository and source package are development checkpoints.

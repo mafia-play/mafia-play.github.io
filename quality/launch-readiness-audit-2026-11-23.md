@@ -1,59 +1,55 @@
-# ممیزی آمادگی انتشار — ۲۰۲۶/۱۱/۲۳
+# Release-readiness audit, 2026-11-23
 
-تاریخ کاربر: America/Los_Angeles. مبنای ممیزی، checkout پس از commit `d571d68e7a8740b748c25a33a7c6d0aa78f6f052` است. اصلاحات هم‌زمان متن رابط و مجموعه آیکون‌ها باید با شاهد نهایی همان تغییرات به این گزارش افزوده شوند؛ این گزارش برای آن کارهای در حال اجرا ادعای قبولی نمی‌کند.
+User timezone: America/Los_Angeles. This audit used the checkout after commit `d571d68e7a8740b748c25a33a7c6d0aa78f6f052`. Concurrent UI-copy and icon work needs its own final evidence appended to the report; this audit does not claim that unfinished work passed.
 
-## نتیجه
+## Result
 
-حذف برچسب‌های آزمایشی و محتوای نمایشی از رابط، خواسته مجاز و قابل انجام کاربر است. با این حال، محصول هنوز به تعریف انتشار کامل در `docs/approved-decisions.md`، ADR-007 و معیارهای `docs/implementation-plan.md` نرسیده است. بخشی از مدارک قدیمی‌اند، اما موانع اصلی فقط نام‌گذاری یا وضعیت قدیمی فایل انتشار نیستند.
+Removing experimental labels and demonstration content from the UI was an authorized, feasible user request. The product had not yet met the complete-release definition in `docs/approved-decisions.md`, ADR-007 or the criteria in `docs/implementation-plan.md`. Some evidence was old, but the main blockers were more than naming or stale release-file status.
 
-در این ممیزی `npm run check:release` اجرا شد و با exit code برابر ۱ نتیجه `PUBLIC RELEASE BLOCKED (pre-publish)` داد. کاتالوگ نهایی نشده، هر سی قابلیت هنوز قبولی انتشار ندارند و آزمون‌های دستگاه/انسان/مسیر انتشار بازند. هیچ gate، قرارداد، سناریو یا وضعیت انتشار در این ممیزی تغییر نکرد و چیزی منتشر نشد.
+This audit ran `npm run check:release`, which returned exit code 1 and `PUBLIC RELEASE BLOCKED (pre-publish)`. The catalog was not final, all thirty capabilities had not passed release acceptance, and device/human/publication-path checks remained open. No gate, contract, scenario or publication status changed in this audit, and nothing was published.
 
-## موانع واقعی با شاهد کد
+## Actual blockers with code evidence
 
-| حوزه | وضعیت قابل اثبات | کار لازم برای بستن |
-| --- | --- | --- |
-| کاتالوگ نسخه‌های متعهد | `research/release-catalog.json` دارای هشت نامزد مشروط است؛ `finalized=false` و هر دو تعهد تعداد `null` هستند. برای هیچ نامزد بیرونی، تعریف اجرایی و Golden مستقل تایید نشده است. | تثبیت نسخه و سطح واقعی تعهد، تکمیل قواعد و راهنمای همان نسخه، رفع ابهام‌های موثر و آزمون مستقل محدوده خودکار. |
-| شب و تعامل نقش‌ها، F07/F09/F13 | `EffectDefinition` در `src/domain/types.ts` فقط manual، eliminate، revive، change-team و observe دارد. `src/domain/resolver.ts` حل هم‌زمان را صریحا رد می‌کند. حفاظت، بلاک، تغییر هدف، کاور، اثر معوق، انتقال آیتم/توانایی و trigger مرگ، عملیات اجرایی این قرارداد نیستند. | قرارداد و پیاده‌سازی مکانیک‌های ضروری، با ترتیب اثر منبع‌دار و آزمون‌های مستقل. مسیر دستی فعلی باید درست و آشکار بماند. |
-| روز و رای، F08 | رای تک‌هدف و شمارش عمومی موجود است؛ DSL کنونی نصاب، مخرج، تساوی و دفاع/رای چندمرحله‌ای مختص سناریو ندارد. تعریف چند فاز عمومی، اجرای این قواعد محسوب نمی‌شود. | مدل و جریان‌های رای نسخه‌دار، معیارهای پذیرش و Golden مربوط. شاهد: `src/domain/types.ts`، `src/domain/engine.ts`، `quality/feature-evidence.md`. |
-| ترکیب و تجربه‌های استفاده، F04/F21 | ترکیب و نقش شخصی، وارد کردن بسته و مسیر گردانندگی وجود دارد. ترکیب مستقیم نقش‌های نسخه‌دار چند سناریو و تجربه‌های کامل Quick/Beginner/Expert هنوز در ماتریس تکمیل نشده‌اند. | تکمیل جریان‌های مصوب روی همان موتور و داده؛ آزمون رفتاری جریان‌ها. |
-| Backup بزرگ، F15 | `docs/open-issues.md`، مورد P1-BACKUP-LARGE، و `tests/storage/backup-budget.test.ts` حد معتبر فایل نسخه ۱ را ثبت می‌کنند. export بزرگ با خطای صریح متوقف می‌شود؛ یک journal منفرد بزرگ مسیر تقسیم/فشرده‌سازی ندارد. | قالب نسخه‌دار و محدود برای داده بزرگ، یا حل دیگری سازگار با دامنه مصوب؛ round-trip واقعی رابط و آزمون فساد/لغو/کمبود فضا. |
-| اصلاح نتیجه نهایی، F10 | اصلاح مرحله و رویداد جبرانی وجود دارد؛ گردش‌کار اصلاح نتیجه نهایی ثبت‌شده هنوز در P1-FINAL-CORRECTION باز است. | حفظ نتیجه قبلی، دلیل اصلاح، و انعکاس درست در آمار، نمایش عمومی و بازپخش. |
-| پذیرش واقعی، F06/F19/F26/F27/F30 | شواهد Chrome و تست خودکار وجود دارند؛ ماتریس واقعی Android/iOS/مرورگرها، ارزیابی کامل دسترس‌پذیری و جلسه‌های گرداننده/تازه‌کار تکمیل نشده‌اند. | ثبت نتیجه واقعی این بررسی‌ها؛ iframe و تست Node جای دستگاه واقعی یا مطالعه انسانی نیستند. |
+| Area                                     | Demonstrable state                                                                                                                                                                                                                                                                                                                          | Work needed to close                                                                                                                                                           |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Committed edition catalog                | `research/release-catalog.json` had eight conditional candidates; `finalized=false` and both count commitments were `null`. No external candidate had an accepted executable definition and independent Golden test.                                                                                                                        | Pin editions and actual commitment levels, complete their rules and guides, resolve material ambiguities and independently test the automated scope.                           |
+| Night and role interactions, F07/F09/F13 | `EffectDefinition` in `src/domain/types.ts` contained only manual, eliminate, revive, change-team and observe. `src/domain/resolver.ts` explicitly rejected simultaneous resolution. Protection, blocking, redirection, cover, deferred effects, item/ability transfers and death triggers were not executable operations in that contract. | Contract and implementation for required mechanics, source-backed effect ordering and independent tests. Keep the existing manual route correct and explicit.                  |
+| Day and voting, F08                      | Single-target votes and public tallies existed; the current DSL lacked scenario-specific thresholds, denominators, ties and multiple defense/voting stages. Generic phases alone did not implement those rules.                                                                                                                             | Versioned voting models and flows, acceptance criteria and corresponding Golden tests. Evidence: `src/domain/types.ts`, `src/domain/engine.ts`, `quality/feature-evidence.md`. |
+| Rosters and usage modes, F04/F21         | Custom rosters and roles, package import and moderator flows existed. Direct mixing of versioned roles from multiple scenarios and complete Quick/Beginner/Expert modes were not yet complete in the matrix.                                                                                                                                | Complete approved flows on the same engine and data, with behavioral flow tests.                                                                                               |
+| Large backups, F15                       | `docs/open-issues.md`, P1-BACKUP-LARGE, and `tests/storage/backup-budget.test.ts` recorded the valid version 1 file limit. A large export stopped with an explicit error; a single large journal had no splitting/compression route.                                                                                                        | A bounded, versioned large-data format or another solution within approved scope; actual UI round trips and corruption/cancellation/low-space tests.                           |
+| Final-result corrections, F10            | Phase corrections and compensating events existed; the workflow for correcting a recorded final result remained open as P1-FINAL-CORRECTION.                                                                                                                                                                                                | Preserve the prior result and correction reason, and reflect the change correctly in statistics, public display and replay.                                                    |
+| Actual acceptance, F06/F19/F26/F27/F30   | Chrome evidence and automated tests existed; the Android/iOS/browser matrix, full accessibility evaluation and moderator/beginner sessions were incomplete.                                                                                                                                                                                 | Record actual results. An iframe or Node test does not replace a physical device or human study.                                                                               |
 
-## مدارک جدیدتر از manifest
+## Evidence newer than the manifest
 
-`quality/release-manifest.json` هنوز build ID برابر `8ddf0fea28f196f6b3dd` و گزارش اولیه `quality/test-runs/vitest.json` را ارجاع می‌دهد. مدارک بعدی در `quality/identity-evidence.json` و `quality/visual-performance-review-2026-11-23.md` ثبت شده‌اند:
+`quality/release-manifest.json` still referenced build ID `8ddf0fea28f196f6b3dd` and the initial `quality/test-runs/vitest.json` report. Later evidence was recorded in `quality/identity-evidence.json` and `quality/visual-performance-review-2026-11-23.md`:
 
-- ۴۰۹ آزمون موفق در ۳۹ فایل؛ گزارش `quality/test-runs/identity-vitest.json`.
-- build قبلی `b5b1f94c4f2ef12be59e` با چهل دارایی ضروری محلی و مجموع ۲٬۲۳۷٬۰۳۵ بایت.
-- بررسی Chrome در چهار عرض CSS، تغییر زبان/تم، نقش‌گزینی و کارت خصوصی.
-- با میزبان خاموش و پروفایل قبلا آماده‌شده، بازی و ذخیره Pause، مسیر عمومی lazy، کاتالوگ و فونت انگلیسی باز شدند. این شاهد اجرای آفلاین در همان پروفایل است؛ cold process، eviction، دستگاه واقعی و کل چرخه به‌روزرسانی را تایید نمی‌کند.
-- ۳۰۰ جفت توکن تم از بررسی کنتراست گذشتند. این بررسی عددی، گواهی کامل WCAG نیست.
+- 409 passing tests in 39 files; report `quality/test-runs/identity-vitest.json`.
+- Previous build `b5b1f94c4f2ef12be59e`, forty essential local assets and 2,237,035 bytes.
+- Chrome checks at four CSS widths, language/theme changes, role selection and private cards.
+- With the host stopped in a prepared profile, the game, Pause save, lazy public route, catalog and English font opened. This is offline evidence for that profile, not certification of a cold process, eviction, physical device or the complete update cycle.
+- 300 theme-token pairs passed contrast checks. This numerical check is not full WCAG certification.
 
-دو نمونه از کهنگی جزئی ماتریس: توصیف F28 پیش از مجموعه ۲۴نمادی نوشته شده؛ F18 هنوز ناهماهنگی تعداد پس از انتخاب favorite را ذکر می‌کند، در حالی که `SetupPage.tsx` اکنون تعداد بازیکنان را هماهنگ می‌کند. با این وجود، `GroupsPage.tsx` هنوز فقط به `/new` می‌رود و ویرایش مستقل favorite کامل نیست. به‌روزرسانی ارجاع‌ها مجاز است؛ ارتقای وضعیت کل قابلیت به قبولی از این دو اصلاح نتیجه نمی‌شود.
+Two examples of partially stale matrix text: F28 was written before the 24-symbol set; F18 still mentioned a count mismatch after choosing a favorite, although `SetupPage.tsx` now synchronized the player count. However, `GroupsPage.tsx` still only navigated to `/new` and independent favorite editing was incomplete. References could be updated; these two fixes did not justify passing the entire capability.
 
-## موارد آزمایشی و داده‌های محلی
+## Test content and local data
 
-جست‌وجوی مستقیم در `src/`، `public/`، `scripts/` و `dist/` برای نام‌های شناخته‌شده QA هیچ نتیجه‌ای نداشت: «آزمایش داخلی»، «جلسه آزمایشی»، «گروه آزمایشی»، «بازیکن آزمون»، `Test Player`، «آزمون رابط» و «آزمون انتخاب». بنابراین این نام‌ها داده اولیه همراه سایت نیستند. بازی‌ها و گروه‌های مشاهده‌شده در بررسی‌های قبلی، در پروفایل محلی مرورگر ساخته شده‌اند.
+Direct searches in `src/`, `public/`, `scripts/` and `dist/` found none of the known QA names: “آزمایش داخلی”, “جلسه آزمایشی”, “گروه آزمایشی”, “بازیکن آزمون”, `Test Player`, “آزمون رابط” and “آزمون انتخاب”. These names were therefore not seed data shipped with the site. Games and groups seen in earlier checks had been created in the local browser profile.
 
-پاک‌سازی آن داده‌ها به بررسی رکوردهای همان مرورگر نیاز دارد؛ تطبیق صرف کلمه «آزمایش» با نام دلخواه کاربر مبنای حذف عمومی نیست. `LocalStore.delete()` در `src/storage/store.ts` محتوای سند را حذف و event/commit بازی را پاک می‌کند. tombstone فقط revision حذف را نگه می‌دارد و سطل بازیافت یا Undo حذف نیست. فایل Backup مستقل پیش از حذف، مسیر بازیابی موجود است.
+Cleaning those records requires inspecting that browser's records; matching the word “آزمایش” in an arbitrary user name is not grounds for a global deletion rule. `LocalStore.delete()` in `src/storage/store.ts` removes document content and game event/commit records. A tombstone retains only the deletion revision; it is neither a recycle bin nor deletion Undo. An independent Backup file taken before deletion is the available recovery route.
 
-کارگاه گردانندگی یک سناریوی تالیفی آموزشی در `src/data/workshop-scenario.ts` است؛ تبدیل نام آن به «کلاسیک رسمی» بدون قواعد منبع‌دار صحیح نیست. می‌توان آن را از مسیر اصلی ساخت بازی و کاتالوگ عمومی پنهان کرد و کد سازگاری بازی‌های قبلی و fixtureهای آزمون را نگه داشت. حذف تست‌های مهندسی، محدودیت واقعی پشتیبانی، اطلاعات منبع یا راهنمای حفاظت داده، لازمه پاک‌سازی ظاهر نیست.
+The moderator workshop is an authored teaching scenario in `src/data/workshop-scenario.ts`; renaming it an official classic without sourced rules would be incorrect. It can be hidden from normal game creation and the public catalog while retaining compatibility code for existing games and test fixtures. Removing engineering tests, actual support limits, source information or data-protection guidance is not required to clean up presentation.
 
 ## GitHub Pages
 
-خروجی برای میزبانی استاتیک تنظیم شده است: `vite.config.ts` دارای `base: './'`، مسیریابی برنامه hash-based، manifest دارای start/scope نسبی، و `public/.nojekyll` موجود است. همه این موارد زمینه مناسب انتشارند، اما شاهد قبولی روی مسیر پروژه یا URL واقعی نیستند.
+The output was configured for static hosting: `vite.config.ts` used `base: './'`, the app used hash routing, manifest start/scope were relative and `public/.nojekyll` existed. These prepare for deployment but are not evidence of passing at a project path or actual URL.
 
-در مبنای این ممیزی `git remote -v` خروجی نداشت، پوشه workflow استقرار وجود نداشت و نشانی مخزن/Pages در checkout تنظیم نشده بود. ساخت مخزن یا انتشار انجام نشد. gate `github-pages-path` پیش از انتشار و `github-pages-url` پس از نخستین انتشار مجاز ارزیابی می‌شوند؛ کد `src/release/gates.ts` این دو را جدا می‌کند و بن‌بست «URL واقعی پیش از وجود سایت» ایجاد نمی‌کند.
+At this audit's baseline, `git remote -v` had no output, no deployment workflow directory existed and no repository/Pages address was configured in the checkout. No repository creation or publication occurred. The `github-pages-path` gate is evaluated before publication and `github-pages-url` after the first authorized publication; `src/release/gates.ts` separates them and does not demand a real site URL before a site exists.
 
-## اقدامات مجاز همین گذر
+## Actions authorized for this pass
 
-۱. حذف متن‌ها و ورودی‌های نمایشی آزمایشی از رابط، با حفظ سازگاری داده‌های ذخیره‌شده.
-
-۲. تکمیل نگاشت آیکون‌های اختصاصی و بررسی کارت خصوصی، حالت چاپ و نبود نشانه نقش در نمای عمومی.
-
-۳. پاک‌سازی مشخص داده‌های QA در مرورگر با رعایت امکان Backup؛ هیچ Reset خودکار همگانی اضافه نشود.
-
-۴. ساخت خروجی تازه، بررسی آفلاین/دارایی/حریم خصوصی مرتبط و ثبت مدارک با شناسه build تازه.
-
-۵. حفظ ممنوعیت انتشار عمومی تا تکمیل معیارهای مصوب. درخواست اخیر برای حرکت به لانچ، شاهد انجام‌شدن قواعد یا آزمون‌های باقی‌مانده نیست.
+1. Remove experimental display copy and entries while preserving compatibility with saved data.
+2. Complete custom icon mapping and check private cards, print mode and the absence of role clues in public views.
+3. Clean only identified browser QA data, preserving the Backup recovery option; add no universal automatic Reset.
+4. Create a fresh output, run the relevant offline/asset/privacy checks and record evidence under its new build identifier.
+5. Keep public publication blocked until approved criteria are met. A request to move toward launch is not evidence that unfinished rules or tests are complete.

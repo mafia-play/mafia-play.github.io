@@ -1,278 +1,199 @@
-# گزارش اجرای واقعی ، نقطه ثبت توسعه داخلی
+# Implementation progress and recorded evidence
 
-## انتقال توانایی با حفظ مصرف و سابقه، ۲۰۲۶/۱۲/۰۱
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current committed code is `8ecc488` on main, 2026-12-01.
 
-مدل اختیاری حق استفاده مستقل، انتقال و ابطال با دلیل، منابع متصل به شناسه دقیق و حفظ سابقه هدف‌ها اضافه شد. تغییر نقش، مالکیت را بازسازی نمی‌کند؛ حق باطل‌شده و جایگزین فعال منابع جدا دارند. هدف و عامل صف معوق قبلی حفظ می‌شوند. کارت خصوصی از اولین رندر پس از نسخه تازه پنهان می‌شود؛ پاسخ دیررس قدیمی نمایش داده نمی‌شود و افشای خود کارت دچار چرخه پنهان‌سازی نمی‌شود.
+## Reviewed victory checkpoints and MIT, 2026-12-01
 
-۹۸۵ تست در ۷۸ فایل، TypeScript، build، ۴۳ دارایی و ۳۰۰ بررسی کنتراست قبول‌اند؛ ۳۷ بررسی مستقل بیشتر موفق‌اند. در مرورگر آفلاین، انتقال حق با مصرف ۱ از ۳ به نقش دیگر، اقدام دارنده تازه، مصرف ۲، ابطال و اجرای صف قبلی پس از ابطال قبول شدند. بازپخش UI و فایل واقعی هر ۱۷ رویداد را با snapshot برابر بازسازی کردند. CAS، رسید تکرار، پشتیبان gzip رمزگذاری‌شده، reopen و رد جعل مالک هم قبول‌اند. build نهایی `b37ba8b47897a4cf2cc6` است؛ [شواهد و حدود](../quality/ability-transfers-2026-12-01.md) تفاوت بسته مرورگر و کنترل نهایی را ثبت می‌کند. CI خاموش و gate انتشار رد است.
+Commits `3c6051c` and `aa472c2` record the owner's MIT choice for own code/art and include its exact text in the offline bundle. Third-party notices and scenario-content rights remain separate. Commit `8ecc488` adds explicit phase/elimination result review with private accepted-transition proof, strict stale-window checks, legacy manual compatibility and early concealment of stale calculation results.
 
-## مالکیت و انتقال آیتم، ۲۰۲۶/۱۲/۰۱
+Full verification passed 1051 tests/83 files, TypeScript, production build, 45 local hashes and 300 contrast checks. Build `21f806fef1ab1e69b389` restored an encrypted gzip fixture in Chromium and recorded the selected rule result only after confirmation. Public view omitted checkpoint metadata and private reasons. An actual exported five-event journal replayed exactly in Node and, after all app tabs closed and the host stopped, in a fresh browser tab. This did not terminate the browser process or test a physical device. [Current evidence](../quality/win-checkpoints-2026-12-01.md) and [device/moderator procedure](../quality/device-acceptance-protocol.md) retain the remaining scope. CI stayed off and no site was published.
 
-فهرست نوع آیتم نسخه‌دار و موجودی خصوصی با ایجاد، انتقال کل باقی‌مانده، مصرف و ابطال با دلیل اضافه شد. مقدار اولیه، مالک، هویت و تاریخچه حفظ می‌شوند؛ ثبت غیرفعال دوباره قابل مصرف نیست. Builder، Library و پنل بازی اضافه شدند و تغییر هم‌زمان موجودی، ثبت پنجره stale را متوقف می‌کند. آیتم قدرت خودکار یا کارت بازیکن ایجاد نمی‌کند.
+## Ability transfer with uses/history, 2026-12-01
 
-۹۲۸ تست در ۷۳ فایل، TypeScript، build، ۴۳ دارایی و ۳۰۰ بررسی کنتراست قبول‌اند؛ ۴۰ بررسی مستقل بیشتر موفق‌اند. با میزبان خاموش، بازی موجودی‌دار در فضای رمزگذاری‌شده تازه بازیابی، انتقال/مصرف/ابطال اجرا و ۱۳ رویداد بازپخش شد. فایل واقعی در Node برابر snapshot بود. CAS، پشتیبان gzip رمزگذاری‌شده، reopen و رد جعل باقی‌مانده هم قبول‌اند. [شاهد و حدود](../quality/item-transfers-2026-12-01.md) ثبت‌اند؛ انتقال توانایی و gateهای انتشار باقی‌اند.
+Explicit optional ability grants, reasoned transfer/revocation and grant-bound resources preserve target history. Role identity changes do not rebuild entitlement; a revoked grant and its active same-definition replacement have distinct resources. Earlier deferred jobs keep original source/target. Private cards conceal stale content on the first render of a newer revision, reject late old responses and do not hide their own newly saved disclosure in a loop.
 
-## پیگیری منابع اثر معوق و انتقال، ۲۰۲۶/۱۲/۰۱
+Recorded verification: 985 tests in 78 files, TypeScript, build, 43 local assets and 300 contrast checks passed; 37 additional independent probes passed. Offline Chromium transferred an ability already used once of three to another role, accepted that owner's action with uses two, revoked it and still executed its previously scheduled job. UI and independent Node replay reconstructed all 17 events exactly. CAS, retry receipt, encrypted gzip Backup, reopen and forged-owner rejection passed. Final build `b37ba8b47897a4cf2cc6`; [the report](../quality/ability-transfers-2026-12-01.md) records browser-build differences and limitations. CI remained disabled and release gate refused publication.
 
-راهنمای مکتوب رسانه ناشر ارتش سری، قواعد خرید و پیوستن مشتری و محدودیت اتاق را با حدود نسخه روشن‌تر کرد؛ شرح راینهارت با محصول جیبی یکسان نیست. یک ویدیوی رسمی پیدا و با مدل‌های موجود محلی پردازش شد، اما خروجی گفتار دو مدل ناسازگار بود؛ از آن هیچ قاعده قطعی یا پرسش بسته‌شده استخراج نشد. شاهد مکتوب، سرنخ ویدیویی، متن مدل و تلاش ناموفق جدا ثبت‌اند. [یادداشت پیگیری](../research/verification/deferred-transfer-followup-2026-12-01.md) بیست پرسش مرتبط را با متن و شناسه اصلی رصد می‌کند. بسته‌های تثبیت‌شده و سطح پشتیبانی تغییر نکردند؛ پاسخ‌های برخوردهای مرگ، مصرف و انتقال هنوز منبع همان نسخه لازم دارند.
+## Item ownership and transfer, 2026-12-01
 
-## اثرهای تأخیری صریح، ۲۰۲۶/۱۲/۰۱
+A versioned item registry and private inventory support reasoned creation, whole-remainder transfer, consumption and revocation. Preserve creation facts, owner, identity and history; inactive lots cannot be consumed again. Builder, Library and game controls were added. Concurrent inventory changes block stale modal submission. No automatic item powers or player item cards were added.
 
-صف خصوصی نسخه‌دار، اجرای مرتب هنگام ورود مرحله، شرایط صریح عامل و هدف، لغو گروهی با دلیل و رابط Builder اضافه شد. مصرف دوباره یا انتقال خودکار صف با تغییر مالکیت وجود ندارد. بررسی مستقل، اشتراک بودجه انتقال/صف و شناسه مشاهده پس از undo را اصلاح کرد. رابط هم انتقال بدون اعلان را برای نسخه‌ای که اعلان را اختیاری کرده بود ممکن کرد.
+Recorded verification: 928 tests in 73 files, TypeScript, build, 43 assets and 300 contrast checks passed; 40 additional independent probes passed. With host stopped, an inventory game restored into a new encrypted workspace, then transfer/consume/revoke and 13-event replay passed. The downloaded file matched its snapshot in Node. CAS, encrypted gzip Backup, reopen and forged-remainder rejection passed. [Evidence and limits](../quality/item-transfers-2026-12-01.md) preserve that checkpoint; ability transfer and publication conditions were still pending then.
 
-۸۶۸ تست در ۷۰ فایل، TypeScript، build، ۴۳ دارایی محلی و ۳۰۰ بررسی کنتراست قبول‌اند؛ ۳۸ بررسی مستقل بیشتر موفق‌اند. در مرورگر جلسه، صف سه‌موردی از فایل در فضای رمزگذاری‌شده تازه بازیابی شد؛ یک لغو و دو اجرای ورودی، مشاهده خصوصی و بازپخش کامل هشت رویداد با میزبان خاموش قبول شدند. همان خروجی واقعی در Node دقیقا بازسازی شد. [شواهد و حدود](../quality/deferred-effects-2026-12-01.md) ثبت‌اند. انتقال‌ها و شروط انتشار کامل باقی‌اند؛ Actions خاموش، Pages بدون انتشار مستقیم و gate انتشار رد است.
+## Deferred/transfer source follow-up, 2026-12-01
 
-تاریخ: ۲۳ نوامبر ۲۰۲۶، منطقه زمانی کاربر America/Los_Angeles. نسخه: `0.1.0-internal`. مقصد نهایی مصوب: GitHub Pages. **وضعیت فعلی توسعه داخلی است؛ شروط انتشار عمومی هنوز برقرار نیستند.**
+A publisher-media written guide for Secret Army clarified purchase/client joining and room limits within a stated edition. Reinhardt's description was not equated with the pocket product. An official video was located and processed with available local models, but two speech outputs conflicted. No definite rule or closed question was inferred. Written evidence, video lead, model text and failed attempts were separate. [The follow-up](../research/verification/deferred-transfer-followup-2026-12-01.md) tracks 20 related questions with original IDs/text. Frozen packages/support levels did not change; death/use/transfer interactions still need matching-edition sources.
 
-> آخرین وضعیت: پاک‌سازی رابط و تکمیل ۱۲۸ تصویر اختصاصی در بخش ۱۲، با ۴۲۲ آزمون موفق و build جدید ثبت شده است. دادستان در بخش ۹، مسیر ساخت بازی در بخش ۱۰ و هویت بصری/کارایی در بخش ۱۱ آمده‌اند. اعداد بخش‌های ۱ تا ۸ مربوط به checkpoint پایه‌اند؛ نتیجه هر گذر جدا ثبت شده است.
+## Explicit deferred effects, 2026-12-01
 
-## نتیجه این مرحله
+Added a versioned private queue, ordered phase-entry execution, explicit source/target policies, reasoned group cancellation and Builder controls. No repeated charge or implicit job transfer on ownership changes. Independent review fixed a shared transition/queue budget gap and observation identity after undo. UI also permitted advancement without announcement where the definition made it optional.
 
-پروژه از اسناد پژوهش به یک کدبیس ماژولار و خروجی استاتیک قابل اجرا رسیده است. قراردادهای هسته، ذخیره، سناریو و پشتیبان پیش از پیاده‌سازی مکانیزم مربوط نوشته شدند؛ مسیرهای ساخته‌شده با آزمون خودکار و بخشی از آزمون واقعی مرورگر بررسی شدند. پژوهش سناریوها مستقل از توسعه ادامه یافت.
+Recorded verification: 868 tests in 70 files, TypeScript, build, 43 local assets and 300 contrast checks passed; 38 additional independent probes passed. In the session browser with host stopped, a three-job file restored into a new encrypted workspace; one cancellation, two entry executions, a private observation and eight-event replay passed. The actual output replayed exactly in Node. [Evidence and limits](../quality/deferred-effects-2026-12-01.md) retain scope. Transfer work and complete publication gates were still pending then; Actions was disabled and Pages had no direct deployment.
 
-این ثبت، پایان توسعه محصول کامل نیست. تمام سی قابلیت مصوب در فهرست پذیرش باقی مانده‌اند. تکمیل محصول، کاتالوگ متعهد و پذیرش انسانی/دستگاه همچنان شرط انتشار هستند. هیچ مخزن خارجی یا سایت عمومی ایجاد و هیچ Deploy انجام نشده است.
+## Original internal checkpoint, 2026-11-23
 
-## ۱. حفظ مبنا و ثبت تصمیم‌ها
+User timezone America/Los_Angeles, version `0.1.0-internal`, final destination GitHub Pages. This was internal development, not public-release acceptance. A later note in the original log pointed to section 12's 128 artwork designs, 422 tests and new build; section 9 covered Dadsetan, section 10 setup UI and section 11 visual/performance work. Sections 1 through 8 below preserve their earlier baseline scope.
 
-گزارش سی‌صفحه‌ای و دفتر شش‌برگه‌ای قبلی با شناسه و hash بازیابی شدند. اصل DOCX و XLSX نسخه صفر تغییر نکردند. استخراج‌های خواندنی در `research/baseline/` و منشأ آن‌ها در `provenance.json` قرار دارند.
+The project had moved from research documents to modular code/static output. Core/storage/scenario/Backup contracts preceded their mechanics; automated tests and limited actual-browser checks covered implemented paths. Research continued independently. All 30 approved capabilities remained in acceptance scope; catalog commitment and device/human studies still conditioned publication. No external repository or public deployment had been created at that historical checkpoint.
 
-هفت تصمیم تاییدشده در `docs/approved-decisions.md` ثبت شدند: محصول حضوری محلی، استقلال از عملیات سرور، قواعد نسخه‌دار و قابل ردیابی، موتور TypeScript و زبان قواعد محدود، IndexedDB و Backup مستقل، فارسی/انگلیسی و طراحی موبایل، و انتشار کامل پس از شروط کیفیت.
+### 1. Baseline and decisions
 
-`docs/implementation-plan.md` شامل فازهای P0 تا P10، وابستگی‌ها، خروجی و معیار پذیرش F01 تا F30 است. `quality/feature-evidence.md` برای هر قابلیت مسیر کد، شاهد و شکاف واقعی را نگه می‌دارد: ۱۲ مورد internal و ۱۸ مورد partial. این شمار، درصد پیشرفت یا تعداد قابلیت آماده انتشار نیست.
+Recovered the original 30-page report and six-sheet workbook with IDs/hashes. Version-zero DOCX/XLSX remained unchanged. Readable extracts and provenance are in `research/baseline/` and `provenance.json`.
 
-## ۲. قراردادهای فنی بخش ساخته‌شده
+`docs/approved-decisions.md` recorded seven approvals: local in-person product, independence from server operation, versioned traceable rules, TypeScript/bounded language, IndexedDB/independent Backup, bilingual mobile design and full publication after gates. `docs/implementation-plan.md` recorded P0 through P10 and F01 through F30 acceptance. `quality/feature-evidence.md` classified 12 internal and 18 partial capabilities, not a completion percentage or count of release-ready features.
 
-| قرارداد      | آنچه مشخص و آزمون‌پذیر شده                                                                                                                           |
-| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| مدل دامنه    | GameState، Command و Event نسخه‌دار؛ revision/sequence؛ نقش اولیه و جاری، تیم جاری، صندلی، فاز، intent، مصرف و نتیجه. زمان و تصادف ورودی صریح دارند. |
-| موتور        | تفکیک ترتیب بیداری و اثر؛ preview جدا از commit؛ رد یا نیاز به داوری بدون mutation جزئی هنگام ابهام.                                                 |
-| افشا و اصلاح | projection عمومی allowlist، کارت خصوصی جاری، مشاهده ثبت‌شده در لحظه، مرز Undo پس از افشا و اصلاح رویداد اعلام‌شده.                                   |
-| سناریو       | Schema محدود، شناسه/نسخه/منابع، تیم/نقش/توانایی/فاز/انتقال/برد، ترکیب و وابستگی؛ فایل اجازه اجرای کد نمی‌دهد.                                        |
-| ذخیره        | تراکنش snapshot و journal، CAS، idempotency، تطبیق کلید و هویت payload، Workspace و resetEpoch پایدار.                                               |
-| Backup       | envelope نسخه ۱، plain/encrypted، حدود اندازه/عمق/تعداد، stage پیش از restore، بررسی کامل تاریخچه و نوشتن اتمیک در فضای تازه.                        |
-| Worker       | پنج عملیات ثابت، صف محدود، لغو و رد پاسخ context قدیمی؛ کلید و DB به Worker ارسال نمی‌شوند.                                                          |
-| آمار         | مدت فعال از رویدادها، حذف Pause، داده ناسازگار به‌صورت نامعلوم، تفکیک برد تیم/فرد و هویت مستقل از نام.                                               |
+### 2. Contracts established
 
-جزئیات در `engine-contract.md`، `storage-contract.md`، `worker-contract.md` و `statistics-contract.md` هستند. مکانیزم‌های پیچیده بعدی باید همین قرارداد و fixtureهای سازگاری را توسعه دهند. قواعد ناقص پژوهشی به نتیجه یا opcode حدسی تبدیل نمی‌شوند.
+| Contract              | Defined/testable behavior                                                                                                                                       |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Domain                | Versioned state/command/event, revision/sequence, initial/current role, current team, seats, phase, intent, consumption and result; explicit time/random inputs |
+| Engine                | Separate wake/effect order, preview versus commit, atomic refusal/ruling on ambiguity                                                                           |
+| Disclosure/correction | Public allowlist, current private card, immutable point-in-time observation, undo barriers and corrective announcements                                         |
+| Scenario              | Bounded Schema, IDs/versions/sources, teams/roles/abilities/phases/transitions/wins/composition/dependencies; no executable import                              |
+| Storage               | Snapshot+journal transaction, CAS/idempotency, key/payload identity, Workspace and durable resetEpoch                                                           |
+| Backup                | V1 plain/encrypted envelopes, size/depth/count limits, stage-before-restore, full history validation and fresh atomic namespace                                 |
+| Worker                | Five operations, bounded queue/cancellation, expired-context refusal; no DB/key transfer                                                                        |
+| Statistics            | Event-derived active duration excluding Pause, unknown inconsistent data, distinct team/individual wins and identity independent of names                       |
 
-## ۳. کد و تجربه موجود
+See engine/storage/worker/statistics contracts. Later mechanics extend those contracts and compatibility fixtures, never convert incomplete research into guessed results/opcodes.
 
-### زیرساخت و داده
+### 3. Implemented paths at that time
 
-Workspace ساده/رمزگذاری‌شده، ساخت/بازکردن/قفل، ذخیره خودکار فرمان‌ها و پیش‌نویس‌ها، ادامه پس از Refresh، CAS چند تب، تاریخچه، خروجی/ورودی نسخه‌دار و Reset تاییدی پیاده شده‌اند. مهاجرت DB نسخه ۱ به ۲ با حفظ بایت رکوردهای plain/encrypted آزموده شده است.
+Plain/encrypted Workspace creation/open/lock, command/draft autosave, refresh continuation, multiple-tab CAS, history, versioned export/import and confirmed Reset existed. Database v1-to-v2 migration preserved plain/encrypted record bytes. AES-GCM used passphrase-derived wrapping; handles/key references stayed in RAM. discardSession released only its handle; explicit lock changed shared epoch. Plain workspaces were not user security, and encryption did not secure compromised open sessions.
 
-رمزگذاری از AES-GCM و کلید مشتق‌شده از عبارت عبور استفاده می‌کند. handle و ارجاع کلید در RAM هستند. `discardSession` فقط handle کنارگذاشته‌شده را آزاد می‌کند؛ lock صریح epoch مشترک را تغییر می‌دهد. فضای ساده مرز امنیتی میان افراد مسلط بر یک مرورگر نیست و رمزگذاری حفاظت از دستگاه یا کد مخرب در نشست باز را تضمین نمی‌کند.
+Setup supported names/seats, flexible or versioned-preset composition, random/ordered/manual allocation and swaps before disclosure. Circular/list table, private cards/deliberate print, Pause/Resume, private notes, timer, speaking/challenge/defense tools, basic tally, reasoned manual rulings, separate announcements, history/replay and final result existed. Automatic primitives were then only sequential eliminate/revive/change-team/observe; guards, routing, defer, transfers and simultaneous support were incomplete. Reasoned manual handling did not earn automatic-support labels.
 
-### مدیریت بازی
+Catalog search/details/sources, structured dossiers, personal team/role/ability/phase authoring, validation, one/multiple imports, duplicates/conflicts, version comparison and game pinning existed. Specialized voting/interactions and the final simulation flow were incomplete; structural validity was not source correctness/balance/Golden evidence. Favorite editing/application remained an F18 gap then.
 
-صفحه ساخت، نام/صندلی، ترکیب آزاد یا preset نسخه، تخصیص تصادفی/ترتیبی، تغییر دستی و swap پیش از افشا، میز دایره‌ای/فهرستی، کارت خصوصی و چاپ آگاهانه موجودند. Pause/Resume، یادداشت محرمانه، تایمر، فهرست صحبت/چالش/دفاع، شمارش پایه رای، حکم دستی با دلیل، اعلان جداگانه، تاریخچه، بازپخش و ثبت نتیجه نیز ساخته شده‌اند.
+UI had Persian RTL/English LTR, light/dark/black/high-contrast/System, three accents, font size/density, reduced motion and optional sound. Routes/assets/fonts were local, with 34 original SVG families, installation marks and third-party notices. Complete role-specific art, Quick/Beginner/Expert and full accessibility acceptance were still missing. Offline help/glossary/workshop were readable.
 
-موتور اکنون اثرهای ترتیبی مشخصِ حذف، احیا، تغییر تیم و مشاهده team/role/status را محاسبه می‌کند و هدف/مصرف را می‌سنجد. حفاظت، بلاک، redirect، cover، اثر معوق، انتقال آیتم/توانایی و حل هم‌زمان هنوز پوشش کامل ندارند. مسیر دستی دلیل و اثر را ثبت می‌کند؛ این مسیر نشان اجرای خودکار ایجاد نمی‌کند.
+### 4. Research and catalog commitment
 
-### کاتالوگ و سازنده
+Baseline: 30 dossiers, 190 role/version rows, 132 partial-mechanic and 58 identity rows. The new pass added 13 source records/12 findings and prioritized 34 questions as 20 P0, 11 P1 and three P2. One naming issue closed within scope, six answers became partial and 27 stayed open; see `research/research_delta.json`.
 
-جست‌وجوی سناریو/نقش، جزئیات و منابع اختیاری، پرونده‌های ساختاریافته، تعریف شخصی تیم/نقش/توانایی/فاز، بررسی ساختار، ورود یک/چند سناریو، duplicate/conflict و مقایسه نسخه‌ها وجود دارند. بازی جاری به نسخه انتخابی خود متصل می‌ماند.
+Detailed Bezier base ONUW and Looney base Are You A Werewolf? dossiers used 20 fields, sourced rules, examples and uncertainties. Filling a template or reading pages did not establish L3/L4 or resolve conflicts. Full publisher text/art was not copied. Eight candidate editions in `research/release-catalog.json` had finalized=false and null committed counts. Don Complex Capo had attributable primary material but no extracted video rules; ten-/twelve-player Mythic editions stayed distinct; Zodiac had material conflicts. Coolly Teacher and Panahban identity were unresolved at that earlier date, before later clarification.
 
-Builder هنوز همه تعامل‌ها، رای‌گیری‌های تخصصی و شبیه‌سازی مطلوب نسخه نهایی را پوشش نمی‌دهد. «ساختار قابل ذخیره» گواه صحت منبع، تعادل یا Golden Test نیست. ویرایش کامل preset محبوب و جریان استفاده درست یک‌مرحله‌ای آن در F18 باز است.
+The original Moderator Workshop v1.0.0 reference had four roles, 4/7/10-player teaching compositions, sequential night, adjudicated day voting and explicit finish. Its bilingual offline rules and 25 independent tests covered that authored exercise, without adding an official researched scenario or claiming balance/full external automation.
 
-### رابط و دارایی‌ها
+### 5. Recorded baseline verification
 
-فارسی RTL و انگلیسی LTR، تم روشن/تاریک/سیاه/کنتراست بالا/System، شخصیت بصری، سه accent، اندازه متن، تراکم، کاهش حرکت و صدای اختیاری موجودند. صفحه‌های اصلی جدا و قابل بارگذاری محلی‌اند. فونت‌ها، ۳۴ خانواده SVG تالیفی، نشان برنامه و آیکون‌های نصب همراه بسته‌اند؛ مجوز اجزای ثالث نیز همراه خروجی کپی می‌شود.
+| Check          | Recorded result                                                                                  | Evidence limit                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Vitest         | 381/381 tests, 34 files, zero failures/skipped/pending                                           | Implemented cases/fixtures, not every Mafia rule                 |
+| TypeScript     | Passed                                                                                           | Type consistency, not behavioral proof                           |
+| Static build   | 44 essential files, 2,400,799 bytes, `8ddf0fea28f196f6b3dd`                                      | Unpublished; roughly 682 kB main-chunk warning retained          |
+| Assets         | All 44 hashes; no external runtime HTML/CSS asset                                                | Specific output scan; optional source links remain               |
+| Token contrast | 225/225, minimum text 5.041:1                                                                    | Defined opaque token pairs, not WCAG AA certification            |
+| npm audit      | No advisories reported in that response/date                                                     | Advisory/lockfile-dependent, not proof of no unknown/future flaw |
+| Large sample   | 100 players, 500 ability resources, 103 events, roughly 9.51 MB bundle accepted after budget fix | Node probe, not mobile/100-player UI benchmark                   |
+| Compatibility  | Old fixtures/history profile/database v1-to-v2 passed                                            | No guarantee for every future migration                          |
 
-این مجموعه هنوز تصویر نهایی اختصاصی همه نقش/نسخه‌ها نیست. حالت‌های Quick/Beginner/Expert و بازبینی کامل دسترس‌پذیری باز هستند. راهنمای کاربرد، فرهنگ اصطلاحات و قاعده‌نامه کارگاه به شکل آفلاین در برنامه قابل مطالعه‌اند.
+`quality/test-runs/vitest.json` is the aggregate result; overlapping targeted runs do not add to 381. Contrast/audit/build logs remain.
 
-## ۴. پژوهش و تعهد کاتالوگ
+Actual Chromium checks covered creation/continuation, allocation after refresh, private/public separation, Worker, two-tab stale-writer rejection, group draft, languages and narrow layouts. With preview host stopped, refresh, Pause, fresh-tab reopening and encrypted Backup download passed. A blank-page cache defect was recorded and fixed before the offline pass, including module/install and Worker-only update request differences. Full browser/process/device shutdown and broad update/browser matrices remained untested.
 
-مبنای قبلی ۳۰ پرونده و ۱۹۰ ردیف نقش/نسخه داشت: ۱۳۲ ردیف مکانیک جزئی و ۵۸ ردیف شناسایی. این اعداد شمار سناریوهای آماده اجرا نیستند.
+UI restore was not completed because tooling lost its tab connection, and was explicitly not passed. The identical downloaded file became a fixture. Two independent tests passed wrong phrase, existing-data preservation, fresh encrypted restore, reopen/unlock and exact replay; this cross-environment check did not replace UI evidence. `quality/browser-evidence.md` records each boundary.
 
-در گذر تازه ۱۳ رکورد منبع و ۱۲ یافته ثبت شد. هر ۳۴ پرسش مبنا بر اساس اثر بر صحت بازی اولویت گرفت: ۲۰ مورد P0، یازده P1 و سه P2. یک پرسش نام‌گذاری در دامنه مشخص بسته شد، شش پاسخ جزئی گرفتند و ۲۷ مورد باز ماندند. جزئیات و محل شاهد در `research/research_delta.json` هستند.
+### 6. Fixed practical defects
 
-دو پرونده تفصیلی برای ONUW پایه Bezier و Are You A Werewolf? پایه Looney ساخته شد: قالب بیست‌فیلدی، نقش‌ها، قواعد منبع‌دار، مثال و ابهام‌ها موجود است. خواندن همه صفحات یا پرشدن قالب، بسته‌شدن تعارض‌ها یا سطح L3/L4 نیست. متن کامل و هنر ناشران در محصول کپی نشده‌اند.
+New notes were no longer erased by old responses; Backup waited for note flush and stopped on conflicts. Draft queues followed edits during flush without automatic stale overwrite after CAS. Old Workspace responses/errors could not replace/empty a newer context. Payload/key identity rejected redirected group/scenario records even after checksum recomputation. Record/aggregate Backup budgets were separated. Undo trimmed old checkpoints with warnings while retaining journal. Dialog conflicts became visible. Cache request handling was corrected without creating a cache of user data.
 
-هشت نسخه نامزد در `research/release-catalog.json` آمده‌اند. `finalized=false` و شمار سناریو/اجرای متعهد هنوز `null` است. کاپو Don Complex منبع اولیه قابل انتساب دارد، ولی قواعد ویدیو استخراج‌شده محسوب نمی‌شوند. نسخه‌های ده‌نفره و دوازده‌نفره میتیک مخلوط نشده‌اند. زودیاک تعارض مهم دارد. هویت Coolly Teacher و «پناهبان» احراز نشده است.
+### 7. Remaining sequence at that historical checkpoint
 
-### مرجع اجرایی تالیفی
+The ordered queue was: versioned large single-game Backup/final outcome correction/Restore UI/favorites; explicit complex engine/voting contracts; exact catalog sources/guides/Golden cases; Quick/Beginner/Expert and cross-scenario composition/Builder/art/accessibility; actual offline/update/path/30-50-100-player/device/browser/keyboard/print/human acceptance; then conditional Pages publication and separate actual-URL checks. V1's 64 MiB ceiling refused oversized output before download; selecting fewer games did not solve one large game. Several of these generic mechanics and paths were implemented by later checkpoints above; this historical list is not the current missing-code list.
 
-`Moderator Workshop v1.0.0` برای آزمایش رفتار موتور نوشته شده: چهار نقش، ترکیب آموزشی ۴/۷/۱۰ نفر، شب ترتیبی، رای روز با داوری و تایید پایان. قاعده‌نامه دو‌زبانه آفلاین و **۲۵ آزمون مستقل** برای قواعد خودش دارد. این مرجع به شمار سناریوهای رسمی پژوهش‌شده اضافه نمی‌شود و ادعای تعادل یا اجرای خودکار کامل سناریوی بیرونی ندارد.
+### 8. Reproduction and continuation
 
-## ۵. نتیجه آزمون‌ها
+Source includes src, schemas, tests, research, docs, quality, lockfile and build tools. dist is static; visitors need no Node server. Use Node 24, npm ci, typecheck/test/build/check: assets/check: themes and local preview. file:// is not a PWA test; use local HTTP or HTTPS. Browser QA data is not in static output; only a synthetic encrypted fixture is in source. Continue from open issues/evidence matrix, preserving full scope and publication gates.
 
-| بررسی               | نتیجه ثبت‌شده                                                                               | حد اعتبار                                                          |
-| ------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| مجموعه نهایی Vitest | **۳۸۱ موفق از ۳۸۱ در ۳۴ فایل؛ صفر شکست و صفر skipped/pending**                              | رفتارهای ساخته‌شده و fixtures مشخص؛ نه صحت همه سناریوهای مافیا.    |
-| TypeScript          | بدون خطا                                                                                    | سازگاری نوع‌ها؛ نه جای آزمون رفتاری.                               |
-| ساخت استاتیک        | موفق؛ ۴۴ فایل ضروری، ۲٬۴۰۰٬۷۹۹ بایت؛ `8ddf0fea28f196f6b3dd`                                 | منتشر نشده؛ هشدار chunk اصلی حدود ۶۸۲ kB در log حفظ شده است.       |
-| دارایی‌ها           | hash هر ۴۴ فایل تایید؛ HTML/CSS بدون ارجاع دارایی Runtime بیرونی                            | اسکن مشخص خروجی؛ لینک اختیاری منبع بیرونی باقی است.                |
-| کنتراست توکن        | **۲۲۵ از ۲۲۵**؛ کمینه متن ۵٫۰۴۱:۱                                                           | فقط جفت‌رنگ opaque تعریف‌شده؛ گواه WCAG AA نیست.                   |
-| npm audit           | صفر آسیب‌پذیری گزارش‌شده در این پاسخ/تاریخ                                                  | وابسته به advisory و lockfile؛ اثبات نبود ضعف ناشناخته/آینده نیست. |
-| نمونه بزرگ          | ۱۰۰ بازیکن، ۵۰۰ منبع توانایی، ۱۰۳ رویداد و bundle حدود ۹٫۵۱ MB پس از اصلاح بودجه پذیرفته شد | پروب Node؛ نه benchmark گوشی یا UI صدنفره.                         |
-| سازگاری             | fixtureهای قدیمی، profile تاریخچه و مهاجرت DB v1→v2 قبول                                    | همه مهاجرت‌های آینده تضمین نشده‌اند.                               |
+## 9. Dadsetan addition requested by user, 2026-11-23
 
-`quality/test-runs/vitest.json` نتیجه تجمیعی نهایی است. اجراهای هدفمند هم‌پوشان‌اند و تعدادشان به ۳۸۱ اضافه نمی‌شود. گزارش کنتراست، audit و logهای ساخت نیز نگه داشته شده‌اند.
+Added Dadsetan / Prosecutor Scenario, ID `fa_dadestan_club_lahijan`, with CLUB LAHIJAN marking. Source CLD-S01 transcribed 11 supplied images, with no originals, publication link/date or publisher edition. Exact text/hash was preserved without claiming independently verified primary provenance.
 
-### مرورگر واقعی
+At that point generated data had 31 dossiers, 199 role/version rows and 78 source IDs. Nine Dadsetan roles stayed distinct from same-name roles. Ten-player composition was three Mafia/seven Citizens, including two ordinary Citizen cards. A third 20-field dossier recorded 36 image-located statements and 20 questions. Names/search/status were bilingual. Panahban identity remained unchanged then; Panah-ban in the new source was a role.
 
-در Chromium ساخت/ادامه بازی، حفظ تخصیص پس از Refresh، کارت خصوصی، اعلان تفکیک‌شده عمومی، Worker، رد نویسنده قدیمی در دو تب، پیش‌نویس گروه، فارسی/انگلیسی و دو نمای باریک بررسی شدند. میزبان پیش‌نمایش عمداً خاموش شد: Refresh بازی، فرمان Pause، بازگشایی تب تازه و دانلود پشتیبان رمزگذاری‌شده موفق بودند.
+Support was partial research/manual reference, without executable definition, guessed win/night order or Golden mechanics. Eight prior release candidates were unchanged; Dadsetan joined research beside frozen baseline. Four targeted tests checked composition/roles, source/automation boundary and bilingual status rendering. TypeScript/build/hashes passed. Thirty-nine baseline/engine/storage/Schema files matched the previous package byte for byte. Neither the previous 381-test suite nor actual offline browser test reran. Build `661b90f7a436bb719ce2`: 44 essential files, 2,478,393 bytes. Publication remained blocked; see `quality/dadestan-addition-evidence.json` and `quality/test-runs/dadestan-*`.
 
-خطای صفحه خالی هنگام تغییر بسته قبل از قبولی آفلاین ثبت و مسیرهای مشخص کش اصلاح شد. پس از فعال‌شدن بسته تازه، خاموشی میزبان موفق بود. آزمون گسترده update، خاموش‌شدن کامل فرایند مرورگر/دستگاه و همه مرورگرها باقی است.
+## 10. Setup flow and UI correction, 2026-11-23
 
-ورود فایل در UI به‌خاطر قطع اتصال ابزار به تب تکمیل نشد؛ **Restore UI قبول‌شده نیست**. همان فایل دانلودشده بدون تغییر بایت fixture شد. دو آزمون مستقل رمز اشتباه، حفظ داده قبلی، restore در فضای رمزگذاری‌شده تازه، reopen/unlock و replay دقیق را قبول کردند. این شاهد میان‌محیطی جای UI را نمی‌گیرد. مرز هر مشاهده در `quality/browser-evidence.md` ثبت است.
+Three independent reviews covered creation, names/text and layout/focus. Added a primary New game action, recent continuation, paused filtering, simpler form/direct moderator navigation, private-role/start help, collapsible tools, mobile player list and short single-language names. Theme controls became available before workspace entry. Small text/spacing/filter alignment/select arrows improved; undo/redo were grouped. Closed mobile menus left keyboard flow, open menus trapped focus and Escape restored menu-button focus. Favorite application synchronized players/cards while preserving names.
 
-## ۶. خطاهای عملی اصلاح‌شده
+Targeted verification passed 47 tests/eight files, including three new navigation tests, TypeScript/build, 44 local assets and 225 contrast pairs. Existing private-card assertions were retained with the updated button label. These counts were not added to or called a rerun of the old 381 tests. Actual Chrome covered a ten-player session, direct moderator entry, card conceal/reveal/start and theme after refresh. Persian/English iframe layouts 390x844 and 844x390 were not physical-phone tests. Catalog controls measured 46 pixels with aligned baselines. Cold offline/full browser matrix did not rerun. Build `8f209ccbc2d49804895e`: 44 files, 2,489,850 bytes. Engine/storage/Schema/research were unchanged; publication stayed blocked. See `quality/ui-review-2026-11-23.md` and `quality/ui-evidence.json`.
 
-- متن تازه یادداشت با پاسخ قدیمی پاک نمی‌شود؛ Backup منتظر ثبت می‌ماند و تعارض ساخت فایل را متوقف می‌کند.
-- صف پیش‌نویس، ویرایش تازه حین flush را دنبال می‌کند و پس از CAS خودکار روی نسخه تازه بازنویسی نمی‌کند.
-- پاسخ/خطای Workspace قدیمی و load نامعتبر، فضای تازه را جایگزین یا بی‌صدا خالی نمی‌کنند.
-- تطبیق کلید و هویت payload، منحرف‌کردن یک رکورد به گروه/سناریوی دیگر را حتی با checksum بازسازی‌شده رد می‌کند.
-- بودجه هر رکورد از بودجه کل Backup جدا شد؛ مجموع رکوردهای معتبر به‌خاطر سقف اشتباه یک سند رد نمی‌شود.
-- Undo بودجه دارد و حذف نقاط قدیمی هشدار می‌دهد؛ journal کامل حفظ می‌شود.
-- پیام تعارض در خود dialog قابل مشاهده است.
-- کش، تفاوت درخواست module/install و تغییر فقط worker را پوشش می‌دهد؛ cache داده کاربران ساخته نمی‌شود.
+## 11. Visual identity, role selection and performance, 2026-11-23
 
-## ۷. کار ضروری باقی‌مانده و ترتیب ادامه
+Three independent reviews informed the burgundy/ink/gold palette, 24 original vector drawings, dashboard/private-card art and installation icons. Existing color preferences stayed; burgundy became the fresh-install default. Role selection added +/-/direct count, remaining slots, descriptions, team symbols and large-list filtering. Matching-size presets applied while preserving names; draft/limits/Standard/Custom/direct navigation remained. Search covered all records, initially rendering 24 cards.
 
-۱. **صحت و انتقال عمومی:** راهکار نسخه‌دار برای پشتیبان یک بازی بسیار بزرگ، اصلاح نتیجه نهایی، تکمیل Restore UI و جریان ویرایش/استفاده preset. سقف فایل فعلی ۶۴ MiB است؛ خروجی بیش‌ازحد پیش از دانلود رد می‌شود. تقسیم مجموعه چند بازی، مشکل یک بازی منفرد بزرگ را حل نمی‌کند.
+Post-commit reload narrowed to the changed document, with session queues preventing stale snapshots. In a Node/fake-indexeddb sample of 100 twelve-player games, eight lists/200 validations became two reads/two validations, 541.99 ms to 6.53 ms for that path only, not whole-site speed. See `quality/performance-ui-refresh.md`.
 
-۲. **مکانیزم‌های پیچیده:** قرارداد و اجرای حفاظت/بلاک/تداخل، انتقال آیتم/توانایی، اثر معوق و رای چندمرحله‌ای با مثال مستقل و تقدم نسخه‌دار.
+Recorded full result: 409 tests/39 files, TypeScript/build, 40 asset hashes and 300 contrast pairs passed. Chrome widths 320/390/768/1000 and text at 130% had no horizontal overflow. Seven-player card handling passed. With host stopped and HTTP refused, reload, paused save, new public tab, catalog and language change worked in a prepared profile, not a cold-device matrix. Build `b5b1f94c4f2ef12be59e`: 40 files, 2,237,035 bytes, about 10.15% smaller total offline payload though JavaScript entry grew slightly. WOFF2/fonts/icons were local. See `quality/identity-evidence.json` and `quality/visual-performance-review-2026-11-23.md`. Domain/storage/Schema/Backup/research were unchanged; no deployment.
 
-۳. **تعهد کاتالوگ:** استخراج منابع اصلی، حل یا مرزبندی تعارض، تکمیل راهنما و Golden Test همان نسخه. هشت نامزد، تعهد هشت سناریوی کامل نیستند.
+## 12. UI cleanup and complete role-art set, 2026-11-23
 
-۴. **تجربه نهایی:** Quick/Beginner/Expert، ترکیب نقش‌های چند سناریو در Custom، توسعه Builder، راهنمای کامل، مجموعه آیکون/کارت و جزئیات دسترس‌پذیری.
+Removed internal-preview text and teaching entries from ordinary new-game/catalog/Builder paths while retaining old workshop saves/drafts. The then-current display brand was “میز مافیا”. Builder errors became readable with separate technical detail; new drafts began in manual mode without a false incomplete-calculation warning.
 
-۵. **پذیرش:** همه مسیرهای آفلاین، cache/update، project-site path، UI برای ۳۰/۵۰/۱۰۰ نفر، Android/iPhone، Safari/Firefox/Edge، صفحه‌کلید/Screen Reader، چاپ و جلسات انسانی با گرداننده باتجربه و تازه‌کار.
+Art reached 128 original SVG designs, 24 earlier plus 104 new, mapped to all 199 then-current role/version records. Distinct same-name identities remained separate. Library, composition, private card/print, private table and abilities used art; Builder offered a searchable 128-design picker with safe local IDs only.
 
-۶. **انتشار مشروط:** فقط پس از قبولی همه ضروریات و نسخه‌های متعهد، `check:release` و سپس GitHub Pages؛ آزمون URL واقعی gate جدا پس از انتشار مجاز است. این فرمان‌ها چیزی منتشر نمی‌کنند.
+Three reviewers checked cleanup/art/readiness. Full result: 422 tests/41 files, TypeScript/build, 40 hashes and 300 contrast pairs passed. Build `9c0ea87c6c31bb35a13a`: 2,255,873 essential bytes, slightly larger than before, with chunk warning and no new speed claim. Actual Chrome covered ten-player setup, private icons, public absence, persisted art, search/cancel/focus and widths 320/390. With host stopped/HTTP refused, Library, all nine Dadsetan illustrations and art picker worked from prepared cache, not cold/physical evidence.
 
-## ۸. محل ادامه و بازتولید
+Only identified QA data was deleted after Backup; temporary game/draft were removed, ending at zero games/groups/personal scenarios. No name-based automatic cleanup or responsive-review wrapper entered the product. `quality/launch-cleanup-evidence.json`, `quality/launch-cleanup-review-2026-11-23.md` and `quality/launch-readiness-audit-2026-11-23.md` record scope. Manifest references were updated, but then-pending mechanics/voting/product/catalog/large-Backup/device-human work kept release blocked. Research/main contracts were unchanged.
 
-منبع شامل `src/`، `schemas/`، `tests/`، `research/`، `docs/`، `quality/`، فایل قفل وابستگی و ابزارهای build است. `dist/` فایل استاتیک است؛ کاربر برنامه به سرور Node نیاز ندارد. برای ساخت محلی Node 24 و `npm ci`، سپس `typecheck`، `test`، `build`، `check:assets` و `check:themes` استفاده شوند. `npm run preview` پیش‌نمایش محلی است.
+## Research completion and artwork refinement, 2026-11-23
 
-بازکردن مستقیم `file://` آزمون معادل PWA نیست؛ HTTP روی localhost یا HTTPS برای بررسی همان قابلیت لازم است. داده QA مرورگر داخل بسته استاتیک نیست. تنها fixture مصنوعی رمزگذاری‌شده برای بازتولید آزمون در بسته منبع وجود دارد.
+After recorded source commit `bdaaafbf05e2c812cf992f93232b98b3b0412ca6`, parallel Persian rules, English editions and icon work were integrated and independently reviewed. User clarification removed the separate Panahban scenario while retaining Dadsetan and all nine roles.
 
-مسیر ادامه، `docs/open-issues.md` و ماتریس شواهد است. دامنه کامل مصوب حفظ شده، توسعه واقعی آغاز شده و فایل‌های این checkpoint مبنای کار بعدی‌اند. انتشار عمومی مسدود می‌ماند.
+Catalog became 30 scenarios, 202 role/version rows and 199 source records. Downloadable ledger: 177 questions, eight scoped answers, 127 open, 23 conflicts and 19 edition choices. Separately, 616 blank plus 221 partial/ambiguous slots totaled 837, not independent rules. Twenty-four search-log entries and sources were in `research/scenario-questions.generated.md`; frozen baseline stayed unchanged. The question UI added scenario filters, answers/required evidence, sources and complete/single export; closed-question bodies were not rendered. Independent review fixed an obsolete-name reference in single export. Display data/UI had no U+2014.
 
-## ۹. افزوده دادستان به درخواست کاربر ، ۲۰۲۶/۱۱/۲۳
+Redrew 25 of 128 icons and added related marks for 29 scenario entries; all 202 mappings checked. Engine/storage/executable Schema/dependencies/support levels stayed unchanged. Evidence in `quality/scenario-research-review-2026-11-23.md` and JSON: 446 tests/43 files, TypeScript/build, 40 local hashes, 300 contrast checks passed. Build `b2bba6f4ecc6439df51f`:2,726,510 essential bytes; chunk warning remained.
 
-سناریوی **دادستان / Prosecutor Scenario** با شناسه `fa_dadestan_club_lahijan` و نشان درج‌شده CLUB LAHIJAN به کاتالوگ اضافه شد. منبع `CLD-S01` رونویسی یازده تصویر ارائه‌شده کاربر است؛ اصل تصاویر، پیوند انتشار، تاریخ و نسخه ناشر ارائه نشده‌اند. فایل دقیق رونویسی با hash متن حفظ شده است. این شاهد به عنوان منبع اولیه مستقل تاییدشده معرفی نمی‌شود.
+Chromium checked Dadsetan data/icons/questions/Escape/languages/narrow layout. With host stopped, final build reloaded and actual Zodiac/Dadsetan exports downloaded/parsed. Narrow-layout testing used the prior build with unchanged UI; the final difference was export filtering only. This did not certify devices/all offline cycles. Host resumed, temporary dist QA file removed, no real user data created/deleted.169 questions still needed sources/edition choice; no public launch.
 
-فهرست تولیدشده اکنون **۳۱ پرونده سناریو، ۱۹۹ ردیف نقش/نسخه و ۷۸ شناسه منبع** دارد؛ این شمار با تعداد سناریوهای کامل یا خودکار متفاوت است. نقش‌های نه‌گانه دادستان جدا از نقش‌های هم‌نام دیگر ثبت شده‌اند. ترکیب ده‌نفره شامل سه مافیا و هفت شهروند است و شهروند ساده دو کارت دارد.
+## Preview recovery and simpler wording, 2026-11-23
 
-پرونده سوم دارای بیست بخش، ۳۶ گزاره قاعده با شماره تصویر و ۲۰ پرسش باز است. هر دو نام فارسی و انگلیسی سناریو قابل جست‌وجو هستند. وضعیت رونویسی و نبود تصاویر اصلی در نمایش فارسی و انگلیسی صریح است. هویت سناریوی نامشخص پناهبان تغییر نکرده؛ پناه‌بان در شاهد تازه نام یک نقش است.
+Restarted the stopped managed preview. Initial HTML gained short pre-JavaScript recovery text/reload link; lazy-route failures gained reload/return actions. No automatic storage cleanup, Schema or new dependency. Scenario-card copy became count/short description, keeping full composition/rules/sources/conflicts in details; question help shortened.
 
-**سطح پشتیبانی:** قواعد جزئی و مرجع مطالعه دستی؛ هیچ تعریف اجرایی، شرط برد فرضی، ترتیب کامل شب یا Golden Test سناریو ساخته نشده است. فهرست هشت نامزد قبلی تعهد انتشار تغییر نکرده؛ دادستان در صف پژوهش ثبت شده است. داده افزوده کنار مبنای ثابت قرار دارد و هنگام build وارد کاتالوگ می‌شود.
+Numbered all 169 unresolved questions, eight shared gaps and one loading observation in `research/user-questionnaire-2026-11-23.md`, with a stable ID map and no inferred rule changes.446 tests/43 files, TypeScript/build/assets passed. Browser opened build `8035aeacb27fffb761cf`, new-game and Dadsetan details; temporary missing-entry test proved recovery text/link, then was removed.
 
-**بررسی این تغییر:** چهار آزمون هدفمند برای ترکیب و نقش‌ها، مرز منبع/اجرای خودکار و رندر متن وضعیت به فارسی/انگلیسی قبول شدند. این آزمون‌ها Golden Test مکانیک بازی نیستند. TypeScript و build و بررسی hash دارایی‌ها قبول شدند. مبنای کاتالوگ و ۳۹ فایل مربوط به baseline، موتور، ذخیره و Schema با بسته قبلی تطبیق بایت‌به‌بایت داده شدند. مجموعه ۳۸۱ آزمون قبلی و آزمون واقعی آفلاین مرورگر در این تغییر دوباره اجرا نشده‌اند.
+An old tab showed DATABASE_CLOSED, and the prior review workspace was missing after reload. No cause was established; no deletion path was found in build/SW or Node tests. An ordinary empty workspace persisted after refresh, without a synthetic game/group. This was not complete persistence acceptance; correlate URL/browser/symptoms. See `quality/loading-recovery-review-2026-11-23.md`. Release stayed blocked.
 
-خروجی تازه با شناسه `661b90f7a436bb719ce2` شامل ۴۴ فایل ضروری و ۲٬۴۷۸٬۳۹۳ بایت است. کنترل انتشار عمومی همچنان مسدود است. جزئیات و logها در `quality/dadestan-addition-evidence.json` و `quality/test-runs/dadestan-*` قرار دارند.
+## Mafia Play continuation, 2026-12-01
 
-## ۱۰. اصلاح ظاهر و مسیر ساخت بازی ، ۲۰۲۶/۱۱/۲۳
+Initialized main from existing code after verifying the destination was empty, retaining archive provenance. Display brands became Mafia Play and “مافیابازی”; database/keys/AAD/PWA IDs stayed stable. Pages auto-enabled after the first push; deployment was removed and source changed to Actions. A later user instruction removed/disabled the test workflow; verification is local.
 
-این گذر از فایل‌های واقعی همان پروژه ادامه یافت. سه بازبین مستقل، مسیر ساخت بازی، نام‌ها و متن‌ها، و چیدمان/فوکوس را بررسی کردند. گزارش تفصیلی در `quality/ui-review-2026-11-23.md` و داده شواهد در `quality/ui-evidence.json` است.
+Implemented compensating final correction/private reasons/history/statistics, Groups-to-favorite application, revision editing/stale draft preservation and notices translated on language change without recreating sessions. Workspace/settings gained readable storage location detail. DATABASE_CLOSED cause remained unresolved.
 
-**تغییرهای قابل استفاده:** اقدام اصلی «بازی جدید»، میانبر ادامه بازی اخیر، فیلتر بازی‌های متوقف، فرم ساده‌تر، ورود مستقیم به پنل بازی ساخته‌شده، راهنمای نمایش خصوصی نقش و شروع، ابزارهای بازشونده، پیش‌فرض فهرست بازیکنان روی موبایل، نام‌های کوتاه در یک زبان و انتخاب روشن/تاریک/خودکار در سربرگ. کنترل تم پیش از ورود به مجموعه هم در بالای صفحه قرار دارد.
+All 178 stable questions were reviewed and exported/offline: first-pass 17 documented, 110 partial, 30 unresolved, 21 version-dependent. Conflicts, failed access and actual video/PDF reading limits stayed in research/reviews; no research scenario gained automatic support. Sequential guards and Builder/proof validation were completed; two independent validator findings were fixed. The related Node 24 selection passed 199 tests/14 files and TypeScript, with scopes in `quality/continuation-2026-12-01.md`. Gates/catalog commitment stayed open.
 
-اندازه نوشته‌های ریز، فاصله‌ها، تراز فیلترها و فلش انتخاب‌گرها/بخش‌های بازشونده اصلاح شدند. دکمه‌های بازگردانی و اجرای دوباره با هم گروه‌بندی شدند. در منوی موبایل، بخش بسته از دسترسی کیبورد خارج است؛ بخش باز فوکوس را نگه می‌دارد و Escape آن را به دکمه منو برمی‌گرداند. اعمال ترکیب محبوب نیز اکنون شمار بازیکن و کارت را با هم تنظیم می‌کند و نام‌های موجود را نگه می‌دارد.
+## Voting and offline restore review, 2026-12-01
 
-**بررسی تازه:** ۴۷ آزمون مرتبط در ۸ فایل موفق شدند؛ سه آزمون تازه برای مسیر ساخت بازی داخل همین تعدادند. TypeScript، build، بررسی ۴۴ دارایی محلی و ۲۲۵ جفت‌رنگ تم قبول شدند. تست محرمانگی کارت همه گزاره‌های قبلی خود را حفظ کرده و فقط نام دکمه‌اش با متن تازه هماهنگ شد. این تعداد به مجموعه ۳۸۱ آزمون checkpoint قدیمی اضافه یا معادل اجرای دوباره آن معرفی نمی‌شود.
+Implemented phase-voting.v1 staged single-target ballots, explicit eligibility/candidates/denominator/threshold, bounded ties, candidate progression and optional final elimination. Commands append with CAS; public DTO contains candidates/aggregate results. Builder covers policy fields with explicit capability edits. Independent review fixed incremental imported-definition repair, incomplete drafts and invalid versions; actual forms retained/repaired values after refresh. Weighted/multiple-target ballots, day-action interactions and named Golden cases remained outside support.
 
-در Chrome واقعی، ساخت بازی ده‌نفره، ورود مستقیم به گرداننده، نمایش/پنهان کردن کارت و شروع بازی بررسی شد. تم تاریک بعد از بارگذاری دوباره باقی ماند. ظاهر فارسی/انگلیسی و نماهای ۳۹۰×۸۴۴ و ۸۴۴×۳۹۰ در iframe مرورگر بررسی شدند؛ این بررسی جای آزمون روی گوشی واقعی نیست. در کاتالوگ، جست‌وجو و انتخاب دسته هر دو ۴۶ پیکسل ارتفاع و خط انتهای برابر داشتند. آزمون آفلاین سرد و ماتریس کامل مرورگر در این گذر دوباره اجرا نشده‌اند.
+Added optional gzip v2, v1 compatibility, authenticated metadata and cancellation without changing storage identifiers. Local roughly 55 MB histories/hostile inputs passed. Browser rejected wrong phrase then restored into a fresh workspace; retry cleared old errors. Offline v1/v2 exports containing three workspaces/four games/34 events restored; voting game retained its second round and 19-event replay.
 
-خروجی این اصلاح با شناسه `8f209ccbc2d49804895e` شامل ۴۴ فایل ضروری و ۲٬۴۸۹٬۸۵۰ بایت است. فایل‌های موتور، ذخیره، Schema و پژوهش تغییر نکرده‌اند. وضعیت واقعی دادستان و دیگر سناریوها حفظ شده است. کنترل انتشار عمومی همچنان مسدود است؛ این تغییر، نسخه داخلی را برای بررسی رابط بهبود می‌دهد.
+Recorded final build `877fca2b86aa5ea9ae99`, 643 tests/55 files, 42 assets and 300 contrast checks passed. Actual Chromium checked successful update, new offline tab, main lazy routes and all 178-question export. Cold process, physical device, large-file RAM and human acceptance remained open. Actions was disabled; destination stayed https://mafia-play.github.io/ and check: release refused publication. See `quality/continuation-2026-12-01.md`.
 
-## ۱۱. هویت بصری، انتخاب نقش و کارایی ، ۲۰۲۶/۱۱/۲۳
+## Second scenario-question pass, 2026-12-01
 
-با سه بازبین مستقل، ظاهر، نقش‌گزینی و مسیر خواندن داده بهبود یافتند. پالت زرشکی/جوهری/طلایی، ۲۴ تصویر برداری اصلی، کارت‌های صفحه اصلی و نقش خصوصی و نمادهای نصب هماهنگ اضافه شدند. متن راهنمای فیلدها متناسب با کاربرد بازنویسی شد. رنگ انتخابی قبلی کاربر حفظ می‌شود و زرشکی پیش‌فرض نصب تازه است.
+Dedicated searches covered all 161 previously incomplete questions. New Zodiac transcript, a bounded Hannibal segment, publisher ONUW guides and written sources retained access limits. Retrieval failure was not absence. Raw transcripts/service keys stayed out of Git. Coolly Teacher identity, target El Clasico season and some interaction rulings still lacked evidence.
 
-انتخاب نقش اکنون ±، عدد مستقیم، شمار باقی‌مانده، شرح نقش، نشان تیم و فیلتر برای فهرست‌های بزرگ دارد. ترکیب‌های آماده در دید هستند؛ انتخاب سناریویی با ترکیب آماده همان تعداد، آن ترکیب را اعمال می‌کند و اسامی را حفظ می‌کند. پیش‌نویس، حد مجاز نقش، حالت استاندارد و شخصی و مسیر ورود مستقیم به گرداننده حفظ شده‌اند. جست‌وجوی کاتالوگ روی همه رکوردها اجرا می‌شود و نمایش با ۲۴ کارت شروع می‌شود.
+Current 178 classifications became 18 profile-scoped documented, 109 partial, 26 unresolved, 25 version-dependent. Question 38 gained a documented answer only in its named guide profile. First-pass history remained exact; export contained 178 current answers, 356 two-pass records and selection-scoped sources. UI displayed review pass/search phrases/limits. No scenario/gate upgrade. Thirteen research-layer tests passed; see [second-pass report](../quality/scenario-verification-2026-12-01.md).
 
-بازخوانی پس از ثبت تغییر، به همان سند محدود شد و صف مستقل هر session جلوی اعمال snapshot کهنه را می‌گیرد. در نمونه صد بازی دوازده‌نفره، هزینه خواندن از هشت list و اعتبارسنجی دویست سند به دو read و دو اعتبارسنجی رسید؛ زمان ۵۴۱٫۹۹ به ۶٫۵۳ میلی‌ثانیه فقط برای Node/fake-indexeddb و همین مسیر است، نه سرعت کل سایت. جزئیات در `quality/performance-ui-refresh.md` ثبت است.
+## Routing and actor order, 2026-12-01
 
-مجموعه نهایی **۴۰۹ تست در ۳۹ فایل**، TypeScript، build، ۴۰ hash دارایی و ۳۰۰ جفت‌رنگ قبول شدند. Chrome در عرض‌های ۳۲۰، ۳۹۰، ۷۶۸ و ۱۰۰۰ و متن ۱۳۰٪ بدون اسکرول افقی بررسی شد. بازی هفت‌نفره ساخته و کارت خصوصی نمایش/پنهان شد. پس از خاموش کردن میزبان و تایید رد اتصال، reload بازی، ذخیره توقف، نمای عمومی در تب تازه و کاتالوگ و تغییر زبان کار کردند. این آزمون روی پروفایل آماده است و جای ماتریس دستگاه/شروع سرد کامل را نمی‌گیرد.
+Added phase-redirect.v1 with explicit endpoints, one/all-intent limits, bounded chains/cycles and private proof validation. Independent review closed three forged snapshots; journal remained authoritative for historical facts later changed by rulings. No mapping details entered public DTO.
 
-بسته نهایی `b5b1f94c4f2ef12be59e` شامل **۴۰ فایل ضروری و ۲٬۲۳۷٬۰۳۵ بایت** است؛ حدود **۱۰٫۱۵٪ سبک‌تر از بسته قبلی**. entry جاوااسکریپت با امکانات تازه کمی بزرگ‌تر شده؛ کاهش حجم، مربوط به کل بسته آفلاین است. قالب WOFF2 و فونت‌ها/آیکون‌ها محلی هستند. شواهد و محدودیت‌ها در `quality/identity-evidence.json` و `quality/visual-performance-review-2026-11-23.md` قرار دارند.
+Added phase-actor-order.v1 ascending/descending seats within a shared ability. Omitted field preserved legacy ruling refusal. Each actor kept independent targets/uses; prior death/revive/block/routing affected its execution point. Builder retained incompatible imports with explicit repair; phase support checked capability.
 
-موتور دامنه، repository ذخیره، Schema، ساختار Backup و قواعد پژوهشی تغییر نکردند. دادستان و دیگر پرونده‌های ناقص همچنان وضعیت واقعی خود را دارند. انتشار عمومی انجام نشده و دروازه آن مسدود است.
+Recorded final 752 tests/61 files, TypeScript/build, 42 assets, 300 contrast checks and 13 additional independent probes passed. Two-writer CAS, encrypted compressed Backup, database reopen and shared-actor replay passed. Build `30e6cba7db5e20d61ed1`; catalog chunk warning remained. Chromium retained/repaired order/routing drafts after refresh and checked exported personal definitions. Offline fresh-tab Library/second-pass Hannibal and actual 178-current/356-history export passed; Node verified IDs/sources. [Mechanics evidence](../quality/engine-mechanics-2026-12-01.md) retains scope. Defer/transfers and acceptance gates were still pending at that checkpoint, not at the later current one.
 
-## ۱۲. پاک‌سازی رابط و تکمیل تصاویر اختصاصی ، ۲۰۲۶/۱۱/۲۳
+## Individual winners, 2026-12-01
 
-متن‌های پیش‌نمایش داخلی و ورودی‌های آموزشی آزمایشی از مسیر عادی سایت حذف شدند. کارگاه گردانندگی در بازی تازه، کاتالوگ و میانبر سناریوساز نمایش داده نمی‌شود؛ بازی‌ها و پیش‌نویس‌های قدیمی همچنان قابل ادامه‌اند. نام صفحه و برنامه نصب‌شدنی «میز مافیا» شد. خطاهای سناریوساز به متن خوانا تبدیل و جزئیات فنی در بخش بازشونده جدا قرار گرفتند. پیش‌نویس تازه با حالت دستی آغاز می‌شود و هشدار اشتباه محاسبه ناقص ندارد.
+individual-winners.v1 selects explicit current-role/team/status recipients after predicate priority/shared conflict; an empty selection needs a ruling. Drafts retain incomplete values and reject invalid export; capability edits remain explicit. Finish shows computed names. Independent/visual review fixed blank team-name translation and crowded winners field. Nonmanual commit controls/triggers were not added in this checkpoint.
 
-مجموعه تصاویر به **۱۲۸ طرح SVG تالیفی** رسید: ۱۰۴ طرح تازه در کنار ۲۴ طرح قبلی. هر **۱۹۹ رکورد نقش/نسخه** فعلی به طرح مشخص نگاشت می‌شود. نقش‌های هم‌نام/نزدیک با هویت متفاوت، مانند قاضی و دادستان یا انواع دکتر، از هم جدا شدند. تصویرها در کتابخانه، انتخاب ترکیب، کارت خصوصی/چاپ، میز خصوصی و پنل توانایی‌ها متصل‌اند. سناریوساز اکنون انتخابگر تصویری قابل جست‌وجو با همه ۱۲۸ طرح دارد. انتخاب‌ها فقط شناسه‌های امن داخل برنامه‌اند و کد یا تصویر بیرونی اجرا نمی‌کنند.
+Recorded 794 tests/64 files, TypeScript/build, 43 assets and 29 independent probes passed. A personal four-player browser game selected exactly two matching winners; public DTO omitted filters/roles/private reason. Offline actual v1 restored into fresh encrypted workspace with four-event UI/Node replay matching snapshot. Build `e6a9667290d7671328a1`; [evidence](../quality/individual-winners-2026-12-01.md) keeps device/human/catalog limits.
 
-سه بازبین مستقل، پاک‌سازی رابط، تصاویر و آمادگی انتشار را بررسی کردند. **۴۲۲ تست در ۴۱ فایل**، TypeScript، build، ۴۰ hash دارایی و ۳۰۰ جفت‌رنگ قبول شدند. کل بسته ضروری **۲٬۲۵۵٬۸۷۳ بایت** با شناسه `9c0ea87c6c31bb35a13a` است. بسته نسبت به گذر قبل کمی بزرگ‌تر شده و هشدار chunk اصلی حفظ است؛ ادعای افزایش سرعت تازه‌ای مطرح نمی‌شود.
+The separate [One Night follow-up](../research/verification/one-night-followup-2026-12-01.md) recorded dates and attribution limits of three primary sources. Narration copyright year was not treated as a win-rule edition. It did not close Minion/Tanner interaction gaps, change question status or certify automation.
 
-در Chrome، ساخت بازی ده‌نفره، پنهان‌سازی/نمایش خصوصی آیکون‌ها، نبود نشانه نقش در نمای عمومی، حفظ انتخاب تصویر پس از Reload، جست‌وجو/انصراف، بازگشت فوکوس و عرض‌های ۳۲۰/۳۹۰ بررسی شدند. با میزبان خاموش و تایید رد اتصال HTTP، کتابخانه، هر نه تصویر دادستان و انتخابگر ۱۲۸ طرح آفلاین باز شدند. این بررسی روی پروفایل آماده است و جای آزمون دستگاه واقعی یا شروع سرد کامل نیست.
+## Documentation language and current authority, 2026-12-01
 
-داده‌های QA مشخص قبلی پس از پشتیبان‌گیری پاک شدند. بازی و پیش‌نویس موقت این بررسی نیز در پایان حذف شدند؛ صفحه اصلی نهایی صفر بازی، صفر گروه و صفر سناریوی شخصی نشان داد. هیچ حذف خودکار براساس نام رکورد به محصول اضافه نشده است. wrapper بررسی responsive در بسته نهایی وجود ندارد.
-
-شواهد در `quality/launch-cleanup-evidence.json` و شرح بررسی در `quality/launch-cleanup-review-2026-11-23.md` ثبت است. ارجاع‌های کهنه release manifest تازه شدند، اما **انتشار عمومی همچنان مسدود است**: موتور مکانیزم‌های پیچیده، رای چندمرحله‌ای، چند جریان ضروری، نسخه‌های نهایی متعهد کاتالوگ، Backup بسیار بزرگ و پذیرش دستگاه/گرداننده هنوز به کار نیاز دارند. شرح دقیق در `quality/launch-readiness-audit-2026-11-23.md` است. قواعد پژوهشی، قراردادهای اصلی و وضعیت واقعی سناریوها تغییر نکردند؛ هیچ استقرار عمومی انجام نشد.
-
-## تکمیل پژوهش و اصلاح آیکون‌ها، ۲۰۲۶/۱۱/۲۳
-
-در ادامه commit `bdaaafbf05e2c812cf992f93232b98b3b0412ca6`، سه مسیر موازی قواعد فارسی، نسخه‌های انگلیسی و آیکون‌ها ادغام شدند و بازبین مستقل خروجی نهایی را بررسی کرد. مدخل مستقل پناهبان مطابق تصریح کاربر حذف شد؛ دادستان و هر نه نقش آن حفظ شدند. صف فعال پژوهش نیز دیگر پناهبان مستقل ندارد.
-
-کاتالوگ جاری ۳۰ سناریو، ۲۰۲ ردیف نقش و نسخه و ۱۹۹ رکورد منبع دارد. دفتر قابل دریافت شامل ۱۷۷ پرسش مشخص است: ۸ پاسخ در دامنه شاهد، ۱۲۷ باز، ۲۳ اختلاف منابع و ۱۹ وابسته به تعیین نسخه. ممیزی جداگانه ۶۱۶ خانه خالی و ۲۲۱ خانه جزئی یا مبهم را ثبت کرده است؛ این ۸۳۷ جایگاه، شمار قواعد مستقل نیست. ۲۴ ورودی دفتر جست‌وجو و همه منابع در `research/scenario-questions.generated.md` قرار دارند. فایل‌های مبنای منجمد دست‌نخورده‌اند.
-
-«پرسش‌های قوانین» در کاتالوگ، فیلتر سناریو، نمایش پاسخ فعلی و شاهد لازم، بخش منابع و دریافت کامل/تک‌سناریو دارد. رندر بدنه پرسش‌های بسته انجام نمی‌شود. یک ایراد ارجاع نام قدیمی در خروجی تک‌سناریو با بازبینی مستقل یافت و اصلاح شد. متن رابط و داده نمایشی فاقد U+2014 است.
-
-۲۵ آیکون از ۱۲۸ طرح اختصاصی اصلاح شد و ۲۹ مدخل سناریو نماد مرتبط گرفت. پوشش نگاشت همه ۲۰۲ نقش بررسی شد. منطق موتور، ذخیره‌سازی، schema اجرایی، dependencies و سطح اجرای خودکار تغییر نکردند.
-
-شواهد نهایی در `quality/scenario-research-review-2026-11-23.md` و JSON همراه آن ثبت شده‌اند: ۴۴۶ آزمون موفق در ۴۳ فایل، TypeScript و build موفق، چهل دارایی محلی با hash معتبر، ۳۰۰ جفت توکن کنتراست قبول. build نهایی `b2bba6f4ecc6439df51f`، حجم فایل‌های ضروری ۲٬۷۲۶٬۵۱۰ بایت است. هشدار chunk بزرگ همچنان موجود است.
-
-در Chromium، داده و آیکون‌های دادستان، پرسش‌ها، Escape، فارسی و انگلیسی و نمای باریک بررسی شد. با میزبان خاموش، build نهایی دوباره بارگذاری شد و خروجی واقعی زودیاک و دادستان دانلود و parse شد. تست نمای باریک روی build پیشین با همان رابط انجام شد؛ تفاوت بعدی فقط فیلتر داده خروجی بود. این بررسی جای آزمون دستگاه واقعی یا همه چرخه‌های آفلاین را نمی‌گیرد. سروکننده دوباره فعال شد و فایل موقت QA در dist حذف شد. داده واقعی کاربر ساخته یا پاک نشد.
-
-۱۶۹ پرسش همچنان به مدرک یا تعیین نسخه نیاز دارند. گیت انتشار مسدود باقی ماند؛ این مرحله، تکمیل یا لانچ عمومی محصول را اعلام نمی‌کند.
-
-## بازیابی پیش‌نمایش و ساده‌سازی متن‌ها، ۲۰۲۶/۱۱/۲۳
-
-پیش‌نمایش مدیریت‌شده متوقف بود و دوباره اجرا شد. صفحه اولیه اکنون پیش از بارگذاری JavaScript پیام کوتاه و پیوند بارگذاری دوباره دارد. خطای باز کردن یک بخش نیز دکمه مستقیم بارگذاری دوباره و بازگشت به بازی‌ها دارد. هیچ پاک‌سازی خودکار ذخیره، تغییر Schema یا وابستگی تازه اضافه نشد.
-
-متن کارت‌های سناریو به شمار نوع نقش یا توضیح کوتاه محدود شد. ترکیب کامل، قواعد، منابع و اختلاف‌ها در جزئیات باقی ماندند. راهنمای بخش پرسش‌ها کوتاه شد.
-
-تمام ۱۶۹ پرسش حل‌نشده، هشت پرسش مشترک برای شکاف‌های باقی‌مانده و یک پرسش درباره نشانه‌های مشکل بارگذاری در `research/user-questionnaire-2026-11-23.md` شماره‌گذاری شدند. فایل نگاشت هم ثبت شد تا پاسخ بعدی کاربر به شناسه درست متصل شود. هیچ قاعده‌ای بر اساس این پرسش‌نامه تغییر نکرد.
-
-ساخت، TypeScript، ۴۴۶ آزمون در ۴۳ فایل و کنترل دارایی‌ها موفق شدند. مرورگر نسخه `8035aeacb27fffb761cf` را باز کرد؛ مسیر بازی جدید و جزئیات دادستان بررسی شدند. آزمایش موقت نبود فایل ورودی نشان داد پیام و پیوند بازیابی قابل استفاده می‌مانند؛ فایل موقت از خروجی حذف شد.
-
-یک تب قدیمی پیام DATABASE_CLOSED داشت. پس از بارگذاری دوباره، مجموعه قبلی مرورگر بررسی نمایش داده نشد. علت این مشاهده معلوم نیست؛ کد build/SW و تست‌های Node مسیر حذف داده مرورگر ندارند. مجموعه خالی با نام عادی ساخته شد و پس از Refresh باقی ماند؛ بازی یا گروه ساختگی ساخته نشد. این مشاهده جای تایید کامل ماندگاری داده را نمی‌گیرد و باید با نشانی، مرورگر و علائم کاربر تطبیق داده شود. گزارش دقیق در `quality/loading-recovery-review-2026-11-23.md` است. انتشار عمومی همچنان مجاز نشده است.
-
-## ادامه Mafia Play، ۲۰۲۶/۱۲/۰۱
-
-مخزن خالی مقصد با حفظ مدارک مبدا از همین کد روی main شروع شد. نام نمایشی فارسی مافیابازی و انگلیسی Mafia Play است؛ نام پایگاه، کلیدها، AAD و شناسه PWA ثابت ماندند. Pages پس از نخستین push خودکار فعال شد؛ انتشار برداشته شد و منبع روی Actions قرار گرفت. مطابق دستور تازه کاربر، workflow تست حذف و غیرفعال شد و همه بررسی‌ها محلی انجام می‌شوند.
-
-اصلاح نتیجه نهایی با رویداد جبرانی، دلیل خصوصی، تاریخچه پیشین و آمار هماهنگ پیاده شد. مسیر Groups به ترکیب محبوب، ویرایش با revision و حفظ پیش‌نویس در تعارض تکمیل شد. پیام جاری با تغییر زبان ترجمه می‌شود و نشست تغییر نمی‌کند. جزئیات خواندنی محل داده به ورود مجموعه و تنظیمات اضافه شد؛ علت مشاهده تاریخی DATABASE_CLOSED هنوز ثابت نشده است.
-
-هر ۱۷۸ پرسش با همان شماره و شناسه بازبینی و در رابط آفلاین و خروجی منبع‌دار ثبت شدند. نتیجه‌ها در محدوده نسخه مشخص‌اند: ۱۷ تایید، ۱۱۰ جزئی، ۳۰ حل‌نشده و ۲۱ وابسته به نسخه. اختلاف قواعد، دسترسی ناموفق و حدود خواندن ویدیو/PDF در دو دفتر research/reviews حفظ شدند. هیچ سناریوی پژوهشی به اجرای خودکار ارتقا نیافت.
-
-حفاظت و بلاک ترتیبی با قرارداد، داده صریح، اعتبارسنجی trace و فرم Builder تکمیل شدند. دو نقص اعتبارسنجی با بررسی مستقل پیدا و اصلاح شد. آخرین انتخاب مرتبط روی Node24، شامل ۱۹۹ تست در ۱۴ فایل و TypeScript موفق بود. شواهد مرحله‌ای و حدود آن‌ها در quality/continuation-2026-12-01.md ثبت است. gate انتشار و تعهد نهایی کاتالوگ همچنان بازند.
-
-## بازبینی رای و بازیابی آفلاین، ۲۰۲۶/۱۲/۰۱
-
-رای تک‌هدف چندمرحله‌ای با قابلیت phase-voting.v1، واجدان و نامزدهای صریح، نصاب و مخرج، تساوی محدود، انتقال نامزد و حذف نهایی اختیاری تکمیل شد. فرمان‌ها append-only و CAS هستند؛ نمای عمومی فقط نامزدها و نتیجه جمعی دارد. Builder تمام فیلدها را دارد و قابلیت پس از ویرایش صریح اعلام می‌شود. ایرادهای اصلاح تدریجی سناریوی واردشده، پیش‌نویس ناقص و نسخه نامعتبر با بررسی مستقل رفع شدند. حفظ مقادیر پس از refresh و اصلاح آن‌ها در فرم واقعی هم قبول شد. رای وزن‌دار/چندهدف، تعامل اکشن روز و Golden سناریوی واقعی هنوز انجام نشده‌اند.
-
-پشتیبان gzip انتخابی نسخه ۲، سازگاری نسخه ۱، احراز metadata و لغو اضافه شد؛ نام پایگاه و قرارداد رکوردهای قبلی تغییر نکردند. آزمون محلی تاریخچه حدود ۵۵ MB و ورودی مخرب موفق است. در مرورگر، فایل رمزگذاری‌شده با رمز نادرست رد و سپس در مجموعه تازه بازیابی شد. پیام خطای قدیمی پس از retry پاک می‌شود. با میزبان خاموش، فایل نسخه ۱ و خروجی نسخه ۲ شامل ۳ مجموعه، ۴ بازی و ۳۴ رویداد بازیابی شدند؛ بازی رای‌گیری نتیجه دور دوم و replay هر ۱۹ رویداد را حفظ کرد.
-
-ساخت نهایی 877fca2b86aa5ea9ae99 و ۶۴۳ تست در ۵۵ فایل روی Node24 قبول شدند. ۴۲ دارایی محلی و ۳۰۰ بررسی کنتراست موفق‌اند. update سالم، تب تازه آفلاین، مسیرهای اصلی lazy و خروجی کامل ۱۷۸ پرسش در Chromium بررسی شدند. جزئیات و حدود آزمون در quality/continuation-2026-12-01.md است؛ cold process، دستگاه فیزیکی، حافظه فایل بزرگ و پذیرش انسانی باقی‌اند. GitHub Actions در سطح مخزن غیرفعال شد. نشانی نهایی همچنان https://mafia-play.github.io/ است؛ سایت تا تکمیل gate منتشر نمی‌شود و check:release به‌درستی شکست می‌خورد.
-
-## پاس دوم پرسش‌های سناریو، ۲۰۲۶/۱۲/۰۱
-
-همه ۱۶۱ پرسش ناقص پس از دور نخست، جست‌وجوی اختصاصی دارند. متن تازه زودیاک، بازه مشخص آموزش هانیبال، راهنماهای ناشر گرگینه یک‌شب و منابع مکتوب با حدود دسترسی ثبت شدند. هیچ شکست دریافت متن، به نبود منبع تعبیر نشد. رونوشت خام و کلید سرویس وارد مخزن نشده‌اند. هویت Coolly Teacher، فصل هدف الکلاسیکو و بخشی از احکام تعاملی همچنان شاهد کافی ندارند.
-
-وضعیت جاری ۱۷۸ پرسش در محدوده نسخه نام‌برده، ۱۸ مستند، ۱۰۹ جزئی، ۲۶ حل‌نشده و ۲۵ وابسته به نسخه است. سوال ۳۸ فقط در پروفایل راهنمای مشخص پاسخ تازه مستند گرفت. تاریخچه دور نخست عیناً حفظ است؛ خروجی پژوهش شامل ۱۷۸ پاسخ جاری، هر ۳۵۶ رکورد دو دور و منابع مربوط به همان انتخاب است. رابط، دور بررسی، عبارت‌های جست‌وجو و محدودیت شاهد را نشان می‌دهد. هیچ سناریو یا gate ارتقا نیافت. ۱۳ تست اختصاصی لایه پژوهش قبول شدند؛ جزئیات در [گزارش پاس دوم](../quality/scenario-verification-2026-12-01.md) است.
-
-## تغییر هدف و ترتیب بازیکنان، ۲۰۲۶/۱۲/۰۱
-
-نگاشت تغییر هدف با قابلیت phase-redirect.v1، مبدا/مقصد صریح، ظرفیت یک تصمیم یا همه تصمیم‌ها، زنجیره محدود، کنترل چرخه و اعتبارسنجی مسیر خصوصی تکمیل شد. سه جعل snapshot با بررسی مستقل پیدا و بسته شدند؛ journal همچنان مرجع بررسی واقعیت‌های تاریخی بازنویسی‌شده با داوری است. نمای عمومی نگاشت و جزئیات آن را دریافت نمی‌کند.
-
-ترتیب اختیاری بازیکنان با توانایی مشترک با قابلیت phase-actor-order.v1 و شماره صندلی صعودی/نزولی اضافه شد. نبود فیلد، رفتار نسخه قبلی و لزوم داوری را حفظ می‌کند. هر بازیکن، هدف‌ها و مصرف جدا دارد؛ مرگ، احیا، بلاک و نگاشت قبلی در نقطه اجرای بعدی اثر دارند. Builder مقادیر واردشده ناسازگار را نگه می‌دارد و راه اصلاح صریح دارد. نمایش پشتیبانی مرحله، قابلیت لازم همان مرحله را هم بررسی می‌کند.
-
-مجموعه نهایی ۷۵۲ تست در ۶۱ فایل، TypeScript، build، ۴۲ دارایی محلی و ۳۰۰ بررسی کنتراست قبول شدند. ۱۳ بررسی مستقل بیشتر انجام شد. CAS دو نویسنده، پشتیبان فشرده رمزگذاری‌شده، بستن و بازکردن پایگاه و replay تاریخچه چندبازیگر قبول‌اند. build برابر 30e6cba7db5e20d61ed1 است؛ هشدار chunk کاتالوگ باقی است.
-
-در Chromium همین جلسه، ترتیب و پیش‌نویس ناقص تغییر هدف پس از refresh حفظ و سپس اصلاح شدند. نسخه شخصی ذخیره و فایل خروجی کنترل شد. با میزبان خاموش، تب تازه کتابخانه و پاسخ‌های دور دوم هانیبال را باز کرد و فایل کامل ۱۷۸ پاسخ جاری با ۳۵۶ سابقه صادر شد. فایل دانلودشده در Node برای هویت پرسش‌ها و منابع بسته کنترل شد. جزئیات و حدود شاهد در [گزارش مکانیک‌ها](../quality/engine-mechanics-2026-12-01.md) است. اثر معوق، انتقال، حل هم‌زمان، رای تخصصی و پذیرش دستگاه/انسان باقی‌اند؛ CI خاموش و انتشار عمومی مسدود است.
-
-## برندگان فردی نسخه‌دار، ۲۰۲۶/۱۲/۰۱
-
-قابلیت individual-winners.v1 انتخاب صریح برندگان فردی بر اساس نقش، تیم و وضعیت فعلی را اضافه کرد. تقدم شرط‌ها و تعارض برد مشترک پیش از انتخاب افراد بررسی می‌شود؛ نبود هیچ فرد منطبق به داوری می‌رسد. پیش‌نویس ناقص حفظ، خروجی نامعتبر مسدود و هر تغییر capability صریح است. پنل پایان بازی نام‌های محاسبه‌شده را پیش از ثبت نشان می‌دهد. ترجمه خالی نام تیم و فشردگی کادر برندگان در بررسی مستقل/تصویری اصلاح شدند. زمان‌های غیر از درخواست گرداننده هنوز کنترل ثبت جدا ندارند؛ trigger تازه یا قانون سناریوی حدسی اضافه نشده است.
-
-۷۹۴ تست در ۶۴ فایل، TypeScript، build و ۴۳ دارایی محلی قبول شدند؛ ۲۹ بررسی مستقل بیشتر هم موفق‌اند. در مرورگر همین جلسه، نسخه شخصی با دو برنده فردی ذخیره، بازی چهارنفری اجرا و نتیجه طبق قاعده ثبت شد. نمای عمومی فاقد فیلتر، نقش و دلیل خصوصی بود. با میزبان خاموش، فایل واقعی نسخه ۱ در فضای رمزگذاری‌شده تازه بازیابی و بازپخش هر چهار رویداد قبول شد. همان فایل در Node هم با snapshot برابر بود. build نهایی e6a9667290d7671328a1 است. [شواهد و محدودیت‌ها](../quality/individual-winners-2026-12-01.md) ثبت‌اند؛ gateهای دستگاه/انسان و کاتالوگ نهایی همچنان بازند.
-
-پیگیری تکمیلی منابع گرگینه یک‌شب، تاریخ و حدود انتساب سه شاهد اولیه را در [یادداشت جدا](../research/verification/one-night-followup-2026-12-01.md) ثبت کرد. سال حق نشر Narration، شماره ویرایش قواعد برد نیست. این پیگیری، شکاف برخوردهای Minion/Tanner یا وضعیت پرسش‌ها را نبست و به اجرای خودکار ارتقا نداد.
+Engineering, handoff and status prose is English with historical filenames/IDs retained. The user approved MIT for own code/original art; third-party notices and research rights stay separate. Devices/testers are available, but their acceptance checks remain unperformed until actual evidence is recorded. Main-only/user-only commits and CI-off authority remain in force. Pending manifest statuses are not missing-code counts: current generic mechanics are implemented; profile-specific unsupported behavior is handled honestly under ADR-004. Actual remaining product gaps include dedicated use modes, direct cross-scenario composition and complete catalog definitions/guides. The subsequent reviewed-checkpoint commit is recorded at the top of this log. No publication gate is waived.

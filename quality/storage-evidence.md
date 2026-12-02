@@ -1,91 +1,89 @@
-# شواهد ذخیره‌سازی و انتقال — توسعه داخلی
+# Storage and transfer evidence, internal development
 
-ثبت در ۲۰۲۶-۱۱-۲۳. این سند گواهی امنیت مستقل، آزمون دستگاه واقعی یا مجوز انتشار نیست.
+Recorded on 2026-11-23. This is not an independent security audit, physical-device test or authorization for release.
 
-## نتیجه اجراشده
+## Recorded test run
 
-فرمان `npx vitest run tests/storage tests/integration/domain-storage.test.ts` در checkout فعلی اجرا شد:
+`npx vitest run tests/storage tests/integration/domain-storage.test.ts` ran in the then-current checkout:
 
-- ۵ فایل آزمون، ۳۹ آزمون موفق و صفر شکست.
-- ۳۶ آزمون storage و ۳ آزمون ترکیبی domain/storage.
-- محیط: Node.js `v24.22.3`، Vitest `5.1.1`، `fake-indexeddb` نسخه `6.2.8`، WebCrypto محیط Node.
-- آخرین اجرای ثبت‌شده ساعت ۰۹:۳۵ (زمان محلی گزارش‌شده runner؛ America/Los_Angeles)؛ مدت کل گزارش‌شده Vitest برابر ۱٫۷۲ ثانیه است. این عدد benchmark KDF یا مرورگر موبایل نیست.
-- typecheck همان اجرا هیچ خطای storage یا آزمون ترکیبی گزارش نکرد. خطای باقی در آن لحظه مربوط به استفاده رابط PublicDisplay از فیلد حذف‌شده `reason` در projection عمومی بود و برای مالک UI ارسال شد؛ وضعیت کلی پروژه را مالک integration ثبت می‌کند.
+- 5 test files, 39 tests passed, zero failures.
+- 36 storage tests and 3 domain/storage integration tests.
+- Environment: Node.js `v24.22.3`, Vitest `5.1.1`, `fake-indexeddb` `6.2.8` and Node WebCrypto.
+- Last recorded run: 09:35, runner local time, America/Los_Angeles; Vitest reported 1.72 seconds. This is not a KDF or mobile-browser benchmark.
+- Typecheck reported no storage or domain/storage test errors. At that point PublicDisplay still used the removed public-projection `reason` field; this was reported to its UI owner. The integration owner records whole-project status.
 
-## پوشش واقعی
+## Actual coverage
 
-| مرز                           | شاهد                                                                                                                                                                                                     |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CRUD، resume و جداسازی        | ساخت چند workspace، read/update/delete، بستن و باز کردن connection، داده مستقل، tombstone و جلوگیری از ABA                                                                                               |
-| CAS                           | دو connection مستقل و revision مشترک؛ تنها یک نویسنده متفاوت پذیرفته می‌شود                                                                                                                              |
-| atomic commit                 | شکست مصنوعی quota بعد از نوشتن snapshot/بخشی از batch و شکست asynchronous unique index؛ snapshot/event/receipt همگی rollback و notification موفقیت صادر نمی‌شود                                          |
-| idempotency                   | retry هم‌زمان و پس از reopen، یک receipt و یک batch؛ reuse فرمان با محتوای متفاوت رد می‌شود                                                                                                              |
-| قفل workspace                 | پیام BroadcastChannel میان instanceها، epoch پایدار، read/write/resume تب فاقد پیام، delayed notification و token جعلی                                                                                   |
-| رمزگذاری                      | DEK تصادفی wrapشده با PBKDF2/AES-GCM؛ unwrap مستقل از helper پیاده‌سازی، non-extractable key، عدم plaintext داده/عبارت عبور، nonce تازه، wrong phrase، ciphertext tamper، AAD swap و plaintext downgrade |
-| Backup محدود و غیرقابل اعتماد | plain/encrypted round-trip، انتخاب یک بازی یا collection، حجم فایل قبل از خواندن، JSON ناقص/عمیق، prototype key، duplicate identity، sequence/batch ناقص، نسخه ناشناخته، محدودیت KDF پیش از مشتق‌سازی    |
-| stage/restore                 | عدم write در stage، token جعلی/instance دیگر/مصرف‌شده، concurrent restore، rollback چند رکورد و قابلیت retry، namespace تازه و حفظ داده قبلی                                                             |
-| حذف و Reset                   | clear اتمیک چهار store همین DB، حفظ DB نامرتبط، قفل sessionها/عدم بازنویسی تب stale، rollback clear و حذف محدود یک workspace                                                                             |
-| نسخه DB                       | نسخه آینده ناشناخته بدون reset/downgrade رد می‌شود و داده آن حفظ می‌شود                                                                                                                                  |
-| اتصال domain                  | ایجاد بازی ساختگی، تخصیص، افشای کارت، شب دستی، اعلان عمومی، export/restore رمزگذاری‌شده، reopen و replay دقیق                                                                                            |
-| سازگاری معنایی Import         | snapshot معتبر ساختاری ولی ناسازگار با log، و event معتبر schema ولی دارای نتیجه جعلی، حتی با checksum بازسازی‌شده پیش از restore رد می‌شوند                                                             |
+| Boundary                    | Evidence                                                                                                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CRUD, resume and isolation  | Multiple workspaces, read/update/delete, connection close/reopen, independent data, tombstones and ABA prevention.                                                                                                              |
+| CAS                         | Two independent connections with a shared revision; only one distinct writer succeeds.                                                                                                                                          |
+| Atomic commit               | Injected quota failure after the snapshot and part of a batch, plus an asynchronous unique-index failure; snapshot, events and receipt all roll back, with no success notification.                                             |
+| Idempotency                 | Concurrent retry and retry after reopen produce one receipt and batch; reuse of a command with different content is rejected.                                                                                                   |
+| Workspace lock              | BroadcastChannel between instances, durable epoch, read/write/resume without receiving a notification, delayed notification and forged token.                                                                                   |
+| Encryption                  | Random DEK wrapped with PBKDF2/AES-GCM, unwrap independent of the implementation helper, non-extractable key, no plaintext data/passphrase, fresh nonce, wrong phrase, ciphertext tamper, AAD swap and plaintext downgrade.     |
+| Bounded untrusted Backup    | Plain/encrypted round-trip, single-game or collection selection, file size before reading, malformed/deep JSON, prototype key, duplicate identity, incomplete sequence/batch, unknown version and KDF bounds before derivation. |
+| Stage/restore               | No stage write; forged, foreign-instance and consumed tokens; concurrent restore; multi-record rollback and retry; fresh namespace and preservation of previous data.                                                           |
+| Delete and Reset            | Atomic clear of this DB's four stores, preservation of unrelated DBs, invalidated sessions and no stale-tab overwrite, rollback of clear and deletion limited to one workspace.                                                 |
+| DB version                  | An unknown future version is rejected without reset or downgrade and its data remains intact.                                                                                                                                   |
+| Domain integration          | Synthetic game creation, allocation, card disclosure, manual night, public announcement, encrypted export/restore, reopen and exact replay.                                                                                     |
+| Semantic import consistency | A structurally valid snapshot inconsistent with its log, and a schema-valid event with a forged result, are rejected before restore even with a recomputed checksum.                                                            |
 
-fixtureها عمدا ساختگی‌اند. هیچ آزمون این بخش، قاعده یک سناریوی منتشرشده مافیا را تأیید نمی‌کند.
+Fixtures are deliberately synthetic. These tests do not verify a published Mafia scenario's rules.
 
-## قرارداد integration
+## Integration contract
 
-App باید `openLocalStore` را با `validateDocument`، `validateEvent` و `validateGameHistory` trusted بسازد. callback تاریخچه از `replayGame(null,events)` و مقایسه ساختاری canonical نتیجه با snapshot استفاده می‌کند. snapshot/رویدادها در callback immutable هستند؛ خطای callback داده خصوصی را در پیام storage تکرار نمی‌کند. حالت بدون callback برای storage عمومی فقط کنترل JSON/ساختار/CAS دارد و تأیید قواعد یا معنای بازی نیست.
+The application must open `openLocalStore` with trusted `validateDocument`, `validateEvent` and `validateGameHistory` callbacks. The history callback uses `replayGame(null,events)` and a canonical structural comparison with the snapshot. Snapshot and events are immutable in the callback; a callback failure does not echo private data in the storage message. Generic storage without callbacks checks bounded JSON, structure and CAS only, not game rules or meaning.
 
-در resume/visibilitychange، App باید `refreshSession` را فراخوانی کند. قفل، حذف workspace و reset از notificationهای متفاوت استفاده می‌کنند؛ reset فقط پس از تأیید صریح UI فراخوانی می‌شود. تولید فایل پشتیبان بازی کامل باید همه رویدادهای آن را همراه snapshot داشته باشد.
+On resume or visibilitychange, the application must call `refreshSession`. Lock, workspace deletion and reset have distinct notifications. Reset is called only after explicit UI confirmation. A complete game Backup must contain every event with its snapshot.
 
-## محدودیت‌ها و کار باز
+## Limits and open work
 
-- `fake-indexeddb` اجرای IndexedDB در حافظه است؛ دوام دیسک، eviction، quota واقعی، private browsing و قطع برق را اثبات نمی‌کند.
-- چند instance و notification در Node آزموده شدند؛ تب frozen واقعی، Safari/iOS، WebKit، Firefox و Chromium هنوز آزمون مرورگر/دستگاه می‌خواهند.
-- هزینه ۶۰۰٬۰۰۰ iteration انتخاب اولیه است؛ benchmark تأخیر، حافظه و UX روی موبایل انجام نشده است.
-- bounds سخت فایل/JSON اعمال می‌شود. نسخه بعدی این کار API signal/لغو و callback async Worker را افزود که در بخش تکمیلی زیر آزموده شده است؛ تجربه پیشرفت/لغو روی دستگاه و هزینه parsing/serialization main thread همچنان gate UI/عملکرد است.
-- مقدار `durability:'strict'` و persistence درخواست از مرورگرند؛ Backup مستقل همچنان لازم است.
-- این لایه محافظت در برابر XSS، extension پرقدرت، دستگاه آلوده، دست‌کاری مرورگر توسط مالک یا پاک‌سازی قطعی حافظه را تضمین نمی‌کند.
-- دسترس‌پذیری UI، آفلاین سرد، service worker، CSP، نصب PWA و تایید گردانندگان در این آزمون‌ها پوشش داده نشده‌اند.
+- `fake-indexeddb` runs IndexedDB in memory. It does not prove disk durability, eviction, real quota, private browsing or power-loss behavior.
+- Multiple instances and notifications were tested in Node. Frozen real tabs, Safari/iOS, WebKit, Firefox and Chromium still need browser/device checks.
+- The 600,000-iteration cost is an initial choice. Mobile latency, memory and UX have not been benchmarked.
+- Hard file/JSON bounds apply. The later revision added signal/cancellation and the async Worker callback tested in the addendum below. Device progress/cancel UX and main-thread parsing/serialization remain UI/performance gates.
+- `durability:'strict'` and persistence are browser requests. An independent Backup is still needed.
+- This layer does not guarantee protection against XSS, a powerful extension, an infected device, owner manipulation of the browser or physical memory erasure.
+- These tests do not cover UI accessibility, cold offline startup, the service worker, CSP, PWA installation or moderator acceptance.
 
-## تکمیل مرز اعتبارسنجی برنامه
+## Application validation boundary
 
-در بازبینی رابط، callback سند آرگومان سوم recordId را نیز دریافت کرد. تطبیق payload با کلید واقعی در read/write/export/stage/restore اعمال می‌شود. شش آزمون `tests/app/record-identity.test.ts` حمله Backup با checksum معتبر و شناسه منحرف‌شده، رد نوشتن اشتباه، خواندن/export داده قبلی نامعتبر و اجرای مجدد کنترل هنگام restore را پوشش می‌دهند؛ دو آزمون آخر کلید مرکب ۲۰۹، سقف record key برابر ۲۵۶ و رد ۲۵۷ را در API/Backup می‌سنجند. حدود شناسه domain و workspace/event همان ۱۲۸ باقی مانده‌اند. جزئیات و شواهد جدید در `quality/app-audit.md` ثبت شده‌اند.
+The document callback gained a third recordId argument during UI review. Payload identity is checked against the actual key on read, write, export, stage and restore. Six tests in `tests/app/record-identity.test.ts` cover a valid-checksum Backup with a diverted ID, invalid writes, reads/exports of previously invalid data and revalidation during restore. The last two test a 209-character composite key, the 256-character record-key bound and rejection of 257 in the API and Backup. Domain, workspace and event IDs remain limited to 128. Details are in `quality/app-audit.md`.
 
-مسیرهای مالکیت مرحله نخست: `src/storage/`، `tests/storage/`، `tests/integration/domain-storage.test.ts` و `docs/storage-contract.md`. در مرحله نخست UI/domain تغییر نکردند؛ مالکیت adapter و Worker در مرحله بعد جداگانه واگذار شد. هیچ deployment، remote Git یا تغییر package configuration در این کار انجام نشده است.
+Initial ownership covered `src/storage/`, `tests/storage/`, `tests/integration/domain-storage.test.ts` and `docs/storage-contract.md`. UI/domain were unchanged in that first stage; adapter and Worker ownership was assigned separately later. This work performed no deployment, remote Git or package-configuration change.
 
-## تکمیل Worker، callback async و DB نسخه ۲
+## Worker, async callbacks and DB v2
 
-فرمان نهایی مرتبط در همین checkout:
+Final related command in the same checkout:
 
 `npx vitest run tests/storage tests/integration/domain-storage.test.ts tests/app/engineClient.test.ts tests/app/validation.test.ts tests/app/record-identity.test.ts tests/app/public-channel.test.ts`
 
-نتیجه: **۱۲ فایل و ۱۴۰ آزمون موفق، صفر شکست**؛ شروع ثبت‌شده Vitest برابر ۱۰:۲۵:۵۹ و مدت ۵٫۹۲ ثانیه است. این زمان یک اجرای Node است، نه benchmark مرورگر/KDF/گوشی. آزمون‌های هم‌زمان دیگر مالکین در این شمارش نیستند.
+Result: **12 files and 140 tests passed, zero failures**. Recorded Vitest start: 10:25:59; duration: 5.92 seconds. This is one Node run, not a browser, KDF or phone benchmark. Concurrent tests run by other owners are excluded.
 
-| تغییر                       | شاهد افزوده و محدوده اثبات                                                                                                                                                                                                   |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| history callback قابل await | ۱۲ آزمون `tests/storage/async-history.test.ts`: رد Promise در stage/restore/export، حتی reject با undefined؛ عدم صدور token زودهنگام؛ Retry کنترل‌شده؛ callback با signal.                                                   |
-| لغو و reset بین awaitها     | همان فایل: reset/close محلی، reset تب دیگر بدون BroadcastChannel، token قدیمی، reset حین crypto، abort تراکنش شروع‌شده و releaseImport. هیچ write transaction هنگام await validator نگه داشته نمی‌شود.                       |
-| epoch پایدار و مهاجرت       | ۳ آزمون `tests/storage/migration.test.ts`: v1 populated با بازی plain و encrypted، event/settings/receipt؛ بایت رکوردها پس از v2 یکسان، unlock و replay دقیق، versionchange، blocked upgrade و rollback epoch همراه clear.   |
-| بودجه دو سطح                | ۴ آزمون `tests/storage/backup-budget.test.ts`: plain/encrypted round-trip با مجموع بیش از ۵۰۰٬۰۰۰ node، رد رکورد منفرد بزرگ، رد encrypted expansion پیش از Blob و KDF. سقف کل ۴٬۱۹۴٬۳۰۴ node و سقف متن فایل ۶۴ MiB باقی است. |
-| Worker و context            | ۱۹ آزمون `tests/app/engineClient.test.ts`: allowlist پنج عملیات، port Mock قابل terminate، صف محدود، لغو active/queued، callback دیررس، context/null، timeout، خطای ثابت، عدم fallback synchronous و replay aggregate.       |
-| adapter همگام legacy        | `validateStoredHistory` نیز بودجه aggregate و per-event جدا دارد؛ تست اضافی، رسیدن دو رکورد امن به اعتبارسنجی معنایی و رد رکورد منفرد بزرگ را کنترل می‌کند. App اصلی برای replay سنگین callback Worker دارد.                 |
+### Additional evidence
 
-### پروب همان بازی سنگین، قبل و بعد
+- The 12 tests in `tests/storage/async-history.test.ts` cover awaited history rejection on stage, restore and export, including rejection with undefined; no premature token, controlled retry and signal propagation.
+- The same file covers local reset/close, cross-connection reset without BroadcastChannel, stale tokens, reset during crypto, transaction abort and releaseImport. No write transaction is held across an awaited validator.
+- The 3 tests in `tests/storage/migration.test.ts` cover populated v1 plain/encrypted event, settings and receipt bytes unchanged in v2, unlock/replay, versionchange, blocked upgrade and epoch-clear rollback.
+- The 4 tests in `tests/storage/backup-budget.test.ts` cover plain/encrypted round-trip with an aggregate above 500,000 nodes, rejection of a single oversized record and rejection of encrypted expansion before Blob/KDF. The aggregate limit remains 4,194,304 nodes and the file limit 64 MiB.
+- The 19 tests in `tests/app/engineClient.test.ts` cover the five-operation allowlist, terminate, mocked ports, bounded queue, queued/active cancellation, late callbacks, context change/null, timeout, static errors without a synchronous fallback and aggregate replay.
+- Legacy `validateStoredHistory` uses separate aggregate and per-event budgets. An additional test accepts two individually safe records while rejecting one oversized record. The main application uses the Worker for heavy replay.
 
-فرمان `node tests/performance/probe-backup-budget.mjs tests/performance/backup-budget-after.json` روی داده مصنوعیِ ۱۰۰ بازیکن، ۵۰۰ منبع توانایی و ۱۰۰ intent پذیرفته‌شده اجرا شد. یک سند بازی با revision برابر ۱۰۳ و ۱۰۳ event تولید می‌کند. snapshot برابر ۹۷٬۰۹۱ node و ۱٬۵۰۲٬۴۳۵ byte است؛ log برابر ۵۲۴٬۵۵۵ node و ۸٬۰۱۰٬۸۶۹ byte است. bundle نهایی **۶۲۱٬۶۵۷ node و ۹٬۵۱۳٬۴۸۰ byte** دارد. بزرگ‌ترین event فقط ۵٬۷۶۳ node و ۸۹٬۳۳۴ byte دارد.
+### Backup budget probe
 
-گزارش `backup-budget-probe.json` نشان می‌دهد نسخه قبلی با وجود معتبر بودن domain state و همه eventها، مجموع را به اشتباه با سقف یک رکورد رد می‌کرد. `backup-budget-after.json` همان ساختار را پس از تفکیک حدود معتبر گزارش می‌کند. گزارش قبل حفظ شده است. پروب هیچ داده‌ای در DB نمی‌نویسد؛ فقط ساختار/بودجه bundle را می‌آزماید و به‌تنهایی round-trip رمزگذاری، Worker مرورگر یا سرعت دستگاه را ثابت نمی‌کند.
+`node tests/performance/probe-backup-budget.mjs tests/performance/backup-budget-after.json` used 100 players, 500 ability resources, 100 accepted intents, revision 103 and 103 events. Snapshot: 97,091 nodes and 1,502,435 bytes; journal: 524,555 nodes and 8,010,869 bytes; bundle: 621,657 nodes and 9,513,480 bytes; largest event: 5,763 nodes and 89,334 bytes.
 
-### محدودیت اندازه که هنوز باز است
+`backup-budget-probe.json` records the earlier incorrect aggregate-versus-record check. `backup-budget-after.json` records valid input after separating the limits; the earlier report is retained. The probe writes no DB data and tests structural budgets only, not encrypted round-trip, a browser Worker or device performance.
 
-`docs/open-issues.md` مورد P1-BACKUP-LARGE را ثبت می‌کند. یک بازی منفرد با journal حدود ۵۴٫۷ MB ممکن است پس از base64 از سقف فایل encrypted عبور کند. اکنون export با خطای صریح `BACKUP_TOO_LARGE` و بدون Blob متوقف می‌شود؛ compression/multipart پیاده نشده و تاریخچه بی‌صدا حذف نمی‌شود. این رفتار، خطای فایل غیرقابل‌ورود را پیشگیری می‌کند اما تکمیل پشتیبان بازی‌های بسیار بزرگ نیست؛ gate کامل F15 همچنان باز است.
+### Open size limit and integration result
 
-typecheck هم‌زمان این دور به خطای JSX فایل در حال ویرایش `src/features/StatsPage.tsx:64` برخورد کرد و برای مالک integration گزارش شد؛ نتیجه typecheck نهایی پس از ثبات checkout توسط مالک ثبت می‌شود. این گزارش قبولی سراسری build یا انتشار را ادعا نمی‌کند.
+`docs/open-issues.md` retains P1-BACKUP-LARGE: a single 54.7 MB journal can exceed the encrypted file bound after base64 expansion. `BACKUP_TOO_LARGE` rejects it before Blob creation. Compression/multipart were absent at this checkpoint, and history is not dropped. Preventing an unimportable download does not close large-Backup F15.
 
-## تکمیل نشست بی‌استفاده و بازبینی AppProvider
+A concurrent typecheck encountered JSX in progress at `src/features/StatsPage.tsx:64`. That result was reported to integration and is not a whole-project pass.
 
-پس از ثبات ویرایش StatsPage، typecheck دوباره موفق شد. در بازبینی بعدی، مالک root دو اصلاح AppProvider و API محدود `discardSession` را مجاز کرد. این API بدون I/O فقط ارجاع همان token/کلید را در instance کنار می‌گذارد؛ قفل سراسری، epoch و داده workspace تغییر نمی‌کنند.
+After Stats stabilized, typecheck passed. Root authorized two AppProvider fixes and the limited `discardSession` API. It performs no I/O and only discards token/key references, without changing an epoch or stored data.
 
-فرمان `npx vitest run tests/integration/app-provider.test.ts tests/storage/encryption.test.ts` در ۱۰:۳۳:۱۹ اجرا شد: **۱۴ آزمون موفق در ۲ فایل**، مدت ۲٫۴۹ ثانیه؛ typecheck همراه این تغییر هم موفق شد. یکی از شش آزمون encryption جدید است و بی‌اعتبار شدن token انتخابی، معتبر ماندن دو session دیگر در همان instance/connection مستقل و عدم تغییر metadata/notification را می‌سنجد. هشت آزمون AppProvider، raceهای attach/load و بسته شدن اتصال/لغو Worker را روی HookHarness واقعی با I/O کنترل‌شده بررسی می‌کنند. جزئیات AUD-10 تا AUD-12 در `quality/app-audit.md` است.
+`npx vitest run tests/integration/app-provider.test.ts tests/storage/encryption.test.ts` ran at 10:33:19: 14 tests passed in 2 files, duration 2.49 seconds; typecheck passed. One of the six encryption tests checks invalidation of one token while two other sessions in the same and separate connections remain valid, with metadata and notifications unchanged. Eight AppProvider tests use HookHarness and controlled I/O for attach/load races, a closed connection and Worker abort.
 
-این اجرای هدفمند با اجرای ۱۴۰تستی قبلی هم‌پوشانی دارد؛ دو عدد نباید با هم جمع و به‌عنوان شمار آزمون‌های مستقل همان اجرا معرفی شوند. gateهای مرورگر، دستگاه واقعی، پشتیبان بسیار بزرگ و انتشار همچنان جدا هستند.
+These 14 targeted tests overlap the 140-test run and must not be added to it. Browser/device acceptance and the large-Backup release gate remain separate. See AUD-10 through AUD-12 in `quality/app-audit.md`.

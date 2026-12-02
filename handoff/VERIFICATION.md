@@ -10,16 +10,16 @@ The visible application, dependencies, test files, scenario data, storage identi
 
 Date: 2026-12-01. Runtime: Node 24.22.3 and npm 11.19.1 on Linux. Results below were produced during this packaging pass, not copied from the earlier checkpoint.
 
-| Check | Actual outcome | Evidence |
-| --- | --- | --- |
-| Source and static archives | Both ZIP integrity checks passed; byte size and SHA-256 match saved version 6 | `ORIGIN.json` |
-| Clean dependency installation | `npm ci --no-audit --no-fund` succeeded | `verification/npm-ci.log` |
-| TypeScript and production build | `npm run build` succeeded; this command includes `tsc --noEmit` | `verification/build.log` |
-| Automated tests | 446 passed, 0 failed, in 43 files | `verification/vitest.json`, `verification/tests.log` |
-| Local assets | All 40 essential assets and hashes verified; no external HTML/CSS asset references found | `verification/assets.log` |
-| Theme tokens | 300 of 300 contrast checks passed; minimum text ratio 5.041:1 | `verification/themes.log` |
-| Release gate | Expected exit 1, `PUBLIC RELEASE BLOCKED (pre-publish)` | `verification/release-gate.log` |
-| Original research documents | Both original files match their frozen baseline sizes and SHA-256 hashes | `../research/baseline/provenance.json`, `ORIGIN.json` |
+| Check                           | Actual outcome                                                                           | Evidence                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Source and static archives      | Both ZIP integrity checks passed; byte size and SHA-256 match saved version 6            | `ORIGIN.json`                                         |
+| Clean dependency installation   | `npm ci --no-audit --no-fund` succeeded                                                  | `verification/npm-ci.log`                             |
+| TypeScript and production build | `npm run build` succeeded; this command includes `tsc --noEmit`                          | `verification/build.log`                              |
+| Automated tests                 | 446 passed, 0 failed, in 43 files                                                        | `verification/vitest.json`, `verification/tests.log`  |
+| Local assets                    | All 40 essential assets and hashes verified; no external HTML/CSS asset references found | `verification/assets.log`                             |
+| Theme tokens                    | 300 of 300 contrast checks passed; minimum text ratio 5.041:1                            | `verification/themes.log`                             |
+| Release gate                    | Expected exit 1, `PUBLIC RELEASE BLOCKED (pre-publish)`                                  | `verification/release-gate.log`                       |
+| Original research documents     | Both original files match their frozen baseline sizes and SHA-256 hashes                 | `../research/baseline/provenance.json`, `ORIGIN.json` |
 
 The regenerated offline build is `8035aeacb27fffb761cf`, identical to the recovered build. Its essential assets total 2,727,212 bytes. The `dist/` folder also contains the worker, offline manifest and `.nojekyll` deployment file, which are not part of the forty essential-asset entries.
 
@@ -29,4 +29,4 @@ The only existing application configuration change is the development command in
 
 No new browser, physical-device, offline, accessibility or moderator-study result is claimed. Earlier browser evidence remains in `quality/` with its original scope. The unexplained collection absence after `DATABASE_CLOSED` is still open. The archive is a complete current-code handoff, not a certified final public release.
 
-The project has no root LICENSE decision yet. Bundled dependency/font notices remain intact. No unwanted assistant-authorship signatures were found in the reviewed product files. Technical comments identifying deterministic schema generation remain because they describe how to maintain the code.
+At this historical packaging checkpoint the project-code license was undecided. The user later approved MIT for the project's own code and original artwork on 2026-12-01, recorded in the root `LICENSE`; third-party dependency/font notices and research-source rights remain separate. No unwanted assistant-authorship signatures were found in the product files reviewed during the packaging pass. Technical comments identifying deterministic schema generation remained because they describe maintenance. This later license note does not change the historical test scope above.

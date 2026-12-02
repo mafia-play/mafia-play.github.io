@@ -1,10 +1,10 @@
-# قرارداد اجرای موتور در Worker
+# Engine Worker contract
 
-نسخه پروتکل انتقال: `1`. این قرارداد به نام scenario یا پروفایل history خاصی وابسته نیست؛ نوع ورودی‌ها همان exportهای پایدار دامنه است.
+Transport protocol version: `1`. This contract is independent of a scenario name or particular history profile; inputs use the stable domain exports.
 
-## API برنامه
+## Application API
 
-`src/app/engineClient.ts`، کلاس `EngineClient` و نوع‌های operation/payload/result را صادر می‌کند.
+`src/app/engineClient.ts` exports `EngineClient` and operation/payload/result types.
 
 ```ts
 const engine = new EngineClient({ maxPending: 8, timeoutMs: 30_000 });
@@ -17,34 +17,34 @@ engine.setContext(null); // terminates work and rejects old requests immediately
 engine.dispose(); // permanent shutdown
 ```
 
-| عملیات         | payload                                       | نتیجه                              |
-| -------------- | --------------------------------------------- | ---------------------------------- | ------------ |
-| createGame     | CreateGameInput                               | EngineResult                       |
-| executeCommand | `{state:GameState,envelope:CommandEnvelope}`  | EngineResult                       |
-| resolvePhase   | `{state:GameState}`                           | ResolutionPreview                  |
-| evaluateWin    | `{state:GameState,checkpoint?:WinCheckpoint}` | WinEvaluation                      |
-| replay         | `{base:GameState                              | null,events:readonly GameEvent[]}` | ReplayResult |
+| Operation      | Payload                                                | Result            |
+| -------------- | ------------------------------------------------------ | ----------------- |
+| createGame     | CreateGameInput                                        | EngineResult      |
+| executeCommand | `{state:GameState,envelope:CommandEnvelope}`           | EngineResult      |
+| resolvePhase   | `{state:GameState}`                                    | ResolutionPreview |
+| evaluateWin    | `{state:GameState,checkpoint?:WinCheckpoint}`          | WinEvaluation     |
+| replay         | `{base:GameState \| null,events:readonly GameEvent[]}` | ReplayResult      |
 
-`resolvePhase` فقط `resolvePhasePreview` را فراخوانی می‌کند. ثبت نتیجه، فرمان مستقل executeCommand با `resolve-phase` و سپس commitGame است. UI نباید موفقیت محاسبه را به معنی ذخیره‌شدن معرفی کند. ورودی historyPolicy نسخه‌دار بدون تفسیر یا تغییر از همان ورودی دامنه عبور می‌کند؛ Worker آن را به بازی قدیمی اضافه نمی‌کند.
+`resolvePhase` calls only `resolvePhasePreview`. Saving the result requires a separate executeCommand with `resolve-phase`, followed by commitGame. The UI must not describe a successful computation as a durable save. Versioned historyPolicy passes through the domain input without reinterpretation or mutation; the Worker never inserts it into an old game.
 
-`run` generic است و خروجی از literal عملیات استنتاج می‌شود. `pendingCount` تعداد کار فعال و صف را می‌دهد. این عدد state واکنشی React نیست؛ مالک UI وضعیت مشغول بودن خود را نگه می‌دارد.
+`run` is generic, with its output inferred from the operation literal. `pendingCount` reports active plus queued work; it is not reactive React state, so the UI keeps its own busy state.
 
-## جداسازی context، صف و لغو
+## Context isolation, queue and cancellation
 
-- token یک reference به object در main thread است؛ می‌تواند همان WorkspaceSession opaque باشد. مقدار، فیلدها یا شناسه workspace token هرگز به Worker فرستاده نمی‌شوند.
-- تغییر identity token، حتی به فضای دیگری با همان gameId، generation را عوض می‌کند، Worker را terminate و همه Promiseهای context قبلی را با ENGINE_CONTEXT_CHANGED رد می‌کند.
-- setContext(null) رفتار بالا را دارد؛ درخواست تازه بدون context با ENGINE_NO_CONTEXT رد می‌شود. استفاده از همان object، صف را reset نمی‌کند.
-- هر درخواست requestId عددی یکتا و generation عددی غیرمعنادار دارد. پاسخ باید با requestId، generation، operation، نسخه پروتکل و instance Worker فعال منطبق باشد. callback گرفته‌شده از Worker منقضی‌شده نیز نمی‌تواند نتیجه را اعمال کند.
-- صف FIFO است و به‌صورت پیش‌فرض حداکثر ۸ کار فعال/منتظر را نگه می‌دارد؛ سقف قابل تنظیم ۱ تا ۶۴ است. پر شدن صف ENGINE_QUEUE_FULL می‌دهد و ورودی تازه اصلاً کپی/صف نمی‌شود.
-- لغو کار منتظر فقط همان کار را حذف می‌کند. لغو کار فعال، timeout یا خطای transport، Worker را واقعاً terminate می‌کند؛ کارهای منتظر context فعلی روی Worker تازه ادامه می‌یابند. کار فعال به شکل پنهان retry نمی‌شود.
-- مهلت پیش‌فرض ۳۰ ثانیه برای هر کار، پس از شروع آن است؛ قابل تنظیم در محدوده ۱ تا ۳۰۰٬۰۰۰ میلی‌ثانیه. این یک حفاظت عملیاتی است، نه benchmark یا تضمین زمان اجرای سناریو روی دستگاه.
-- dispose همه کارها را با ENGINE_CLOSED رد می‌کند و دائمی است. برای lifecycle تازه باید instance تازه ساخت.
+- A token is a main-thread object reference, such as the opaque WorkspaceSession. Its value, fields and workspace ID are never sent to the Worker.
+- Changing token identity, even to another workspace with the same gameId, advances generation, terminates the Worker and rejects every old-context Promise with ENGINE_CONTEXT_CHANGED.
+- setContext(null) does the same. New work without a context rejects with ENGINE_NO_CONTEXT. Reusing the same object does not reset the queue.
+- Every request has a unique numeric requestId and an opaque numeric generation. Responses must match requestId, generation, operation, protocol version and the current Worker instance. A retained callback from an expired Worker cannot apply a result.
+- The FIFO queue defaults to eight active/pending jobs, configurable from 1 to 64. Full queues return ENGINE_QUEUE_FULL without cloning or enqueuing the new input.
+- Cancelling queued work removes only that job. Cancelling active work, timeout or transport failure actually terminates the Worker. Pending jobs in the current context continue on a new Worker; the active job is never silently retried.
+- The default deadline is 30 seconds per job after it starts, configurable from 1 to 300,000 milliseconds. This is an operational guard, not a benchmark or scenario runtime guarantee.
+- dispose permanently rejects all work with ENGINE_CLOSED. A new lifecycle needs a new instance.
 
-در main thread هیچ تابع اجرایی موتور فراخوانی نمی‌شود. نبود Worker، خطای ساخت Worker یا منع CSP به ENGINE_UNAVAILABLE می‌انجامد؛ fallback همگام وجود ندارد. UI باید خطا یا امکان تلاش دوباره را نشان دهد.
+No executable engine function runs on the main thread. Missing Worker support, construction failure or CSP denial returns ENGINE_UNAVAILABLE, without synchronous fallback. The UI must expose the error or an explicit retry.
 
-## پروتکل و مرز داده
+## Protocol and data boundary
 
-درخواست فقط این کلیدها را دارد:
+Requests have only these keys:
 
 ```ts
 {
@@ -52,34 +52,34 @@ engine.dispose(); // permanent shutdown
 }
 ```
 
-پاسخ موفق، همین metadata به‌علاوه `status:'success',value` دارد. پاسخ خطای Worker فقط `status:'error',code` را اضافه می‌کند؛ code یکی از ENGINE_INVALID_REQUEST یا ENGINE_FAILED است. نام property یا مسیر تابع از فایل واردشده اجرا نمی‌شود. allowlist پنج عملیات ثابت دارد.
+A successful response has that metadata plus `status:'success',value`. Worker errors add only `status:'error',code`, where code is ENGINE_INVALID_REQUEST or ENGINE_FAILED. Imported property names/function paths are never executed. The allowlist contains five fixed operations.
 
-ورودی main پیش از enqueue از نظر JSON بی‌اثر و bounded بودن بررسی و به شکل مستقل clone می‌شود؛ تغییر بعدی object متعلق به caller ورودی در صف را تغییر نمی‌دهد. Worker دوباره envelope، payload عملیات و ایمنی JSON را بررسی می‌کند. اعتبارسنجی عمیق قواعد توسط همان domain اجرا می‌شود. createGame/executeCommand می‌توانند نتیجه rejected یا needs-ruling معتبر برگردانند؛ این‌ها شکست transport نیستند.
+The main thread checks inert bounded JSON before enqueue and takes a detached clone; later caller mutations cannot alter queued input. The Worker rechecks envelope, operation payload and JSON safety. The same domain validates rule semantics. createGame/executeCommand can legitimately return rejected or needs-ruling; those are domain results, not transport failures.
 
-گیرنده main فقط envelope، JSON safety و شکل ارزان نوع خروجی را کنترل می‌کند؛ اعتبارسنجی کامل state پیش از ذخیره و CAS همچنان لازم‌اند. داده خروجی مستقل و frozen است. error اصلی، stack، عبارت عبور، token یا payload خصوصی به پیام خطای عمومی تبدیل نمی‌شود. `EngineClientError.code` و message آن ثابت‌اند:
+The main receiver checks envelope, JSON safety and a cheap output shape. Full state validation before storage and CAS still apply. Returned data is detached and frozen. Original errors, stacks, passphrases, tokens and private payloads never become public error messages. `EngineClientError.code` and message use fixed values:
 
 `ENGINE_UNAVAILABLE`, `ENGINE_NO_CONTEXT`, `ENGINE_CONTEXT_CHANGED`, `ENGINE_CANCELLED`, `ENGINE_CLOSED`, `ENGINE_QUEUE_FULL`, `ENGINE_INVALID_REQUEST`, `ENGINE_INVALID_RESPONSE`, `ENGINE_FAILED`, `ENGINE_TIMEOUT`.
 
-بودجه پیام از بودجه هر رکورد جداست: envelope/payload تجمیعی حداکثر ۴٬۱۹۴٬۳۰۴ node دارد؛ هر state، create input، command و event جداگانه همان سقف ۵۰۰٬۰۰۰ node را نگه می‌دارد. replay حداکثر ۱۰۰٬۰۰۰ event می‌پذیرد. محدودیت متن UTF-8 در پیمایش ایمنی ۶۴ MiB، طول رشته ۱ MiB و عمق ۳۲ است؛ cycle، accessor و prototype key ممنوع پیش از clone/freeze رد می‌شوند. این profile با backup سازگار است؛ فایل Backup علاوه بر این، سقف دقیق کل متن serialized برابر ۶۴ MiB را کنترل می‌کند. structured clone پروتکل فایل JSON نیست و این اعداد تضمین زمان اجرا یا اندازه resident memory نیستند.
+The message budget is separate from per-record limits: an aggregate envelope/payload permits at most 4,194,304 nodes; each state, create input, command and event retains its own 500,000-node ceiling. Replay permits at most 100,000 events. Safety traversal limits UTF-8 text to 64 MiB, one string to 1 MiB and depth to 32. Cycles, accessors and forbidden prototype keys reject before clone/freeze. This profile is compatible with Backup, which also limits the exact serialized total to 64 MiB. Structured clone is not a JSON file format; these counts do not promise runtime or resident-memory size.
 
-تعداد nodeهای replay شامل جمع همه eventهاست، اما هیچ event یا state نمی‌تواند از بودجه کل استفاده کند. نتیجه accepted و replay موفق نیز با سقف مستقل state/event بررسی می‌شوند. بنابراین تاریخچه چندصد هزار node با رکوردهای کوچک، به‌اشتباه با سقف یک رکورد رد نمی‌شود.
+Replay node counts include all events, but no event/state may use the whole aggregate allowance. Accepted and successful-replay results also enforce individual state/event bounds. A history with several hundred thousand nodes spread across small records is therefore not wrongly rejected by a single-record limit.
 
-Worker هیچ دسترسی برنامه‌ریزی‌شده‌ای به IndexedDB، localStorage، WebCrypto key، شبکه، API خارجی، UI یا ذخیره‌سازی ندارد. تمام محاسبه‌ها pure هستند؛ زمان، تخصیص تصادفی و شناسه فرمان در ورودی صریح‌اند. terminate تضمین پاک‌سازی فیزیکی حافظه یا حفاظت در برابر دستگاه/افزونه آلوده نیست.
+The Worker has no programmed access to IndexedDB, localStorage, WebCrypto keys, network, external APIs, UI or storage. Computation is pure; time, random allocation and command IDs are explicit inputs. Termination does not promise physical memory erasure or protection from a compromised device/extension.
 
-مقدارهای صف و پیام محدودند؛ clone/validation ابتدایی و انتقال structured clone همچنان روی main هزینه دارند. Worker پردازش سنگین قواعد/replay را منتقل می‌کند، نه تمام هزینه‌های serialization و rendering را. آزمون عملکرد مرورگر و cache شدن asset Worker برای آفلاین، gate جدا دارند.
+Queue and message counts are bounded. Initial clone/validation and structured-clone transfer still cost main-thread time. The Worker moves expensive rules/replay work, not all serialization/rendering. Real-browser performance and offline Worker caching have separate gates.
 
-## اتصال ذخیره‌سازی
+## Storage connection
 
-App پس از await باید بررسی کند session هنوز همان reference است و فقط نتیجه accepted را با expectedRevision همان snapshot به storage بدهد. Worker مالک commit نیست. ابطال context باید هم‌زمان با پاک‌سازی داده UI، lock، reset یا تعویض session انجام شود.
+After await, the app must verify that the session is still the same reference, then submit only an accepted result to storage with the snapshot's expectedRevision. The Worker does not own commits. Context invalidation must accompany UI clearing, lock, reset or session changes.
 
-برای backup، callback async تاریخچه به صورت trusted باید replay از base=null را await و نتیجه را با snapshot به‌صورت مقایسه ساختاری دقیق بررسی کند. token staging تنها بعد از تمام validationها صادر می‌شود. تمام awaitهای Worker/crypto باید بیرون transaction باشند؛ transaction نهایی فقط await درخواست‌های IDB دارد. قرارداد جزئی این مسیر در storage-contract ثبت می‌شود.
+For Backup, the trusted asynchronous history callback awaits replay from base=null and compares its result exactly with the snapshot. Staging tokens issue only after all validation completes. Worker/crypto awaits stay outside transactions; the final transaction awaits only IDB requests. The storage contract records that path.
 
-Storage یک `{signal}` به callback می‌دهد؛ adapter باید همین signal را به `run('replay', ..., {signal})` منتقل کند. رد Promise مانع export/stage/restore است. reset/close/release عملیات وابسته را لغو می‌کنند؛ durable resetEpoch در تراکنش restore نیز کنترل می‌شود تا حتی نبودن پیام BroadcastChannel نتواند یک stage منقضی را پس از Reset بنویسد. Worker هیچ‌کدام از این writeها یا epochهای DB را در اختیار ندارد.
+Storage passes `{signal}` to the callback; the adapter forwards it to `run('replay', ..., {signal})`. A rejected Promise blocks export/stage/restore. reset/close/release cancel dependent work. Restore also checks durable resetEpoch in its transaction, so even a missing BroadcastChannel message cannot write an expired stage after Reset. The Worker owns none of those writes or database epochs.
 
-## آزمون و محدودیت شاهد
+## Tests and evidence limits
 
-`tests/app/engineClient.test.ts` از mock port دارای terminate، callbackهای قابل نگهداری، درخواست‌های واقعی پروتکل و تایمر کنترل‌شده استفاده می‌کند. FIFO، snapshot مستقل، سقف صف، queued/active abort، context change/null، پاسخ دیررس instance منقضی، شناسه و generation اشتباه، timeout، dispose، خطای Worker، messageerror، envelope ناسازگار و نبود fallback بررسی می‌شوند.
+`tests/app/engineClient.test.ts` uses a mock port with terminate, retained callbacks, actual protocol requests and controlled timers. It covers FIFO, detached inputs, queue bounds, queued/active abort, context change/null, late expired-instance responses, wrong IDs/generations, timeout, dispose, Worker errors, messageerror, incompatible envelopes and no fallback.
 
-dispatcher خود Worker با پنج تابع واقعی دامنه نیز آزموده می‌شود: ایجاد، تغییر نام، preview، برد نیازمند داوری و replay زنجیره رویدادها. تست‌ها قواعد یک سناریوی منتشرشده را تایید نمی‌کنند. این شواهد جای آزمون DedicatedWorker واقعی، CSP، cache آفلاین و مرورگرهای هدف را نمی‌گیرند.
+The Worker dispatcher also runs the five real domain functions: creation, rename, preview, a win needing a ruling, and event-chain replay. These tests certify no published scenario. They do not replace actual DedicatedWorker, CSP, offline-cache or target-browser checks.
 
-یک تست transport با دو رکورد JSON امن و مجموع بیش از ۵۰۰٬۰۰۰ node، عبور از مرز انتقال و رسیدن به اعتبارسنجی معنایی را بررسی می‌کند؛ این رکوردهای مصنوعی عمداً event دامنه نیستند و خروجی replay آن‌ها invalid است. شاهد bundle معتبر واقعیِ بزرگ، جدا در `tests/performance/backup-budget-after.json` ثبت شده و فقط عبور storage structural validation را اثبات می‌کند؛ آن probe به‌تنهایی اجرای Worker مرورگر را اثبات نمی‌کند.
+A transport test with two safe JSON records totaling more than 500,000 nodes verifies aggregate transfer followed by semantic validation. These synthetic records intentionally are not domain events, so replay is invalid. The separate actual large-bundle probe in `tests/performance/backup-budget-after.json` proves storage structural validation only; that probe alone does not prove browser Worker execution.

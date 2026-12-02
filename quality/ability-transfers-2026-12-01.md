@@ -1,43 +1,43 @@
-# انتقال حق استفاده توانایی، ۲۰۲۶/۱۲/۰۱
+# Ability ownership transfers, 2026-12-01
 
-این checkpoint قرارداد اختیاری `ability-ownership.v1`، رابط انتقال و ابطال و حفظ مصرف و سابقه را ثبت می‌کند. قواعد انتقال هیچ سناریوی پژوهشی با این قرارداد عمومی تایید نشده‌اند.
+This checkpoint records the optional `ability-ownership.v1` contract, the transfer and revocation UI, and preservation of usage and history. This general contract does not verify any researched scenario's transfer rules.
 
-## رفتار
+## Behavior
 
-نسخه سناریو باید `abilityOwnership: { version: 1, initial: role-abilities }` و capability را صریح داشته باشد. capability به‌تنهایی رفتار وابسته به نقش قبلی را عوض نمی‌کند. تخصیص کامل در آماده‌سازی برای هر توانایی نقش، یک حق استفاده با شناسه شماره رویداد تخصیص و یک منبع تازه می‌سازد؛ تخصیص مجاز تازه، شناسه تازه دارد. سقف ۱۰۰۰ حق استفاده پیش از ساخت آرایه بررسی می‌شود. هویت نقش، تیم، وضعیت و حقوق پس از شروع از مالکیت توانایی جدا هستند.
+The scenario version must explicitly include `abilityOwnership: { version: 1, initial: role-abilities }` and the capability. The capability alone does not change behavior tied to the previous role. A complete setup allocation creates an ownership record and a fresh resource for each role ability, using the allocation event sequence in the identifier; a permitted new allocation receives a new identifier. The limit of 1000 ownership records is checked before constructing the array. After the game starts, role identity, team, status and rights are separate from ability ownership.
 
-انتقال با مالک فعلی، گیرنده مشخص و دلیل خصوصی، همان حق استفاده و منبعش را جابه‌جا می‌کند. مصرف و تمام سابقه هدف‌ها حفظ می‌شوند. گیرنده نباید حق فعال دیگری برای همان تعریف توانایی داشته باشد؛ مصرف‌شدن فرصت‌ها، مالکیت فعال را از بین نمی‌برد. ابطال، حق استفاده و منبع را با مالک آخر نگه می‌دارد. حق تازه، کپی یا فعال‌سازی دوباره در میانه بازی اضافه نشده است.
+A transfer names the current owner, recipient and private reason, and moves the same ownership record and resource. Usage and the complete target history are preserved. The recipient must not have another active ownership record for the same ability definition; exhausting its uses does not end active ownership. Revocation retains the ownership record and resource with the last owner. Creating, copying or reactivating ownership during play was not added.
 
-انتقال و ابطال فقط در بازی فعال یا متوقف، مرحله حل‌نشده، پیش از هر تصمیم و بدون رای‌گیری باز مجازند. نتیجه ورودی صف معوق به‌تنهایی این پنجره را نمی‌بندد. تغییر نقش، توانایی تازه‌ای ایجاد یا حق قبلی را حذف نمی‌کند. هر تصمیم، صرف‌نظر، منبع، اصلاح مصرف و اثر معوق به شناسه دقیق حق استفاده متصل است. اثر معوق همچنان عامل اولیه و شرایط ثبت‌شده را دارد؛ تغییر مالک یا ابطال حق، آن را جابه‌جا نمی‌کند.
+Transfer and revocation are allowed only in an active or paused game, in an unresolved phase, before any decision and without an open vote. An incoming deferred result alone does not close this window. Changing a role neither creates a new ability nor removes prior ownership. Every decision, pass, resource, usage correction and deferred effect references the exact ownership identifier. A deferred effect retains its original actor and recorded conditions; transferring or revoking ownership does not move it.
 
-Builder، Library، کارت‌های گرداننده و اصلاح مصرف، این مدل را نمایش می‌دهند. منبع باطل‌شده و حق فعال جایگزین برای یک بازیکن/توانایی، انتخاب‌های جدا دارند. پنجره انتقال، تغییر هم‌زمان مالک، مصرف یا سابقه هدف‌ها را نیازمند بازبینی می‌کند و دلیل را نگه می‌دارد. کارت خصوصی فقط توانایی‌های فعال همان بازیکن را با هویت نقش فعلی نشان می‌دهد. نمای عمومی، شناسه حق، مصرف، سابقه یا دلیل را دریافت نمی‌کند.
+Builder, Library, moderator cards and usage corrections display this model. A revoked resource and an active replacement for the same player/ability have separate choices. The transfer dialog requires review after concurrent changes to owner, usage or target history, and retains the reason. A private card shows only that player's active abilities alongside the current role identity. The public view receives no ownership identifier, usage, history or reason.
 
-یک ایراد کارت خصوصی اصلاح شد: پاسخ ذخیره‌شده نمایش نقش نباید پس از نسخه تازه بازی، توانایی قدیمی را نشان دهد. نگهبان مستقیم رندر پیش از effect، کارت قدیمی را پنهان می‌کند؛ پاسخ دیررسِ قدیمی پذیرفته نمی‌شود. ثبت افشای خود کارت در نسخه برابر یا جلوتر، بی‌دلیل پنهان نمی‌شود. چهار آزمون، تمام رندرها و ترتیب Promise/effect را بررسی می‌کنند؛ این‌ها آزمون کنترل React هستند، نه شاهد دو تب واقعی برای این رفتار خاص.
+A private-card bug was fixed: a stored reveal response must not display an old ability after a newer game revision. A render guard hides the stale card before the effect runs; a late stale response is rejected. Recording that card's disclosure at the same or a later revision does not hide it without cause. Four tests inspect every render and Promise/effect ordering; these are controlled React tests, not evidence from two real tabs for this specific behavior.
 
-## آزمون‌ها
+## Tests
 
-Node 24.23.0: مجموعه نهایی ۹۸۵ تست در ۷۸ فایل، TypeScript، build، ۴۳ دارایی و ۳۰۰ بررسی کنتراست قبول شدند. ۳۷ بررسی مستقل بیشتر شامل اولین رندر خصوصی، مرز ۱۰۰۰/۱۰۰۱، حفظ منابع و تاریخچه، مالک تاریخی داوری، هویت تخصیص، صف معوق، CAS، رسید تکرار و بازیابی بودند. هشدار اندازه chunk باقی است.
+Node 24.23.0: the final suite passed 985 tests in 78 files, TypeScript, build, 43 assets and 300 contrast checks. A further 37 independent checks covered the first private render, the 1000/1001 boundary, preservation of resources and history, the historical adjudication owner, allocation identity, the deferred queue, CAS, replay receipts and recovery. The chunk-size warning remains.
 
-تست ذخیره، رقابت انتقال و ابطال با یک CAS برنده، منبع باطل‌شده و جایگزین هم‌نام، نسخه سناریوی ثابت در برابر کاتالوگ جدیدتر، پشتیبان gzip رمزگذاری‌شده، restore در فضای رمزگذاری‌شده تازه، بستن/بازکردن پایگاه، اجرای صف و بازپخش کامل را قبول کرد. جعل مالک با checksum معتبر هنگام stage رد شد و مجموعه قبلی تغییر نکرد. fixtureهای قدیمی و digest تاریخچه بزرگ همان رفتار قبلی را حفظ کردند.
+Storage tests passed a transfer/revocation race with one CAS winner, a revoked resource and replacement sharing a definition, a frozen scenario version against a newer catalog, an encrypted gzip backup, restore into a fresh encrypted vault, database close/reopen, queue execution and full replay. Staging rejected a forged owner with a valid checksum without changing the prior collection. Legacy fixtures and the large-history digest retained their previous behavior.
 
-اعتبارسنجی تازه، ایجاد حق استفاده را پیش از زمان‌بندی اثر معوق الزام می‌کند؛ جعل شماره یا زمان تخصیص همراه با ارجاع‌های ظاهرا سازگار رد می‌شود. این کنترل، جای بازپخش تاریخی را نمی‌گیرد.
+New validation requires ownership creation before deferred scheduling; forged allocation sequences or times are rejected even with apparently consistent references. This check does not replace historical replay.
 
-build نهایی: `b37ba8b47897a4cf2cc6`، تعداد ۴۳ فایل ضروری، ۴۱۲۹۱۲۹ بایت. build مرورگر در آزمون زنجیره زیر `744d6985724bb743696e` بود؛ پس از آن فقط کنترل تقدم ایجاد حق بر اثر معوق و ترجمه پیام صرف‌نظر اضافه شدند. مجموعه کامل و بازپخش فایل واقعی، با کد نهایی دوباره قبول شدند. build نهایی به‌تنهایی شاهد تازه cold process یا دستگاه نیست.
+Final build: `b37ba8b47897a4cf2cc6`, 43 essential files, 4,129,129 bytes. The browser build in the chain below was `744d6985724bb743696e`; only the ownership-before-deferred check and pass-message translation were added afterward. The full suite and actual-file replay passed again with the final code. The final build alone is not fresh evidence for a cold process or device.
 
-## مرورگر درون جلسه
+## In-session browser
 
-Chromium داخل برنامه، داده ساختگی و میزبان محلی خاموش؛ شکست درخواست مستقیم HTTP کنترل شد. فایل هفت‌رویدادی شامل دو حق استفاده، مصرف‌های ۱ و صفر، سابقه یک هدف و یک اثر معوق، در فضای رمزگذاری‌شده تازه بازیابی شد.
+In-app Chromium used synthetic data with the local host stopped; direct HTTP failure was checked. A seven-event file containing two ownership records, usage values of 1 and zero, one previous target and one deferred effect was restored into a fresh encrypted vault.
 
-حق بازیکن اول با مصرف ۱ از ۳ به بازیکن سوم با نقش بدون توانایی منتقل شد. ورود به شب سوم، اثر قدیمی بازیکن اول را روی هدف قبلی اجرا کرد. پنل توانایی، دارنده تازه را با مصرف حفظ‌شده نشان داد. دارنده دوم صرف‌نظر کرد و دارنده تازه، هدف تازه‌ای ثبت کرد. نتیجه، یک اثر آینده از عامل سوم و مصرف ۲ از ۳ با دو هدف قبلی بود.
+The first player's ownership, with 1 of 3 uses consumed, was transferred to the third player, whose role had no ability. Entering night three executed the first player's old effect against its previous target. The abilities panel showed the new owner with usage preserved. The second owner passed and the new owner selected a fresh target. The result was a future effect from the third actor and usage of 2 of 3, with two previous targets.
 
-در روز چهارم حق بازیکن سوم با دلیل باطل شد. ورود به شب پنجم، اثر ثبت‌شده او را باوجود ابطال حق اجرا کرد؛ صف خالی و منبع باطل‌شده با مصرف ۲ و سابقه هر دو هدف باقی ماند. بازپخش UI هر ۱۷ رویداد قبول شد. خروجی واقعی در Node با validator و بازپخش کد نهایی برابر snapshot بود:
+On day four, the third player's ownership was revoked with a reason. Entering night five executed that player's scheduled effect despite revocation; the queue emptied and the revoked resource retained usage of 2 and both targets. UI replay passed all 17 events. Node validation and full replay of the actual export matched the snapshot with the final code:
 
-- فایل خارج Git: `mafia-game-TEST_ONLY_ABILITY_BROWSER_GAME.json`، اندازه ۱۸۷۲۴۹ بایت.
+- File outside Git: `mafia-game-TEST_ONLY_ABILITY_BROWSER_GAME.json`, 187,249 bytes.
 - SHA-256: `ed909cbce33dcc8a6a3d5800ed429a940c0695a3358175d2d66fc38d626f4e88`.
-- حق `ability:2:0`، مالک آخر بازیکن سوم، وضعیت باطل‌شده، مصرف ۲، سابقه هدف‌های چهارم و اول؛ صف خالی.
+- Ownership `ability:2:0`, last owner the third player, revoked, usage 2, previous targets the fourth and first players; empty queue.
 
-این شاهد مربوط به همان process با cache آماده است. قطع نصب، cold process، eviction، quota واقعی، Safari، دستگاه فیزیکی و پذیرش انسانی باقی‌اند. هیچ مجموعه قبلی حذف یا بازنویسی نشد. عبارت ساختگی خارج Git ماند؛ تب و میزبان بسته شدند.
+This evidence concerns the same process with a prepared cache. Interrupted installation, a cold process, eviction, real quota exhaustion, Safari, physical devices and human acceptance remain open. No prior collection was deleted or overwritten. The synthetic passphrase stayed outside Git; the tab and host were closed.
 
-## انتشار و ادامه
+## Publication and remaining work
 
-پیش از پوش، Pages منبع workflow داشت، workflow وجود نداشت و Actions مخزن غیرفعال بود. `check:release` همچنان رد شد؛ هیچ gate یا نشان سناریو ارتقا نیافت و انتشار انجام نشد. قدرت وابسته به آیتم، انتقال واکنشی درون مرحله، حل هم‌زمان، triggerهای پیچیده، رای تخصصی، کنترل برد در checkpointهای دیگر، تثبیت کاتالوگ و پذیرش دستگاه/انسان باقی‌اند. مقصد نهایی همان ریشه `https://mafia-play.github.io/` است.
+Before the push, Pages used the workflow source, no workflow existed and repository Actions were disabled. `check:release` still failed; no gate or scenario badge was promoted and no publication occurred. Item-dependent powers, reactive transfers within a phase, simultaneous resolution, complex triggers, specialized voting, winner checks at other checkpoints, catalog commitments and device/human acceptance remain. The final destination is still the root `https://mafia-play.github.io/`.

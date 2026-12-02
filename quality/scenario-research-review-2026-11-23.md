@@ -1,67 +1,67 @@
-# بازبینی قواعد سناریوها و آیکون‌ها
+# Scenario-rule and icon review
 
-تاریخ: ۲۰۲۶/۱۱/۲۳. مبنای شروع: commit `bdaaafbf05e2c812cf992f93232b98b3b0412ca6`.
+Date: 2026-11-23. Starting baseline: commit `bdaaafbf05e2c812cf992f93232b98b3b0412ca6`.
 
-## خروجی واقعی این مرحله
+## Actual output of this stage
 
-مدخل مستقل پناهبان مطابق تصریح کاربر حذف شد و ارجاع مستند آن به دادستان باقی ماند. هر نه نقش دادستان، از جمله نقش شهروند پناه‌بان، حفظ شده است. صف هویت‌های نامشخص در برنامه انتشار نیز اصلاح شد. این تصمیم فقط هویت مورد نظر کاربر را روشن می‌کند و جای تایید قواعد یا ناشر را نمی‌گیرد.
+The standalone Panahban entry was removed as the user explicitly requested, while its documented reference to Dadestan remained. All nine Dadestan roles, including the citizen Panahban role, were preserved. The release plan's unidentified-entry queue was corrected. This decision only clarifies the user's intended identity; it does not verify rules or publisher attribution.
 
-پژوهش تازه در خانواده‌های فارسی و انگلیسی با نسخه‌بندی به داده‌های جاری متصل شد. برای روایت‌های کلاسیک، زودیاک، مذاکره، کاپو، پدرخوانده، بازپرس، نماینده، تکاور، دادستان، میتیک، شاهنامه، هانیبال، شب‌های مافیا، ارتش سری، اختاپوس، نقاب‌دار و دیگر مدخل‌ها، شاهد یا پرسش مشخص ثبت شد. قواعد ناشر در پرونده‌های پلاتکین، گرگینه یک‌شب و لوونی به خانه‌های خالی کاتالوگ متصل شدند. متن کامل همه منابع و صدای همه ویدیوها خوانده یا شنیده نشده است؛ وضعیت دسترسی هر منبع جدا ثبت شده است.
+Fresh research into Persian and English families was connected to current data with edition boundaries. Specific evidence or questions were recorded for Classic, Zodiac, Negotiation, Capo, Godfather, Bazpors, Namayandeh, Takavar, Dadestan, Mythic, Shahnameh, Hannibal, Mafia Nights, Secret Army, Octopus, Masked and other entries. Publisher rules in the Plotkin, One Night and Looney dossiers were connected to catalog gaps. Not every complete source or video's audio was read or heard; each source's access status was recorded separately.
 
-در گذر دوم، ۲۵۵ خانه خالی نقش‌ها داده گرفتند: ۱۱۳ مورد دارای قاعده صریح، ۲۸ مورد فاقد موضوع در نقش مربوط و ۱۱۴ مورد دارای اطلاعات جزئی همراه با محدودیت باز. این اعداد، شمار قواعد مستقل یا گواه کامل‌بودن سناریوها نیستند. سه ردیف نقش افزوده شد: گرگ و روستایی لوونی و کارآگاه کاپو با دامنه شاهد همان روایت. هیچ قاعده عمومی کارآگاه به کاپو منتقل نشد.
+The second pass populated 255 empty role fields: 113 with explicit rules, 28 not applicable to the role, and 114 with partial information and an open limitation. These counts are neither independent rules nor proof of complete scenarios. Three role rows were added: Looney Werewolf and Villager, and the Capo Detective within that account's evidence scope. No generic Detective rule was transferred into Capo.
 
-| شاخص جاری                          | مقدار |
-| ---------------------------------- | ----: |
-| پرونده سناریو                      |    ۳۰ |
-| رکورد نقش و نسخه                   |   ۲۰۲ |
-| رکورد منبع                         |   ۱۹۹ |
-| پرسش مشخص                          |   ۱۷۷ |
-| پاسخ ثبت‌شده در دامنه منبع         |     ۸ |
-| پرسش باز                           |   ۱۲۷ |
-| اختلاف منابع                       |    ۲۳ |
-| نیازمند تعیین نسخه                 |    ۱۹ |
-| مجموع پرسش‌های تعیین‌تکلیف‌نشده    |   ۱۶۹ |
-| جایگاه خالی در ممیزی داده          |   ۶۱۶ |
-| جایگاه دارای اطلاعات جزئی یا ابهام |   ۲۲۱ |
-| ورودی دفتر جست‌وجو                 |    ۲۴ |
+| Metric at this checkpoint            | Value |
+| ------------------------------------ | ----: |
+| Scenario dossiers                    |    30 |
+| Role/edition records                 |   202 |
+| Source records                       |   199 |
+| Specific questions                   |   177 |
+| Recorded answers within source scope |     8 |
+| Open questions                       |   127 |
+| Source conflicts                     |    23 |
+| Requiring edition selection          |    19 |
+| Total unresolved questions           |   169 |
+| Empty data-audit fields              |   616 |
+| Partial or ambiguous fields          |   221 |
+| Search-ledger entries                |    24 |
 
-منابع ۱۹۹گانه رکوردهای ارجاع هستند، نه ۱۹۹ ناشر مستقل. ممیزی ۸۳۷ جایگاه، نشانگرهای خالی و ابهام را فهرست می‌کند؛ این روش جای داوری معنایی کامل یا قواعد مستقل را نمی‌گیرد. همه ۲۳۲ رکورد سناریو و نقش سطح پژوهشی دارند. اختلاف نابودگر دادستان، دفعات بعضی توانایی‌ها و اختلاف ویرایش‌ها عمدا به پاسخ قطعی ساختگی تبدیل نشده‌اند.
+The 199 source records are references, not 199 independent publishers. The audit of 837 fields lists missing and ambiguous values; it does not replace full semantic review or independent rules. All 232 scenario and role records remained research-only. Dadestan's Destroyer conflict, some ability-use limits and edition differences were deliberately left open rather than assigned invented answers.
 
-## رابط و آیکون‌ها
+## UI and icons
 
-بخش «پرسش‌های قوانین» نمای کلی و فیلتر سناریو دارد. هر پرسش، وضعیت، پاسخ فعلی، مدرک لازم و منابع خود را نشان می‌دهد. جزئیات بسته در ابتدا محتوای طولانی را رندر نمی‌کنند. خروجی کامل و تک‌سناریو محلی است. خروجی تک‌سناریو فقط نام‌های قدیمی مرتبط و منابع لازم آن‌ها را حفظ می‌کند. قالب `mafia-research-review` قابل ورود به عنوان سناریوی اجرایی نیست.
+The Rules questions section has an overview and scenario filter. Each question displays status, current answer, required evidence and sources. Closed details initially avoid rendering long content. Full and single-scenario exports are local. A single-scenario export retains only relevant historical names and their required sources. The `mafia-research-review` format cannot be imported as an executable scenario.
 
-۲۵ طرح از مجموعه ۱۲۸ آیکون اختصاصی اصلاح شدند. دادستان پرونده مهرشده و قلم، پناه‌بان سرپناه داخل سپر، نابودگر دو کارت هویت شکافته و تردست کارت‌های متضاد دارد. خانواده پزشک‌ها، نگهبان‌ها، نقش‌های بازجویی و چند نقش گرگینه نیز واضح‌تر شدند. نشان نسخه به حاشیه پایین انتقال یافت. ۲۹ مدخل سناریو از نماد مرتبط مجموعه استفاده می‌کنند. همه دارایی‌ها SVG محلی‌اند و هیچ هنر ناشر کپی نشده است.
+25 of the 128 custom icon designs were refined. Dadestan uses a sealed file and pen, Panahban a shelter within a shield, Destroyer two split identity cards and Trickster contrasting cards. Doctor, guard, interrogation and several Werewolf identities were also clarified. The edition mark moved to the lower border. 29 scenario entries use relevant symbols from the set. Every asset is local SVG; no publisher artwork was copied.
 
-متن رابط و نسخه نمایشی داده‌ها فاقد نویسه U+2014 است. فایل‌های شاهد منجمد عمدا بازنویسی نشدند. هیچ داده واقعی بازیکن یا بازی در این مرحله ساخته یا پاک نشد. تنظیمات آزمایش مرورگر به فارسی و تم تاریک بازگردانده شد.
+UI text and the rendered data view contain no U+2014 character. Frozen evidence files were deliberately not rewritten. No real player/game data was created or deleted in this stage. Browser test preferences were returned to Persian and dark mode.
 
-## شواهد خودکار نهایی
+## Final automated evidence
 
-- `quality/test-runs/research-vitest.json`: تعداد ۴۴۶ آزمون در ۴۳ فایل، همه موفق، صفر شکست و صفر pending.
-- `quality/test-runs/research-build.log`: TypeScript و ساخت موفق؛ build برابر `b2bba6f4ecc6439df51f` با ۴۰ فایل ضروری و ۲٬۷۲۶٬۵۱۰ بایت.
-- `quality/test-runs/research-assets.log`: hash و محلی‌بودن چهل دارایی تایید شد؛ ارجاع دارایی بیرونی در HTML/CSS پیدا نشد.
-- `quality/test-runs/research-themes.log`: تعداد ۳۰۰ جفت توکن قبول، کمترین نسبت متن ۵٫۰۴۱ به ۱.
-- آزمون‌های تازه، ادغام بدون تغییر مبنا، ارجاع منبع، حذف مدخل بدون یتیم شدن نقش، جلوگیری از ارتقای پشتیبانی، وضعیت پرسش‌ها، رندر تنبل و خروجی محدود به سناریو را می‌سنجند. این آزمون‌ها Golden Test قواعد مافیا نیستند.
+- `quality/test-runs/research-vitest.json`: 446 tests in 43 files, all passed, zero failures or pending tests.
+- `quality/test-runs/research-build.log`: TypeScript and build passed; build `b2bba6f4ecc6439df51f`, 40 essential files and 2,726,510 bytes.
+- `quality/test-runs/research-assets.log`: hashes and local origin verified for forty assets; no external HTML/CSS asset reference found.
+- `quality/test-runs/research-themes.log`: 300 token pairs passed, minimum text ratio 5.041 to 1.
+- New tests cover merging without changing the baseline, source references, entry removal without orphaning roles, prevention of support promotion, question status, lazy rendering and scenario-scoped export. They are not Golden Tests of Mafia rules.
 
-هشدار اندازه chunk اصلی و مسیر کاتالوگ باقی است. موتور، ذخیره‌سازی و schema اجرایی در این مرحله تغییر نکردند. وابستگی جدیدی اضافه نشد.
+Main and catalog chunk-size warnings remained. Engine, storage and executable schema did not change in this stage. No dependency was added.
 
-## بررسی واقعی مرورگر
+## Actual browser check
 
-مرورگر Chromium در پیش‌نمایش مدیریت‌شده `http://127.0.0.1:4173/` بررسی شد. این آدرس، انتشار عمومی GitHub Pages نیست.
+Chromium was checked in the managed preview at `http://127.0.0.1:4173/`. This address is not a public GitHub Pages release.
 
-1. شمار ۳۰ سناریو و ۲۰۲ نقش، نبود گزینه مستقل پناهبان و حضور نه نقش دادستان مشاهده شد.
-2. آیکون‌های دادستان در روشن و تاریک، فهرست سناریو با نمادهای متفاوت، منابع و وضعیت پرسش‌ها بررسی شدند.
-3. در iframe با عرض بیرونی ۳۹۰ پیکسل، عرض محتوای صفحه و scrollWidth هر دو ۳۷۵ بود. عرض پنجره پرسش‌ها و scrollWidth هر دو ۳۲۰ بود. فارسی و انگلیسی بیرون‌زدگی افقی نداشتند. این بررسی روی build `30796af8efa74d022f66` انجام شد؛ تنها تغییر برنامه پس از آن اصلاح فیلتر منابع و نام‌های قدیمی در خروجی بود.
-4. در build نهایی، پس از آماده شدن cache و فعال شدن entry `index-BinK95KP.js`، سروکننده با `sites-preview stop` خاموش شد. Refresh، باز شدن قواعد و نقش‌ها و دریافت خروجی تک‌سناریو موفق بود.
-5. فایل واقعی زودیاک شامل یک سناریو، یازده نقش، هشت پرسش، شش منبع و هیچ alias نامرتبط بود. فایل واقعی دادستان شامل یک سناریو، نه نقش، بیست‌ویک پرسش شامل پاسخ هویتی، پنج منبع و alias مستند پناهبان بود. JSONها پس از دانلود خوانده و ارجاع‌هایشان کنترل شدند.
-6. روی build قبلی با همان داده پژوهشی، دریافت کامل نیز با میزبان خاموش موفق بود: ۱۷۷ پرسش، ۸۳۷ جایگاه، ۳۰ سناریو، ۲۰۲ نقش، ۱۶۷ منبع مورد استفاده و ۲۴ ورودی جست‌وجو. ۱۹۹ تعداد کل رکوردهای منبع کاتالوگ است؛ خروجی منابع استفاده‌شده را نگه می‌دارد.
-7. Escape پنجره را بست و focus به دکمه فراخوان بازگشت. نویسه ممنوع در متن DOM دیده نشد.
-8. میزبان دوباره راه افتاد. تب قابل مشاهده روی نقش‌های دادستان باقی ماند. فایل موقت نمای باریک از خروجی استاتیک حذف شد.
+1. The browser showed 30 scenarios and 202 roles, no standalone Panahban option and all nine Dadestan roles.
+2. Dadestan icons in light/dark themes, scenario symbols, sources and question statuses were inspected.
+3. In a 390-pixel outer-width iframe, content width and scrollWidth were both 375. Question-dialog width and scrollWidth were both 320. Persian and English had no horizontal overflow. This used build `30796af8efa74d022f66`; the only later app change corrected source and historical-name filtering in export.
+4. In the final build, after cache readiness and activation of entry `index-BinK95KP.js`, the server was stopped with `sites-preview stop`. Refresh, opening rules and roles, and downloading a single-scenario export succeeded.
+5. The actual Zodiac file contained one scenario, eleven roles, eight questions, six sources and no unrelated aliases. The actual Dadestan file contained one scenario, nine roles, twenty-one questions including the identity answer, five sources and the documented Panahban alias. Downloaded JSON files were read and their references checked.
+6. On the earlier build with the same research data, full download also succeeded with the host stopped: 177 questions, 837 fields, 30 scenarios, 202 roles, 167 used sources and 24 search entries. 199 is the total source-record count in the catalog; export retains used sources.
+7. Escape closed the dialog and returned focus to its trigger. The prohibited character was absent from DOM text.
+8. The host was restarted. The visible tab remained on Dadestan roles. The temporary narrow-view file was removed from static output.
 
-این مشاهده، آماده بودن cache در همان پروفایل دسکتاپ و نبود میزبان مبدأ را بررسی می‌کند. خاموشی کامل شبکه، شروع سرد پردازش مرورگر، حذف cache، دستگاه واقعی، همه مسیرهای برنامه و ارزیابی کامل WCAG در این مرحله آزموده نشده‌اند. نمونه iframe جای آزمون Android یا iPhone را نمی‌گیرد.
+This observation checks a prepared cache in the same desktop profile with the origin host unavailable. Full network shutdown, a cold browser process, cache deletion, physical devices, every app route and full WCAG evaluation were not tested. An iframe does not replace Android or iPhone testing.
 
-## موارد باز و شرط انتشار
+## Open work and publication condition
 
-دفتر کامل `research/scenario-questions.generated.md` همه پرسش‌های جاری، جایگاه‌های مبهم، منابع و جست‌وجوهای ثبت‌شده را دارد. اولویت‌های پاسخ کاربر در `docs/open-issues.md` آمده‌اند. تعیین ویرایش، برد و تقدم اثرهای دادستان، اختلاف منابع و شناسه Coolly از موارد باقی‌مانده‌اند.
+`research/scenario-questions.generated.md` contains the full current question ledger, ambiguous fields, sources and recorded searches. User-answer priorities are in `docs/open-issues.md`. Edition choice, Dadestan outcomes and effect precedence, source conflicts and the Coolly identity remained open.
 
-سطح پشتیبانی، تعهد شمار سناریوهای انتشار و gateهای عمومی ارتقا نیافتند. `publicReleaseAllowed` و `catalogCommitmentFinalized` همچنان false هستند. انتشار انجام نشده است. موانع موتور پیچیده، رای‌گیری نسخه‌دار، حالت‌های کامل استفاده، Backup بسیار بزرگ، پذیرش انسانی، ماتریس دستگاه و آدرس واقعی GitHub Pages طبق دفتر پیشین باقی‌اند.
+Support level, committed release-scenario counts and public gates were not promoted. `publicReleaseAllowed` and `catalogCommitmentFinalized` remained false. Nothing was published. Complex-engine mechanics, versioned voting, complete usage modes, very large Backup files, human acceptance, device matrix and the actual GitHub Pages address remained open under the prior ledger.

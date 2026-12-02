@@ -2,9 +2,11 @@
 
 I am building Mafia Play (مافیابازی) to run an in-person Mafia game from role allocation to the final result. I want the moderator to keep games, rules and backups on their own device. The application uses React, TypeScript and IndexedDB, with Persian and English interfaces and a static build for offline use after preparation.
 
-Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The intended site is [mafia-play.github.io](https://mafia-play.github.io/), but Pages is disabled until the release checks pass. A public code commit does not mean the application is ready for public play. Required engine behavior, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
+Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The intended site is [mafia-play.github.io](https://mafia-play.github.io/), with publication gated until release checks pass. A public code commit does not mean the application is ready for public play. Required product flows, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
 
-The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with `START_HERE.fa.md` and `CODEX_CONTINUE_PROMPT.fa.md`; current work is recorded in `docs/progress.md` and `quality/continuation-2026-12-01.md`.
+The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
+
+The latest recorded code checkpoint is `8ecc488`, with 1051 tests in 83 files, TypeScript and a static build passing. It includes protection, blocking, redirection, actor order, staged voting, individual winners, reviewed phase/elimination victory checkpoints, deferred effects, item inventory and ability transfers that preserve uses and target history. These are versioned custom-rule capabilities. They do not certify a named scenario or close the remaining release gates. [The current evidence report](quality/win-checkpoints-2026-12-01.md) records the browser, restore and offline replay scope; [the progress log](docs/progress.md) preserves earlier checkpoints.
 
 ## Run locally
 
@@ -46,4 +48,4 @@ The visible brand does not change `mafia-platform:` database names, `mafia-platf
 
 The encrypted fixture in `tests/fixtures/` contains synthetic test data. Its documented passphrase is a test constant. It is not part of the site build.
 
-Original artwork and local fonts are documented in `docs/asset-provenance.md`. The build generates the original dependency notices into `public/licenses/`; those generated files are not committed. No license for the project code has been selected, and public visibility does not choose one.
+The user approved MIT for the project code and original artwork on 2026-12-01. See `LICENSE` and [asset provenance](docs/asset-provenance.md). Third-party fonts/dependencies keep their own notices, and research sources retain their separate rights. The build generates the original dependency notices into `public/licenses/`; those generated files are not committed.

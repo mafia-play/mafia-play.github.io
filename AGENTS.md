@@ -1,10 +1,10 @@
-# Mafia Platform engineering instructions
+# Mafia Play engineering instructions
 
 Read docs/approved-decisions.md and docs/implementation-plan.md before changes.
 
 For the 2026-12-01 handoff, read START_HERE.fa.md and handoff/REMAINING_WORK.fa.md first. Use CODEX_CONTINUE_PROMPT.fa.md for the complete continuation brief. Historical evidence keeps its original date and scope; do not treat an old count or limitation as current without checking the code.
 
-The selected destination is the existing public repository mafia-play/mafia-play.github.io, with https://mafia-play.github.io/ as the intended release URL. Do not create another organization or repository. Inspect current refs and access before integrating the snapshot. The English brand is Mafia Play; the proposed Persian brand is مافیابازی. Rebranding must preserve database names, encryption AAD, backup contracts, storage keys and stable identifiers. This handoff documentation revision did not change application branding or perform a push or deployment.
+The selected destination is the existing public repository mafia-play/mafia-play.github.io, with https://mafia-play.github.io/ as the intended release URL. Do not create another organization or repository. Inspect current refs and access before integration. Display branding is implemented as Mafia Play and the Persian UI name “مافیابازی”. Preserve database names, encryption AAD, backup contracts, storage keys and stable identifiers. Documentation changes do not authorize deployment.
 
 - This is an internal development checkout. Do not deploy or create public hosting while the release gate is incomplete.
 - Run verification locally. The user has no GitHub CI budget; do not add, enable or run CI workflows. Keep the Pages source from publishing pushes directly.
@@ -19,5 +19,7 @@ The selected destination is the existing public repository mafia-play/mafia-play
 - Record actual test evidence and unresolved work in quality/ and docs/progress.md. A successful build is not an offline, security or human usability certification.
 - Root owns integration/package files/UI. Domain and storage owners keep changes in their assigned directories until coordinated.
 - Preserve the research baseline and provenance. Source metadata alone never proves an entire rulebook was read.
+- Write engineering, architecture, handoff, status and test documentation in English. Keep existing filenames and stable references. Preserve an original UI label or source quotation in another language only when it is needed as evidence, with English context. Product interfaces remain Persian and English.
+- Work on main only and preserve existing history. The root integrator creates and pushes completed changes using only the user's identity, with no coauthor line. Do not create branches, force-push, rebase or amend existing commits.
 
 User approval on 2026-11-23 authorizes specification completion and implementation. Reapproval is only needed for a change to product scope, cost, primary architecture or final commitments.

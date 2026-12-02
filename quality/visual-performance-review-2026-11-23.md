@@ -1,46 +1,46 @@
-# بهبود هویت بصری، انتخاب نقش و کارایی — ۲۰۲۶/۱۱/۲۳
+# Visual identity, role selection and performance, 2026-11-23
 
-این بازبینی از commit داخلی `b39d9eb` ادامه یافته و روی فایل‌های واقعی پروژه پیاده شده است. سه بازبین مستقل روی انتخاب نقش، آیکون‌های برداری و کارایی کار کردند. خروجی این تغییر داخلی است؛ انتشار عمومی انجام نشده و دامنه کامل مصوب کوچک نشده است.
+This review continued from internal commit `b39d9eb` and was implemented in the actual project files. Three independent reviewers covered role selection, vector icons and performance. The output remained internal; no public publication occurred and approved product scope was not reduced.
 
-## تغییرهای رابط
+## UI changes
 
-- پالت پیش‌فرض تازه زرشکی، جوهری و طلایی ملایم است. رنگ‌های قبلی ذخیره‌شده کاربر حفظ می‌شوند؛ زرشکی از تنظیمات نیز قابل انتخاب است. تم روشن/تاریک/خودکار سربرگ باقی مانده است.
-- صفحه اصلی کارت‌های تصویری و نمای خطی شهر دارد. نماد اصلی و آیکون‌های نصب برنامه نیز با همان هویت هماهنگ شده‌اند.
-- ۲۴ تصویر برداری اصلی برای خانواده‌های نقش ساخته شد. جدول کامل و مرز نقش/نسخه در `docs/icon-system.md` است. تصویر تازه، شاهد اعتبار قواعد یا تعریف اجرایی تازه نیست.
-- متن راهنمای نام بازی، نام بازیکن، گروه، جست‌وجو و فیلدهای سناریوساز روشن‌تر و متناسب با هر فیلد شده است. برچسب اصلی فیلدها حفظ شده‌اند.
-- انتخاب نقش دارای دکمه کم/زیاد، ورودی عدد مستقیم، متن موجود نقش، نشان تیم و تعداد کارت‌های باقی‌مانده/اضافی است. نقش‌های بیشتر از چهار مورد، جست‌وجو و فیلتر تیم/انتخاب‌شده دارند.
-- ترکیب‌های آماده در دید قرار دارند. تغییر سناریو در صورت وجود ترکیب با همان تعداد بازیکن آن را اعمال می‌کند و اسامی/شناسه‌ها را نگه می‌دارد؛ نبود ترکیب مطابق، باعث حذف نام‌ها نمی‌شود. ویرایش ترکیب آماده، حالت شخصی را فعال می‌کند.
-- ورودی عدد می‌تواند هنگام تایپ موقت خالی یا ناقص باشد؛ فقط عدد صحیح مجاز به ترکیب منتقل می‌شود. خروج از فیلد یا Enter/Escape مقدار معتبر را برمی‌گرداند.
-- کاتالوگ ابتدا ۲۴ کارت می‌سازد و با «نمایش موارد بیشتر» گسترش می‌یابد. جست‌وجو پیش از محدود کردن تعداد کارت‌ها روی کل داده اجرا می‌شود.
+- The new default palette uses burgundy, ink and muted gold. Previously saved user colors are preserved; burgundy is also selectable in settings. Header light/dark/automatic selection remains.
+- Home has illustrated cards and a city-line view. The main symbol and installation icons use the same identity.
+- 24 original role-family vector illustrations were created. The full mapping and role/edition boundaries are in `docs/icon-system.md`. Artwork is not evidence of valid rules or a new executable definition.
+- Field-specific hints for game/player/group names, search and Builder were clarified. Primary labels were retained.
+- Role selection has increment/decrement buttons, direct numeric input, existing role text, team indicators and remaining/excess card counts. More than four roles enables search and team/selected filters.
+- Presets remain visible. Changing scenario applies a matching-player-count preset when available and preserves names/identifiers; no match does not delete names. Editing a preset activates custom mode.
+- Numeric input may be temporarily empty or incomplete while typing; only valid integers update the roster. Blur or Enter/Escape restores a valid value.
+- The catalog initially renders 24 cards and expands through Show more. Search runs across the entire dataset before limiting rendered cards.
 
-## کارایی و استقلال
+## Performance and independence
 
-پس از تغییر یک سند، همان سند از repository معتبر خوانده می‌شود. خواندن کامل چهار مجموعه برای باز کردن یا بازآوری کامل فضای کار باقی است. صف مستقل هر session، ترتیب refreshها و تعویض فضا را کنترل می‌کند. قراردادهای مقایسه نسخه، اعتبارسنجی، رمزگشایی، حذف و خطا عوض نشده‌اند.
+After a document changes, that document is read back from the authoritative repository. Reading all four collections remains for initial opening or full workspace refresh. Each session's independent queue controls refresh ordering and vault changes. Revision comparison, validation, decryption, deletion and error contracts did not change.
 
-در آزمایش مشخص صد بازی دوازده‌نفره، خواندن پس از ذخیره از هشت list و اعتبارسنجی دویست سند به حداکثر دو read و دو اعتبارسنجی رسید. میانگین اندازه‌گیری Node و fake-indexeddb برابر ۵۴۱٫۹۹ در برابر ۶٫۵۳ میلی‌ثانیه بود. این سنجش شامل موتور بازی، نوشتن، رمزگذاری، دیسک واقعی یا رندر مرورگر نیست و چندبرابر شدن سرعت کل سایت را اثبات نمی‌کند. روش و شاهد در `quality/performance-ui-refresh.md` است.
+In a defined experiment with one hundred twelve-player games, post-save reading fell from eight lists and two hundred document validations to at most two reads and two validations. Measured Node/fake-indexeddb means were 541.99 and 6.53 milliseconds. This excludes the game engine, writes, encryption, real disk and browser rendering and does not establish a whole-site speed multiplier. Method and evidence are in `quality/performance-ui-refresh.md`.
 
-کد نمای عمومی هنگام نیاز بارگذاری می‌شود. همه chunkهای خروجی همچنان در بسته آفلاین هستند. فونت‌های WOFF2 محلی با وزن‌ها و زیرمجموعه‌های فارسی/لاتین حفظ شده‌اند؛ فایل‌های جایگزین WOFF که برای مرورگرهای مدرن هدف لازم نیستند از دانلود آفلاین حذف شدند. مرورگر ناسازگار فونت سیستم را می‌بیند و جزو مرورگرهای هدف تاییدشده نیست. مجوز فونت در خروجی باقی است.
+Public-display code loads on demand. All output chunks remain in the offline bundle. Local WOFF2 fonts retain Persian/Latin weights and subsets; fallback WOFF files unnecessary for target modern browsers were removed from offline download. Unsupported browsers use system fonts and are not certified target browsers. The font license remains in output.
 
-حجم فایل‌های ضروری از ۲٬۴۸۹٬۸۵۰ به **۲٬۲۳۷٬۰۳۵ بایت** کاهش یافته است: **۱۰٫۱۵٪**. تعداد فایل‌ها از ۴۴ به ۴۰ رسیده است. entry جاوااسکریپت پس از همه تغییرهای ظاهری ۶۸۸٬۷۲۳ بایت است و نسبت به ۶۸۵٬۳۳۸ بایت قبلی کمی بزرگ‌تر شده؛ اندازه بسته آفلاین با اندازه بارگذاری اولیه یکی نیست.
+Essential files decreased from 2,489,850 to **2,237,035 bytes**, a **10.15%** reduction. File count fell from 44 to 40. After all visual changes, the JavaScript entry was 688,723 bytes, slightly larger than the previous 685,338; offline-package size and initial-load size are different measures.
 
-## بررسی انجام‌شده
+## Checks performed
 
-| بررسی                         | نتیجه و حد شاهد                                                                                                                                                        |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| مجموعه تست نهایی              | ۴۰۹ تست در ۳۹ فایل قبول؛ گزارش `identity-vitest.json`                                                                                                                  |
-| TypeScript، build و دارایی‌ها | موفق؛ ۴۰ دارایی محلی با hash معتبر و بدون ارجاع خارجی HTML/CSS                                                                                                         |
-| رنگ‌ها                        | ۳۰۰ جفت‌رنگ قبول؛ کمترین کنتراست متن token برابر ۵٫۰۴۱:۱؛ گواهی کامل WCAG نیست                                                                                         |
-| موبایل و عرض میانی            | عرض‌های قاب ۳۲۰، ۳۹۰، ۷۶۸ و ۱۰۰۰ در Chrome؛ بدون اسکرول افقی. کنترل‌های ± حداقل ۴۴×۴۴ پیکسل                                                                            |
-| متن بزرگ                      | عرض ۳۲۰ با متن ۱۳۰٪؛ بدون اسکرول افقی، کنترل عدد تطبیق یافت                                                                                                            |
-| ساخت و کارت خصوصی             | ساخت بازی هفت‌نفره، ورود به گرداننده، نمایش/پنهان شدن نقش و شروع بازی موفق؛ پس از پنهان کردن، glyph نقش در DOM وجود نداشت                                              |
-| کتابخانه                      | ۲۴ از ۲۰۳ کارت اولیه؛ افزایش به ۴۸؛ جست‌وجوی دادستان نه نقش انتهای فهرست را یافت                                                                                       |
-| اجرای بدون میزبان             | بعد از آماده‌شدن cache، میزبان خاموش و رد اتصال HTTP تایید شد؛ reload بازی، ذخیره توقف، reload دوباره، باز شدن نمای عمومی در تب تازه و کاتالوگ/زبان انگلیسی موفق بودند |
-| محرمانگی نمای عمومی           | هیچ RoleGlyph در نمای عمومی وجود نداشت؛ فقط فهرست عمومی و روز نشان داده شد                                                                                             |
+| Check                          | Result and evidence limit                                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Final test suite               | 409 tests passed in 39 files; report `identity-vitest.json`.                                                                                                                        |
+| TypeScript, build and assets   | Passed; 40 hashed local assets with no external HTML/CSS references.                                                                                                                |
+| Colors                         | 300 pairs passed; minimum text-token contrast 5.041:1; not full WCAG certification.                                                                                                 |
+| Mobile and intermediate widths | Chrome frame widths 320, 390, 768 and 1000; no horizontal scroll. Increment/decrement controls were at least 44x44 pixels.                                                          |
+| Large text                     | Width 320 with 130% text; no horizontal scroll and numeric controls adapted.                                                                                                        |
+| Creation and private card      | Seven-player creation, moderator navigation, role reveal/hide and game start passed; the role glyph was absent from the DOM after hiding.                                           |
+| Library                        | 24 of 203 initial cards, expanded to 48; searching Dadestan found nine roles at the list's end.                                                                                     |
+| Host stopped                   | After cache readiness, the host was stopped and HTTP refusal confirmed; game reload, Pause save, another reload, public display in a fresh tab and catalog/English language worked. |
+| Public privacy                 | No RoleGlyph in public display; only public roster and day appeared.                                                                                                                |
 
-بازبینی اندازه صفحه روی قاب Chrome، جای دستگاه واقعی نیست. آزمون بدون میزبان از پروفایل آماده استفاده کرده است؛ شروع سرد کامل مرورگر، حذف cache، airplane mode، Safari/iPhone و ماتریس کامل آفلاین همچنان جدا هستند. برخی متن‌های پژوهشی در زبان منبع باقی‌اند و این محدودیت در رابط توضیح داده می‌شود.
+Chrome frame checks do not replace physical devices. The host-stopped test used a prepared profile; a fully cold browser process, cache deletion, airplane mode, Safari/iPhone and the complete offline matrix remain separate. Some research text remains in its source language, with that limitation explained in the UI.
 
-نسخه نهایی این تغییر `b5b1f94c4f2ef12be59e` است. بررسی اندازه‌ها ابتدا روی نسخه همان CSS انجام شد؛ اصلاح نهایی انتخاب سناریو، مسیر ساخت، کارت و آزمون بدون میزبان روی همین بسته نهایی تکرار شد. حالت تم بررسی نهایی فارسی/تاریک/زرشکی است.
+Final build for this change: `b5b1f94c4f2ef12be59e`. Sizing was first checked with the same CSS version; final scenario selection, creation flow, card and host-stopped checks were repeated on this final package. The final inspection used Persian/dark/burgundy.
 
-## موارد باقی‌مانده
+## Remaining work
 
-این تغییر شاهد انتشار کامل محصول نیست. تایید قواعد سناریوها و تعهد دقیق نسخه‌های انتشار، تست‌های Golden هر اجرای خودکار، آزمون دستگاه‌ها/Screen Reader، جلسات واقعی گردانندگی، ذخیره/بازگردانی و updateهای آفلاین در ماتریس نهایی هنوز باید به سطح مصوب برسند. دروازه عمومی مسدود باقی مانده است. کاتالوگ پژوهشی به موتور اجرایی تبدیل نشده و هیچ قانون تازه‌ای حدس زده نشده است.
+This change is not evidence of a complete product release. Scenario rules and exact release-edition commitments, Golden tests for each automation, device/Screen Reader checks, actual moderator sessions, storage/restore and offline updates still need to meet the approved final matrix. Public release remained blocked. The research catalog was not turned into an executable engine and no rule was guessed.

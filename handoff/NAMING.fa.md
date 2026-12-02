@@ -1,35 +1,33 @@
-# نام محصول و مقصد GitHub
+# Product name and GitHub destination
 
-نام انگلیسی انتخاب‌شده: **Mafia Play**. پیشنهاد فارسی: **مافیابازی**.
+The chosen English name is **Mafia Play**. The Persian UI name is **“مافیابازی”**.
 
-«مافیابازی» معادل روان فارسی است و برای محصولی درباره اجرای بازی مافیا روشن‌تر از آوانویسی «مافیاپلی» است. در رابط فارسی همین نام کافی است؛ در رابط انگلیسی Mafia Play استفاده شود. توضیح کوتاه پیشنهادی: «همراه گرداننده، از تقسیم نقش تا پایان بازی».
+The Persian name is a natural description of playing Mafia, rather than a phonetic rendering of Mafia Play. Use it in the Persian interface and Mafia Play in the English interface. The proposed Persian tagline is “همراه گرداننده، از تقسیم نقش تا پایان بازی”, meaning “A moderator's companion, from role allocation to the final result.” These original UI labels are retained as naming evidence.
 
-| مورد | مقدار | وضعیت |
-| --- | --- | --- |
-| سازمان | mafia-play | انتخاب کاربر |
-| نام مخزن | mafia-play.github.io | مخزن موجود |
-| مسیر کامل مخزن | mafia-play/mafia-play.github.io | وجود و visibility عمومی در GitHub بررسی شد |
-| شاخه پیش‌فرض | main | نام اعلام‌شده در متادیتا؛ فهرست شاخه‌ها هنگام بررسی خالی بود |
-| نشانی انتشار | https://mafia-play.github.io/ | مقصد پس از تکمیل شروط انتشار؛ فعال بودن سایت تایید نشده |
-| نام فارسی | مافیابازی | پیشنهاد این بازنگری برای اعمال در ادامه |
-| نام انگلیسی | Mafia Play | هماهنگ با انتخاب کاربر |
+| Item                 | Value                           | Status                                               |
+| -------------------- | ------------------------------- | ---------------------------------------------------- |
+| Organization         | mafia-play                      | Selected by the user                                 |
+| Repository           | mafia-play.github.io            | Existing repository                                  |
+| Full repository path | mafia-play/mafia-play.github.io | Existence and public visibility verified             |
+| Default branch       | main                            | Main is the working branch; preserve current history |
+| Publication URL      | https://mafia-play.github.io/   | Conditional final destination; publication is gated  |
+| Persian name         | “مافیابازی”                     | Implemented display brand in the continuation        |
+| English name         | Mafia Play                      | Matches the user's choice                            |
 
-مخزن: https://github.com/mafia-play/mafia-play.github.io
+Repository: [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io).
 
-بررسی در ۱ دسامبر ۲۰۲۶ با شناسه مخزن 1479767827 انجام شد. هنگام ادامه، refها، محتوای تازه، دسترسی و workflowها دوباره بررسی شوند. سازمان یا مخزن دیگری لازم نیست. در این تحویل پوش، تغییر مخزن یا انتشار انجام نشده است.
+The original destination inspection on 2026-12-01 recorded repository ID `1479767827`. Metadata named main while the branch listing was empty. That was the archive handoff observation, not the current repository state. The continuation verified the empty destination, initialized main and pushed real changes. Recheck refs, contents, access and workflows before later integration. Another organization or repository is unnecessary.
 
-طبق الگوی GitHub Pages، مخزن سازمانی mafia-play.github.io در سازمان mafia-play برای نشانی ریشه مناسب است. مسیر /mafia-play/ یا /miz-mafia/ به این انتشار اضافه نشود. تنظیم نسبی سالم موجود می‌تواند حفظ شود. پشتیبانی زیرمسیر مصوب در آزمون جدا بررسی شود.
+The organization repository `mafia-play.github.io` is the chosen root-hosting destination. Do not append `/mafia-play/` or `/miz-mafia/`. Keep valid existing relative asset configuration, and test any separately approved subpath support independently.
 
-پیشنهاد About مخزن: `Offline-first Mafia moderator, scenario library, and role builder.` این عبارت هدف محصول را توضیح می‌دهد؛ وضعیت تکمیل و محدودیت‌های جاری باید در README روشن بماند.
+Suggested repository About text: `Offline-first Mafia moderator, scenario library, and role builder.` It describes the intended product. The README must keep completion status and current limitations explicit.
 
-## دامنه تغییر برند
+## Branding and compatibility
 
-برند رابط موجود در کد هنوز «میز مافیا» است. عنوان صفحه، نام نمایشی PWA، راهنمای آفلاین، رابط، چاپ و مستندات جاری باید در ادامه هماهنگ شوند. این تحویل فقط پرامپت و اسناد را اصلاح می‌کند.
+The recovered archive still used the earlier UI name “میز مافیا”. Its naming revision initially changed only the continuation documents. The subsequent continuation aligned the application title, display PWA name and interface with Mafia Play. Historical research names and evidence remain unchanged.
 
-نام عملیاتی پایگاه از پیشوند mafia-platform: و pathname ساخته می‌شود؛ mafia-platform-local نیز مقدار پیش‌فرض ذخیره‌ساز و بخشی از قالب رمزگذاری است. این دو، داده همراه رمزگذاری یا AAD، کلید mafia-display-preferences، شناسه PWA و شناسه‌های قواعد و داده، جزو قرارداد سازگاری‌اند. جایگزینی سراسری نام‌ها مجاز نیست. فایل‌های تاریخی پژوهش نام و شواهد اصلی خود را حفظ کنند. داده مرورگر در میزبان قبلی خودکار به نشانی جدید منتقل نمی‌شود؛ تغییر pathname هم می‌تواند نام پایگاه را تغییر دهد. Backup و Restore مسیر انتقال است.
+The operational database name uses `mafia-platform:` plus pathname. `mafia-platform-local` is the storage default and part of encryption identifiers. These values, encryption AAD, `mafia-display-preferences`, PWA identity and stable rule/data identifiers are compatibility contracts. Do not perform a global brand replacement. Browser data from a previous host does not automatically move to a new origin; pathname changes may also change the selected database. Use Backup and Restore for transfer.
 
-پیشنهادهای قبلی MizMafia و miz-mafia با مقصد فعلی جایگزین شده‌اند. مجوز انتشار کد خود پروژه هنوز انتخاب نشده است؛ انتخاب نام به معنی ثبت برند یا انتخاب مجوز متن‌باز نیست.
+Earlier proposals MizMafia and miz-mafia were superseded by the current destination. On 2026-12-01 the user approved MIT for the project code and original artwork; `LICENSE` records that separate decision. Third-party licenses and research-source rights are unchanged. Choosing a name does not itself register a trademark.
 
-مرجع رسمی الگوی میزبانی، بررسی‌شده در ۱ دسامبر ۲۰۲۶:
-
-https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+The official hosting-pattern reference recorded as checked on 2026-12-01 is [What is GitHub Pages?](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).

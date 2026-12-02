@@ -1,25 +1,26 @@
-# شروع از این فایل
+# Start here
 
-تاریخ بسته و بازنگری مقصد: ۱ دسامبر ۲۰۲۶. نام انتخاب‌شده انگلیسی: Mafia Play. نام فارسی پیشنهادی: مافیابازی. رابط کد همراه بسته هنوز نام پیشین «میز مافیا» را دارد؛ تغییر برند در پرامپت ادامه مشخص شده است.
+Current continuation checkpoint: `8ecc488` on `main`, 2026-12-01. The latest recorded run passed 1051 tests in 83 files, TypeScript, build, 45 asset checks and 300 contrast checks. Build `21f806fef1ab1e69b389` and [its evidence report](quality/win-checkpoints-2026-12-01.md) record the exact browser, restore and offline replay scope. This documentation translation is not a new device or release certification.
 
-سازمان انتخاب‌شده mafia-play و مخزن موجود و عمومی آن https://github.com/mafia-play/mafia-play.github.io است. مقصد انتشار پس از تکمیل شروط، https://mafia-play.github.io/ خواهد بود. وجود مخزن بررسی شده، ولی انتشار سایت در این تحویل انجام یا تایید نشده است. برای مالک و نام مخزن دوباره سوال لازم نیست.
+The selected English name is Mafia Play; the Persian UI name is “مافیابازی”. The existing public repository is [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The final site address is [mafia-play.github.io](https://mafia-play.github.io/), after the publication gates pass. Do not ask again for the owner or repository, create another destination, or publish an incomplete build.
 
-این بسته، کد کامل موجود و مدارک ادامه توسعه را حمل می‌کند. محصول هنوز همه شروط انتشار نهایی را نگذرانده است. پرونده‌های پژوهشی نباید با سناریوهای آماده اجرای خودکار اشتباه شوند.
+The source and continuation records are present. The product has not passed every final release condition. Research dossiers are not automatically executable, certified scenarios. Engineering and handoff prose is English; historical `.fa.md` filenames stay unchanged so links and references continue to work.
 
-## اجرای پروژه
+## Run the project
 
-Node نسخه ۲۴ یا نسخه سازگار جدیدتر و npm لازم است. از پوشه‌ای که `package.json` در آن قرار دارد اجرا کن:
+Use the supported Node 24 release and npm. Run from the directory containing `package.json`:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-نشانی دقیق را از خروجی Vite بردار؛ پورت پیش‌فرض ۵۱۷۳ است. `npm run dev` در این بسته سرور توسعه واقعی با بازتاب تغییر کد را اجرا می‌کند. `npm start` نیز برای توسعه است. هیچ‌کدام backend محصول نیستند.
+Use the exact URL printed by Vite; its default port is 5173. `npm run dev` starts the real development server with source updates. `npm start` is also for development. Neither command is a product backend.
 
-برای ساخت و بررسی خروجی استاتیک:
+For verification and a static-output preview:
 
 ```sh
+npm run typecheck
 npm test
 npm run build
 npm run check:assets
@@ -27,48 +28,51 @@ npm run check:themes
 npm run preview
 ```
 
-خروجی ساخته‌شده نیز در `dist/` همراه بسته است. باز کردن HTML با `file://` جای اجرای برنامه و PWA روی HTTP محلی یا HTTPS را نمی‌گیرد. نصب وابستگی‌ها برای توسعه به دریافت بسته‌ها نیاز دارد؛ کاربران نسخه ساخته‌شده به Node و npm نیاز ندارند.
+`dist/` contains the built output. Opening HTML through `file://` does not replace testing the application and PWA over local HTTP or HTTPS. Installing development dependencies requires package downloads; users of the static build do not need Node or npm. GitHub Actions is disabled by user instruction. Do not add, enable or run CI.
 
-## ترتیب خواندن برای ادامه
+## Read before continuing
 
-1. `AGENTS.md` و `CODEX_CONTINUE_PROMPT.fa.md`.
-2. `handoff/REMAINING_WORK.fa.md`: وضعیت جاری تمام F01 تا F30، کارهای باز و معیارهای بسته شدن.
-3. `docs/approved-decisions.md` و `docs/implementation-plan.md`: اختیار، دامنه و معیارهای مصوب.
-4. قراردادهای مرتبط در `docs/` پیش از تغییر موتور، Schema، ذخیره یا آمار.
-5. `research/user-questionnaire-2026-11-23.md` و فایل نگاشت کنار آن: شماره‌های پایدار پاسخ کاربر.
-6. `quality/release-manifest.json` و `research/release-catalog.json`: وضعیت واقعی شروط انتشار و تعهد سناریوها.
+1. `AGENTS.md` and `CODEX_CONTINUE_PROMPT.fa.md`.
+2. `handoff/REMAINING_WORK.fa.md` for F01 through F30, remaining work and closure criteria.
+3. `docs/approved-decisions.md` and `docs/implementation-plan.md` for authority, scope and acceptance.
+4. Relevant contracts in `docs/` before engine, Schema, storage or statistics changes.
+5. `research/user-questionnaire-2026-11-23.md` and its adjacent map for stable user-answer numbers.
+6. `quality/release-manifest.json` and `research/release-catalog.json` for actual gate and scenario commitments.
+7. `handoff/LATEST_HANDOFF.md` and `docs/progress.md` for current and historical checkpoints.
 
-گزارش‌های قدیمی برای حفظ سابقه باقی مانده‌اند. اگر شمار قدیمی یا وضعیت قبل از اصلاح را دیدی، کد جاری، دفتر پرسش‌ها و ممیزی این بسته را مبنا قرار بده. گذشته را به شاهد تایید تازه تبدیل نکن.
+Earlier reports remain as history. Compare old counts and limitations with current code, the question ledger and dated evidence. Do not turn a previous result into a new verification claim.
 
-## وضعیت مهم همین بسته
+## Current implementation and research boundaries
 
-- تعداد ۳۰ پرونده سناریو، تعداد ۲۰۲ ردیف نقش و نسخه، و تعداد ۱۹۹ رکورد منبع وجود دارد. رکورد منبع لزوما ناشر مستقل نیست.
-- تعداد ۱۶۹ پرسش اصلی حل‌نشده، تعداد ۸ پرسش مشترک و یک پرسش بارگذاری در پرسش‌نامه، شماره‌های ۱ تا ۱۷۸ را می‌سازند.
-- فهرست سناریوهای داخلی قابل انتخاب تازه، `projectScenarios`، خالی است. ساخت دستی و سناریوهای شخصی یا واردشده موجودند. کارگاه قدیمی فقط برای سازگاری ذخیره‌های قبلی باقی مانده است.
-- پناهبان به عنوان سناریوی جدا حذف شده؛ نقش پناه‌بان دادستان باقی است. دادستان بر اساس رونویسی یازده تصویر کاربر است و قواعد مبهم آن هنوز قطعی نشده‌اند.
-- تعداد ۱۲۸ تصویر SVG اختصاصی و محلی وجود دارد. تصویر نقش، صحت قواعد یا پشتیبانی خودکار آن را ثابت نمی‌کند.
-- مشکل مشاهده‌شده `DATABASE_CLOSED` و ناپدیدشدن مجموعه قدیمی در یک مرورگر بررسی، علت قطعی ندارد. هیچ Reset خودکار برای پوشاندن آن اضافه نشود.
-- پوشه `.git` و تاریخچه قابل checkout همراه بسته نیست. شناسه ثبت مبدا در `handoff/ORIGIN.json` فقط برای ردیابی است.
-- مالک و مخزن اکنون مشخص‌اند: mafia-play/mafia-play.github.io، با visibility عمومی و نام شاخه پیش‌فرض main در پاسخ GitHub. فهرست شاخه‌ها هنگام بررسی نتیجه‌ای نداشت؛ وضعیت تازه هنگام شروع باید دوباره خوانده شود. remote در این پوشه محلی تنظیم نشده و مجوز کد خود پروژه هنوز باز است.
+- Versioned custom-rule capabilities now cover final outcome correction, sequential protection/blocking/redirection, explicit shared-actor seat order, staged single-target voting, individual winner selection, deferred phase-entry effects, private item inventory and ability transfers with preserved resources/history. Their exact boundaries are in `docs/engine-contract.md`.
+- The descriptive catalog has 30 scenario dossiers and 202 role/version rows. The earlier inventory had 199 source records; source records do not necessarily represent independent publishers. Consult the current research ledger for later additions.
+- The questionnaire retains all 178 stable numbers and IDs. The current second-pass classification is 18 documented within a profile, 109 partial, 26 unresolved and 25 version-dependent, with both passes retained. No named scenario was promoted to certified automatic execution.
+- The fresh-game built-in catalog `projectScenarios` is empty. Personal/imported definitions and explicit manual handling are available. The older workshop remains for saved-data compatibility.
+- Panahban was removed as a separate scenario following the user's clarification; the Panah-ban role in Dadsetan remains. Dadsetan uses transcriptions of 11 user-supplied images, and ambiguous rules remain unresolved.
+- There are 128 original local SVG designs. Artwork does not establish rule correctness or automatic support.
+- The historical `DATABASE_CLOSED` message and missing older workspace in one review browser have no proven cause. Do not add an automatic Reset to hide the symptom.
+- The user approved MIT for the project code and original artwork on 2026-12-01. Preserve third-party notices and research-source rights. Required devices/testers are available; no physical-device or human-study result follows from availability alone.
 
-## بررسی تازه برای تحویل
+## Historical archive evidence
 
-نصب از فایل قفل، ساخت شامل TypeScript، تعداد ۴۴۶ آزمون در تعداد ۴۳ فایل، بررسی دارایی‌ها و تعداد ۳۰۰ بررسی کنتراست توکن تم موفق شدند. خروجی تازه همان شناسه `8035aeacb27fffb761cf` را دارد: تعداد ۴۰ فایل ضروری و حجم ۲٬۷۲۷٬۲۱۲ بایت. لاگ‌های واقعی در `handoff/verification/` هستند. هشدار اندازه قطعه‌های JavaScript باقی است.
+The recovered package was audited on 2026-12-01 from recorded source `fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e`. It contained no `.git` directory or checkout history. `handoff/ORIGIN.json` records provenance rather than a locally available commit. That archive's remote was unset and its UI still used the earlier name “میز مافیا”; the later continuation rebranded the UI while preserving storage identifiers and initialized the verified empty destination on main.
 
-کنترل `npm run check:release` با کد خروج ۱ و پیام مسدود بودن انتشار پایان یافت؛ این نتیجه به علت کارهای باز است. در این مرحله آزمون تازه مرورگر، دستگاه واقعی یا آفلاین کامل اجرا نشده است. شواهد مرورگر قبلی تاریخ و حدود خود را دارند.
+The archive verification passed installation from the lockfile, 446 tests in 43 files, TypeScript/build, asset checks and 300 theme-token contrast checks. Archive build `8035aeacb27fffb761cf` had 40 essential files totaling 2,727,212 bytes. Logs remain in `handoff/verification/`; the JavaScript chunk warning remained. Those results are historical and have been superseded by later scoped runs, not retroactively changed.
 
-## پوش و انتشار
+At that archive checkpoint, `npm run check:release` exited 1 because publication was blocked. No new full offline, physical-device or browser certification was performed in that archive verification. Earlier browser evidence keeps its original date and limits.
 
-پوشه دارای package.json باید ریشه مخزن mafia-play/mafia-play.github.io باشد. یک لایه اضافی از پوشه‌های بیرونی آرشیو وارد مخزن نکن. اگر مخزن تا زمان ادامه commit دارد، تاریخچه آن مقدم است. اگر نبود ref اولیه تایید شد، نخستین commit را در همان مخزن موجود بساز؛ سازمان یا ریپوی تازه لازم نیست.
+## Commit, push and publication
 
-پوش کد به مقصد تاییدشده و فعال کردن Pages دو مرحله جدا هستند. برای ریپوی موجود، همان تاریخچه و تغییرهای کاربر را حفظ کن. برای ریپوی تازه، از همین snapshot تاریخچه تازه بساز و شناسه مبدا را به عنوان commit موجود جا نزن. Force push و پاک کردن ریپوی مقصد لازم نیست.
+The directory containing `package.json` is the repository root. Preserve the real Git history and user changes; do not replace current code with an old snapshot or add an outer archive directory. Work on main only. The root integrator commits and pushes complete changes using only the user's identity, no coauthor line, messages under 50 characters, and no history rewrite. Do not create branches, rebase, amend existing commits or force-push.
 
-پس از تکمیل واقعی امکانات، تثبیت نسخه‌های متعهد و قبولی همه شروط پیش از انتشار، Pages را روی مقصد انتخاب‌شده راه‌اندازی کن. سپس آزمون نشانی واقعی و `npm run check:release -- --post-publish` لازم است. تغییر برچسب یا حذف آزمون برای عبور از gate مجاز نیست.
+Before every push, run `npm run check:pages-source`, verify that Actions remains disabled, and inspect the absence of deployment workflows. Pages uses the workflow source without an installed deployment workflow. Pushing code and publishing the site are separate actions.
 
-مقصد بالا در ریشه دامنه منتشر می‌شود. تغییر نام نمایشی به مافیابازی نباید نام پایگاه، AAD رمزگذاری، کلیدهای ذخیره یا شناسه PWA را بی‌دلیل عوض کند. نام عملیاتی پایگاه در کد فعلی به pathname هم وابسته است. داده میزبان قبلی خودکار به origin جدید منتقل نمی‌شود؛ Backup و Restore مسیر انتقال کاربر است. پیش از push، workflowها و Source تنظیمات Pages بررسی شوند تا انتشار مستقیم از شاخه باعث انتشار زودهنگام نشود.
+After essential features, committed scenario editions and all pre-publication gates actually pass, publish to the selected Pages destination. The URL is the domain root, not `/mafia-play/` or `/miz-mafia/`. Then verify the real URL and run `npm run check:release -- --post-publish`. Do not bypass a gate by changing a label or deleting a check.
 
-## محتویات بسته
+The display name must not rename the database, encryption AAD, storage keys or PWA identity. The operational database name also depends on pathname. Old-host data does not automatically appear on the new origin; Backup and Restore are the migration path.
 
-کد و استایل، دارایی‌ها و فونت محلی، فایل قفل، Schema و validator، تست‌ها، داده و منابع پژوهش، قراردادها، راهنما، گزارش‌های کیفیت، پرسش‌نامه کامل، پرامپت ادامه و خروجی استاتیک همراه بسته‌اند. اصل دو سند پژوهش اولیه در پوشه `reference-originals/` کنار پوشه کد هستند. فایل `PACKAGE_MANIFEST.json` در ریشه زیپ، اندازه و SHA-256 هر فایل دیگر را ثبت می‌کند.
+## Archive contents and exclusions
 
-`node_modules`، کش ابزار، اطلاعات واقعی بازیکنان، کلید و توکن، تنظیمات حساب و پوشه Git داخل بسته نیستند. حذف وابستگی‌های نصب‌شده از آرشیو به معنی حذف فایل قفل یا فایل‌های ضروری خروجی سایت نیست.
+The delivered archive included code/styles, assets/local fonts, lockfile, Schema/validators, tests, research records/sources, contracts, guides, quality reports, questionnaire, continuation prompt and static output. The two original research documents were outside the code directory in `reference-originals/`. `PACKAGE_MANIFEST.json` at the archive root recorded each other file's size and SHA-256.
+
+The archive excluded `node_modules`, tool caches, real player data, keys/tokens, account configuration and Git metadata. Excluding installed dependencies did not remove the lockfile or required site assets. The current repository adds real continuation history; the archive description remains provenance only.

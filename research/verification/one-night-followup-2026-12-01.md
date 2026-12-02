@@ -1,33 +1,33 @@
-# پیگیری محدود شواهد برد در ONUW
+# Bounded ONUW outcome evidence follow-up
 
-تاریخ دسترسی: ۲۰۲۶-۱۲-۰۱. شماره‌ها و شناسه‌های زیر با بسته تثبیت‌شده `questions-091-178-2026-12-01:pass-2` تطبیق داده شدند. سناریوی آن‌ها `onuw_base_2015` است. این یادداشت شواهد تکمیلی را ثبت می‌کند؛ JSON، پاسخ‌ها، وضعیت پرسش‌ها و سطح پشتیبانی تغییر نکرده‌اند.
+Access date: 2026-12-01. The numbers and identifiers below were checked against the frozen `questions-091-178-2026-12-01:pass-2` bundle. Their scenario is `onuw_base_2015`. This note records supplementary evidence; it did not change JSON, answers, question status or support level.
 
-## یادداشت طراح در سال ۲۰۱۵
+## Designer diary from 2015
 
-منبع اولیه: [Designer Diary: One Night Ultimate Vampire](https://boardgamegeek.com/blogpost/44582/designer-diary-one-night-ultimate-vampire)، نوشته Ted Alspach با شناسه عمومی `toulouse`، انتشار ۲۰۱۵-۱۱-۱۶.
+Primary source: [Designer Diary: One Night Ultimate Vampire](https://boardgamegeek.com/blogpost/44582/designer-diary-one-night-ultimate-vampire), by Ted Alspach under the public identifier `toulouse`, published 2015-11-16.
 
-محدوده خوانده‌شده: متن نمایه‌شده بخش مقایسه Tanner در بازی اصلی با Assassin، در ادامه بخش طراحی نشان‌ها. متن بندها و انتساب نویسنده و تاریخ خوانده شد، نه فقط عنوان یا چکیده نتیجه. بازکردن صفحه زنده در این بررسی پاسخ ۴۰۳ داد.
+Scope read: the indexed body comparing the original game's Tanner with the Assassin, following the mark-design discussion. The paragraphs, author attribution and date were read, beyond the result title or snippet. Opening the live page during this review returned 403.
 
-طراح توضیح می‌دهد مرگ Tanner در بازی اصلی مانع برد تیم گرگ می‌شود؛ در مقابل، برد Assassin می‌تواند با برد تیم دیگر همراه باشد. این بیان تاریخی به پرسش ۱۵۸ (`EN-ONUW-O01`) و پیشینه منابع پرسش ۱۶۴ (`EN-ONUW-O07`) مربوط است. متن درباره برد Minion در نبود گرگ حکم مستقلی نمی‌دهد و اصلاح منتسب به سال ۲۰۲۱ را تایید یا رد نمی‌کند. قواعد Vampire نیز به بازی پایه منتقل نشده‌اند.
+The designer explains that the original Tanner's death prevents the Werewolf team from winning, while an Assassin win can accompany another team's win. This historical statement relates to question 158 (`EN-ONUW-O01`) and source chronology in question 164 (`EN-ONUW-O07`). It does not give a separate ruling for a Minion win without Werewolves or confirm or reject the correction attributed to 2021. Vampire rules were not imported into the base game.
 
-## پاسخ طراح درباره نتیجه بدون کشته
+## Designer reply on a result with no deaths
 
-منبع اولیه: [Bodyguard & Prince & Lone Wolf](https://boardgamegeek.com/thread/1291931/bodyguard-and-prince-and-lone-wolf)، پاسخ Ted Alspach با شناسه `toulouse`، مورخ ۲۰۱۴-۱۲-۲۹.
+Primary source: [Bodyguard & Prince & Lone Wolf](https://boardgamegeek.com/thread/1291931/bodyguard-and-prince-and-lone-wolf), Ted Alspach's reply under `toulouse`, dated 2014-12-29.
 
-محدوده خوانده‌شده: نخستین پاسخ طراح به پرسش آغاز رشته، شامل حالت بدون کشته پس از حفاظت Bodyguard و حالت Bodyguard همراه Prince. متن پاسخ و انتساب آن در نمایه جستجو خوانده شد. صفحه زنده همین رشته در این نوبت باز نشد؛ برای آن نتیجه دسترسی تازه‌ای ادعا نمی‌شود.
+Scope read: the first designer reply to the opening question, including no death after Bodyguard protection and the Bodyguard/Prince case. The reply and attribution were read in the search index. This thread's live page was not opened in this pass; no fresh live-access result is claimed for it.
 
-در این دو حالت، طراح نتیجه بدون کشته را مساوی نمی‌نامد: نبود گرگ را به برد روستاییان و حضور گرگ را به برد گرگ‌ها وصل می‌کند. این شاهد مجاور پرسش ۱۶۳ (`EN-ONUW-O06`) است، ولی زنجیره Hunter و همزاد Hunter را شرح نمی‌دهد. توضیحات Minion در ادامه رشته متعلق به کاربران دیگر است و به طراح منتسب نشده‌اند. از این پاسخ نیز ممنوعیت عمومی نتیجه بدون برنده یا پاسخ همه برخوردهای Minion و Tanner استنتاج نمی‌شود.
+In these two cases the designer does not call the no-death result a draw: no Werewolves means the Villagers win, while the presence of a Werewolf means the Werewolves win. This is adjacent evidence for question 163 (`EN-ONUW-O06`), but does not explain the Hunter/Doppelganger-Hunter chain. Later Minion explanations are other users' replies and are not attributed to the designer. This reply does not establish a general ban on no-winner results or answer every Minion/Tanner interaction.
 
-## ترکیب منتشرشده ناشر با دو Tanner
+## Publisher combination containing two Tanners
 
-منبع اولیه: [One Night Ultimate Werewolf Combinations](https://beziergames.com/blogs/news/one-night-ultimate-werewolf-combinations)، نوشته Nathan McKeehan و Lindsay Schlesser در سایت ناشر، انتشار ۲۰۲۱-۰۸-۰۲.
+Primary source: [One Night Ultimate Werewolf Combinations](https://beziergames.com/blogs/news/one-night-ultimate-werewolf-combinations), by Nathan McKeehan and Lindsay Schlesser on the publisher's site, published 2021-08-02.
 
-محدوده خوانده‌شده: بخش `2nd Option for 10 Player Mixed Experience Levels` و فهرست نقش‌های همان بخش. متن صفحه ناشر قابل خواندن بود. فهرست ترکیبی از ONUW، Daybreak و Bonus Roles است و Tanner را دو بار ذکر می‌کند.
+Scope read: `2nd Option for 10 Player Mixed Experience Levels` and its role list. The publisher page's text was accessible. This mixed ONUW, Daybreak and Bonus Roles roster lists Tanner twice.
 
-این شاهد به زمینه پرسش ۱۶۲ (`EN-ONUW-O05`) و تفکیک منابع در پرسش ۱۶۴ (`EN-ONUW-O07`) مربوط است. وجود دو Tanner در فهرست، شرط برد فردی آن‌ها، وضعیت همزاد Tanner یا مجوز همین ترکیب در بازی پایه را ثابت نمی‌کند. این بخش درباره نتیجه برد یا مرگ هم‌زمان توضیحی ندارد.
+This relates to the context of question 162 (`EN-ONUW-O05`) and source separation in question 164 (`EN-ONUW-O07`). Two Tanners in a roster do not establish their individual win conditions, the Doppelganger-Tanner case or permission to use that roster in the base game. The section does not explain winning outcomes or simultaneous deaths.
 
-## مرز نسخه و موارد باز
+## Edition limits and open questions
 
-سال ۲۰۲۳ در [فایل رسمی Narration](https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_Online_Narration.pdf?v=1665571388)، حق نشر چاپ‌شده در پایین صفحه سوم است. خواندن این فایل در دور دوم ثبت شده بود؛ در این پیگیری دوباره خوانده‌شده ادعا نمی‌شود. آن تاریخ، شماره چاپ قاعده‌نامه یا شاهد ویرایش تازه قواعد برد نیست. تاریخ پست‌های ۲۰۱۳، ۲۰۱۴ و ۲۰۱۵ نیز تاریخ همان پاسخ‌هاست، نه شماره ویرایش دفترچه.
+The year 2023 in the [official Narration PDF](https://cdn.shopify.com/s/files/1/0740/4855/files/ONUW_Online_Narration.pdf?v=1665571388) is the copyright printed at the bottom of page three. Reading that file was recorded in pass two; this follow-up does not claim a fresh reread. That date is neither a rulebook printing number nor evidence of a revised outcome-rule edition. The 2013, 2014 and 2015 post dates likewise date those replies, not a rulebook revision.
 
-اصل اصلاح منتسب به ۲۰۲۱ برای پرسش ۱۵۸ همچنان خوانده نشده است. برای پرسش ۱۵۹ (`EN-ONUW-O02`)، مرگ مشترک Minion و فرد دیگر؛ پرسش ۱۶۰ (`EN-ONUW-O03`)، دو Minion بدون گرگ؛ و پرسش ۱۶۱ (`EN-ONUW-O04`)، دریافت بدل کپی‌نشده توسط Drunk، پاسخ اولیه مستقیم تازه‌ای به دست نیامد. این سه یافته هیچ‌یک آن شکاف‌ها را نمی‌بندند. پس از موانع دسترسی تکراری، تلاش مستقیم متوقف شد؛ از مرورگر دسکتاپ یا API سرویس زیرنویس استفاده نشد.
+The original correction attributed to 2021 for question 158 remains unread. No fresh direct primary answer was found for question 159 (`EN-ONUW-O02`), a Minion and another player dying together; question 160 (`EN-ONUW-O03`), two Minions without Werewolves; or question 161 (`EN-ONUW-O04`), a Drunk receiving an uncopied Doppelganger. None of these three findings closes those gaps. Direct attempts stopped after repeated access barriers; neither desktop browsing nor a transcript-service API was used.

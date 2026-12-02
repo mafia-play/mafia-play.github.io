@@ -1,40 +1,40 @@
-# اثرهای تأخیری، ۲۰۲۶/۱۲/۰۱
+# Deferred effects, 2026-12-01
 
-این checkpoint روی main، قرارداد سفارشی `phase-deferred.v1`، رابط آن و شاهد بازیابی واقعی را ثبت می‌کند. نشان پشتیبانی هیچ سناریوی پژوهشی تغییر نکرده است.
+This checkpoint on main records the custom `phase-deferred.v1` contract, its UI and evidence from an actual restore. No researched scenario's support badge changed.
 
-## رفتار پیاده‌شده
+## Implemented behavior
 
-- حذف، احیا، تغییر تیم یا مشاهده خصوصی با موعد صریح ۱ تا ۱۰۰ انتقال موفق مرحله؛ ثبت هدف و هویت عامل در همان نقطه اجرای توانایی، پس از تغییر هدف و اثرهای قبلی.
-- شرایط مستقل عامل و هدف در موعد اجرا؛ لغو در نقض شرط عامل، نتیجه نامعتبر در نقض شرط هدف، ثبت بدون تغییر برای اثر بی‌تغییر. مصرف موفق در زمان ورود به صف است؛ موعد و لغو مصرف تازه یا استرداد ندارند.
-- اجرای مرتب پیش از تصمیم‌های مرحله مقصد، شامل مقصد دستی یا رای‌گیری؛ حفاظت، بلاک و تغییر هدف مقصد روی صف ورودی اعمال نمی‌شوند. صف با انتقال مالکیت توانایی جابه‌جا نمی‌شود.
-- لغو گروهی خصوصی با دلیل در بازی فعال یا متوقف؛ حفظ دلیل پس از شکست ذخیره، جلوگیری از لغو ناخواسته زیرمجموعه پس از تغییر صف، نمایش متمایز توانایی، شماره اثر، مقصد و شرایط.
-- صف حداکثر ۲۵۶ مورد و نتیجه جاری حداکثر ۷۶۸ مورد؛ بودجه مشترک شرط انتقال و اجرای ورودی، شکست اتمی، undo/redo و بازپخش کامل. شناسه مشاهده از شماره رویداد پذیرفته‌شده می‌آید تا شاخه تازه پس از undo هویت قبلی را تکرار نکند.
-- Builder برای همه سیاست‌ها، حفظ پیش‌نویس ناقص، خروجی معتبر، توضیح Library و پیام‌های دو زبان. رابط انتقال مرحله اکنون اعلان اختیاری را اجباری نمی‌کند؛ الزام نسخه همچنان رعایت می‌شود.
+- Elimination, revival, team change or private observation with an explicit due time of 1 to 100 successful phase advances; target and actor identity are captured at that ability's resolution point, after redirection and earlier effects.
+- Independent actor and target conditions at the due time; cancellation on actor-condition failure, an invalid result on target-condition failure, and a recorded no-op for an unchanged effect. Successful usage is consumed on scheduling; execution or cancellation neither consumes again nor refunds it.
+- Ordered execution before decisions in the destination phase, including a manual or voting destination. Destination protection, blocking and redirection do not apply to incoming effects. Transferring ability ownership does not move the queue.
+- Private batch cancellation with a reason in an active or paused game; reason retention after a failed save, protection against accidentally cancelling a subset after the queue changes, and distinct display of ability, effect index, destination and conditions.
+- At most 256 queued entries and 768 current results; a shared budget for transition conditions and incoming resolution, atomic failure, undo/redo and full replay. Observation identifiers use the accepted event sequence so a new branch after undo does not reuse an old identity.
+- Builder support for every policy, retention of incomplete drafts, valid export, Library explanations and messages in both languages. Phase-advance UI no longer requires an optional announcement; the version's actual requirement still applies.
 
-## آزمون محلی
+## Local tests
 
-Node 24.23.0: مجموعه کامل نهایی ۸۶۸ تست در ۷۰ فایل، TypeScript، build، ۴۳ دارایی محلی با hash و ۳۰۰ بررسی کنتراست قبول شدند. ۳۸ بررسی مستقل بیشتر، دو ایراد بودجه مشترک و هویت مشاهده را پیش از پذیرش نهایی پیدا کردند و پس از اصلاح قبول شدند. هشدار اندازه chunk باقی است.
+Node 24.23.0: the final full suite passed 868 tests in 70 files, TypeScript, build, 43 hashed local assets and 300 contrast checks. A further 38 independent checks found the shared-budget and observation-identity bugs before final acceptance, then passed after fixes. The chunk-size warning remains.
 
-تست ذخیره، رقابت دو نویسنده با فقط یک CAS برنده، پشتیبان gzip رمزگذاری‌شده از صف معلق، restore در فضای رمزگذاری‌شده تازه، بستن و بازکردن پایگاه، اجرای صف بازیابی‌شده، نسخه سناریوی ثابت و بازپخش کامل را بررسی کرد. fixtureهای قدیمی تغییر بایتی نداشتند.
+Storage tests covered a two-writer race with one CAS winner, an encrypted gzip backup of a pending queue, restore into a fresh encrypted vault, database close/reopen, execution of the restored queue, a frozen scenario version and full replay. Legacy fixtures remained byte-identical.
 
-build نهایی: `0cf6bc223c65ecea66ba`، تعداد ۴۳ فایل ضروری و ۳۹۹۲۹۴۳ بایت. build به تنهایی شاهد آفلاین نیست.
+Final build: `0cf6bc223c65ecea66ba`, 43 essential files and 3,992,943 bytes. A build alone is not offline evidence.
 
-## مرورگر درون جلسه
+## In-session browser
 
-Chromium داخل برنامه، با داده کاملا ساختگی. پس از آماده‌شدن cache، همه تب‌های برنامه بسته و بسته تازه فعال شد. میزبان محلی متوقف شد و درخواست مستقیم HTTP شکست خورد. در همان process آماده، تب تازه تنظیمات و restore را باز کرد.
+In-app Chromium used entirely synthetic data. Once the cache was ready, all app tabs were closed and the new bundle activated. The local host was stopped and a direct HTTP request failed. In that same prepared process, a fresh tab opened settings and restore.
 
-فایل نسخه ۱ با یک بازی، پنج رویداد و سه اثر معلق اعتبارسنجی و در فضای رمزگذاری‌شده تازه بازیابی شد. یک حذف با دلیل لغو شد؛ صف دو موردی پس از refresh و بازکردن دوباره فضای رمزگذاری‌شده باقی ماند. هنگام ورود به روز، تغییر تیم پیش از مشاهده اجرا شد و پاسخ مشاهده تیم تازه بود. مصرف توانایی یک باقی ماند. مشاهده ابتدا پشت دکمه نمایش خصوصی پنهان بود؛ نمایش صریح آن barrier تاریخچه را ثبت کرد. بازپخش UI هر هشت رویداد را قبول کرد. نمای عمومی فقط مرحله و بازیکنان را داشت، بدون صف، سیاست، نقش، دلیل یا پاسخ مشاهده.
+A version 1 file with one game, five events and three pending effects was validated and restored into a fresh encrypted vault. One elimination was cancelled with a reason; the two-entry queue survived refresh and reopening the encrypted vault. On entering day, team change ran before observation and the observation returned the new team. Ability usage stayed at one. Observation was initially hidden behind the private reveal button; explicit reveal recorded the history barrier. UI replay accepted all eight events. The public projection contained only phase and players, with no queue, policy, role, reason or observation answer.
 
-یک ایراد رابط در این آزمون مشخص شد: برای مرحله‌ای که اعلان اجباری نداشت، دکمه انتقال تا اعلان عمومی نمایش داده نمی‌شد. اصلاح شد؛ چهار آزمون مستقل رفتار اعلان الزامی، اختیاری، پس از اعلان و حالت توقف را بررسی می‌کنند. پس از فعال‌کردن بسته اصلاح‌شده، انتقال بدون اعلان عمومی با میزبان خاموش اجرا شد.
+This check found a UI bug: in a phase without a required announcement, the advance button stayed hidden until a public announcement. It was fixed; four independent tests cover required, optional, already-announced and paused behavior. After activating the corrected bundle, advancement without a public announcement worked with the host stopped.
 
-خروجی واقعی بازی در Node دوباره اعتبارسنجی و با تاریخچه کامل دقیقا بازسازی شد:
+The actual game export was validated again in Node and reconstructed exactly from the complete history:
 
-- فایل خارج Git: `mafia-game-TEST_ONLY_DEFERRED_BROWSER_GAME.json`، اندازه ۴۴۷۲۳ بایت.
+- File outside Git: `mafia-game-TEST_ONLY_DEFERRED_BROWSER_GAME.json`, 44,723 bytes.
 - SHA-256: `5408407466a89eefc2024d4360d5bdc49ac97c8ea9aa76e6900095351c168ec8`.
-- تعداد رویداد ۸، شماره ورود ۷، صف خالی، مصرف یک و پاسخ متعلق به عامل اولیه.
+- Eight events, entry sequence 7, empty queue, usage one and an answer belonging to the original actor.
 
-این آزمون cold process، قطع نصب، eviction، quota واقعی، Safari یا دستگاه فیزیکی را ثابت نمی‌کند. تب‌ها و میزبان پس از آزمون بسته شدند. عبارت‌های عبور ساختگی خارج Git ماندند؛ مجموعه‌های قبلی حذف یا بازنویسی نشدند.
+This check does not establish a cold process, interrupted installation, eviction, real quota exhaustion, Safari or physical-device behavior. Tabs and host were closed afterward. Synthetic passphrases stayed outside Git; prior collections were neither deleted nor overwritten.
 
-## وضعیت انتشار
+## Publication status
 
-پیش از پوش، Pages روی منبع workflow، پوشه workflow خالی و GitHub Actions در سطح مخزن غیرفعال بود. `check:release` به‌درستی رد شد؛ کاتالوگ متعهد و gateهای ضروری آماده نیستند. مقصد نهایی ریشه `https://mafia-play.github.io/` است؛ در این checkpoint انتشار انجام نشده است. انتقال آیتم و توانایی، حل هم‌زمان، triggerهای پیچیده، رای تخصصی و پذیرش دستگاه/انسان باقی‌اند.
+Before the push, Pages used the workflow source, the workflow directory was empty and GitHub Actions were disabled at repository level. `check:release` correctly failed; the committed catalog and required gates were not ready. The final destination is the root `https://mafia-play.github.io/`; nothing was published at this checkpoint. Item and ability transfers, simultaneous resolution, complex triggers, specialized voting and device/human acceptance remained open.

@@ -1,45 +1,43 @@
-# قرارداد ذخیره‌سازی، فضای محلی و پشتیبان — ساختار DB نسخه ۲
+# Storage, workspace and Backup contract, database layout 2
 
-وضعیت: قرارداد مشترک تأییدشده برای پیاده‌سازی داخلی در ۲۰۲۶-۱۱-۲۳؛ کارایی KDF و رفتار دستگاه واقعی هنوز gate انتشارند. این سند متعلق به مخزن محصول است. API در این سند حد مشترک `src/storage/` با domain و UI را مشخص می‌کند؛ وابستگی مستقیم به domain، React یا سرویس شبکه ندارد.
+Status: shared contract approved for internal implementation on 2026-11-23. KDF performance and real-device behavior remain release gates. This product document defines the boundary between `src/storage/`, domain and UI; storage has no direct domain, React or network-service dependency.
 
-## ۱. تصمیم و محدوده
+## 1. Decision and scope
 
-داده‌های کاربر در IndexedDB همان origin نگهداری می‌شوند. `localStorage` محل نگهداری بازی، نقش، کلید، عبارت عبور یا Backup نیست. فایل‌های ثابت برنامه و service worker مسئولیت جدا دارند؛ حذف cache برنامه نباید DB را حذف کند.
+User data stays in IndexedDB for the current origin. localStorage does not hold games, roles, keys, passphrases or Backup. Static files and service worker have a separate responsibility; clearing application cache must not delete the database.
 
-| گزینه                            | تناسب با نیاز فعلی                                                                                                                     | تصمیم                                                             |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| IndexedDB خام + wrapper شخصی     | تراکنش و کلید مرکب کافی دارد؛ مدیریت lifecycle، خطا و completion باید در پروژه بازنویسی و آزموده شود.                                  | ممکن، ولی صرفه‌ای در بازنویسی wrapper عمومی دیده نشد.             |
-| `idb` بسته‌بندی‌شده همراه برنامه | API نزدیک استاندارد، Promise برای request و `tx.done` برای پایان تراکنش؛ برای collectionهای کلیدمحور و CAS مناسب است.                  | انتخاب پیشنهادی؛ نسخه دقیق و lockfile را مالک ابزار تثبیت می‌کند. |
-| Dexie                            | query، schema DSL و قابلیت‌های پیشرفته مفید دارد؛ این لایه اکنون query واکنشی یا join پیچیده ندارد. قوانین عمر تراکنش همچنان برقرارند. | وابستگی اضافه فعلا توجیه ندارد.                                   |
+| Option                              | Fit                                                                                                                                     | Decision                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Raw IndexedDB with a custom wrapper | Sufficient transactions/compound keys, but lifecycle, errors and completion require implementation/tests.                               | Possible, without a demonstrated benefit from rebuilding a general wrapper. |
+| Bundled `idb`                       | Close to the standard API, request Promises and tx.done; suits keyed collections and CAS.                                               | Selected approach; exact version/lockfile belong to tooling.                |
+| Dexie                               | Useful query/schema/reactivity features; no current need for reactive queries or complex joins. Transaction-lifetime rules still apply. | Extra dependency is not currently justified.                                |
 
-هیچ dependency از CDN بارگذاری نمی‌شود. تست واحد از `fake-indexeddb` و Vitest استفاده می‌کند؛ fake اثبات رفتار دیسک، quota، Safari، eviction یا قطع برق نیست.
+No dependency loads from a CDN. Unit tests use fake-indexeddb and Vitest; a fake does not prove disk, quota, Safari, eviction or power-loss behavior.
 
-## ۲. مدل داده و نسخه‌ها
+## 2. Data and versions
 
-- نام DB پیش‌فرض: `mafia-platform-local`؛ نسخه ساختار IndexedDB: `2`.
-- نسخه wire schema ذخیره: `1`؛ envelope پیش‌فرض پشتیبان نسخه `1` و خروجی فشرده اختیاری نسخه `2` است. این‌ها با نسخه قواعد سناریو و `engineContract` تفاوت دارند.
-- collectionها: `games`, `groups`, `presets`, `scenarios`, `settings`, `history`.
-- همه payloadها JSON-safe هستند: null، boolean، رشته، عدد finite، آرایه و plain object. Date، Map، Set، bigint، undefined، function، cycle و prototype سفارشی پذیرفته نیستند.
-- کلیدهای `__proto__`، `prototype` و `constructor` در هر عمق رد می‌شوند؛ هیچ import با merge ناامن وارد object موجود نمی‌شود.
-- شناسه‌ها رشته محدود و غیرتهی‌اند. مرز workspace در کلید ذخیره است؛ `workspaceId` نباید بخشی از GameState باشد تا انتقال به namespace تازه معنای بازی را تغییر ندهد.
+- Default database: `mafia-platform-local`; IndexedDB layout version `2`.
+- Storage wire schema `1`; default Backup envelope `1`, optional compressed output `2`. These differ from scenario-rule and engineContract versions.
+- Collections: `games`, `groups`, `presets`, `scenarios`, `settings`, `history`.
+- Payloads are JSON-safe null, booleans, strings, finite numbers, arrays and plain objects. Reject Date, Map, Set, bigint, undefined, functions, cycles and custom prototypes.
+- Reject `__proto__`, `prototype` and `constructor` at every depth. Never merge imports unsafely into existing objects.
+- IDs are bounded nonempty strings. Workspace isolation belongs in storage keys, not GameState.workspaceId, so restoring to a fresh namespace does not change game meaning.
 
-Object storeها:
+| Store        | Key                               | Data/purpose                                                                                                                  |
+| ------------ | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `workspaces` | `id`                              | Public label/times/layout, lockEpoch, protection mode and random DEK wrapped with a passphrase-derived key                    |
+| `documents`  | `[workspaceId, collection, id]`   | Revision, tombstone or encoded payload; workspace and workspace+collection indexes                                            |
+| `events`     | `[workspaceId, gameId, sequence]` | Append-only event coordination headers and encoded payload; workspace and workspace+game indexes                              |
+| `commits`    | `[workspaceId, gameId, commitId]` | Idempotency request fingerprint and resulting revision/lastSequence; sensitive receipt data encrypted in protected workspaces |
+| `metadata`   | `reset-epoch`                     | Only `{key:'reset-epoch',schemaVersion:1,resetEpoch:number}`, a durable nonprivate invalidation counter                       |
 
-| Store        | کلید                              | داده/هدف                                                                                                                  |
-| ------------ | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `workspaces` | `id`                              | label عمومی، زمان‌ها، نسخه ساختار، lockEpoch، نوع حفاظت و DEK تصادفی wrapشده با کلید مشتق از عبارت عبور                   |
-| `documents`  | `[workspaceId, collection, id]`   | revision، tombstone یا payload کدشده؛ index روی workspace و workspace+collection                                          |
-| `events`     | `[workspaceId, gameId, sequence]` | رویدادهای append-only با header هماهنگی و payload کدشده؛ index روی workspace و workspace+game                             |
-| `commits`    | `[workspaceId, gameId, commitId]` | رسید idempotency شامل fingerprint درخواست و revision/lastSequence نتیجه؛ بخش حساس در workspace محافظت‌شده رمزگذاری می‌شود |
-| `metadata`   | `reset-epoch`                     | فقط `{key:'reset-epoch',schemaVersion:1,resetEpoch:number}`؛ شمارنده ابطال پایدار، بدون داده خصوصی                        |
+Database migration 1 to 2 adds only metadata and initial resetEpoch=0. The four previous stores, payloads, ciphertext, AAD, revisions and IDs do not change. Record schema and v1 Backup stay version 1. versionchange closes an old connection; incompatible tabs or blocked upgrades produce visible errors rather than data deletion.
 
-مهاجرت DB از نسخه ۱ به ۲ فقط store `metadata` و مقدار اولیه `resetEpoch=0` را اضافه می‌کند. چهار store قبلی، payload، ciphertext، AAD، revision و شناسه‌ها عوض نمی‌شوند. نسخه schema رکورد و فایل Backup همچنان ۱ است. `versionchange` اتصال قدیمی را می‌بندد؛ تب قدیمی ناسازگار یا ارتقای مسدودشده باید خطای روشن بدهد، نه حذف داده.
+Existing document revisions are positive integers. expectedRevision:null means the caller expects an ID never to have existed; first revision is 1. All writes require numeric revision expectations. Deletion retains a tombstone with a new revision to prevent delete/recreate ABA; copying a game uses a new ID.
 
-revision سندهای موجود عدد صحیح مثبت است. `expectedRevision:null` یعنی caller انتظار دارد این شناسه هرگز ایجاد نشده باشد؛ اولین revision برابر ۱ است. مقدار عددی revision در همه writeها الزامی است. حذف tombstone با revision جدید باقی می‌گذارد تا حذف و ساخت مجدد یک شناسه باعث مشکل ABA نشود؛ کپی بازی شناسه تازه می‌گیرد.
+## 3. Shared API
 
-## ۳. API مشترک
-
-این بلوک فقط قرارداد نوع/رفتار است، نه کد پیاده‌سازی محصول:
+This block specifies types/behavior, not product implementation code:
 
 ```ts
 type Collection = 'games' | 'groups' | 'presets' | 'scenarios' | 'settings' | 'history';
@@ -74,183 +72,183 @@ store.restoreImport(stage, { protection, labelSuffix?, signal? }): Promise<Works
 validateGameHistory(snapshot, events, { signal? }): void | Promise<void>;
 ```
 
-`protection` صریح است: `{mode:'plain'}` یا `{mode:'encrypted',passphrase:string}`. `WorkspaceSession` و `StagedImport` opaque هستند؛ کلید یا payload خام در خود token قرار نمی‌گیرد. اعتبار token با مالکیت داخلی instance و WeakMap کنترل می‌شود؛ ساخت object مشابه، کپی کردن، cast TypeScript یا عوض کردن summary اعتبار ایجاد نمی‌کند. session بعد از lock/close نامعتبر می‌شود. summary مرحله import immutable و بدون اختیار نوشتن است. `validateDocument(collection,value,recordId)` و `validateEvent(value)` callbackهای همگام و trusted برنامه‌اند؛ در stage/read/write اعمال می‌شوند و در صورت شکست خطای ثابت بدون echo داده برمی‌گردد. UI باید storage را با validator دقیق domain برای games/scenarios و رویدادها بسازد؛ این امر نسخه ناشناخته engine در event واردشده را نیز پیش از restore رد می‌کند. callback از فایل ورودی گرفته نمی‌شود و payload را تغییر نمی‌دهد. آرگومان سوم کلید واقعی سند است؛ validator برنامه برای games/groups/presets برابری `value.id === recordId` و برای scenarios برابری `id@version` را کنترل می‌کند. این کنترل در خواندن، نوشتن، export، stage و restore اجرا می‌شود تا شناسه داخل payload نتواند ویرایش بعدی را به رکورد دیگری هدایت کند.
+Protection is explicit: `{mode:'plain'}` or `{mode:'encrypted',passphrase:string}`. WorkspaceSession and StagedImport are opaque, without raw keys/payloads. Instance ownership and WeakMap identity establish token validity; lookalike objects, copies, TypeScript casts or modified summaries confer no authority. Lock/close invalidates sessions. Staging summary is immutable and grants no write authority.
 
-`read/list` همه collectionها را یکسان می‌خوانند. `put` برای collectionهای غیر بازی است؛ نوشتن `games` فقط از `commitGame` می‌گذرد تا invariant تاریخچه دور زده نشود. حذف بازی، tombstone و حذف event/receiptهای همان بازی را در یک تراکنش انجام می‌دهد. نام، archive و وضعیت بازی باید از فرمان domain و `commitGame` تغییر کنند.
+validateDocument(collection,value,recordId) and validateEvent(value) are synchronous trusted application callbacks applied during stage/read/write, returning fixed failures without echoing private data. Construct storage with exact game/scenario/event domain validators so unknown engine versions reject before restore. Callbacks never come from imported files or mutate payloads. The third argument is the actual key; app validation checks value.id===recordId for games/groups/presets and id@version for scenarios. Read/write/export/stage/restore all enforce identity so a payload cannot redirect a later edit to another record.
 
-`discardSession` فقط token داده‌شده و ارجاع کلید همان نشست را از WeakMap/Set داخلی instance کنار می‌گذارد. همگام و idempotent است، حتی پس از close؛ DB، lockEpoch و BroadcastChannel را تغییر نمی‌دهد و نشست دیگر همان workspace در همین instance یا تب دیگر را قفل نمی‌کند. این API برای unlock دیررسِ بی‌استفاده یا شکست attach است. دکمه قفل عمومی همچنان `lock(session)` را فراخوانی می‌کند؛ نباید پیش از آن همان token discard شود. حذف ارجاع، تضمین پاک‌سازی فیزیکی حافظه نیست.
+read/list access every collection consistently. put is for nongame collections; games use commitGame to preserve the history invariant. Game deletion atomically writes its tombstone and removes that game's events/receipts. Names, archive and game state change through domain commands and commitGame.
 
-پارامتر generic فقط برای ergonomics TypeScript است؛ تضمین معنای `T` ایجاد نمی‌کند. storage مرز JSON/نسخه/ایمنی را کنترل می‌کند؛ اعتبار قواعد، schema دقیق GameState و اعتماد به claims سناریوی واردشده با domain/app است. Import هرگز با یک claim مانند `tested:true` نقش را اجرایی یا معتبر اعلام نمی‌کند.
+discardSession synchronously/idempotently removes only that token and key reference from the instance's WeakMap/Set, even after close. It changes no database, lockEpoch or BroadcastChannel and does not lock another session/tab for the workspace. Use it for an unused late unlock or failed attachment. The deliberate lock button still calls lock(session), without discarding that token first. Removing references does not guarantee physical memory erasure.
 
-## ۴. ثبت اتمیک بازی و چند تب
+TypeScript generics improve caller typing but do not prove T's meaning. Storage checks JSON/version/safety; domain/app own exact GameState semantics and imported support claims. An imported tested:true never makes a role executable or certified.
 
-ورودی `commitGame`: `gameId`, `expectedRevision`, `snapshot`, `events`, `commitId`. `commitId` همان `commandId` domain است. snapshot دارای header ساختاری `revision` و `lastSequence` است؛ eventها `gameId`, `commandId`, `sequence`, `revision`, `index` دارند و بقیه payload JSON-safe است.
+## 4. Atomic game commits and multiple tabs
 
-- بازی تازه: `expectedRevision:null`، snapshot revision=۱. حالت مقدماتی درون domain می‌تواند revision=۰/lastSequence=۰ باشد اما هنوز سند ذخیره‌شده نیست.
-- بازی موجود: snapshot revision باید `expectedRevision + 1` باشد.
-- sequenceها از ۱ شروع می‌شوند و در کل بازی پیوسته‌اند. index در batch فرمان از ۰ شروع می‌شود. همه eventهای یک فرمان همان revision جدید و commitId را دارند.
-- `snapshot.lastSequence` برابر آخرین sequence ثبت‌شونده است؛ هر commit دست‌کم یک event دارد تا revision بدون تاریخچه تولید نشود. شناسه رویدادها/بازی باید با ورودی سازگار باشد.
-- snapshot خودش log رویداد را تکرار نمی‌کند. revision ذخیره و revision domain در commitGame باید برابر باشند.
+commitGame accepts gameId, expectedRevision, snapshot, events and commitId. commitId is the domain commandId. Snapshot coordination headers contain revision/lastSequence; events contain gameId, commandId, sequence, revision and index, with JSON-safe remaining payload.
 
-ترتیب عملیات:
+- New game: expectedRevision:null and snapshot revision 1. Domain planning may use base revision/lastSequence 0 before a saved document exists.
+- Existing game: snapshot revision is expectedRevision+1.
+- Global sequences start at 1 and remain contiguous; command-batch index starts at 0. A command's events share its new revision/commitId.
+- snapshot.lastSequence is the last committed sequence. Each commit has at least one event, and IDs/header values agree.
+- Snapshot does not embed the journal. Storage/domain revisions agree at commitGame.
 
-1. ورودی و headerها کنترل و fingerprint canonical درخواست محاسبه می‌شود؛ crypto و serialize خارج از تراکنش write انجام می‌شود.
-2. snapshot فعلی/آخرین sequence خوانده می‌شود تا payloadها با AAD درست آماده شوند. این خواندن به تنهایی مجوز write نیست.
-3. یک `readwrite` transaction روی workspace، documents، events و commits باز می‌شود. workspace موجود، session معتبر، revision فعلی و آخرین sequence دوباره در همین تراکنش کنترل می‌شوند.
-4. با revision متفاوت، تراکنش بدون write با `REVISION_CONFLICT` خاتمه می‌یابد. هیچ last-write-wins و retry خودکار فرمان بر state تازه انجام نمی‌شود.
-5. snapshot جدید، تمام eventهای batch و رسید commit در همان تراکنش نوشته می‌شوند. UI فقط پس از `tx.done` وضعیت «ذخیره شد» نشان می‌دهد.
-6. notification پس از commit فرستاده می‌شود؛ خطای notification موفقیت commit را برنمی‌گرداند.
+Operation order:
 
-تکرار commitId با همان fingerprint نتیجه همان commit را با `replayed:true` برمی‌گرداند؛ commitId تکراری با محتوای متفاوت `COMMIT_ID_REUSED` است. در رقابت هم‌زمان ابتدا یک تراکنش برنده می‌شود؛ receipt بازنده خارج از تراکنش decrypt و مقایسه می‌شود. fingerprint در workspace رمزگذاری‌شده plaintext در DB نیست.
+1. Validate input/headers and calculate a canonical fingerprint. Perform crypto/serialization outside the write transaction.
+2. Read current snapshot/sequence to prepare payloads with correct AAD; this read alone does not authorize a write.
+3. Open one readwrite transaction for workspace, documents, events and commits. Recheck workspace, session, current revision and last sequence inside it.
+4. Revision mismatch aborts without writes as REVISION_CONFLICT. No last-write-wins or automatic reexecution against a new state.
+5. Write new snapshot, every batch event and receipt in that transaction. UI says saved only after tx.done.
+6. Notify after commit; notification failure does not reverse a successful commit.
 
-`BroadcastChannel` فقط invalidation با workspace/collection/id/revision یا پیام قفل workspace/lockEpoch می‌فرستد؛ نقش، اسم بازیکن، payload، عبارت عبور یا کلید ارسال نمی‌کند. نبودن BroadcastChannel صحت CAS را تضعیف نمی‌کند. correctness به Web Locks، localStorage lease یا زمان دستگاه وابسته نیست. UI با notification داده را دوباره می‌خواند؛ تب stale هنگام write خطای روشن با expected/actual revision می‌گیرد. قفل، lockEpoch پایدار workspace را در تراکنش افزایش می‌دهد و همه sessionهای همان workspace در instance فرستنده/گیرنده را باطل می‌کند. هر read/write و `refreshSession` epoch را با DB کنترل می‌کند؛ UI در resume/visibilitychange آن را فراخوانی می‌کند تا تب frozen بدون اتکا به دریافت پیام قفل شود. رمزگشایی طولانی پیش از بازگرداندن داده نیز اعتبار session را دوباره کنترل می‌کند.
+The same commitId/fingerprint returns its original result with replayed:true. Different content under one ID is COMMIT_ID_REUSED. One concurrent transaction wins first; a losing retry decrypts/compares its receipt outside the transaction. Protected-workspace fingerprints are not plaintext in the database.
 
-داخل تراکنش تنها Promiseهای IndexedDB await می‌شوند؛ fetch، WebCrypto، تایمر، UI و فایل‌خوانی وارد تراکنش نمی‌شوند. `durability:'strict'` در صورت پشتیبانی درخواست می‌شود؛ fallback استاندارد وجود دارد و هیچ تضمین دوام مطلق ایجاد نمی‌کند.
+BroadcastChannel carries only workspace/collection/id/revision invalidations or workspace/lockEpoch lock messages, without roles, player names, payloads, passphrases or keys. Missing notifications do not weaken CAS. Correctness does not depend on Web Locks, localStorage leases or device clocks. Notifications trigger reload; stale writers see expected/actual revision. Lock increments durable workspace lockEpoch in a transaction and invalidates cooperating sessions. Every read/write/refreshSession checks the database epoch. The UI refreshes on resume/visibilitychange so frozen tabs need not receive a notification. Long decryption rechecks session validity before returning data.
 
-## ۵. رمزگذاری workspace
+Await only IndexedDB Promises inside transactions; no fetch, WebCrypto, timer, UI or file reads. Request durability:'strict' where supported, with standard fallback and no absolute-durability promise.
 
-حفاظت اختیاری از WebCrypto موجود در secure context استفاده می‌کند:
+## 5. Workspace encryption
 
-- PBKDF2-HMAC-SHA-256؛ salt تصادفی ۱۶ بایت مستقل برای هر workspace؛ هزینه اولیه ۶۰۰٬۰۰۰ iteration با ثبت پارامتر در metadata.
-- کلید داده DEK به‌صورت تصادفی AES-GCM ۲۵۶ بیتی ساخته می‌شود؛ کلید مشتق از عبارت عبور فقط برای wrap/unwrap آن است. DEK ذخیره‌شده wrapشده و DEK نشست باز `extractable:false` است. کلید موقت هنگام wrap اولیه extractable است و پس از unwrap دوباره با مرجع قابل دسترس برنامه نگهداری نمی‌شود. nonce تصادفی تازه ۱۲ بایتی برای هر encrypt/wrap و tag برابر ۱۲۸ بیت است.
-- AAD canonical شامل format/schemaVersion، workspaceId، collection/record identity و revision است؛ event و receipt نیز identity و sequence مربوط به خود را bind می‌کنند. جابه‌جایی ciphertext میان دو سند نباید decode شود.
-- احراز AES-GCM هنگام unwrap، عبارت عبور اشتباه یا wrapped key خراب را رد می‌کند؛ هیچ hash ساده از عبارت عبور ذخیره نمی‌شود. AAD برای wrapped key شامل workspaceId، نسخه کلید و هدف wrap است.
-- عبارت عبور بدون trim یا Unicode normalization استفاده می‌شود. ایجاد رمزگذاری جدید حداقل ۱۲ code point و حداکثر ۱۰۲۴ بایت UTF-8 می‌پذیرد؛ این قاعده تضمین قدرت رمز نیست و UI عبارت طولانی و یکتا پیشنهاد می‌کند.
-- کلید و عبارت عبور در IndexedDB، sessionStorage، localStorage، log یا Backup ذخیره نمی‌شوند. کلید صرفا در حافظه session جاری است. lock ارجاع داخلی به کلید را حذف می‌کند؛ پاک‌شدن فوری حافظه توسط JavaScript/GC قابل تضمین نیست.
-- label فضای محلی، شناسه‌ها، تعداد/اندازه تقریبی رکورد و revision metadata عمومی‌اند. اسم بازی، بازیکنان، نقش‌ها، یادداشت و رویداد در payload رمزگذاری‌شده می‌مانند.
+Optional protection uses WebCrypto in a secure context:
 
-این حفاظت علیه خواندن ساده فایل داده در حالت بسته کمک می‌کند؛ در برابر XSS هم‌origin، extension دارای دسترسی، دستگاه آلوده، debugging نشست باز، ضبط صفحه یا فردی که عبارت عبور را می‌داند مرز حساب کاربری نیست. workspace ساده فقط جداسازی منطقی است. قفل در تمام تب‌های همکار برنامه با notification و lockEpoch اعمال می‌شود؛ تضمین پاک‌سازی حافظه دستگاه یا جلوگیری از رفتار تب مخرب وجود ندارد. قفل هنگام عملیات جاری نمی‌تواند تراکنشی را که قبلا commit شده برگرداند.
+- PBKDF2-HMAC-SHA-256 with an independent random 16-byte workspace salt; initial cost 600,000 iterations, recorded in metadata.
+- Random AES-GCM 256-bit data key (DEK); the derived passphrase key only wraps/unwraps it. Stored DEK is wrapped; an unlocked session key is extractable:false. The temporary initial wrapping key is extractable and is not retained as an accessible app reference after unwrap. Every encrypt/wrap uses a fresh random 12-byte nonce and a 128-bit tag.
+- Canonical AAD binds format/schemaVersion, workspaceId, collection/record identity and revision. Events/receipts also bind their identity/sequence. Swapped ciphertext must not decode.
+- AES-GCM unwrap rejects a wrong passphrase or corrupted wrapped key. No simple passphrase hash is stored. Wrapped-key AAD binds workspaceId, key version and wrap purpose.
+- Passphrases use exact text without trim or Unicode normalization. New encryption accepts at least 12 code points and at most 1024 UTF-8 bytes. This is not a strength guarantee; UI recommends a long unique phrase.
+- Raw keys/passphrases are not stored in IndexedDB, sessionStorage, localStorage, logs or Backup. Session key references live only in active memory and are removed on lock. JavaScript/GC cannot guarantee immediate erasure.
+- Workspace labels, IDs, approximate record counts/sizes and revision metadata are public. Game/player names, roles, notes and events stay inside encrypted payloads.
 
-تغییر عبارت عبور/حالت حفاظت بدون بازنویسی خطرناک درجا از مسیر export و restore به workspace تازه انجام می‌شود؛ حذف نسخه قبلی عمل جدا با تأیید کاربر است. عبارت عبور فراموش‌شده بازیابی سروری ندارد.
+This helps against casual reading of closed data files. It is not an account-security boundary against same-origin XSS, privileged extensions, compromised devices, open-session debugging, screen recording or someone knowing the phrase. Plain workspaces are logical separation only. Cooperating tabs lock through notifications/lockEpoch; malicious tabs and physical memory erasure are not guaranteed. Lock cannot reverse an already committed transaction.
 
-## ۶. فایل Backup و stage/restore
+Change passphrase/protection by export and restore into a fresh workspace, avoiding risky in-place rewriting. Deleting the old workspace is a separate confirmed action. Forgotten passphrases have no server recovery.
 
-انتخاب export شامل یک بازی، collectionهای انتخابی یک workspace یا workspaceهای انتخابی است. export کامل باید همه workspaceهای موردنظر را شامل شود؛ workspace قفل‌شده بی‌صدا حذف نمی‌شود و نیاز به unlock دارد. export از read-only snapshot سازگار هر workspace انجام می‌شود؛ crypto پس از پایان read انجام می‌شود. event و snapshot یک بازی از همان تراکنش خوانده می‌شوند.
+## 6. Backup files and stage/restore
 
-Envelope تنها دو حالت allowlisted دارد:
+Export selects one game, selected collections in a workspace, or selected workspaces. A full export includes every requested workspace; a locked one needs unlock rather than silent omission. Each workspace is read as a consistent readonly snapshot, then crypto runs after reading. A game's events/snapshot come from the same transaction.
 
-- `plain`: format=`mafia-platform-backup`، version=۱، createdAt، payload نسخه‌دار و SHA-256 از canonical header/payload. checksum فقط خرابی اتفاقی را آشکار می‌کند و امضای سازنده/اثبات اصالت نیست.
-- `encrypted`: همان format/version و زمان، KDF شامل نام/hash/iterations/salt، cipher=AES-GCM با IV و tagLength، و ciphertext. header canonical در AAD bind می‌شود. عبارت عبور فایل مستقل از workspace است؛ salt و nonce تازه‌اند. دست‌کاری header یا ciphertext باید احراز را شکست دهد.
+The v1 envelope has only two allowlisted forms:
 
-payload شامل workspaceها، documentها، snapshot و eventهای بازی است. receiptهای idempotency نیاز نیست به namespace تازه منتقل شوند. revision و شناسه داخلی اسناد/بازی‌ها حفظ می‌شوند تا ارجاع‌ها و replay معتبر بمانند. namespace workspace همیشه تازه است. همه نسخه‌های قدیمی سناریوی موجود به‌صورت داده حفظ می‌شوند؛ domain/app اعتماد اجرایی را دوباره تعیین می‌کند.
+- plain: format=`mafia-platform-backup`, version=1, createdAt, versioned payload and SHA-256 over canonical header/payload. Checksum detects accidental corruption, not authorship/authenticity.
+- encrypted: the same format/version/time, KDF name/hash/iterations/salt, AES-GCM cipher with IV/tagLength, and ciphertext. Canonical header is AAD. File passphrase is independent of workspace protection, with fresh salt/nonce. Header/ciphertext tampering must fail authentication.
 
-حدود اولیه، صریح و قابل بررسی در کد:
+Payload contains workspaces, documents, game snapshots and events. Idempotency receipts need not migrate to a new namespace. Preserve document/game internal IDs and revisions for references/replay; always create a fresh workspace namespace. Keep existing older scenario versions as data; domain/app reassess executable trust.
 
-| حد                                          | مقدار اولیه                                                                |
-| ------------------------------------------- | -------------------------------------------------------------------------- |
-| اندازه فایل UTF-8 قبل از parse              | ۶۴ MiB                                                                     |
-| عمق JSON                                    | ۳۲                                                                         |
-| تعداد nodeهای یک payload سند یا یک event    | ۵۰۰٬۰۰۰؛ برای هر رکورد جدا کنترل می‌شود                                    |
-| تعداد nodeهای کل bundle/envelope            | ۴٬۱۹۴٬۳۰۴؛ همراه با سقف ۶۴ MiB، نه جایگزین آن                              |
-| طول یک رشته                                 | ۱ MiB UTF-8                                                                |
-| طول شناسه domain / workspace / game / event | ۱۲۸ code point                                                             |
-| طول کلید سند در collection                  | ۲۵۶ code point؛ برای id@version و prefix پیش‌نویس، بدون کوتاه‌سازی یا hash |
-| تعداد workspace در فایل                     | ۶۴                                                                         |
-| تعداد کل document                           | ۱۰٬۰۰۰                                                                     |
-| تعداد کل event                              | ۱۰۰٬۰۰۰                                                                    |
-| iteration ورودی PBKDF2 نسخه ۱               | از ۶۰۰٬۰۰۰ تا ۲٬۰۰۰٬۰۰۰                                                    |
+| Limit                               | Initial value                                                                |
+| ----------------------------------- | ---------------------------------------------------------------------------- |
+| UTF-8 file size before parsing      | 64 MiB                                                                       |
+| JSON depth                          | 32                                                                           |
+| Nodes in one document payload/event | 500,000, independently per record                                            |
+| Aggregate bundle/envelope nodes     | 4,194,304, alongside the 64 MiB limit                                        |
+| One string                          | 1 MiB UTF-8                                                                  |
+| Domain/workspace/game/event ID      | 128 code points                                                              |
+| Collection document key             | 256 code points for id@version/draft prefixes, without truncation or hashing |
+| Workspaces per file                 | 64                                                                           |
+| Total documents                     | 10,000                                                                       |
+| Total events                        | 100,000                                                                      |
+| V1 input PBKDF2 iterations          | 600,000 through 2,000,000                                                    |
 
-این حدود محدودیت تعداد بازی قابل ساخت نیستند؛ محدودیت یک عملیات import/export برای کنترل مصرف حافظه و CPU هستند. استثنای طول رشته فقط برای ciphertext رمزگذاری‌شده در envelope است و سقف کل فایل را تغییر نمی‌دهد؛ رشته‌های داخل payload همچنان سقف ۱ MiB دارند. عمق ۳۲، رد cycle و prototype key پیش از freeze/clone کنترل می‌شود. یک event بزرگ نمی‌تواند از بودجه کل فایل استفاده کند.
+These are per-operation import/export memory/CPU guards, not maximum games a user may create. Only envelope ciphertext has a string-length exception; the total-file ceiling and payload string limits remain. Check depth, cycles and prototype keys before freeze/clone. One event cannot consume the aggregate file budget.
 
-export پس از بررسی ساختار و تاریخچه، متن نهایی envelope را با همان حدود قابل‌ورود می‌سازد. گسترش base64 در حالت encrypted نیز محاسبه می‌شود؛ اگر حتی ciphertext بدون header از ۶۴ MiB عبور کند، پیش از KDF و ساخت Blob خطای `BACKUP_TOO_LARGE` داده می‌شود. کنترل اندازه دقیق envelope پس از serialize نیز پیش از Blob اجرا می‌شود. هیچ خروجی ناقص یا fallback بی‌صدای plaintext ارائه نمی‌شود. این تضمین فقط سازگاری همان نسخه و حدود است، نه پذیرش توسط نسخه‌های آینده یا اثبات معتبر بودن ناشر.
+After structure/history validation, export constructs a final envelope within the same importable limits. Account for encrypted base64 expansion: if even ciphertext without headers exceeds 64 MiB, fail BACKUP_TOO_LARGE before KDF/Blob. Check exact serialized envelope size before Blob too. Deliver neither a partial file nor silent plaintext fallback. This guarantees current-format bounds, not future-version acceptance or publisher authenticity.
 
-برای مجموع چند بازی، انتخاب workspace/collection/game می‌تواند خروجی را کوچک کند؛ تقسیم تاریخچه یک بازی به چند فایل در نسخه ۱ وجود ندارد. قالب فشرده نسخه ۲ مسیر اختیاری برای یک بازی بزرگ است و تاریخچه را حذف نمی‌کند. هیچ archive عمومی، URL قابل fetch، executable، eval، dynamic import یا script در فایل پذیرفته یا اجرا نمی‌شود.
+Smaller workspace/collection/game selection helps multi-game output. V1 cannot divide one game's journal into files. Optional compressed v2 addresses a large single game without deleting history. No public archive, fetchable URL, executable, eval, dynamic import or script is accepted/executed from a file.
 
-### ۶.۱. envelope فشرده نسخه ۲
+### 6.1. Compressed envelope v2
 
-تصمیم فنی ثبت‌شده در ۲۰۲۶-۱۲-۰۱: گزینه `compression:'gzip'` خروجی نسخه ۲ می‌سازد. حذف این گزینه همان مسیر نسخه ۱ را نگه می‌دارد. import هر دو نسخه را می‌خواند؛ نسخه payload داخلی همچنان ۱ است. DB، شناسه‌ها، قالب رکورد و AAD داده محلی و فایل نسخه ۱ تغییر نمی‌کنند.
+Decision recorded 2026-12-01: compression:'gzip' creates v2. Omitting it preserves v1. Import reads both; internal payload version stays 1. Database, IDs, record format, local-data AAD and v1 files are unchanged.
 
-متن canonical bundle ابتدا به UTF-8 و سپس یک stream استاندارد gzip با یک member تبدیل می‌شود. metadata دقیق فشرده‌سازی شامل `{name:'gzip',compressedBytes,uncompressedBytes}` است. اعداد صحیح مثبت و طول واقعی داده‌اند؛ ورودی نمی‌تواند بودجه‌های برنامه را افزایش دهد.
+Encode canonical bundle text as UTF-8, then one standard gzip stream/member. Compression metadata is exactly `{name:'gzip',compressedBytes,uncompressedBytes}` with positive integer actual lengths; input cannot raise application budgets.
 
-- حالت plain شامل header مشترک نسخه ۲، metadata فشرده‌سازی، `payload` به صورت base64 بایت‌های gzip و checksum با SHA-256 از canonical header و payload است. checksum امضا یا گواهی ناشر نیست.
-- حالت encrypted شامل header مشترک نسخه ۲، metadata فشرده‌سازی، KDF و cipher قبلی و ciphertext است. بایت‌های خام gzip با AES-GCM رمز می‌شوند؛ metadata فشرده‌سازی در AAD canonical احراز می‌شود. رمز مستقل فایل و salt/nonce تازه حفظ می‌شوند. ciphertext باید دقیقا `compressedBytes+16` بایت باشد.
-- import رمزگذاری‌شده ابتدا AES-GCM را احراز می‌کند، سپس داده احرازشده را باز می‌کند. هیچ ciphertext احرازنشده وارد decoder نمی‌شود. در plain، checksum پیش از باز کردن gzip تطبیق می‌یابد.
-- روش‌های native `CompressionStream` و `DecompressionStream` تنها decoder هستند. نبود روش یا پشتیبانی gzip خطای `COMPRESSION_UNAVAILABLE` می‌دهد؛ خروجی به نسخه ساده یا حفاظت plain تنزل نمی‌کند.
+- plain: v2 shared header, compression metadata, base64 gzip bytes in payload and SHA-256 over canonical header/payload. Checksum is not a publisher signature.
+- encrypted: v2 header/compression metadata, existing KDF/cipher and ciphertext. Encrypt raw gzip bytes with AES-GCM and authenticate compression metadata in canonical AAD. Preserve independent file phrase and fresh salt/nonce. Ciphertext length is exactly compressedBytes+16.
+- Encrypted import authenticates AES-GCM before decompression; unauthenticated ciphertext never reaches the decoder. Plain import checks checksum before gzip.
+- Native CompressionStream/DecompressionStream are the only codec path. Missing API/gzip support gives COMPRESSION_UNAVAILABLE, without downgrading format or protection.
 
-سقف فایل و سقف متن بازشده هر دو ۶۴ MiB هستند. حدود depth، string، node، شمار رکورد و تاریخچه بدون افزایش می‌مانند. نسبت `uncompressedBytes/compressedBytes` حداکثر ۲۰۴۸ است. هر عملیات stream حداکثر ۳۰ ثانیه دارد. این بودجه‌های محافظتی محصول‌اند، نه ادعای سرعت روی دستگاه واقعی.
+File and expanded text are each capped at 64 MiB. Depth/string/node/record/history limits are not increased. uncompressedBytes/compressedBytes is at most 2048. Each stream operation has 30 seconds. These are product safeguards, not measured device-speed claims.
 
-پیش از decode، اعداد، نسبت، طول بایت‌های gzip و سقف‌ها بررسی می‌شوند. هنگام خواندن خروجی، مقدار جاری باید از طول اعلام‌شده و سقف ۶۴ MiB بیشتر نشود؛ پایان stream باید دقیقا با طول اعلام‌شده برابر باشد. سپس تمام متن UTF-8 معتبر به عنوان یک سند JSON محدود خوانده می‌شود و همه بررسی‌های bundle، تاریخچه و epoch قبلی اعمال می‌شوند. هیچ متن بازشده‌ای پس از یک JSON کامل نادیده گرفته نمی‌شود. خطای native برای gzip ناقص، trailer خراب یا داده اضافی، import را رد می‌کند.
+Before decode, validate numbers, ratio, gzip byte length and ceilings. While reading, running output must not exceed declared length or 64 MiB, and final length must match exactly. Parse all valid UTF-8 output as one bounded JSON document, then run bundle/history/epoch checks. Ignore no trailing text after a complete JSON value. Native failures for truncation, bad trailers or extra data reject import.
 
-تولیدکننده فقط یک member می‌سازد. در ورودی، اعتبارسنجی gzip به روش native واگذار شده است: WHATWG یک member می‌خواهد، اما پیاده‌سازی Node در بررسی محلی، memberهای متصل سازگار با RFC 1952 را نیز باز می‌کند. در محیطی که این گسترش را می‌پذیرد، فقط مجموع کامل خروجی با همان طول دقیق، سقف، نسبت، زمان، checksum یا AAD و یک سند JSON معتبر قابل قبول است. محیط‌های دیگر می‌توانند چنین فایل غیرقابل‌حملی را رد کنند؛ سازگاری آن میان مرورگرها تعهد نشده و برنامه چنین فایلی تولید نمی‌کند. هیچ decoder اختصاصی DEFLATE برای تفاوت محیط‌ها اضافه نشده است.
+The encoder emits one member. Input gzip validation delegates to native decoding: WHATWG requires one member, while the locally checked Node implementation also accepts RFC 1952 concatenated members. Where accepted, only the entire output with exact length, ceiling, ratio, deadline, checksum/AAD and one valid JSON document is allowed. Other environments may reject that nonportable file; cross-browser support is not promised and the app does not emit it. No custom DEFLATE decoder was added to equalize environments.
 
-لغو، timeout یا عبور از بودجه، reader و writer stream را لغو می‌کند و هیچ Blob، token یا write پذیرفته‌شده نمی‌دهد. timeout و نسبت بیش‌ازحد با `LIMIT_EXCEEDED` و جزئیات غیرخصوصی `compressionTime` یا `compressionRatio` گزارش می‌شوند. طول بازشده بیش‌ازحد `decompressedBytes` است؛ خرابی stream یا اختلاف طول دقیق `CORRUPT_BACKUP` است. export بزرگ‌تر از سقف، همچنان `BACKUP_TOO_LARGE` می‌دهد.
+Cancellation, timeout or budget exhaustion cancels stream reader/writer, without a Blob, token or accepted write. Timeout/ratio overflow use LIMIT_EXCEEDED with nonprivate compressionTime/compressionRatio detail; expanded overflow uses decompressedBytes. Corrupt streams/exact-length mismatch use CORRUPT_BACKUP; oversized export remains BACKUP_TOO_LARGE.
 
-`ImportSummary.version` نسخه واقعی envelope، یعنی ۱ یا ۲، و فیلد اختیاری `compression:'gzip'` را نشان می‌دهد. token فقط پس از پایان همه بررسی‌ها ساخته می‌شود. restore همان تراکنش اتمیک namespace تازه، quota، abort و resetEpoch را نگه می‌دارد. خروجی فشرده تضمین کوچک شدن همه داده‌ها نیست؛ داده غیرقابل‌فشرده‌سازی ممکن است باز هم در سقف جا نشود. پذیرش RAM، دستگاه و آفلاین واقعی جدا باقی می‌ماند.
+ImportSummary.version reports actual envelope 1 or 2 and optional compression:'gzip'. Tokens issue only after all checks. Restore retains atomic fresh namespace, quota/abort handling and resetEpoch. Compression does not guarantee every payload shrinks; incompressible data may still exceed the ceiling. RAM, device and actual offline acceptance remain separate.
 
-مرجع روش native: [Compression Standard، قالب gzip و streamها](https://compression.spec.whatwg.org/) و [RFC 1952، بخش 2.2 و memberهای متصل](https://www.rfc-editor.org/rfc/rfc1952#section-2.2)، بازخوانی ۲۰۲۶-۱۲-۰۱.
+Recorded references checked on 2026-12-01: [Compression Standard](https://compression.spec.whatwg.org/) and [RFC 1952 section 2.2](https://www.rfc-editor.org/rfc/rfc1952#section-2.2). This translation does not claim a new source review.
 
-`stageImport` هیچ تراکنش write باز نمی‌کند:
+stageImport opens no write transaction:
 
-1. اندازه Blob یا تعداد بایت متن قبل از JSON.parse کنترل می‌شود.
-2. parse، عمق/node/string budget، prototype-key rejection و ساختار دقیق envelope بررسی می‌شوند.
-3. version ناشناخته پیش از write رد می‌شود؛ KDF/IV/salt/اعداد و base64 معتبر و bounded بررسی می‌شوند.
-4. در حالت encrypted احراز AES-GCM و سپس parse محدود payload انجام می‌شود؛ در حالت plain checksum تطبیق می‌یابد.
-5. schema، duplicate identity، revisionهای صحیح، sequence پیوسته، ارتباط snapshot/event و bounds تمام workspaceها بررسی می‌شوند.
-6. callback trusted تاریخچه، در صورت وجود، تا پایان await می‌شود؛ سپس epoch محلی، سیگنال لغو و resetEpoch پایدار دوباره بررسی می‌شوند.
-7. فقط پس از تمام کنترل‌ها token opaque با summary تعداد/حالت حفاظت/نسخه تولید می‌شود؛ داده داخلی copy/freeze شده است. نمایش summary مجوز اعتماد به قانون سناریو نیست.
+1. Check Blob size/text bytes before JSON.parse.
+2. Parse and check depth/node/string budgets, forbidden prototype keys and exact envelope shape.
+3. Reject unknown versions; validate bounded KDF/IV/salt/numbers/base64 before any write.
+4. Authenticate encrypted data, then parse bounded payload; match plain checksum.
+5. Check schema, duplicate identities, valid revisions, contiguous sequences, snapshot/event relationships and all workspace bounds.
+6. Await the trusted history callback, if present, then recheck local epoch, cancellation and durable resetEpoch.
+7. Only then issue an opaque token with counts/protection/version summary and detached frozen internal data. Summary does not establish scenario trust.
 
-برای هر بازی فایل کامل، batchهای revision اول تا revision نهایی و تمام sequenceها باید حضور داشته باشند؛ snapshot بدون رویداد رد می‌شود. callback trusted `validateGameHistory(snapshot,events,{signal})` پس از کنترل سند/رویداد/توالی و پیش از صدور token اجرا و await می‌شود؛ callback دوآرگومانی همگام قبلی همچنان سازگار است. app باید replay از `base:null` را در Worker await و نتیجه را با snapshot به‌صورت ساختاری دقیق، مستقل از ترتیب کلیدها، مقایسه کند. Promise ردشده، حتی با علت undefined، موفقیت محسوب نمی‌شود. این callback در stage/restore/export اعمال می‌شود، نه هر autosave عادی. callbacks از ورودی import ساخته نمی‌شوند و صحت ناشر یا قواعد سناریو را اعلام نمی‌کنند.
+Every full-file game needs batches from revision 1 through final revision and every sequence. Reject snapshots without events. After document/event/sequence checks and before token issuance, await trusted validateGameHistory(snapshot,events,{signal}); previous synchronous two-argument callbacks remain compatible. The app awaits Worker replay from base:null and compares snapshot structurally, independent of key order. Promise rejection, even undefined, is failure. This callback runs for stage/restore/export, not every ordinary autosave. Callbacks are not imported, and certify neither publisher identity nor scenario rules.
 
-این awaitها بیرون تراکنش‌اند. یک controller متعلق به عملیات، signal اختیاری caller و operationEpoch در RAM لغو محلی را کنترل می‌کنند. reset/close همه عملیات فعال همان instance را باطل می‌کند؛ `releaseImport` بازیابی در حال استفاده از همان token را لغو می‌کند. callback باید signal را به EngineClient بدهد تا لغو محاسبه Worker را terminate کند؛ storage به‌تنهایی نمی‌تواند کد synchronous callback را متوقف کند. parsing، validation ابتدایی، clone و serialization هنوز هزینه main thread دارند؛ آزمون responsiveness و دستگاه واقعی gate جداست.
+All these awaits are outside transactions. An operation-owned controller, caller signal and RAM operationEpoch govern local cancellation. reset/close invalidate active instance operations; releaseImport cancels a restore using that token. Forward signal to EngineClient so cancellation terminates Worker computation; storage cannot interrupt arbitrary synchronous callback code. Parsing, initial validation, cloning and serialization still cost main-thread time; responsiveness/device checks remain separate.
 
-`restoreImport` فقط token معتبر همان instance را می‌پذیرد و آن را در زمان اجرا در وضعیت restoring قرار می‌دهد تا مصرف هم‌زمان نشود. ساختار و تاریخچه دوباره بررسی می‌شوند. پیش از write برای هر workspace شناسه تصادفی و کلید/nonce تازه می‌سازد و recordها را آماده می‌کند. تراکنش نهایی ابتدا `resetEpoch` پایدار را با مقدار ثبت‌شده هنگام stage مقایسه و اعتبار token را کنترل می‌کند؛ سپس همه workspaceهای تازه و داده‌هایشان را اتمیک وارد می‌کند. Reset تب دیگر، حتی بدون BroadcastChannel یا با پیام گم‌شده، نمی‌تواند پس از await داده پاک‌شده را از یک stage قدیمی برگرداند. epoch کنترل و write داخل یک تراکنش‌اند تا reset میان آن‌ها قرار نگیرد.
+restoreImport accepts only a token from the same instance and marks it restoring to prevent concurrent use. Revalidate structure/history. Before writing, generate fresh workspace IDs and keys/nonces and prepare records. The final transaction checks durable resetEpoch against staging and token validity, then atomically inserts all fresh workspaces/data. Another tab's Reset cannot resurrect deleted data from an old stage after await, even with missing BroadcastChannel. Epoch check and writes share one transaction so Reset cannot interleave.
 
-شکست quota، abort، فایل خراب، عبارت عبور اشتباه یا نسخه ناشناخته هیچ سند قبلی را تغییر نمی‌دهد؛ restore هیچ merge/overwrite روی namespace قبلی ندارد. token پس از موفقیت یک‌بارمصرف است؛ در شکست قابل‌بازیابی، فقط اگر هنوز متعلق به همان instance و epoch باشد، برای retry باقی می‌ماند. `releaseImport` ارجاع staged را کنار می‌گذارد و عملیات وابسته را abort می‌کند. Export نیز پس از await تاریخچه/crypto، sessionها و resetEpoch را دوباره بررسی می‌کند؛ فایل لغوشده به caller داده نمی‌شود.
+Quota, abort, corruption, wrong phrase and unknown version preserve every previous document. Restore never merges/overwrites an old namespace. Success consumes the token once. Recoverable failure permits retry only if instance/epoch are still valid. releaseImport drops staged references and aborts dependents. Export rechecks sessions/resetEpoch after history/crypto awaits; cancelled files never return to the caller.
 
-## ۷. خطا، بازیابی و رفتار UI
+## 7. Errors, recovery and UI
 
-خطاها class/code پایدار دارند؛ پیام رابط کاربری توسط app ترجمه می‌شود. جزئیات خطا payload محرمانه یا عبارت عبور را echo نمی‌کنند.
+Errors have stable class/code; the app translates their display messages. Details echo no private payload or passphrase.
 
-| code                                                                                 | رفتار مورد انتظار                                                                                     |
-| ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `REVISION_CONFLICT`                                                                  | expected/actual revision برگردد؛ UI وضعیت تازه را بخواند و فرمان را با تصمیم روشن کاربر دوباره بسازد. |
-| `COMMIT_ID_REUSED`                                                                   | شناسه فرمان برای محتوای متفاوت تکرار شده؛ هیچ overwrite انجام نشود.                                   |
-| `WORKSPACE_LOCKED` / `WORKSPACE_NOT_FOUND`                                           | unlock یا انتخاب workspace؛ داده خالی به جای خطا ساخته نشود.                                          |
-| `INVALID_PASSPHRASE_OR_CORRUPT`                                                      | بدون تشخیص قطعی بین رمز غلط و ciphertext خراب؛ هیچ تغییر داده.                                        |
-| `UNSUPPORTED_VERSION`                                                                | نسخه ناشناخته حفظ شود؛ DB خودکار reset یا downgrade نشود.                                             |
-| `INVALID_JSON` / `INVALID_DATA` / `LIMIT_EXCEEDED` / `CORRUPT_BACKUP`                | ورودی نامعتبر، توکن تولید نشود؛ داده قبلی ثابت بماند.                                                 |
-| `INVALID_IMPORT_TOKEN`                                                               | stage جعلی، آزادشده، مصرف‌شده یا متعلق به instance دیگر رد شود.                                       |
-| `OPERATION_ABORTED`                                                                  | لغو caller، reset یا ابطال عملیات؛ فایل/توکن تازه تحویل نشود و write ناتمام rollback شود.             |
-| `BACKUP_TOO_LARGE`                                                                   | خروجی نهایی در سقف قابل‌ورود جا نمی‌شود؛ Blob/download ساخته نشود و حفاظت به plaintext تنزل نکند.     |
-| `COMPRESSION_UNAVAILABLE`                                                            | روش native فشرده‌سازی موجود نیست؛ فایل فشرده خوانده یا ساخته نشود و روش حفاظت تغییر نکند.             |
-| `QUOTA_EXCEEDED`                                                                     | snapshot قبلی معتبر بماند؛ UI ذخیره‌نشدن را نشان دهد و export/آزادسازی فضا پیشنهاد کند.               |
-| `STORAGE_UNAVAILABLE` / `STORAGE_BLOCKED` / `DATABASE_CLOSED` / `CRYPTO_UNAVAILABLE` | حالت خطای واقعی؛ موفقیت ساختگی یا fallback بی‌صدا به حافظه موقت ممنوع.                                |
+| Code                                                                         | Required behavior                                                                                 |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| REVISION_CONFLICT                                                            | Return expected/actual; reload state and rebuild the command only with an explicit user decision. |
+| COMMIT_ID_REUSED                                                             | One command ID was used for different content; no overwrite.                                      |
+| WORKSPACE_LOCKED / WORKSPACE_NOT_FOUND                                       | Unlock/select workspace; do not replace the error with fabricated empty data.                     |
+| INVALID_PASSPHRASE_OR_CORRUPT                                                | Do not distinguish a wrong phrase from corrupt ciphertext with false certainty; no data change.   |
+| UNSUPPORTED_VERSION                                                          | Preserve unknown data; no automatic Reset/downgrade.                                              |
+| INVALID_JSON / INVALID_DATA / LIMIT_EXCEEDED / CORRUPT_BACKUP                | Reject input, issue no token and preserve prior data.                                             |
+| INVALID_IMPORT_TOKEN                                                         | Reject forged, released, consumed or foreign-instance stages.                                     |
+| OPERATION_ABORTED                                                            | Caller/reset/invalidation cancellation; no new file/token and rollback incomplete writes.         |
+| BACKUP_TOO_LARGE                                                             | Final output cannot fit its import ceiling; no Blob/download or plaintext downgrade.              |
+| COMPRESSION_UNAVAILABLE                                                      | Native codec unavailable; do not read/create compressed output or change protection.              |
+| QUOTA_EXCEEDED                                                               | Preserve valid prior snapshot, expose unsaved state and offer export/space management.            |
+| STORAGE_UNAVAILABLE / STORAGE_BLOCKED / DATABASE_CLOSED / CRYPTO_UNAVAILABLE | Real error state; no fabricated success or silent temporary-memory fallback.                      |
 
-در refresh فقط آخرین commit موفق بازیابی می‌شود. Undo/Redo فرمان domain و event تازه‌اند، نه حذف بی‌صدای تاریخچه. خرابی تشخیص‌داده‌شده باید خطا و امکان export/restore مستقل داشته باشد؛ storage یک snapshot ناسازگار را خودکار «ترمیم» یا نتیجه بازی را حدس نمی‌زند.
+Refresh restores only the last successful commit. Undo/Redo are domain commands with new events, never silent history deletion. Detected corruption needs a visible error and independent export/restore path. Storage does not guess outcomes or automatically repair inconsistent snapshots.
 
-`navigator.storage.estimate()` تخمین است، نه رزرو فضا. `persist()` درخواست به مرورگر است و فقط با اقدام مناسب UI فراخوانی می‌شود؛ false یا unavailable طبیعی است. هیچ purge خودکار بازی‌های قدیمی انجام نمی‌شود. DB upgrade با versionchange اتصال تب قدیمی را می‌بندد؛ blocked upgrade پیام روشن دارد. داده‌های قدیمی ناشناخته حذف نمی‌شوند.
+navigator.storage.estimate() is an estimate, not reserved capacity. persist() asks the browser through an appropriate UI action; false/unavailable is normal. Never automatically purge older games. versionchange closes old connections; blocked upgrades show a clear message and preserve unknown old data.
 
-حذف workspace و reset کامل فقط در مسیر جداگانه با scope دقیق و تأیید UI انجام می‌شود؛ import/reset یک عملیات مشترک نیست. `deleteWorkspace(session)` فقط workspace انتخابی و داده وابسته آن را اتمیک حذف می‌کند. `resetAllData()` چهار store داده کاربر را clear و شمارنده غیرخصوصی resetEpoch در metadata را در همان تراکنش افزایش می‌دهد؛ rollback هر دو را برمی‌گرداند. هیچ DB دیگر، localStorage نامرتبط یا cache کل origin حذف نمی‌شود و reset به deleteDatabase/upgrade وابسته نیست. کلیدهای حافظه و tokenهای staged در instance باطل می‌شوند، عملیات فعال abort می‌شوند و پیام `data-reset` یا `workspace-deleted` به تب‌های همکار می‌رسد. تب frozen فاقد پیام، در read/write/resume با نبود workspace رد می‌شود؛ stage/restore قدیمی نیز با resetEpoch پایدار رد می‌شود. هیچ آزمون یا migration خودکار reset را روی DB کاربر اجرا نمی‌کند. متن تأیید و فراخوانی عمدی کاربر مسئولیت UI است.
+Workspace deletion and full Reset are separate explicitly scoped confirmation paths, not part of import. deleteWorkspace(session) atomically deletes only the selected workspace/dependents. resetAllData() clears four user-data stores and increments nonprivate resetEpoch in metadata in the same transaction; rollback restores both. It touches no other database, unrelated localStorage or whole-origin cache, and requires neither deleteDatabase nor upgrade. In-memory keys/stages invalidate, active operations abort, and data-reset/workspace-deleted notifications reach cooperating tabs. A frozen tab without notifications rejects read/write/resume because its workspace is missing; old stage/restore also fails durable epoch checks. Tests/migrations never automatically Reset a user's database. UI owns deliberate confirmation and invocation.
 
-## ۸. آزمون‌های لازم برای این قرارداد
+## 8. Required tests
 
-- create/read/update/delete، tombstone و جداسازی workspace؛ بازیابی پس از بستن/باز کردن connection.
-- دو connection مستقل با revision یکسان: دقیقا یک commit موفق؛ stale tab خطای روشن.
-- snapshot و event و receipt همگی ثبت شوند یا هیچ‌کدام؛ abort و quota/error مصنوعی بدون snapshot نیمه‌کاره.
-- retry commitId همان محتوا idempotent؛ محتوای متفاوت رد شود؛ sequence و header ناهماهنگ رد شوند.
-- رمزگذاری: داده محرمانه plaintext در رکورد خام نباشد، wrong password/tamper/AAD swap رد، nonceها تکراری نباشند، lock session را بی‌اعتبار کند.
-- قفل سراسری در دو instance، قفل تب frozen بدون دریافت notification و رد read/write/resume با epoch قدیمی آزموده شوند.
-- plain/encrypted Backup round-trip؛ ciphertext/header خراب، نسخه ناشناخته، JSON ناقص/عمیق/بزرگ، prototype key، duplicate ID و توالی ناقص بدون write رد شوند.
-- stage جعلی/دست‌کاری‌شده و restore تکراری رد؛ restore تازه داده قبلی را حتی در شکست حفظ کند.
-- رد async callback، لغو حین await/crypto/write، reset بدون notification، آزادسازی token و عدم نگهداری تراکنش write هنگام Worker validation بررسی شوند.
-- مهاجرت v1 واقعیِ populated plain/encrypted، حفظ بایت رکوردهای قبلی، unlock و replay، versionchange و blocked upgrade بررسی شوند.
-- round-trip چند رکورد با مجموع بیش از ۵۰۰٬۰۰۰ node، رد رکورد منفرد بزرگ و جلوگیری از Blob برای encrypted oversized بررسی شوند.
-- round-trip نسخه ۲ plain/encrypted با journal بزرگ، سازگاری فایل نسخه ۱، metadata احرازشده، gzip خراب و ناقص، طول و نسبت جعلی، timeout، abort و quota بدون صدور token یا تغییر داده قبلی بررسی شوند.
-- تست fake محدود است؛ gate مستقل مرورگر واقعی برای چند تب، persistence، crash recovery، Safari و quota به برنامه تست انتشار متصل می‌شود.
+- Create/read/update/delete, tombstones, workspace isolation and connection close/reopen recovery.
+- Two independent connections at one revision: exactly one commit succeeds, with a visible stale-writer error.
+- Snapshot, events and receipt all commit or none; synthetic abort/quota/error leaves no partial snapshot.
+- Same-content commitId retry is idempotent; different content, sequence and header mismatch reject.
+- Encryption leaves no private plaintext in raw records; wrong phrase/tampering/AAD swap reject, nonces are fresh and lock invalidates sessions.
+- Cross-instance lock, frozen tabs without notifications, and stale-epoch read/write/resume rejection.
+- Plain/encrypted Backup round trips; corrupt ciphertext/header, unknown version, incomplete/deep/large JSON, prototype keys, duplicate IDs and missing sequences reject without writes.
+- Forged/mutated stages and repeated restore reject; fresh restore preserves prior data even on failure.
+- Refused asynchronous document/event validators, awaited supported history callbacks, cancellation during await/crypto/write, Reset without notifications, token release and no write transaction during Worker validation.
+- Populated plain/encrypted v1 database migration, prior record bytes preserved, unlock/replay, versionchange and blocked upgrade.
+- Aggregate records above 500,000 nodes round-trip; oversized individual records reject; encrypted over-limit export creates no Blob.
+- V2 plain/encrypted large journals, independent v1 compatibility, authenticated metadata, corrupt/truncated gzip, false lengths/ratios, timeout/abort/quota without tokens or prior-data changes.
+- Fake tests have limited scope. Actual multiple-tab, persistence, crash recovery, Safari and quota gates remain in the release plan.
 
-## ۹. حدود پایداری و منابع تصمیم
+## 9. Durability limits and decision sources
 
-atomicity تراکنش با دوام مطلق یکسان نیست. حذف داده مرورگر، private browsing، سیاست eviction، خرابی دستگاه، بسته‌شدن پیش از تکمیل write و تغییر سیاست مرورگر همچنان ممکن‌اند. حتی `strict` و persisted storage جانشین Backup مستقل نیستند. هیچ server backup، cloud sync یا بازیابی عبارت عبور وجود ندارد.
+Transaction atomicity is not absolute durability. Browser-data deletion, private browsing, eviction, device failure, closure before write completion and future browser policies remain possible. Even strict/persisted storage does not replace independent Backup. There is no server copy, cloud sync or passphrase recovery.
 
-منابع رسمی/اولیه بررسی‌شده در ۲۰۲۶-۱۱-۲۳:
+Official/primary references recorded as checked on 2026-11-23:
 
-- [`idb`، transaction lifetime و tx.done](https://github.com/jakearchibald/idb)
-- [Indexed Database API، تراکنش و durability](https://www.w3.org/TR/IndexedDB/)
-- [MDN، transaction durability](https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/transaction)
-- [Dexie، محدودیت auto-commit تراکنش](https://dexie.org/docs/Dexie/Dexie.transaction%28%29)
-- [MDN، WebCrypto deriveKey](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey)
-- [MDN، AES-GCM nonce و authenticated additional data](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams)
-- [OWASP، PBKDF2 work factor](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
-- [`fake-indexeddb`، پیاده‌سازی in-memory برای آزمون](https://github.com/dumbmatter/fakeIndexedDB)
+- [idb transaction lifetime and tx.done](https://github.com/jakearchibald/idb)
+- [Indexed Database API transactions/durability](https://www.w3.org/TR/IndexedDB/)
+- [MDN transaction durability](https://developer.mozilla.org/en-US/docs/Web/API/IDBDatabase/transaction)
+- [Dexie auto-commit restrictions](https://dexie.org/docs/Dexie/Dexie.transaction%28%29)
+- [MDN WebCrypto deriveKey](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey)
+- [MDN AES-GCM nonce and AAD](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams)
+- [OWASP PBKDF2 work factor](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [fake-indexeddb in-memory testing](https://github.com/dumbmatter/fakeIndexedDB)
 
-پارامترهای محدودیت فایل، schema، API، idempotency و restore تصمیم این محصول‌اند؛ از منابع بالا به عنوان استاندارد الزام‌آور محصول نقل نشده‌اند.
+File limits, schema, API, idempotency and restore parameters are product decisions, not mandatory standards attributed to those sources. Translation changes no storage version, identifiers, cryptography or runtime implementation.
