@@ -42,6 +42,7 @@ vi.mock('../../src/ui/preferences', () => ({
 import { BuilderPage } from '../../src/features/BuilderPage';
 import { Modal } from '../../src/ui/components';
 import { RedirectEffectEditor } from '../../src/features/catalog/RedirectEffectEditor';
+import { DeferredEffectEditor } from '../../src/features/catalog/DeferredEffectEditor';
 import {
   changePhaseActorOrder,
   PhaseActorOrderEditor,
@@ -85,6 +86,81 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('authors deferred timing and eligibility explicitly and exports the declared capability', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const abilityTree = () => {
+      const editor = elements(runner.value).find((element) => element.type === AbilityEditor)!;
+      return AbilityEditor(editor.props as Parameters<typeof AbilityEditor>[0]);
+    };
+    const effect = elements(abilityTree()).find((element) => element.props.label === 'Effect 1')!;
+    (effect.props.children as ReactElement<Props>).props.onChange({ target: { value: 'defer' } });
+    runner.render();
+    const current = () => bridge.draft.value;
+    const form = () => {
+      const editor = elements(abilityTree()).find((element) => element.type === DeferredEffectEditor)!;
+      return DeferredEffectEditor(editor.props as Parameters<typeof DeferredEffectEditor>[0]);
+    };
+    const change = (label: string, value: string | number) => {
+      const field = elements(form()).find((element) => element.props.label === label)!;
+      elements(field)
+        .find((element) => element.type === 'input' || element.type === 'select')!
+        .props.onChange({ target: { value } });
+      runner.render();
+    };
+    const check = (label: string, checked: boolean) => {
+      const wrapper = elements(form()).find(
+        (element) => element.type === 'label' && text(element).trim() === label,
+      )!;
+      elements(wrapper)
+        .find((element) => element.type === 'input')!
+        .props.onChange({ target: { checked } });
+      runner.render();
+    };
+    expect(current().requiredCapabilities).toContain('phase-deferred.v1');
+    change('Transitions before execution', 0);
+    expect(validScenarioDraft(current())).toBe(true);
+    expect(validateScenario(current()).valid).toBe(false);
+    expect(() => exportScenarioPackage([current()])).toThrow('INVALID_SCENARIO');
+    expect(
+      elements(form()).some(
+        (element) => element.props.role === 'alert' && text(element).includes('integer from 1 to 100'),
+      ),
+    ).toBe(true);
+    change('Transitions before execution', 100);
+    change('Deferred effect recipient', 'actor');
+    change('Effect at the due boundary', 'observe');
+    change('Observation at execution', 'role');
+    check('Require the source to retain the right to act', false);
+    change('Source role', 'any');
+    change('Source team', 'any');
+    const statuses = (label: string, value: string[]) => {
+      elements(form())
+        .find((element) => element.props.label === label)!
+        .props.onChange(value);
+      runner.render();
+    };
+    statuses('Allowed source statuses', ['alive', 'eliminated']);
+    statuses('Allowed target statuses at execution', ['inactive']);
+    check('Require the target to retain the right to be targeted', false);
+    check('Allow any target team at execution', false);
+    expect(validScenarioDraft(current())).toBe(true);
+    expect(validateScenario(current()).valid).toBe(false);
+    const team = current().teams[0];
+    check(team.name.en, true);
+    expect(current().roles[0].abilities[0].effects[0]).toEqual({
+      kind: 'defer',
+      target: 'actor',
+      afterTransitions: 100,
+      sourcePolicy: { statuses: ['alive', 'eliminated'], mayAct: 'ignored', role: 'any', team: 'any' },
+      targetPolicy: { statuses: ['inactive'], mayBeTargeted: 'ignored', teamIds: [team.id] },
+      effect: { kind: 'observe', observation: 'role' },
+    });
+    expect(validateScenario(current()).valid).toBe(true);
+    expect(parseScenarioPackage(exportScenarioPackage([current()]))).toEqual([current()]);
+    expect(current().requiredCapabilities.filter((id: string) => id === 'phase-deferred.v1')).toHaveLength(1);
+  });
+
   it('keeps a role referenced by winner filters until that reference is explicitly removed', () => {
     const base = structuredClone(manualScenario);
     const roleId = base.roles[0].id;

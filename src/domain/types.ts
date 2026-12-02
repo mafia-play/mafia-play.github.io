@@ -105,6 +105,24 @@ export type PlayerBinding =
   | { readonly kind: 'actor' }
   | { readonly kind: 'selected'; readonly index: number };
 
+export type DeferredPrimitive =
+  | { readonly kind: 'eliminate' | 'revive' }
+  | { readonly kind: 'change-team'; readonly teamId: TeamId }
+  | { readonly kind: 'observe'; readonly observation: 'team' | 'role' | 'status' };
+
+export interface DeferredSourcePolicy {
+  readonly statuses: readonly PlayerStatus[];
+  readonly mayAct: 'required' | 'ignored';
+  readonly role: 'unchanged' | 'any';
+  readonly team: 'unchanged' | 'any';
+}
+
+export interface DeferredTargetPolicy {
+  readonly statuses: readonly PlayerStatus[];
+  readonly mayBeTargeted: 'required' | 'ignored';
+  readonly teamIds: readonly TeamId[] | null;
+}
+
 export type EffectDefinition =
   | { readonly kind: 'manual'; readonly instruction: LocalizedText }
   | { readonly kind: 'eliminate' | 'revive'; readonly target: 'selected' | 'actor' }
@@ -113,6 +131,14 @@ export type EffectDefinition =
       readonly kind: 'observe';
       readonly observation: 'team' | 'role' | 'status';
       readonly target: 'selected';
+    }
+  | {
+      readonly kind: 'defer';
+      readonly target: 'selected' | 'actor';
+      readonly afterTransitions: number;
+      readonly sourcePolicy: DeferredSourcePolicy;
+      readonly targetPolicy: DeferredTargetPolicy;
+      readonly effect: DeferredPrimitive;
     }
   | {
       readonly kind: 'protect';
@@ -506,6 +532,8 @@ export interface GamePosition {
   /** Populated by the new sequential resolver only; absent in legacy/manual P0 data. */
   readonly phaseResolution?: PhaseResolution;
   readonly voting?: VotingState;
+  readonly deferredEffects?: readonly PendingDeferredEffect[];
+  readonly deferredResolution?: DeferredResolution;
 }
 
 export interface HistoryCheckpoint {
@@ -565,6 +593,7 @@ export type GameEventType =
   | 'note.set'
   | 'game.finished'
   | 'game.outcome-corrected'
+  | 'effects.deferred-cancelled'
   | 'history.undone'
   | 'history.redone';
 
@@ -607,6 +636,11 @@ export type GameCommand =
   | { readonly type: 'record-intent'; readonly intent: ActionIntent }
   | { readonly type: 'remove-intent'; readonly intentId: string }
   | { readonly type: 'resolve-phase' }
+  | {
+      readonly type: 'cancel-deferred-effects';
+      readonly deferredIds: readonly string[];
+      readonly reason: string;
+    }
   | { readonly type: 'announce-phase-result'; readonly text: string }
   | { readonly type: 'record-vote'; readonly voterId: PlayerId; readonly targetId: PlayerId | null }
   | { readonly type: 'open-vote'; readonly stageId: string; readonly candidateIds: readonly PlayerId[] }
@@ -650,6 +684,57 @@ export interface RoutingStep {
   readonly toPlayerId: PlayerId;
 }
 
+export interface PendingDeferredEffect {
+  readonly id: string;
+  readonly sourceEffectId: string;
+  readonly intentId: string;
+  readonly abilityId: string;
+  readonly effectIndex: number;
+  readonly sourcePlayerId: PlayerId;
+  readonly sourceRoleId: RoleId | null;
+  readonly sourceTeamId: TeamId | null;
+  readonly targetPlayerId: PlayerId;
+  readonly scheduledPhaseId: PhaseId;
+  readonly scheduledPhaseInstanceId: string;
+  readonly scheduledPhaseNumber: number;
+  readonly duePhaseNumber: number;
+  readonly scheduledAt: Timestamp;
+}
+
+export interface DeferredPlayerFacts {
+  readonly playerId: PlayerId;
+  readonly roleId: RoleId | null;
+  readonly teamId: TeamId | null;
+  readonly status: PlayerStatus;
+  readonly mayAct: boolean;
+  readonly mayBeTargeted: boolean;
+}
+
+export interface DeferredEffectResult {
+  readonly job: PendingDeferredEffect;
+  readonly sourceBefore: DeferredPlayerFacts;
+  readonly targetBefore: DeferredPlayerFacts;
+  readonly status: 'applied' | 'no-op' | 'cancelled' | 'invalid';
+  readonly explanationKey: string;
+  readonly beforeValue: string | null;
+  readonly afterValue: string | null;
+  readonly observationId: string | null;
+}
+
+export interface DeferredResolution {
+  readonly phaseInstanceId: string;
+  readonly boundary?: {
+    readonly at: Timestamp;
+    readonly sequence: number;
+    readonly effects: readonly DeferredEffectResult[];
+  };
+  readonly cancellations: readonly {
+    readonly at: Timestamp;
+    readonly reason: string;
+    readonly effects: readonly DeferredEffectResult[];
+  }[];
+}
+
 export interface ResolvedEffect {
   readonly id: string;
   readonly intentId: string;
@@ -668,6 +753,7 @@ export interface ResolvedEffect {
     | 'block'
     | 'redirect'
     | 'routing'
+    | 'defer'
     | 'intent';
   readonly effectIndex: number | null;
   readonly targetId: PlayerId | null;
@@ -677,6 +763,7 @@ export interface ResolvedEffect {
   /** Present only for a prevention caused by an earlier applied phase guard. */
   readonly preventedByEffectId?: string;
   readonly routingSteps?: readonly RoutingStep[];
+  readonly deferredEffect?: PendingDeferredEffect;
 }
 
 export interface PhaseResolution {

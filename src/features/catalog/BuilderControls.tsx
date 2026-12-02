@@ -10,6 +10,7 @@ import type {
 import { Button, Field } from '../../ui/components';
 import { usePrefs } from '../../ui/preferences';
 import { RedirectEffectEditor } from './RedirectEffectEditor';
+import { DeferredEffectEditor, createDeferredEffect } from './DeferredEffectEditor';
 
 export function LocalizedFields({
   label,
@@ -445,38 +446,40 @@ export function AbilityEditor({
   const label = (x: LocalizedText) => x[prefs.language] || x.fa || x.en;
   const patch = (p: Partial<AbilityDefinition>) => onChange({ ...value, ...p });
   const effectDefault = (kind: string): EffectDefinition =>
-    kind === 'manual'
-      ? {
-          kind: 'manual',
-          instruction: { fa: 'نتیجه را با دلیل ثبت کنید.', en: 'Record the outcome with a reason.' },
-        }
-      : kind === 'change-team'
-        ? { kind: 'change-team', target: 'selected', teamId: scenario.teams[0]?.id ?? 'team' }
-        : kind === 'observe'
-          ? { kind: 'observe', target: 'selected', observation: 'team' }
-          : kind === 'protect'
-            ? {
-                kind: 'protect',
-                target: 'selected',
-                against: ['eliminate'],
-                limit: 'one-effect',
-                duration: 'phase',
-                stacking: 'queue',
-              }
-            : kind === 'block'
-              ? { kind: 'block', target: 'selected', abilityIds: null, duration: 'phase' }
-              : kind === 'redirect'
-                ? {
-                    kind: 'redirect',
-                    from: { kind: 'selected', index: 0 },
-                    to: { kind: 'actor' },
-                    abilityIds: null,
-                    limit: 'one-intent',
-                    chaining: 'single-hop',
-                    duration: 'phase',
-                    stacking: 'first-match',
-                  }
-                : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
+    kind === 'defer'
+      ? createDeferredEffect()
+      : kind === 'manual'
+        ? {
+            kind: 'manual',
+            instruction: { fa: 'نتیجه را با دلیل ثبت کنید.', en: 'Record the outcome with a reason.' },
+          }
+        : kind === 'change-team'
+          ? { kind: 'change-team', target: 'selected', teamId: scenario.teams[0]?.id ?? 'team' }
+          : kind === 'observe'
+            ? { kind: 'observe', target: 'selected', observation: 'team' }
+            : kind === 'protect'
+              ? {
+                  kind: 'protect',
+                  target: 'selected',
+                  against: ['eliminate'],
+                  limit: 'one-effect',
+                  duration: 'phase',
+                  stacking: 'queue',
+                }
+              : kind === 'block'
+                ? { kind: 'block', target: 'selected', abilityIds: null, duration: 'phase' }
+                : kind === 'redirect'
+                  ? {
+                      kind: 'redirect',
+                      from: { kind: 'selected', index: 0 },
+                      to: { kind: 'actor' },
+                      abilityIds: null,
+                      limit: 'one-intent',
+                      chaining: 'single-hop',
+                      duration: 'phase',
+                      stacking: 'first-match',
+                    }
+                  : { kind: kind as 'eliminate' | 'revive', target: 'selected' };
   const effectChange = (i: number, e: EffectDefinition) =>
     patch({ effects: value.effects.map((old, k) => (k === i ? e : old)) });
   return (
@@ -640,6 +643,7 @@ export function AbilityEditor({
               <option value="protect">{t('حفاظت', 'Protection')}</option>
               <option value="block">{t('بلاک توانایی', 'Ability block')}</option>
               <option value="redirect">{t('نگاشت تغییر هدف', 'Target redirection')}</option>
+              <option value="defer">{t('اثر معوق', 'Deferred effect')}</option>
             </select>
           </Field>
           {effect.kind === 'manual' ? (
@@ -648,6 +652,12 @@ export function AbilityEditor({
               long
               value={effect.instruction}
               onChange={(instruction) => effectChange(i, { ...effect, instruction })}
+            />
+          ) : effect.kind === 'defer' ? (
+            <DeferredEffectEditor
+              value={effect}
+              onChange={(next) => effectChange(i, next)}
+              scenario={scenario}
             />
           ) : effect.kind === 'redirect' ? (
             <RedirectEffectEditor

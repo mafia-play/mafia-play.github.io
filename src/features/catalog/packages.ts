@@ -149,6 +149,7 @@ export function phaseSupport(s: ScenarioDefinition, p: PhaseDefinition): PhaseSu
     ['protect', 'phase-protection.v1'],
     ['block', 'phase-block.v1'],
     ['redirect', 'phase-redirect.v1'],
+    ['defer', 'phase-deferred.v1'],
   ];
   if (
     (p.actorOrder && !s.requiredCapabilities.includes('phase-actor-order.v1')) ||

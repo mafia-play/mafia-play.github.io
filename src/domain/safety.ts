@@ -11,6 +11,9 @@ export const LIMITS = Object.freeze({
   resolvedEffects: 2_000,
   redirectHops: 16,
   redirectSteps: 2_000,
+  deferredEffects: 256,
+  deferredDelay: 100,
+  deferredResults: 768,
   historyCheckpoints: 50,
 });
 

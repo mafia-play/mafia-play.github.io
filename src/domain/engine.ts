@@ -3,6 +3,7 @@ import { evaluatePredicates, evaluateWin, validateTarget } from './rules';
 import { planSequentialResolution } from './resolver';
 import { budgetHistory } from './history';
 import { planVotingCommand, type VotingCommand } from './voting';
+import { planDeferredBoundary, planDeferredCancellation } from './deferred';
 import {
   extractPosition,
   findAbility,
@@ -484,26 +485,47 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         ...withoutPreviousResult
       } = position;
       const { voting: _previousPublicVoting, ...publicWithoutVoting } = state.publicState;
-      return accept(
-        {
-          ...withoutPreviousResult,
-          phase: {
-            id: `phase:${number}`,
-            phaseId: command.nextPhaseId,
-            number,
-            startedAt: envelope.at,
-            resolved: false,
-            announced: false,
-          },
-          intents: [],
-          votes: [],
-          publicState: publicWithoutVoting,
-          timer: pauseTimer(state.timer, envelope.at),
+      const destination: GamePosition = {
+        ...withoutPreviousResult,
+        phase: {
+          id: `phase:${number}`,
+          phaseId: command.nextPhaseId,
+          number,
+          startedAt: envelope.at,
+          resolved: false,
+          announced: false,
         },
+        intents: [],
+        votes: [],
+        publicState: publicWithoutVoting,
+        timer: pauseTimer(state.timer, envelope.at),
+      };
+      const deferred = planDeferredBoundary(state, destination, envelope.at, guarded.remainingSteps);
+      if (!deferred.valid)
+        return {
+          status: 'needs-ruling',
+          issues: deferred.issues.map((entry) => ({ ...entry, severity: 'needs-ruling' })),
+        };
+      return accept(
+        deferred.position,
         'phase.advanced',
         [],
         state.publicState.voting ? 'barrier' : 'record',
+        deferred.warnings,
       );
+    }
+    case 'cancel-deferred-effects': {
+      if (!['active', 'paused'].includes(state.lifecycle) || !state.phase)
+        return rejected('GAME_NOT_RUNNING');
+      const cancelled = planDeferredCancellation(
+        state,
+        command.deferredIds,
+        command.reason,
+        envelope.at,
+        position,
+      );
+      if (!cancelled.valid) return { status: 'rejected', issues: cancelled.issues };
+      return accept(cancelled.position, 'effects.deferred-cancelled');
     }
     case 'record-intent': {
       if (state.lifecycle !== 'active' || !state.phase || state.phase.resolved)

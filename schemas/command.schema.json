@@ -703,6 +703,43 @@
             "duration",
             "stacking"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "defer"
+            },
+            "target": {
+              "enum": [
+                "selected",
+                "actor"
+              ]
+            },
+            "afterTransitions": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "sourcePolicy": {
+              "$ref": "#/$defs/deferredSourcePolicy"
+            },
+            "targetPolicy": {
+              "$ref": "#/$defs/deferredTargetPolicy"
+            },
+            "effect": {
+              "$ref": "#/$defs/deferredPrimitive"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "afterTransitions",
+            "sourcePolicy",
+            "targetPolicy",
+            "effect"
+          ]
         }
       ]
     },
@@ -2174,6 +2211,17 @@
         },
         "voting": {
           "$ref": "#/$defs/votingState"
+        },
+        "deferredEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pendingDeferredEffect"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "deferredResolution": {
+          "$ref": "#/$defs/deferredResolution"
         }
       },
       "required": [
@@ -2457,6 +2505,17 @@
         },
         "voting": {
           "$ref": "#/$defs/votingState"
+        },
+        "deferredEffects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pendingDeferredEffect"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "deferredResolution": {
+          "$ref": "#/$defs/deferredResolution"
         }
       },
       "required": [
@@ -2987,6 +3046,34 @@
           "required": [
             "type"
           ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "cancel-deferred-effects"
+            },
+            "deferredIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 256,
+              "uniqueItems": true
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "deferredIds",
+            "reason"
+          ]
         }
       ]
     },
@@ -3267,7 +3354,8 @@
             "game.outcome-corrected",
             "vote.opened",
             "vote.removed",
-            "vote.closed"
+            "vote.closed",
+            "effects.deferred-cancelled"
           ]
         },
         "disclosure": {
@@ -3561,7 +3649,8 @@
             "protect",
             "block",
             "redirect",
-            "routing"
+            "routing",
+            "defer"
           ]
         },
         "effectIndex": {
@@ -3628,6 +3717,9 @@
           },
           "minItems": 1,
           "maxItems": 2000
+        },
+        "deferredEffect": {
+          "$ref": "#/$defs/pendingDeferredEffect"
         }
       },
       "required": [
@@ -4242,6 +4334,420 @@
         "roleIds",
         "teamIds",
         "statuses"
+      ]
+    },
+    "deferredPrimitive": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "eliminate",
+                "revive"
+              ]
+            }
+          },
+          "required": [
+            "kind"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "change-team"
+            },
+            "teamId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "kind",
+            "teamId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "observe"
+            },
+            "observation": {
+              "enum": [
+                "team",
+                "role",
+                "status"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "observation"
+          ]
+        }
+      ]
+    },
+    "deferredSourcePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/status"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "mayAct": {
+          "enum": [
+            "required",
+            "ignored"
+          ]
+        },
+        "role": {
+          "enum": [
+            "unchanged",
+            "any"
+          ]
+        },
+        "team": {
+          "enum": [
+            "unchanged",
+            "any"
+          ]
+        }
+      },
+      "required": [
+        "statuses",
+        "mayAct",
+        "role",
+        "team"
+      ]
+    },
+    "deferredTargetPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/status"
+          },
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "mayBeTargeted": {
+          "enum": [
+            "required",
+            "ignored"
+          ]
+        },
+        "teamIds": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1,
+              "maxItems": 1000,
+              "uniqueItems": true
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "statuses",
+        "mayBeTargeted",
+        "teamIds"
+      ]
+    },
+    "pendingDeferredEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceEffectId": {
+          "$ref": "#/$defs/id"
+        },
+        "intentId": {
+          "$ref": "#/$defs/id"
+        },
+        "abilityId": {
+          "$ref": "#/$defs/id"
+        },
+        "effectIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "sourcePlayerId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceRoleId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sourceTeamId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "targetPlayerId": {
+          "$ref": "#/$defs/id"
+        },
+        "scheduledPhaseId": {
+          "$ref": "#/$defs/id"
+        },
+        "scheduledPhaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "scheduledPhaseNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "duePhaseNumber": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 1000000
+        },
+        "scheduledAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "id",
+        "sourceEffectId",
+        "intentId",
+        "abilityId",
+        "effectIndex",
+        "sourcePlayerId",
+        "sourceRoleId",
+        "sourceTeamId",
+        "targetPlayerId",
+        "scheduledPhaseId",
+        "scheduledPhaseInstanceId",
+        "scheduledPhaseNumber",
+        "duePhaseNumber",
+        "scheduledAt"
+      ]
+    },
+    "deferredPlayerFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "playerId": {
+          "$ref": "#/$defs/id"
+        },
+        "roleId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "teamId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "mayAct": {
+          "type": "boolean"
+        },
+        "mayBeTargeted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "playerId",
+        "roleId",
+        "teamId",
+        "status",
+        "mayAct",
+        "mayBeTargeted"
+      ]
+    },
+    "deferredEffectResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "job": {
+          "$ref": "#/$defs/pendingDeferredEffect"
+        },
+        "sourceBefore": {
+          "$ref": "#/$defs/deferredPlayerFacts"
+        },
+        "targetBefore": {
+          "$ref": "#/$defs/deferredPlayerFacts"
+        },
+        "status": {
+          "enum": [
+            "applied",
+            "no-op",
+            "cancelled",
+            "invalid"
+          ]
+        },
+        "explanationKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "beforeValue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "afterValue": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 20000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observationId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "job",
+        "sourceBefore",
+        "targetBefore",
+        "status",
+        "explanationKey",
+        "beforeValue",
+        "afterValue",
+        "observationId"
+      ]
+    },
+    "deferredBoundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deferredEffectResult"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "at",
+        "effects",
+        "sequence"
+      ]
+    },
+    "deferredCancellation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deferredEffectResult"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "at",
+        "reason",
+        "effects"
+      ]
+    },
+    "deferredResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phaseInstanceId": {
+          "$ref": "#/$defs/id"
+        },
+        "cancellations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/deferredCancellation"
+          },
+          "minItems": 0,
+          "maxItems": 512
+        },
+        "boundary": {
+          "$ref": "#/$defs/deferredBoundary"
+        }
+      },
+      "required": [
+        "phaseInstanceId",
+        "cancellations"
       ]
     }
   }

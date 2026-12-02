@@ -26,6 +26,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
     const winnerSelector =
       path[0] === 'winRules' && /^\d+$/.test(path[1] ?? '') && path[2] === 'winnerPlayers';
     if (typeof value === 'number') {
+      if (abilityEffect && path.length === 7 && key === 'afterTransitions')
+        return Math.max(1, Math.min(100, Math.round(value)));
       if (abilityEffect && path.length === 8 && (path[6] === 'from' || path[6] === 'to') && key === 'index')
         return Math.max(0, Math.min(9999, Math.round(value)));
       if (
@@ -49,6 +51,14 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
       return value;
     }
     if (Array.isArray(value)) {
+      if (
+        !value.length &&
+        abilityEffect &&
+        path.length === 8 &&
+        path[6] === 'targetPolicy' &&
+        key === 'teamIds'
+      )
+        return ['draft-deferred-team'];
       if (!value.length && winnerSelector && path.length === 4 && (key === 'roleIds' || key === 'teamIds'))
         return ['draft-winner-filter'];
       if (!value.length && abilityEffect && path.length === 7 && key === 'abilityIds')

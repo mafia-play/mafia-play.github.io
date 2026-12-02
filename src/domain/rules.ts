@@ -94,7 +94,7 @@ export function evaluatePredicates(
   state: GameState,
   predicates: readonly Predicate[],
 ):
-  | { readonly valid: true; readonly values: readonly boolean[] }
+  | { readonly valid: true; readonly values: readonly boolean[]; readonly remainingSteps: number }
   | { readonly valid: false; readonly issues: readonly EngineIssue[] } {
   const budget = { remaining: LIMITS.evaluationSteps };
   const values: boolean[] = [];
@@ -103,7 +103,7 @@ export function evaluatePredicates(
     if (!result.valid) return result;
     values.push(result.value);
   }
-  return { valid: true, values };
+  return { valid: true, values, remainingSteps: budget.remaining };
 }
 
 export { validateTarget } from './targets';

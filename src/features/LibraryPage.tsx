@@ -20,6 +20,7 @@ import { researchScenarioName, researchRoleName, researchTeamName } from './cata
 import { ResearchQuestionsPanel, ResearchQuestionsOverview } from './catalog/QuestionsPanel';
 import { ScenarioGlyph } from './catalog/ScenarioGlyph';
 import { WinPlayerSelectorSummary } from './catalog/WinPlayerSelectorEditor';
+import { DeferredEffectSummary } from './catalog/DeferredEffectEditor';
 import './catalog/catalog.css';
 
 type Selection = {
@@ -164,10 +165,15 @@ function PersonalRole({ role, scenario }: { role: RoleDefinition; scenario: Scen
                     protect: t('حفاظت', 'Protection'),
                     block: t('بلاک توانایی', 'Ability block'),
                     redirect: t('تغییر هدف', 'Redirection'),
+                    defer: t('اثر معوق', 'Deferred effect'),
                   })[e.kind],
               )
               .join('، ')}
           </p>
+          {a.effects.map(
+            (effect, index) =>
+              effect.kind === 'defer' && <DeferredEffectSummary key={index} value={effect} />,
+          )}
           {a.effects
             .filter((e) => e.kind === 'manual')
             .map((e, i) => (

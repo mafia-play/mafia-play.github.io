@@ -2,6 +2,54 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  DEFERRED_QUEUE_LIMIT: [
+    'صف به سقف ۲۵۶ اثر رسیده است. اثرهای موجود را بررسی کن یا با دلیل لغو کن.',
+    'The queue reached its 256-effect limit. Review existing effects or cancel them with a reason.',
+  ],
+  DEFERRED_ENTRY_INVALID: [
+    'موعد یا ارجاع اثر معوق معتبر نیست. داده صف و نسخه سناریو را بررسی کن.',
+    'A deferred effect has an invalid due phase or reference. Review the queue and scenario version.',
+  ],
+  DEFERRED_PROOF: [
+    'مدرک ثبت یا اجرای اثر معوق با وضعیت بازی سازگار نیست.',
+    'Deferred scheduling or execution evidence does not match the game state.',
+  ],
+  DEFERRED_CAPABILITY: [
+    'این نسخه سناریو، قرارداد اثرهای معوق را اعلام نکرده است.',
+    'This scenario version does not declare the deferred-effects capability.',
+  ],
+  DEFERRED_SOURCE_INELIGIBLE: [
+    'شرایط عامل هنگام اجرا برقرار نبود؛ اثر از صف لغو شد.',
+    'The source did not meet execution conditions; the queued effect was cancelled.',
+  ],
+  DEFERRED_TARGET_INELIGIBLE: [
+    'شرایط هدف هنگام اجرا برقرار نبود؛ اثر نامعتبر ثبت شد.',
+    'The target did not meet execution conditions; the effect was recorded as invalid.',
+  ],
+  DEFERRED_TARGET_FACT_UNAVAILABLE: [
+    'دانسته مورد نیاز درباره هدف هنگام اجرا موجود نبود؛ مشاهده ساخته نشد.',
+    'The required target fact was unavailable at execution; no observation was created.',
+  ],
+  DEFERRED_NOT_FOUND: [
+    'یکی از اثرهای انتخابی دیگر در صف نیست. صف را دوباره بررسی کن.',
+    'A selected effect is no longer pending. Review the queue again.',
+  ],
+  DEFERRED_DUPLICATE_ID: [
+    'شناسه اثرهای انتخابی باید یکتا و فهرست آن خالی نباشد.',
+    'Select a nonempty list of distinct deferred effect IDs.',
+  ],
+  DEFERRED_RESULT_LIMIT: [
+    'نتیجه‌های اثر معوق این مرحله به سقف ۷۶۸ مورد رسیده‌اند.',
+    'This phase reached its limit of 768 retained deferred results.',
+  ],
+  DEFERRED_SCHEDULED: [
+    'اثر با گیرنده ثابت در صف زمان‌بندی شد.',
+    'The effect was queued with a fixed recipient.',
+  ],
+  DEFERRED_CANCELLED: [
+    'اثر با دلیل گرداننده از صف برداشته شد.',
+    'The effect was removed from the queue with a moderator reason.',
+  ],
   VOTING_POLICY_REQUIRED: [
     'برای این فرمان، قواعد رای‌گیری این مرحله لازم است.',
     'This command needs a voting policy for the current phase.',

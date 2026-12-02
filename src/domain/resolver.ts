@@ -1,6 +1,7 @@
 import { cloneJson, issue, LIMITS, sameJson } from './safety';
 import { validateRedirectedTargets, validateTarget } from './targets';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
+import { makeDeferredEffect } from './deferred';
 import { extractPosition, findAbility, SUPPORTED_CAPABILITIES, validateGameState } from './validation';
 import type {
   ActionIntent,
@@ -98,6 +99,7 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
     ['protect', 'phase-protection.v1'],
     ['block', 'phase-block.v1'],
     ['redirect', 'phase-redirect.v1'],
+    ['defer', 'phase-deferred.v1'],
   ] as const)
     if (
       phaseAbilities.some((ability) => ability.effects.some((effect) => effect.kind === kind)) &&
@@ -148,6 +150,7 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   const observations: Observation[] = cloneJson([...state.observations]);
   const observationIds: string[] = [];
   const effects: ResolvedEffect[] = [];
+  const deferredEffects = cloneJson([...(state.deferredEffects ?? [])]);
   const warnings: EngineIssue[] = [];
   const abilityIds = state.scenario.roles.flatMap((role) => role.abilities.map((ability) => ability.id));
   const blocks = new Map<string, Map<string, string>>();
@@ -332,6 +335,29 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
               afterValue: null,
               observationId: null,
             };
+            if (definition.kind === 'defer') {
+              if (deferredEffects.length >= LIMITS.deferredEffects) throw new Error('DEFERRED_QUEUE_LIMIT');
+              const job = makeDeferredEffect(
+                state,
+                intent,
+                record,
+                definition,
+                players.get(actor.id)!,
+                targetId,
+                at,
+              );
+              deferredEffects.push(job);
+              append({
+                ...record,
+                status: 'applied',
+                effectiveTargets: [targetId],
+                explanationKey: 'engine.deferred_scheduled',
+                afterValue: job.id,
+                deferredEffect: job,
+              });
+              succeeded = true;
+              continue;
+            }
             if (definition.kind === 'protect') {
               const queue = protections.get(targetId) ?? [];
               queue.push({ id: record.id, definition, spent: false });
@@ -495,6 +521,7 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
     observations,
     phase: { ...state.phase, resolved: true },
     phaseResolution: { phaseInstanceId: state.phase.id, mode: 'sequential', at, effects, observationIds },
+    ...(deferredEffects.length || state.deferredEffects !== undefined ? { deferredEffects } : {}),
   };
   return {
     preview: {

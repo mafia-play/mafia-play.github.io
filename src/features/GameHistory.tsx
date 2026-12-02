@@ -15,6 +15,7 @@ const descriptions: Record<string, [string, string]> = {
   'game.paused': ['توقف بازی', 'Game paused'],
   'game.resumed': ['ادامه بازی', 'Game resumed'],
   'phase.advanced': ['تغییر مرحله', 'Phase advanced'],
+  'effects.deferred-cancelled': ['لغو اثرهای معوق', 'Deferred effects cancelled'],
   'phase.resolved': ['محاسبه نتیجه', 'Phase resolved'],
   'phase.announced': ['اعلان عمومی', 'Public announcement'],
   'intent.recorded': ['ثبت انتخاب توانایی', 'Ability choice recorded'],

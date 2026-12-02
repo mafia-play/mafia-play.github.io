@@ -18,6 +18,7 @@ import {
 } from './ModeratorControls';
 import { usePublicProjection } from './PublicDisplay';
 import { GameHistory } from './GameHistory';
+import { DeferredEffectsPanel } from './DeferredEffectsPanel';
 
 export function GamePage({ game, navigate }: { game: GameState; navigate: (path: string) => void }) {
   const app = useApp();
@@ -255,6 +256,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
           </div>
         </div>
       )}
+      <DeferredEffectsPanel game={game} onObservation={setObservation} />
       <nav className="tab-bar" aria-label={t('بخش‌های میز گرداننده', 'Moderator sections')}>
         {tabs.map((item) => (
           <button
@@ -479,7 +481,9 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
                     {t('بررسی نتیجه', 'Review the result')}
                   </li>
                   <li className={game.phase.announced ? 'completed' : ''}>
-                    {t('اعلام نتیجه', 'Announce the result')}
+                    {phase?.requiresAnnouncement
+                      ? t('اعلام نتیجه', 'Announce the result')
+                      : t('اعلام نتیجه (اختیاری)', 'Announce the result (optional)')}
                   </li>
                 </ol>
                 {!game.phase.resolved ? (
@@ -501,12 +505,22 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
                       {t('ثبت نتیجه دستی', 'Record a manual result')}
                     </Button>
                   </div>
-                ) : !game.phase.announced ? (
+                ) : !game.phase.announced && phase?.requiresAnnouncement ? (
                   <Button icon="display" onClick={() => setAnnouncement('')} disabled={!active}>
                     {t('اعلان عمومی نتیجه', 'Announce result publicly')}
                   </Button>
                 ) : (
                   <div className="stack-tight">
+                    {!game.phase.announced && (
+                      <Button
+                        variant="secondary"
+                        icon="display"
+                        onClick={() => setAnnouncement('')}
+                        disabled={!active}
+                      >
+                        {t('اعلان عمومی نتیجه', 'Announce result publicly')}
+                      </Button>
+                    )}
                     {phase?.transitions.map((transition, i) => (
                       <Button
                         key={i}

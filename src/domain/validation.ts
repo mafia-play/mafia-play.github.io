@@ -10,6 +10,7 @@ import { cloneJson, issue, LIMITS, sameJson, validateJsonSafety, validTimestamp 
 import { historyCost, HISTORY_BUDGET_V1 } from './history';
 import { votingPositionIssues } from './voting';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
+import { deferredPositionIssues } from './deferred';
 import type {
   AbilityDefinition,
   CommandEnvelope,
@@ -52,6 +53,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'phase-redirect.v1',
   'phase-actor-order.v1',
   'individual-winners.v1',
+  'phase-deferred.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -235,6 +237,17 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
         issues.push(issue('TARGET_RANGE', abilityPath));
       for (const [effectIndex, effect] of ability.effects.entries()) {
         if (effect.kind === 'change-team') reference(effect.teamId, teams, abilityPath, issues);
+        if (effect.kind === 'defer') {
+          if (effect.effect.kind === 'change-team')
+            reference(
+              effect.effect.teamId,
+              teams,
+              [...abilityPath, 'effects', effectIndex, 'effect'],
+              issues,
+            );
+          for (const id of effect.targetPolicy.teamIds ?? [])
+            reference(id, teams, [...abilityPath, 'effects', effectIndex, 'targetPolicy'], issues);
+        }
         if ((effect.kind === 'block' || effect.kind === 'redirect') && effect.abilityIds)
           for (const id of effect.abilityIds) reference(id, abilityIds, abilityPath, issues);
         if (effect.kind === 'redirect')
@@ -374,6 +387,7 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
       ['protect', 'phase-protection.v1'],
       ['block', 'phase-block.v1'],
       ['redirect', 'phase-redirect.v1'],
+      ['defer', 'phase-deferred.v1'],
     ] as const
   ).filter(
     ([kind, capability]) =>
@@ -943,6 +957,17 @@ function guardTraceIssues(
       }
       continue;
     }
+    if (definition.kind === 'defer') {
+      if (!scenario.requiredCapabilities.includes('phase-deferred.v1')) fail('RESOLUTION_CAPABILITY');
+      const source = intent ? facts.get(intent.actorPlayerId) : undefined;
+      if (
+        !effect.deferredEffect ||
+        (source?.roleId !== undefined && source.roleId !== effect.deferredEffect.sourceRoleId) ||
+        (source?.teamId !== undefined && source.teamId !== effect.deferredEffect.sourceTeamId)
+      )
+        fail('DEFERRED_PROOF');
+      continue;
+    }
     let shield: Shield | undefined;
     for (const candidate of protections.get(effect.targetId) ?? []) {
       steps += 1;
@@ -971,11 +996,12 @@ function guardTraceIssues(
 
 function positionIssues(
   position: GamePosition,
-  state: Pick<GameState, 'scenario' | 'mode' | 'presetId'>,
+  state: Pick<GameState, 'scenario' | 'mode' | 'presetId' | 'lastSequence' | 'createdAt' | 'updatedAt'>,
 ): EngineIssue[] {
   const issues: EngineIssue[] = [];
   const scenario = state.scenario;
   issues.push(...votingPositionIssues(position, scenario));
+  issues.push(...deferredPositionIssues(position, state));
   const players = new Set(position.players.map((player) => player.id));
   const roles = new Map(scenario.roles.map((role) => [role.id, role]));
   const teams = new Set(scenario.teams.map((team) => team.id));
@@ -1218,6 +1244,7 @@ function positionIssues(
       ['protect', 'phase-protection.v1'],
       ['block', 'phase-block.v1'],
       ['redirect', 'phase-redirect.v1'],
+      ['defer', 'phase-deferred.v1'],
     ] as const)
       if (
         !scenario.requiredCapabilities.includes(capability) &&
@@ -1251,6 +1278,8 @@ function positionIssues(
     for (const effect of result.effects) {
       const intent = position.intents.find((entry) => entry.id === effect.intentId);
       const ability = intent ? abilities.get(intent.abilityId) : null;
+      if (effect.effectKind !== 'defer' && effect.deferredEffect !== undefined)
+        issues.push(issue('DEFERRED_PROOF', ['phaseResolution', 'effects']));
       if (!intent || effect.disclosure.audience !== 'moderator' || effect.status === 'needs-ruling')
         issues.push(issue('RESOLUTION_EFFECT', ['phaseResolution', 'effects']));
       if (intent && !sameJson(effect.declaredTargets, intent.declaredTargets))

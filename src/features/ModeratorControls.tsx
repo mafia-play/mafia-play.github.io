@@ -20,6 +20,7 @@ import { usePrefs } from '../ui/preferences';
 import { Timer, enableLocalAudio } from '../ui/Timer';
 import { engineMessage, issueContext } from '../ui/engineMessages';
 import { PolicyVotingPanel } from './PolicyVotingPanel';
+import { DeferredJobDescription } from './DeferredEffectsPanel';
 
 export function TimerControls({ game }: { game: GameState }) {
   const app = useApp();
@@ -629,6 +630,11 @@ function EffectSummary({ game, effect }: { game: GameState; effect: ResolvedEffe
           {effect.targetId && <bdi>{name(effect.targetId)}: </bdi>}
           {engineMessage(effect.explanationKey, prefs.language)}
         </>
+      )}
+      {effect.deferredEffect && (
+        <p>
+          <DeferredJobDescription game={game} job={effect.deferredEffect} />
+        </p>
       )}
       {effect.routingSteps?.length ? (
         <ol>
