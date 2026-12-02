@@ -2,6 +2,54 @@ import type { EngineIssue, GameState, ScenarioDefinition } from '../domain/types
 import type { Language } from './preferences';
 
 const messages: Record<string, [string, string]> = {
+  EXPLICIT_PASS: [
+    'بازیکن صریحا از این توانایی صرف‌نظر کرد؛ مصرفی ثبت نشد.',
+    'The player explicitly passed this ability; no use was charged.',
+  ],
+  ABILITY_OWNERSHIP_REQUIRED: [
+    'این نسخه مالکیت مستقل توانایی ندارد.',
+    'This version does not use independent ability ownership.',
+  ],
+  ABILITY_OWNERSHIP_CAPABILITY_REQUIRED: [
+    'این نسخه قرارداد انتقال توانایی را اعلام نکرده است.',
+    'This version does not declare ability ownership and transfer.',
+  ],
+  ABILITY_TRANSFER_INTAKE_REQUIRED: [
+    'انتقال را پیش از تصمیم‌های مرحله و رای‌گیری باز ثبت کن؛ مرحله حل‌شده باید به مرحله بعد برود.',
+    'Record transfers before phase decisions or an open ballot; advance a resolved phase first.',
+  ],
+  ABILITY_GRANT_NOT_FOUND: [
+    'حق استفاده انتخاب‌شده وجود ندارد.',
+    'The selected ability grant does not exist.',
+  ],
+  ABILITY_GRANT_OWNER_MISMATCH: [
+    'دارنده توانایی تغییر کرده است. مالکیت فعلی را بررسی کن.',
+    'The ability owner changed. Review current ownership.',
+  ],
+  ABILITY_GRANT_REVOKED: [
+    'این حق استفاده باطل شده و قابل اقدام یا انتقال نیست.',
+    'This ability grant is revoked and cannot act or transfer.',
+  ],
+  ABILITY_OWNER_UNCHANGED: [
+    'گیرنده توانایی باید بازیکن دیگری باشد.',
+    'Choose a different player as the ability recipient.',
+  ],
+  ABILITY_ALREADY_OWNED: [
+    'گیرنده همین توانایی را دارد؛ حتی توانایی مصرف‌شده، مالکیت فعال است.',
+    'The recipient already owns this ability; an exhausted grant still has active ownership.',
+  ],
+  ABILITY_GRANT_LIMIT: [
+    'تخصیص بیش از ۱۰۰۰ حق استفاده در یک بازی مجاز نیست.',
+    'A game cannot allocate more than 1000 ability grants.',
+  ],
+  ABILITY_GRANT_PROOF: [
+    'هویت، مالکیت یا مصرف حق استفاده با قرارداد سازگار نیست.',
+    'Ability grant identity, ownership or resource binding does not match the contract.',
+  ],
+  EVENT_ABILITY_OWNERSHIP_COMMAND: [
+    'رویداد تغییر مالکیت با فرمان ثبت‌شده سازگار نیست.',
+    'The ownership event does not match its recorded command.',
+  ],
   ITEM_CAPABILITY_REQUIRED: [
     'این نسخه قرارداد انتقال آیتم را اعلام نکرده است.',
     'This version does not declare item ownership and transfer.',

@@ -20,6 +20,7 @@ import { usePublicProjection } from './PublicDisplay';
 import { GameHistory } from './GameHistory';
 import { DeferredEffectsPanel } from './DeferredEffectsPanel';
 import { ItemInventoryPanel } from './ItemInventoryPanel';
+import { AbilityOwnershipPanel } from './AbilityOwnershipPanel';
 
 export function GamePage({ game, navigate }: { game: GameState; navigate: (path: string) => void }) {
   const app = useApp();
@@ -259,6 +260,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       )}
       <DeferredEffectsPanel game={game} onObservation={setObservation} />
       <ItemInventoryPanel game={game} />
+      <AbilityOwnershipPanel game={game} />
       <nav className="tab-bar" aria-label={t('بخش‌های میز گرداننده', 'Moderator sections')}>
         {tabs.map((item) => (
           <button

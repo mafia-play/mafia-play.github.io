@@ -22,6 +22,7 @@ import { VotingPolicyEditor } from './catalog/VotingPolicyEditor';
 import { PhaseActorOrderEditor } from './catalog/PhaseActorOrderEditor';
 import { WinPlayerSelectorEditor } from './catalog/WinPlayerSelectorEditor';
 import { ItemRegistryEditor } from './catalog/ItemRegistryEditor';
+import { AbilityOwnershipEditor } from './catalog/AbilityOwnershipEditor';
 import {
   AbilityEditor,
   Choices,
@@ -707,6 +708,13 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
         </div>
       </details>
       <ItemRegistryEditor
+        value={draft}
+        onChange={(value) => {
+          persisted.update(value);
+          setDirty(true);
+        }}
+      />
+      <AbilityOwnershipEditor
         value={draft}
         onChange={(value) => {
           persisted.update(value);

@@ -162,6 +162,8 @@ export function phaseSupport(s: ScenarioDefinition, p: PhaseDefinition): PhaseSu
     reasons.push('MECHANIC_CAPABILITY_REQUIRED');
   if (p.actorOrder && (p.resolution !== 'sequential' || p.voting))
     reasons.push('ACTOR_ORDER_REQUIRES_SEQUENTIAL');
+  if (s.abilityOwnership && !s.requiredCapabilities.includes('ability-ownership.v1'))
+    reasons.push('MECHANIC_CAPABILITY_REQUIRED');
   const expected = abilities.map((a) => a.id).sort(),
     actual = [...p.effectOrder].sort();
   if (expected.length !== actual.length || expected.some((id, i) => id !== actual[i]))

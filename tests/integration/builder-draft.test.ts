@@ -44,6 +44,7 @@ import { Modal } from '../../src/ui/components';
 import { RedirectEffectEditor } from '../../src/features/catalog/RedirectEffectEditor';
 import { DeferredEffectEditor } from '../../src/features/catalog/DeferredEffectEditor';
 import { ItemRegistryEditor } from '../../src/features/catalog/ItemRegistryEditor';
+import { AbilityOwnershipEditor } from '../../src/features/catalog/AbilityOwnershipEditor';
 import {
   changePhaseActorOrder,
   PhaseActorOrderEditor,
@@ -54,7 +55,11 @@ import {
   VotingPolicyEditor,
 } from '../../src/features/catalog/VotingPolicyEditor';
 import { validScenarioDraft } from '../../src/features/catalog/drafts';
-import { exportScenarioPackage, parseScenarioPackage } from '../../src/features/catalog/packages';
+import {
+  exportScenarioPackage,
+  parseScenarioPackage,
+  phaseSupport,
+} from '../../src/features/catalog/packages';
 import {
   WinPlayerSelectorEditor,
   changeWinPlayerSelector,
@@ -87,6 +92,41 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('scenario builder draft defaults and feedback', () => {
+  it('opts into separate ability ownership explicitly without rewriting role definitions', () => {
+    bridge.draft = { value: structuredClone(workshopScenario) };
+    const runner = mount();
+    const original = structuredClone(bridge.draft.value);
+    const form = () => {
+      const editor = elements(runner.value).find((element) => element.type === AbilityOwnershipEditor)!;
+      return AbilityOwnershipEditor(editor.props as Parameters<typeof AbilityOwnershipEditor>[0]);
+    };
+    const toggle = () => elements(form()).find((element) => element.type === 'input')!;
+    expect(bridge.draft.value).not.toHaveProperty('abilityOwnership');
+    toggle().props.onChange({ target: { checked: true } });
+    runner.render();
+    expect(bridge.draft.value.abilityOwnership).toEqual({ version: 1, initial: 'role-abilities' });
+    expect(bridge.draft.value.roles).toEqual(original.roles);
+    expect(bridge.draft.value.requiredCapabilities).toContain('ability-ownership.v1');
+    expect(bridge.draft.value).not.toHaveProperty('grants');
+    expect(parseScenarioPackage(exportScenarioPackage([bridge.draft.value]))).toEqual([bridge.draft.value]);
+    const missingCapability = { ...bridge.draft.value, requiredCapabilities: original.requiredCapabilities };
+    expect(
+      phaseSupport(
+        missingCapability,
+        missingCapability.phases.find((phase: { id: string }) => phase.id === 'night')!,
+      ).status,
+    ).toBe('ruling-required');
+    expect(
+      validScenarioDraft({
+        ...bridge.draft.value,
+        abilityOwnership: { version: 0, initial: 'role-abilities' },
+      }),
+    ).toBe(false);
+    toggle().props.onChange({ target: { checked: false } });
+    runner.render();
+    expect(bridge.draft.value).toEqual(original);
+  });
+
   it('authors explicit item types without granting initial stock or changing existing roles', () => {
     bridge.draft = { value: structuredClone(workshopScenario) };
     const runner = mount();

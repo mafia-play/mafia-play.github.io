@@ -12,6 +12,12 @@ import { votingPositionIssues } from './voting';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import { deferredPositionIssues } from './deferred';
 import { itemPositionIssues } from './items';
+import {
+  abilityOwnershipPositionIssues,
+  abilityResourceKey,
+  findPlayerAbility,
+  usesAbilityOwnership,
+} from './abilities';
 import type {
   AbilityDefinition,
   CommandEnvelope,
@@ -56,6 +62,7 @@ export const SUPPORTED_CAPABILITIES = Object.freeze([
   'individual-winners.v1',
   'phase-deferred.v1',
   'item-ownership.v1',
+  'ability-ownership.v1',
 ]);
 
 type FixedCheck = typeof checkScenario;
@@ -363,6 +370,14 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     !scenario.requiredCapabilities.includes('individual-winners.v1');
   const missingItemCapability =
     scenario.items !== undefined && !scenario.requiredCapabilities.includes('item-ownership.v1');
+  const missingAbilityOwnershipCapability =
+    scenario.abilityOwnership !== undefined &&
+    !scenario.requiredCapabilities.includes('ability-ownership.v1');
+  if (missingAbilityOwnershipCapability)
+    issues.push({
+      ...issue('MECHANIC_CAPABILITY_REQUIRED', ['abilityOwnership'], 'warning'),
+      params: { capability: 'ability-ownership.v1' },
+    });
   if (missingItemCapability)
     issues.push({
       ...issue('MECHANIC_CAPABILITY_REQUIRED', ['items'], 'warning'),
@@ -422,7 +437,8 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     supportedEffects &&
     missingGuardCapabilities.length === 0 &&
     !missingIndividualWinners &&
-    !missingItemCapability;
+    !missingItemCapability &&
+    !missingAbilityOwnershipCapability;
   if (
     scenario.execution !== 'manual' &&
     !executable &&
@@ -661,7 +677,7 @@ function guardTraceIssues(
     ]),
   );
   const useFacts = new Map<string, number | undefined>(
-    position.resources.map((resource) => [`${resource.playerId}/${resource.abilityId}`, resource.uses]),
+    position.resources.map((resource) => [abilityResourceKey(resource), resource.uses]),
   );
   for (const ruling of position.rulings) {
     if (ruling.at < result.at) continue;
@@ -675,7 +691,7 @@ function guardTraceIssues(
         player.mayAct = undefined;
         player.mayBeTargeted = undefined;
       }
-      if (change.kind === 'set-uses') useFacts.set(`${change.playerId}/${change.abilityId}`, undefined);
+      if (change.kind === 'set-uses') useFacts.set(abilityResourceKey(change), undefined);
     }
   }
   for (let index = result.effects.length - 1; index >= 0; index -= 1) {
@@ -695,7 +711,11 @@ function guardTraceIssues(
     if (!ability) continue;
     const body = (recordsByIntent.get(intent.id) ?? []).filter((effect) => effect.effectKind !== 'routing');
     const first = body[0];
-    const key = `${intent.actorPlayerId}/${intent.abilityId}`;
+    const key = abilityResourceKey({
+      playerId: intent.actorPlayerId,
+      abilityId: intent.abilityId,
+      abilityGrantId: intent.abilityGrantId,
+    });
     const uses = useFacts.get(key);
     if (uses === undefined) continue;
     const blocked = first?.effectKind === 'intent' && first.status === 'blocked';
@@ -750,13 +770,26 @@ function guardTraceIssues(
           actor.status !== 'alive' ||
           actor.mayAct === undefined ||
           !actor.mayAct ||
-          actor.roleId === undefined ||
-          !scenario.roles
-            .find((role) => role.id === actor.roleId)
-            ?.abilities.some((entry) => entry.id === ability.id))
+          (usesAbilityOwnership({ scenario })
+            ? !findPlayerAbility(
+                { ...position, scenario },
+                intent.actorPlayerId,
+                intent.abilityId,
+                intent.abilityGrantId,
+              )
+            : actor.roleId === undefined ||
+              !scenario.roles
+                .find((role) => role.id === actor.roleId)
+                ?.abilities.some((entry) => entry.id === ability.id)))
       );
     if (record.explanationKey === 'engine.ability_exhausted') {
-      const uses = useFacts.get(`${intent.actorPlayerId}/${ability.id}`);
+      const uses = useFacts.get(
+        abilityResourceKey({
+          playerId: intent.actorPlayerId,
+          abilityId: ability.id,
+          abilityGrantId: intent.abilityGrantId,
+        }),
+      );
       return (
         record.status === 'blocked' &&
         ability.consumeOn !== 'submission' &&
@@ -1019,6 +1052,7 @@ function positionIssues(
   issues.push(...votingPositionIssues(position, scenario));
   issues.push(...deferredPositionIssues(position, state));
   issues.push(...itemPositionIssues(position, state));
+  issues.push(...abilityOwnershipPositionIssues(position, state));
   const players = new Set(position.players.map((player) => player.id));
   const roles = new Map(scenario.roles.map((role) => [role.id, role]));
   const teams = new Set(scenario.teams.map((team) => team.id));
@@ -1100,7 +1134,7 @@ function positionIssues(
   const phaseHistoryValid = (id: string): boolean =>
     /^phase:[1-9][0-9]*$/.test(id) && Number(id.slice(6)) <= (position.phase?.number ?? 0);
   checkUnique(
-    position.resources.map((resource) => `${resource.playerId}/${resource.abilityId}`),
+    position.resources.map((resource) => abilityResourceKey(resource)),
     ['resources'],
     issues,
   );
@@ -1125,15 +1159,16 @@ function positionIssues(
       for (const id of history.playerIds) reference(id, players, path, issues);
     }
   }
-  for (const player of position.players)
-    for (const ability of roles.get(player.roleId ?? '')?.abilities ?? []) {
-      if (
-        !position.resources.some(
-          (resource) => resource.playerId === player.id && resource.abilityId === ability.id,
+  if (!usesAbilityOwnership(state))
+    for (const player of position.players)
+      for (const ability of roles.get(player.roleId ?? '')?.abilities ?? []) {
+        if (
+          !position.resources.some(
+            (resource) => resource.playerId === player.id && resource.abilityId === ability.id,
+          )
         )
-      )
-        issues.push(issue('MISSING_RESOURCE', ['resources', player.id, ability.id]));
-    }
+          issues.push(issue('MISSING_RESOURCE', ['resources', player.id, ability.id]));
+      }
   checkUnique(
     position.intents.map((intent) => intent.id),
     ['intents'],
@@ -1655,6 +1690,16 @@ export function validateEvent(input: unknown): ValidationResult {
     'item.consumed': 'consume-item',
     'item.revoked': 'revoke-item',
   };
+  const ownershipCommands: Readonly<Record<string, string>> = {
+    'ability.transferred': 'transfer-ability',
+    'ability.revoked': 'revoke-ability',
+  };
+  if (
+    (event.type in ownershipCommands ||
+      (command && Object.values(ownershipCommands).includes(command.type))) &&
+    ownershipCommands[event.type] !== command?.type
+  )
+    return { valid: false, issues: [issue('EVENT_ABILITY_OWNERSHIP_COMMAND', ['type'])] };
   if (
     (event.type in itemCommands || (command && Object.values(itemCommands).includes(command.type))) &&
     itemCommands[event.type] !== command?.type

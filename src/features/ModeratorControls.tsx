@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../app/AppProvider';
 import { newId } from '../app/utilities';
-import { validateTarget } from '../domain';
+import { findAbilityResource, playerAbilities, usesAbilityOwnership, validateTarget } from '../domain';
 import { useGameCalculation } from '../app/useGameCalculation';
 import type {
   AbilityDefinition,
@@ -119,6 +119,7 @@ interface RulingRow {
   mayAct: boolean;
   mayBeTargeted: boolean;
   abilityId: string;
+  abilityGrantId?: string;
   uses: number;
 }
 function createRow(game: GameState, playerId?: string): RulingRow {
@@ -155,7 +156,13 @@ function effectOf(row: RulingRow): ManualStateChange {
         },
       };
     case 'set-uses':
-      return { kind: row.kind, playerId: row.playerId, abilityId: row.abilityId, uses: row.uses };
+      return {
+        kind: row.kind,
+        playerId: row.playerId,
+        abilityId: row.abilityId,
+        uses: row.uses,
+        ...(row.abilityGrantId ? { abilityGrantId: row.abilityGrantId } : {}),
+      };
   }
 }
 
@@ -213,6 +220,14 @@ export function ManualRulingDialog({
           )}
         </p>
       </div>
+      {usesAbilityOwnership(game) && (
+        <p className="help-text">
+          {t(
+            'در این نسخه، تغییر نقش فقط هویت را تغییر می‌دهد. مالکیت توانایی از پنل انتقال و ابطال، پیش از تصمیم‌های مرحله تغییر می‌کند.',
+            'In this version, changing a role changes identity only. Use the ownership panel to transfer or revoke abilities before phase decisions.',
+          )}
+        </p>
+      )}
       {correction && (
         <p className="help-text">
           {t(
@@ -238,7 +253,9 @@ export function ManualRulingDialog({
               <Field label={t('بازیکن', 'Player')}>
                 <select
                   value={row.playerId}
-                  onChange={(e) => edit(row.id, { playerId: e.target.value, abilityId: '' })}
+                  onChange={(e) =>
+                    edit(row.id, { playerId: e.target.value, abilityId: '', abilityGrantId: undefined })
+                  }
                 >
                   {game.players.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -263,6 +280,7 @@ export function ManualRulingDialog({
                               ? game.scenario.roles[0].id
                               : '',
                       abilityId: '',
+                      abilityGrantId: undefined,
                     });
                   }}
                 >
@@ -333,7 +351,20 @@ export function ManualRulingDialog({
             {row.kind === 'set-uses' && (
               <div className="form-grid">
                 <Field label={t('توانایی', 'Ability')}>
-                  <select value={row.abilityId} onChange={(e) => edit(row.id, { abilityId: e.target.value })}>
+                  <select
+                    value={row.abilityGrantId ?? row.abilityId}
+                    onChange={(event) => {
+                      const selected = game.resources.find(
+                        (resource) =>
+                          resource.playerId === row.playerId &&
+                          (resource.abilityGrantId ?? resource.abilityId) === event.target.value,
+                      );
+                      edit(row.id, {
+                        abilityId: selected?.abilityId ?? '',
+                        abilityGrantId: selected?.abilityGrantId,
+                      });
+                    }}
+                  >
                     <option value="">{t('انتخاب توانایی', 'Choose ability')}</option>
                     {game.resources
                       .filter((r) => r.playerId === row.playerId)
@@ -341,9 +372,37 @@ export function ManualRulingDialog({
                         const ability = game.scenario.roles
                           .flatMap((r) => r.abilities)
                           .find((a) => a.id === resource.abilityId);
+                        const grant = game.abilityOwnership?.grants.find(
+                          (entry) => entry.id === resource.abilityGrantId,
+                        );
                         return (
-                          <option key={resource.abilityId} value={resource.abilityId}>
+                          <option
+                            key={resource.abilityGrantId ?? resource.abilityId}
+                            value={resource.abilityGrantId ?? resource.abilityId}
+                          >
                             {ability?.name[prefs.language]} ({resource.uses})
+                            {resource.abilityGrantId && (
+                              <>
+                                {' '}
+                                · {t('ثبت', 'Entry')}{' '}
+                                {n(
+                                  game.abilityOwnership?.grants.find(
+                                    (grant) => grant.id === resource.abilityGrantId,
+                                  )?.createdSequence ?? 0,
+                                )}{' '}
+                                ·{' '}
+                                {game.abilityOwnership?.grants.find(
+                                  (grant) => grant.id === resource.abilityGrantId,
+                                )?.state === 'revoked'
+                                  ? t('باطل‌شده', 'Revoked')
+                                  : t('فعال', 'Active')}{' '}
+                                · {t('دارنده اولیه', 'Initial owner')}:{' '}
+                                {
+                                  game.players.find((player) => player.id === grant?.initialOwnerPlayerId)
+                                    ?.name
+                                }
+                              </>
+                            )}
                           </option>
                         );
                       })}
@@ -401,7 +460,9 @@ export function ManualRulingDialog({
       <div className="actions">
         <Button
           disabled={
-            app.saving || !reason.trim() || rows.some((row) => row.kind === 'set-uses' && !row.abilityId)
+            app.saving ||
+            !reason.trim() ||
+            rows.some((row) => row.kind === 'set-uses' && (!row.abilityId || !findAbilityResource(game, row)))
           }
           icon="check"
           onClick={() => void save()}
@@ -420,22 +481,32 @@ function AbilityAction({
   game,
   player,
   ability,
+  abilityGrantId,
 }: {
   game: GameState;
   player: PlayerState;
   ability: AbilityDefinition;
+  abilityGrantId?: string;
 }) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
   const [targets, setTargets] = useState<string[]>([]);
-  const existing = game.intents.find((i) => i.actorPlayerId === player.id && i.abilityId === ability.id),
-    resource = game.resources.find((r) => r.playerId === player.id && r.abilityId === ability.id);
+  const existing = game.intents.find(
+      (i) =>
+        i.actorPlayerId === player.id && i.abilityId === ability.id && i.abilityGrantId === abilityGrantId,
+    ),
+    resource = findAbilityResource(game, {
+      playerId: player.id,
+      abilityId: ability.id,
+      ...(abilityGrantId ? { abilityGrantId } : {}),
+    });
   const role = game.scenario.roles.find((entry) => entry.id === player.roleId);
   const intent = {
     id: newId('intent'),
     phaseInstanceId: game.phase!.id,
     actorPlayerId: player.id,
     abilityId: ability.id,
+    ...(abilityGrantId ? { abilityGrantId } : {}),
     declaredTargets: targets,
     submittedAt: new Date().toISOString(),
     ruleRefs: ability.ruleRefs,
@@ -668,11 +739,16 @@ export function PhaseActions({
     return game.players
       .filter((player) => player.status === 'alive')
       .flatMap((player) =>
-        (game.scenario.roles.find((r) => r.id === player.roleId)?.abilities || [])
-          .filter((a) => a.phaseIds.includes(phase?.id || ''))
-          .map((ability) => ({ player, ability })),
+        playerAbilities(game, player.id)
+          .filter(({ ability }) => ability.phaseIds.includes(phase?.id || ''))
+          .map(({ ability, abilityGrantId }) => ({ player, ability, abilityGrantId })),
       )
-      .sort((a, b) => roleOrder.indexOf(a.player.roleId!) - roleOrder.indexOf(b.player.roleId!));
+      .sort((a, b) =>
+        usesAbilityOwnership(game)
+          ? (phase?.collectionOrder.indexOf(a.ability.id) ?? -1) -
+            (phase?.collectionOrder.indexOf(b.ability.id) ?? -1)
+          : roleOrder.indexOf(a.player.roleId!) - roleOrder.indexOf(b.player.roleId!),
+      );
   }, [game, phase]);
   const previewState = useGameCalculation(game, 'resolvePhase', showPreview),
     preview = previewState.value;
@@ -690,6 +766,14 @@ export function PhaseActions({
             'Wake order and effect order are separate. Follow the selected version and record a reason for unresolved decisions.',
           )}
         </p>
+        {usesAbilityOwnership(game) && (
+          <p className="help-text">
+            {t(
+              'کارت‌های زیر، توانایی‌های دارنده فعلی را نشان می‌دهند و طبق ترتیب ثبت توانایی‌ها چیده شده‌اند؛ نقش فعلی، توانایی منتقل‌شده را حذف نمی‌کند.',
+              'The cards below show each current owner’s abilities in collection order; their current role does not remove a transferred ability.',
+            )}
+          </p>
+        )}
         {phase?.wakeOrder.length ? (
           <ol className="wake-order">
             {phase.wakeOrder.map((id) => (
@@ -707,12 +791,13 @@ export function PhaseActions({
       </section>
       {ordered.length ? (
         <div className="abilities-grid">
-          {ordered.map(({ player, ability }) => (
+          {ordered.map(({ player, ability, abilityGrantId }) => (
             <AbilityAction
-              key={`${game.phase?.id}:${player.id}:${ability.id}`}
+              key={`${game.phase?.id}:${player.id}:${ability.id}:${abilityGrantId ?? 'role'}`}
               game={game}
               player={player}
               ability={ability}
+              abilityGrantId={abilityGrantId}
             />
           ))}
         </div>

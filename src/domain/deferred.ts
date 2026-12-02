@@ -1,4 +1,5 @@
 import { cloneJson, issue, LIMITS, sameJson, validTimestamp } from './safety';
+import { usesAbilityOwnership } from './abilities';
 import type {
   ActionIntent,
   DeferredEffectResult,
@@ -47,6 +48,7 @@ export function makeDeferredEffect(
     sourceEffectId: effect.id,
     intentId: intent.id,
     abilityId: intent.abilityId,
+    ...(intent.abilityGrantId !== undefined ? { abilityGrantId: intent.abilityGrantId } : {}),
     effectIndex: effect.effectIndex!,
     sourcePlayerId: source.id,
     sourceRoleId: source.roleId,
@@ -347,6 +349,7 @@ export function deferredPositionIssues(
   const jobValid = (job: PendingDeferredEffect): Definition | undefined => {
     const definition = abilities.get(job.abilityId)?.effects[job.effectIndex];
     const key = deferredJobOrder(job);
+    const capturedGrant = position.abilityOwnership?.grants.find((grant) => grant.id === job.abilityGrantId);
     if (
       definition?.kind !== 'defer' ||
       !key ||
@@ -356,7 +359,14 @@ export function deferredPositionIssues(
       !players.has(job.sourcePlayerId) ||
       !players.has(job.targetPlayerId) ||
       (job.sourceTeamId !== null && !teams.has(job.sourceTeamId)) ||
-      !roles.get(job.sourceRoleId ?? '')?.abilities.some((ability) => ability.id === job.abilityId) ||
+      (usesAbilityOwnership(context)
+        ? !capturedGrant ||
+          capturedGrant.abilityId !== job.abilityId ||
+          capturedGrant.createdSequence >= (key?.[0] ?? 0) ||
+          capturedGrant.createdAt > job.scheduledAt ||
+          !roles.has(job.sourceRoleId ?? '')
+        : job.abilityGrantId !== undefined ||
+          !roles.get(job.sourceRoleId ?? '')?.abilities.some((ability) => ability.id === job.abilityId)) ||
       !abilities.get(job.abilityId)?.phaseIds.includes(job.scheduledPhaseId) ||
       job.scheduledPhaseInstanceId !== `phase:${job.scheduledPhaseNumber}` ||
       job.scheduledPhaseNumber > phase.number ||
@@ -535,6 +545,7 @@ export function deferredPositionIssues(
       job.sourceEffectId !== effect.id ||
       job.intentId !== effect.intentId ||
       job.abilityId !== intent?.abilityId ||
+      job.abilityGrantId !== intent?.abilityGrantId ||
       job.effectIndex !== effect.effectIndex ||
       job.sourcePlayerId !== intent?.actorPlayerId ||
       job.targetPlayerId !== effect.targetId ||

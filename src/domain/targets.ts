@@ -1,4 +1,5 @@
 import { issue } from './safety';
+import { findAbilityResource, findPlayerAbility } from './abilities';
 import type { ActionIntent, EngineIssue, GameState, ValidationResult } from './types';
 
 export function validateTarget(
@@ -8,8 +9,12 @@ export function validateTarget(
 ): ValidationResult {
   const issues: EngineIssue[] = [];
   const actor = state.players.find((player) => player.id === intent.actorPlayerId);
-  const role = state.scenario.roles.find((entry) => entry.id === actor?.roleId);
-  const ability = role?.abilities.find((entry) => entry.id === intent.abilityId);
+  const ability = findPlayerAbility(
+    state,
+    intent.actorPlayerId,
+    intent.abilityId,
+    intent.abilityGrantId,
+  )?.ability;
   if (!actor || !ability) return { valid: false, issues: [issue('ACTOR_ABILITY')] };
   if (
     !state.phase ||
@@ -27,9 +32,11 @@ export function validateTarget(
     issues.push(issue('TARGET_COUNT'));
   if (targets.unique && new Set(intent.declaredTargets).size !== intent.declaredTargets.length)
     issues.push(issue('DUPLICATE_TARGET'));
-  const resource = state.resources.find(
-    (entry) => entry.playerId === actor.id && entry.abilityId === ability.id,
-  );
+  const resource = findAbilityResource(state, {
+    playerId: actor.id,
+    abilityId: ability.id,
+    abilityGrantId: intent.abilityGrantId,
+  });
   if (!resource) issues.push(issue('MISSING_RESOURCE'));
   const alreadySubmitted = state.intents.some((entry) => entry.id === intent.id);
   if (
@@ -75,10 +82,12 @@ export function validateRedirectedTargets(
 ): ValidationResult {
   const ordinary = validateTarget(state, { ...intent, declaredTargets: effectiveTargets }, 'resolution');
   const issues = [...ordinary.issues];
-  const actor = state.players.find((player) => player.id === intent.actorPlayerId);
-  const ability = state.scenario.roles
-    .find((role) => role.id === actor?.roleId)
-    ?.abilities.find((entry) => entry.id === intent.abilityId);
+  const ability = findPlayerAbility(
+    state,
+    intent.actorPlayerId,
+    intent.abilityId,
+    intent.abilityGrantId,
+  )?.ability;
   if (!ability || ability.targets.recheck !== 'submission') return { valid: issues.length === 0, issues };
   for (const [index, id] of effectiveTargets.entries()) {
     if (id === intent.declaredTargets[index]) continue;

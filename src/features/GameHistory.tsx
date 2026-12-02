@@ -20,6 +20,8 @@ const descriptions: Record<string, [string, string]> = {
   'item.transferred': ['انتقال موجودی آیتم', 'Item lot transferred'],
   'item.consumed': ['مصرف آیتم', 'Item consumed'],
   'item.revoked': ['ابطال موجودی آیتم', 'Item lot revoked'],
+  'ability.transferred': ['انتقال حق استفاده توانایی', 'Ability grant transferred'],
+  'ability.revoked': ['ابطال حق استفاده توانایی', 'Ability grant revoked'],
   'phase.resolved': ['محاسبه نتیجه', 'Phase resolved'],
   'phase.announced': ['اعلان عمومی', 'Public announcement'],
   'intent.recorded': ['ثبت انتخاب توانایی', 'Ability choice recorded'],

@@ -11,3 +11,11 @@ export { validateTarget, resolvePhasePreview, evaluateWin, evaluatePredicate } f
 export { replayGame } from './replay';
 export { projectPublicGame, projectPrivateRole, projectPrivateObservation } from './projections';
 export { votingEligibleVoterIds, votingEligibleCandidateIds, calculateVotingResult } from './voting';
+export {
+  usesAbilityOwnership,
+  playerAbilities,
+  findPlayerAbility,
+  findAbilityResource,
+  abilityResourceKey,
+} from './abilities';
+export type { AbilityAccess } from './abilities';

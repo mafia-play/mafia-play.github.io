@@ -15,6 +15,11 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
     [card, setCard] = useState<PrivateRoleView | null>(null);
   const generation = useRef(0),
     mounted = useRef(true);
+  const latestGame = useRef(game);
+  const revealedAt = useRef<{ gameId: string; revision: number } | null>(null);
+  latestGame.current = game;
+  const visibleCard =
+    revealedAt.current?.gameId === game.id && game.revision <= revealedAt.current.revision ? card : null;
   const seats = [...game.seats].sort((a, b) => a.number - b.number),
     seat = seats[index],
     player = game.players.find((p) => p.id === seat?.playerId);
@@ -22,6 +27,7 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
     mounted.current = true;
     const conceal = () => {
       generation.current++;
+      revealedAt.current = null;
       flushSync(() => setCard(null));
     };
     const visibility = () => {
@@ -42,6 +48,14 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
       window.removeEventListener('hashchange', conceal);
     };
   }, []);
+  useEffect(() => {
+    const shown = revealedAt.current;
+    if (shown && (shown.gameId !== game.id || game.revision > shown.revision)) {
+      generation.current++;
+      revealedAt.current = null;
+      setCard(null);
+    }
+  }, [game.id, game.revision]);
   const reveal = async () => {
     if (!player || card) return;
     const expected = ++generation.current;
@@ -50,13 +64,18 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
       updated &&
       mounted.current &&
       expected === generation.current &&
+      updated.id === latestGame.current.id &&
+      updated.revision >= latestGame.current.revision &&
       document.visibilityState === 'visible' &&
       document.hasFocus()
-    )
+    ) {
+      revealedAt.current = { gameId: updated.id, revision: updated.revision };
       setCard(projectPrivateRole(updated, player.id));
+    }
   };
   const next = () => {
     generation.current++;
+    revealedAt.current = null;
     setCard(null);
     setIndex((i) => (i + 1) % seats.length);
   };
@@ -65,6 +84,7 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
       title={t('نمایش خصوصی کارت', 'Private role reveal')}
       onClose={() => {
         generation.current++;
+        revealedAt.current = null;
         setCard(null);
         onClose();
       }}
@@ -77,23 +97,23 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
             {n(index + 1)} / {n(seats.length)}
           </BadgeText>
         </div>
-        {card ? (
+        {visibleCard ? (
           <div className="role-reveal">
             <div className="role-card-symbol">
               <RoleGlyph
-                name={`${card.role?.name.fa || ''} ${card.role?.name.en || ''}`}
-                iconId={card.role?.iconId}
-                team={card.team?.en}
+                name={`${visibleCard.role?.name.fa || ''} ${visibleCard.role?.name.en || ''}`}
+                iconId={visibleCard.role?.iconId}
+                team={visibleCard.team?.en}
                 versionKey={`${game.scenario.id}@${game.scenario.version}:${player?.roleId || ''}`}
                 size={108}
               />
             </div>
-            <span className="eyebrow">{card.team?.[prefs.language]}</span>
-            <h2>{card.role?.name[prefs.language]}</h2>
-            <p>{card.role?.description[prefs.language]}</p>
-            {card.abilities.length > 0 && (
+            <span className="eyebrow">{visibleCard.team?.[prefs.language]}</span>
+            <h2>{visibleCard.role?.name[prefs.language]}</h2>
+            <p>{visibleCard.role?.description[prefs.language]}</p>
+            {visibleCard.abilities.length > 0 && (
               <div className="role-abilities">
-                {card.abilities.map((ability, i) => (
+                {visibleCard.abilities.map((ability, i) => (
                   <div key={i}>
                     <strong>{ability.name[prefs.language]}</strong>
                     <p>{ability.description[prefs.language]}</p>
@@ -106,6 +126,7 @@ export function PrivateCards({ game, onClose }: { game: GameState; onClose: () =
               icon="lock"
               onClick={() => {
                 generation.current++;
+                revealedAt.current = null;
                 setCard(null);
               }}
             >

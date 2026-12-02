@@ -860,6 +860,14 @@ export function LibraryPage({
                     </section>
                   )}
                   <h3>{t('نقش‌ها', 'Roles')}</h3>
+                  {definition.abilityOwnership && (
+                    <p>
+                      {t(
+                        'توانایی‌ها در تقسیم اولیه از نقش می‌آیند و پس از شروع، مالکیت جدا دارند. انتقال با مصرف و سابقه حفظ‌شده، پیش از تصمیم‌های مرحله انجام می‌شود؛ تغییر نقش به‌تنهایی توانایی تازه‌ای نمی‌دهد.',
+                        'Abilities are granted from the initial role allocation and have separate ownership after start. Transfers preserve usage and history and happen before phase decisions; changing a role alone does not grant new abilities.',
+                      )}
+                    </p>
+                  )}
                   {definition.roles.map((role) => (
                     <details key={role.id} className="builder-item">
                       <summary>{label(role.name)}</summary>

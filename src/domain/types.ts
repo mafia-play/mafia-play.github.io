@@ -338,6 +338,29 @@ export interface ItemInventoryV1 {
   readonly lots: readonly ItemLot[];
 }
 
+export interface AbilityOwnershipModeV1 {
+  readonly version: 1;
+  readonly initial: 'role-abilities';
+}
+
+export interface AbilityGrant {
+  readonly id: string;
+  readonly abilityId: string;
+  readonly ownerPlayerId: PlayerId;
+  readonly initialOwnerPlayerId: PlayerId;
+  readonly sourceRoleId: RoleId;
+  readonly state: 'active' | 'revoked';
+  readonly createdSequence: number;
+  readonly createdAt: Timestamp;
+  readonly updatedSequence: number;
+  readonly updatedAt: Timestamp;
+}
+
+export interface AbilityOwnershipV1 {
+  readonly version: 1;
+  readonly grants: readonly AbilityGrant[];
+}
+
 export interface ScenarioDefinition {
   readonly schemaVersion: typeof DOMAIN_SCHEMA_VERSION;
   readonly engineContract: typeof ENGINE_CONTRACT_VERSION;
@@ -357,6 +380,7 @@ export interface ScenarioDefinition {
   readonly winRules: readonly WinRule[];
   readonly provenance: Provenance;
   readonly items?: ItemRegistryV1;
+  readonly abilityOwnership?: AbilityOwnershipModeV1;
 }
 
 export interface ScenarioValidationResult extends ValidationResult {
@@ -415,6 +439,7 @@ export interface PlayerState extends PlayerInput {
 export interface AbilityResource {
   readonly playerId: PlayerId;
   readonly abilityId: string;
+  readonly abilityGrantId?: string;
   readonly uses: number;
   readonly targetHistory: readonly {
     readonly phaseInstanceId: string;
@@ -438,6 +463,7 @@ export interface ActionIntent {
   readonly phaseInstanceId: string;
   readonly actorPlayerId: PlayerId;
   readonly abilityId: string;
+  readonly abilityGrantId?: string;
   readonly declaredTargets: readonly PlayerId[];
   readonly submittedAt: Timestamp;
   readonly ruleRefs: readonly string[];
@@ -502,6 +528,7 @@ export type ManualStateChange =
       readonly kind: 'set-uses';
       readonly playerId: PlayerId;
       readonly abilityId: string;
+      readonly abilityGrantId?: string;
       readonly uses: number;
     };
 
@@ -566,6 +593,7 @@ export interface GamePosition {
   readonly deferredEffects?: readonly PendingDeferredEffect[];
   readonly deferredResolution?: DeferredResolution;
   readonly inventory?: ItemInventoryV1;
+  readonly abilityOwnership?: AbilityOwnershipV1;
 }
 
 export interface HistoryCheckpoint {
@@ -630,6 +658,8 @@ export type GameEventType =
   | 'item.transferred'
   | 'item.consumed'
   | 'item.revoked'
+  | 'ability.transferred'
+  | 'ability.revoked'
   | 'history.undone'
   | 'history.redone';
 
@@ -654,6 +684,19 @@ export interface GameEvent {
 export type GameCommand =
   | { readonly type: 'rename-game'; readonly name: string }
   | { readonly type: 'set-category'; readonly category: string | null }
+  | {
+      readonly type: 'transfer-ability';
+      readonly abilityGrantId: string;
+      readonly fromPlayerId: PlayerId;
+      readonly toPlayerId: PlayerId;
+      readonly reason: string;
+    }
+  | {
+      readonly type: 'revoke-ability';
+      readonly abilityGrantId: string;
+      readonly ownerPlayerId: PlayerId;
+      readonly reason: string;
+    }
   | {
       readonly type: 'create-item';
       readonly itemId: string;
@@ -752,6 +795,7 @@ export interface PendingDeferredEffect {
   readonly sourceEffectId: string;
   readonly intentId: string;
   readonly abilityId: string;
+  readonly abilityGrantId?: string;
   readonly effectIndex: number;
   readonly sourcePlayerId: PlayerId;
   readonly sourceRoleId: RoleId | null;

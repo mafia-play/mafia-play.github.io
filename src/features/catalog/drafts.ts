@@ -26,7 +26,8 @@ export function validScenarioDraft(input: unknown): input is ScenarioDefinition 
     const winnerSelector =
       path[0] === 'winRules' && /^\d+$/.test(path[1] ?? '') && path[2] === 'winnerPlayers';
     if (typeof value === 'number') {
-      if (path.length === 2 && path[0] === 'items' && key === 'version') return value;
+      if (path.length === 2 && (path[0] === 'items' || path[0] === 'abilityOwnership') && key === 'version')
+        return value;
       if (abilityEffect && path.length === 7 && key === 'afterTransitions')
         return Math.max(1, Math.min(100, Math.round(value)));
       if (abilityEffect && path.length === 8 && (path[6] === 'from' || path[6] === 'to') && key === 'index')

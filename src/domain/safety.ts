@@ -16,6 +16,7 @@ export const LIMITS = Object.freeze({
   deferredResults: 768,
   itemLots: 1_000,
   itemQuantity: 10_000,
+  abilityGrants: 1_000,
   historyCheckpoints: 50,
 });
 

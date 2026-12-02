@@ -2,6 +2,7 @@ import { cloneJson, issue, LIMITS, sameJson } from './safety';
 import { validateRedirectedTargets, validateTarget } from './targets';
 import { bindPlayer, redirectGuard, routeSelectedTargets, type RedirectGuard } from './routing';
 import { makeDeferredEffect } from './deferred';
+import { abilityResourceKey, indexPlayerAbilities, usesAbilityOwnership } from './abilities';
 import { extractPosition, findAbility, SUPPORTED_CAPABILITIES, validateGameState } from './validation';
 import type {
   ActionIntent,
@@ -120,16 +121,29 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   }
   const roleMap = new Map(state.scenario.roles.map((role) => [role.id, role]));
   const resources = new Map(
-    state.resources.map((resource) => [`${resource.playerId}/${resource.abilityId}`, cloneJson(resource)]),
+    state.resources.map((resource) => [abilityResourceKey(resource), cloneJson(resource)]),
   );
   const intentByActor = new Map(
-    state.intents.map((intent) => [`${intent.actorPlayerId}/${intent.abilityId}`, intent]),
+    state.intents.map((intent) => [
+      abilityResourceKey({
+        playerId: intent.actorPlayerId,
+        abilityId: intent.abilityId,
+        abilityGrantId: intent.abilityGrantId,
+      }),
+      intent,
+    ]),
   );
+  const accessesByPlayer = indexPlayerAbilities(state);
   for (const player of state.players) {
     if (player.status !== 'alive' || !player.rights.mayAct) continue;
-    for (const ability of roleMap.get(player.roleId ?? '')?.abilities ?? []) {
+    for (const access of accessesByPlayer.get(player.id) ?? []) {
+      const ability = access.ability;
       if (!ability.phaseIds.includes(phase.id)) continue;
-      const key = `${player.id}/${ability.id}`;
+      const key = abilityResourceKey({
+        playerId: player.id,
+        abilityId: ability.id,
+        abilityGrantId: access.abilityGrantId,
+      });
       const resource = resources.get(key)!;
       const intent = intentByActor.get(key);
       const ownPendingCharge =
@@ -160,7 +174,15 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
   const spentRedirects = new Set<string>();
   const redirectsById = new Map<string, RedirectGuard>();
   let redirectStepCount = 0;
-  let budget = LIMITS.evaluationSteps;
+  let budget =
+    LIMITS.evaluationSteps -
+    (usesAbilityOwnership(state)
+      ? state.players.length +
+        state.resources.length +
+        state.scenario.roles.length +
+        state.scenario.roles.reduce((sum, role) => sum + role.abilities.length, 0) +
+        (state.abilityOwnership?.grants.length ?? 0)
+      : 0);
   const charge = (amount = 1): void => {
     budget -= amount;
     if (budget < 0) throw new Error('RESOLUTION_BUDGET');
@@ -198,7 +220,9 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
         if (
           actor.status !== 'alive' ||
           !actor.rights.mayAct ||
-          !roleMap.get(actor.roleId ?? '')?.abilities.some((entry) => entry.id === abilityId)
+          !(accessesByPlayer.get(actor.id) ?? []).some(
+            (access) => access.ability.id === abilityId && access.abilityGrantId === intent.abilityGrantId,
+          )
         ) {
           append(intentEffect(state, intent, effects.length, 'blocked', 'engine.actor_cannot_act'));
           warnings.push(issue('ACTOR_CANNOT_ACT', undefined, 'warning'));
@@ -213,7 +237,11 @@ export function planSequentialResolution(state: GameState, at: string): Resoluti
           warnings.push(issue('INTENT_BLOCKED', undefined, 'warning'));
           continue;
         }
-        const key = `${actor.id}/${abilityId}`;
+        const key = abilityResourceKey({
+          playerId: actor.id,
+          abilityId,
+          abilityGrantId: intent.abilityGrantId,
+        });
         const resource = resources.get(key)!;
         if (
           ability.consumeOn !== 'submission' &&

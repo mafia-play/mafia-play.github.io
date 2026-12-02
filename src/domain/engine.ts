@@ -6,6 +6,13 @@ import { planVotingCommand, type VotingCommand } from './voting';
 import { planDeferredBoundary, planDeferredCancellation } from './deferred';
 import { planItemCommand } from './items';
 import {
+  abilityResourceKey,
+  findAbilityResource,
+  initializeAbilityOwnership,
+  planAbilityOwnershipCommand,
+  usesAbilityOwnership,
+} from './abilities';
+import {
   extractPosition,
   findAbility,
   validateCommandEnvelope,
@@ -100,6 +107,11 @@ export function createGame(rawInput: CreateGameInput): EngineResult {
   const input = cloneJson(rawInput);
   const scenario = validateScenario(input.scenario);
   if (!scenario.valid) return { status: 'rejected', issues: scenario.issues };
+  if (usesAbilityOwnership(input) && !input.scenario.requiredCapabilities.includes('ability-ownership.v1'))
+    return {
+      status: 'needs-ruling',
+      issues: [issue('ABILITY_OWNERSHIP_CAPABILITY_REQUIRED', undefined, 'needs-ruling')],
+    };
   if (!input.name.trim()) return rejected('EMPTY_NAME');
   const setup = validateSetup(input.scenario, {
     mode: input.mode,
@@ -145,6 +157,7 @@ export function createGame(rawInput: CreateGameInput): EngineResult {
     disclosures: [],
     undoStack: [],
     redoStack: [],
+    ...(usesAbilityOwnership(input) ? { abilityOwnership: { version: 1 as const, grants: [] } } : {}),
     ...(input.historyPolicy ? { historyPolicy: input.historyPolicy } : {}),
   };
   const valid = validateGameState(state);
@@ -322,6 +335,12 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
   )
     return rejected('GAME_ARCHIVED');
   switch (command.type) {
+    case 'transfer-ability':
+    case 'revoke-ability': {
+      const plan = planAbilityOwnershipCommand(state, position, command, envelope.at);
+      if (plan.status !== 'accepted') return plan;
+      return accept(plan.position, plan.eventType);
+    }
     case 'create-item':
     case 'transfer-item':
     case 'consume-item':
@@ -352,6 +371,7 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
           seats: command.seats,
           allocationMethod: 'unassigned',
           resources: [],
+          ...(usesAbilityOwnership(state) ? { abilityOwnership: { version: 1 as const, grants: [] } } : {}),
           publicState: {
             ...position.publicState,
             playerStatuses: command.players.map((player) => ({ playerId: player.id, status: 'alive' })),
@@ -389,6 +409,24 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         const teamId = state.scenario.roles.find((role) => role.id === roleId)!.teamId;
         return { ...player, initialRoleId: roleId, roleId, initialTeamId: teamId, teamId };
       });
+      if (usesAbilityOwnership(state)) {
+        const ownership = initializeAbilityOwnership(state, players, envelope.at);
+        if (!ownership.valid)
+          return {
+            status: 'needs-ruling',
+            issues: ownership.issues.map((entry) => ({ ...entry, severity: 'needs-ruling' })),
+          };
+        return accept(
+          {
+            ...position,
+            players,
+            allocationMethod: command.method,
+            resources: ownership.resources,
+            abilityOwnership: ownership.abilityOwnership,
+          },
+          'setup.allocation-set',
+        );
+      }
       return accept(
         { ...position, players, allocationMethod: command.method, resources: resourcesFor(players, state) },
         'setup.allocation-set',
@@ -556,8 +594,12 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         command.intent.decision === 'pass'
           ? state.resources
           : state.resources.map((resource) =>
-              resource.playerId === command.intent.actorPlayerId &&
-              resource.abilityId === command.intent.abilityId
+              abilityResourceKey(resource) ===
+              abilityResourceKey({
+                playerId: command.intent.actorPlayerId,
+                abilityId: command.intent.abilityId,
+                abilityGrantId: command.intent.abilityGrantId,
+              })
                 ? {
                     ...resource,
                     uses: resource.uses + (ability.consumeOn === 'submission' ? 1 : 0),
@@ -583,7 +625,12 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
         intent.decision === 'pass'
           ? state.resources
           : state.resources.map((resource) =>
-              resource.playerId === intent.actorPlayerId && resource.abilityId === intent.abilityId
+              abilityResourceKey(resource) ===
+              abilityResourceKey({
+                playerId: intent.actorPlayerId,
+                abilityId: intent.abilityId,
+                abilityGrantId: intent.abilityGrantId,
+              })
                 ? {
                     ...resource,
                     uses: Math.max(0, resource.uses - (ability.consumeOn === 'submission' ? 1 : 0)),
@@ -688,23 +735,18 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
           players = players.map((player) =>
             player.id === effect.playerId ? { ...player, roleId: effect.roleId } : player,
           );
-          resources = [...resourcesFor(players, state, resources)];
+          if (!usesAbilityOwnership(state)) resources = [...resourcesFor(players, state, resources)];
         }
         if (effect.kind === 'set-rights')
           players = players.map((player) =>
             player.id === effect.playerId ? { ...player, rights: effect.rights } : player,
           );
         if (effect.kind === 'set-uses') {
-          if (
-            !resources.some(
-              (resource) => resource.playerId === effect.playerId && resource.abilityId === effect.abilityId,
-            )
-          )
-            return rejected('MISSING_RESOURCE');
+          if (!findAbilityResource({ ...state, resources }, effect)) return rejected('MISSING_RESOURCE');
           const ability = findAbility(state.scenario, effect.abilityId)!;
           if (ability.maxUses !== null && effect.uses > ability.maxUses) return rejected('RESOURCE_LIMIT');
           resources = resources.map((resource) =>
-            resource.playerId === effect.playerId && resource.abilityId === effect.abilityId
+            abilityResourceKey(resource) === abilityResourceKey(effect)
               ? { ...resource, uses: effect.uses }
               : resource,
           );
