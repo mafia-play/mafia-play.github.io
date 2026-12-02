@@ -1,0 +1,7 @@
+# Pinned composition compiler, 2026-12-01
+
+The pure compiler implements the [manual composition contract](../docs/composition-contract.md). It captures exact source snapshots and canonical SHA-256 pins, requires explicit team/phase bindings and card counts, creates bounded typed IDs and rewrites native references. It retains source restrictions and ancestry, adds no cards implicitly and emits one self-contained custom definition with an embedded deck. Every output phase is manual, automatic wins and staged voting are omitted, and their omission requires acknowledgment. Existing fixtures receive no composition field or new defaults.
+
+On Node 24.23.0, 67 tests in four files passed: 25 new compiler cases, package admission, frozen legacy command/replay compatibility and workshop rules. Typecheck and scoped formatting/diff checks passed. Independent expected IDs cover reused and long identifiers, reference rewriting, source immutability, changed pins, source ordering, explicit bindings, structural restrictions, unsupported variants, manual boundaries, flat ancestry limits, package round-trip, creation/allocation/private projection and full replay.
+
+This checkpoint completes the compiler and inert provenance schema. The editor, recoverable draft, stale-writer handling and browser workflow are a separate change still under verification. It is not evidence that the full F04 workflow, named scenarios, physical devices or release conditions have passed. GitHub CI stays disabled and no public deployment is authorized by these tests.

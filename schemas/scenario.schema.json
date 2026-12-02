@@ -1235,6 +1235,9 @@
         },
         "abilityOwnership": {
           "$ref": "#/$defs/abilityOwnershipMode"
+        },
+        "composition": {
+          "$ref": "#/$defs/composition"
         }
       },
       "required": [
@@ -5248,6 +5251,130 @@
         "phaseInstanceId",
         "checkpoints",
         "eliminatedPlayerIds"
+      ]
+    },
+    "compositionPin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scenarioId": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "scenarioId",
+        "version",
+        "sha256",
+        "name"
+      ]
+    },
+    "compositionOrigin": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "sourceHash",
+        "sourceId"
+      ]
+    },
+    "compositionDerivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "team",
+            "role",
+            "ability",
+            "phase",
+            "item",
+            "source",
+            "rule-ref"
+          ]
+        },
+        "outputId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/id"
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionOrigin"
+          },
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "kind",
+        "outputId",
+        "sourceHash",
+        "sourceId",
+        "lineage"
+      ]
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionPin"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "contractSourceHash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "derivations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/compositionDerivation"
+          },
+          "minItems": 1,
+          "maxItems": 5000
+        },
+        "manualAcknowledged": {
+          "const": true
+        }
+      },
+      "required": [
+        "version",
+        "sources",
+        "contractSourceHash",
+        "derivations",
+        "manualAcknowledged"
       ]
     }
   }

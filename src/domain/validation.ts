@@ -182,6 +182,37 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     return { ...shape, executable: false, supportedCapabilities: [], unsupportedCapabilities: [] };
   const scenario = input as ScenarioDefinition;
   const issues: EngineIssue[] = [];
+  if (scenario.composition) {
+    const composition = scenario.composition;
+    const hashes = new Set(composition.sources.map((source) => source.sha256));
+    checkUnique(
+      composition.sources.map((source) => source.sha256),
+      ['composition', 'sources'],
+      issues,
+    );
+    checkUnique(
+      composition.sources.map((source) => JSON.stringify([source.scenarioId, source.version])),
+      ['composition', 'sources'],
+      issues,
+    );
+    reference(composition.contractSourceHash, hashes, ['composition', 'contractSourceHash'], issues);
+    checkUnique(
+      composition.derivations.map((entry) => JSON.stringify([entry.kind, entry.sourceHash, entry.sourceId])),
+      ['composition', 'derivations'],
+      issues,
+    );
+    for (const [index, entry] of composition.derivations.entries()) {
+      const path = ['composition', 'derivations', index];
+      reference(entry.sourceHash, hashes, path, issues);
+      const ancestors = [entry, ...entry.lineage];
+      checkUnique(
+        ancestors.map((origin) => JSON.stringify([origin.sourceHash, origin.sourceId])),
+        [...path, 'lineage'],
+        issues,
+      );
+      for (const ancestor of entry.lineage) reference(ancestor.sourceHash, hashes, path, issues);
+    }
+  }
   const teams = new Set(scenario.teams.map((team) => team.id));
   const roles = new Set(scenario.roles.map((role) => role.id));
   const phases = new Set(scenario.phases.map((phase) => phase.id));

@@ -389,6 +389,36 @@ export interface ScenarioDefinition {
   readonly provenance: Provenance;
   readonly items?: ItemRegistryV1;
   readonly abilityOwnership?: AbilityOwnershipModeV1;
+  readonly composition?: CompositionProvenanceV1;
+}
+
+export type CompositionEntityKind = 'team' | 'role' | 'ability' | 'phase' | 'item' | 'source' | 'rule-ref';
+
+export interface CompositionSourcePin {
+  readonly scenarioId: string;
+  readonly version: string;
+  readonly sha256: string;
+  readonly name: LocalizedText;
+}
+
+export interface CompositionOrigin {
+  readonly sourceHash: string;
+  readonly sourceId: string;
+}
+
+export interface CompositionDerivation extends CompositionOrigin {
+  readonly kind: CompositionEntityKind;
+  readonly outputId: string;
+  readonly lineage: readonly CompositionOrigin[];
+}
+
+/** Inert initial derivation, never source certification or runtime policy. */
+export interface CompositionProvenanceV1 {
+  readonly version: 1;
+  readonly sources: readonly CompositionSourcePin[];
+  readonly contractSourceHash: string;
+  readonly derivations: readonly CompositionDerivation[];
+  readonly manualAcknowledged: true;
 }
 
 export interface ScenarioValidationResult extends ValidationResult {
