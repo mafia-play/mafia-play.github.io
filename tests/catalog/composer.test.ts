@@ -438,6 +438,45 @@ describe('manual composition compilation', () => {
     expect(second).not.toHaveProperty('composition.sources.0.snapshot');
   });
 
+  it.each(['1.0.0', '2.0.0'])(
+    'rejects an inherited source output identity at version %s without changing inputs',
+    async (outputVersion) => {
+      const original = source('original-source');
+      const originalBefore = JSON.stringify(original);
+      const firstDraft = { ...(await ready([original])), outputId: 'first-composition' };
+      const first = (await compileComposition(firstDraft)).scenario;
+      const inheritedPins = structuredClone(first.composition!.sources);
+      const nextDraft = await ready([first]);
+      const before = JSON.stringify([first, nextDraft]);
+
+      await expect(
+        compileComposition({ ...nextDraft, outputId: original.id, outputVersion }),
+      ).rejects.toMatchObject({ code: 'COMPOSITION_OUTPUT_SOURCE' });
+      expect(JSON.stringify([first, nextDraft])).toBe(before);
+
+      const second = (
+        await compileComposition({ ...nextDraft, outputId: 'distinct-composition', outputVersion })
+      ).scenario;
+      expect(second.composition!.sources).toEqual(expect.arrayContaining([...inheritedPins]));
+      expect(second.composition!.sources.map((pin) => pin.scenarioId).sort()).toEqual([
+        'first-composition',
+        'original-source',
+      ]);
+      const third = (await compileComposition({ ...(await ready([second])), outputId: 'third-composition' }))
+        .scenario;
+      expect(third.composition!.sources).toEqual(expect.arrayContaining([...second.composition!.sources]));
+      expect(third.composition!.sources.map((pin) => pin.scenarioId).sort()).toEqual([
+        'distinct-composition',
+        'first-composition',
+        'original-source',
+      ]);
+      expect(validateScenario(third).valid).toBe(true);
+      expect(first.composition!.sources).toEqual(inheritedPins);
+      expect(JSON.stringify([first, nextDraft])).toBe(before);
+      expect(JSON.stringify(original)).toBe(originalBefore);
+    },
+  );
+
   it('retains both earlier team origins after explicit aliases are composed again', async () => {
     const initial = await ready([source('aliased-ancestor')]);
     const aliased = {

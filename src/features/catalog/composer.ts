@@ -545,6 +545,7 @@ export async function compileComposition(raw: CompositionDraftV1): Promise<Compo
   for (const source of sources) {
     for (const pin of [source, ...(source.snapshot.composition?.sources ?? [])]) {
       charge();
+      if (pin.scenarioId === draft.outputId) return fail('COMPOSITION_OUTPUT_SOURCE');
       const identity = JSON.stringify([pin.scenarioId, pin.version]);
       if (pinIdentities.has(identity) && pinIdentities.get(identity) !== pin.sha256)
         return fail('COMPOSITION_SOURCE_CONFLICT');
