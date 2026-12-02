@@ -380,8 +380,8 @@ const messages: Record<string, [string, string]> = {
   ],
   REASON_REQUIRED: ['دلیل تصمیم را وارد کن.', 'Enter the reason for this decision.'],
   WIN_RULES_INCOMPLETE: [
-    'شرط‌های برد برای تصمیم خودکار کافی نیستند.',
-    'The victory rules are insufficient for an automatic decision.',
+    'طرف و بازیکنان برنده را طبق قواعد همین سناریو مشخص کن.',
+    'Choose the winning side and players according to this scenario’s rules.',
   ],
   CONFLICTING_WIN_RULES: [
     'شرط‌های برد هم‌اولویت تعارض دارند.',

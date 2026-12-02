@@ -32,6 +32,7 @@ vi.mock('../../src/ui/preferences', () => ({
 import { SetupPage } from '../../src/features/SetupPage';
 import { RolePicker } from '../../src/features/setup/RolePicker';
 import { workshopScenario } from '../../src/data/workshop-scenario';
+import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
 import { findProjectScenario, projectScenarios } from '../../src/features/catalog/builtins';
 
 type Props = Record<string, any>;
@@ -172,6 +173,7 @@ describe('game setup interaction flow', () => {
     expect(options.map((option) => option.props.value)).toEqual([
       'custom-manual@1.0.0',
       'plotkin-werewolf-base@1.0.0',
+      'looney-werewolf-base@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });
@@ -199,6 +201,36 @@ describe('game setup interaction flow', () => {
     expect(submitted.scenario.guide.sections).toHaveLength(13);
     expect(submitted.players).toHaveLength(10);
     expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+  });
+
+  it('creates the distinct Looney manual profile with an app-example deck and its saved guide', async () => {
+    const { runner, navigate } = mount();
+    fieldControl(runner.value, 'Player count').props.onChange({ target: { value: '9' } });
+    runner.render();
+    const playerIds = bridge.draft.value.players.map((player: { id: string }) => player.id);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'looney-werewolf-base@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'looney-werewolf-base@1.0.0',
+      mode: 'standard',
+      presetId: 'example-9',
+      counts: { werewolf: 2, seer: 1, villager: 6 },
+    });
+    expect(bridge.draft.value.players.map((player: { id: string }) => player.id)).toEqual(playerIds);
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toMatchObject({ id: 'looney-werewolf-base', execution: 'manual' });
+    expect(submitted.scenario.guide).toEqual(looneyWerewolfBase.guide);
+    expect(submitted.scenario.guide.title.en).toContain('Looney');
+    expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
+    expect(submitted.players).toHaveLength(9);
+    expect(submitted.presetId).toBe('example-9');
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
   });
 

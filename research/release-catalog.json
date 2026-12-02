@@ -399,10 +399,17 @@
       "rulesEditionEstablished": "artifact_pinned_official_edition_date_unknown",
       "dossier": "research/dossiers/ayaw-looney-base.json",
       "current": {
-        "researchLevel": "L1 with fully read primary rulebook and structured guide draft",
+        "researchLevel": "L1 with fully read primary rulebook and a scoped manual app guide",
         "limitedIndependentEvidenceReview": true,
         "humanModeratorReview": false,
-        "executableDefinition": false,
+        "executableDefinition": true,
+        "execution": "manual",
+        "definition": "src/data/looney-werewolf.ts",
+        "definitionId": "looney-werewolf-base@1.0.0",
+        "guide": "src/data/guides/looney-werewolf-guide.ts",
+        "sourceReview": "research/verification/looney-werewolf-base-2026-12-02.md",
+        "reviewedAt": "2026-12-02T19:18:05Z",
+        "statementEn": "The manual app adaptation uses 7 to 13 dealt players plus a separate moderator, two Werewolves and one Seer. These are app restrictions and example decks, not a publisher count ruling or balance table. Survivor-only wins and the terminal overrun require explicit moderator rulings; unspecified voting procedures remain open.",
         "independentGoldenTests": false
       },
       "conditionalTarget": {

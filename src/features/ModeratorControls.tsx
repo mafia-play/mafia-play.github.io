@@ -1196,8 +1196,8 @@ export function FinishGameDialog({
         <div className="help-text">
           <p>
             {t(
-              'قواعد برد برای تصمیم خودکار کافی نیستند. نتیجه را با دلیل ثبت کن.',
-              'The rules are insufficient for an automatic victory decision. Record the result with a reason.',
+              'نتیجه را طبق قواعد سناریوی انتخاب‌شده ثبت کن و دلیل تصمیم را بنویس. این نتیجه به تصمیم گرداننده نیاز دارد.',
+              'Record the result under your chosen scenario’s rules and explain the decision. This result requires a moderator ruling.',
             )}
           </p>
           <ul>

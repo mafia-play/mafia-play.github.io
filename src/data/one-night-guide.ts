@@ -215,8 +215,8 @@ export const oneNightStarterGuide: ScenarioGuideV1 = {
       id: 'edition',
       title: { fa: 'نسخه و مرز منابع', en: 'Source and edition boundary' },
       body: {
-        fa: 'طراحان بازی Ted Alspach و Akihisa Okui و ناشر این نسخه Bezier Games هستند. مبنای خلاصه فایل‌های انگلیسی پایه با اثرانگشت ثبت‌شده است، نه ادعای شماره چاپ رسمی. حق‌نشر ۲۰۲۳ فایل گویندگی تاریخ ویرایش قواعد برد را ثابت نمی‌کند. پاسخ‌های جداگانه درباره دستیار، دباغ و همزاد به این ترکیب‌های بدون آن نقش‌ها اضافه نشده‌اند. ترجمه فارسی و مثال‌ها نوشته مستقل پروژه‌اند، نه ترجمه رسمی ناشر یا آزمون اجرای خودکار.',
-        en: 'The designers are Ted Alspach and Akihisa Okui; this edition is published by Bezier Games. The summary follows fingerprinted English base files without claiming an official printing number. The narration copyright of 2023 does not date an outcome-rule revision. Separate Minion, Tanner and Doppelganger rulings are not imported into these decks without those roles. The Persian wording and practice cases are original project writing, not an official translation or automated-rule test.',
+        fa: 'طراحان بازی Ted Alspach و Akihisa Okui و ناشر این نسخه Bezier Games هستند. مبنای خلاصه فایل‌های انگلیسی پایه با اثرانگشت ثبت‌شده است، نه ادعای شماره چاپ رسمی. حق‌نشر ۲۰۲۳ فایل گویندگی تاریخ ویرایش قواعد برد را ثابت نمی‌کند. پاسخ‌های جداگانه درباره دستیار، دباغ و همزاد به این ترکیب‌های بدون آن نقش‌ها اضافه نشده‌اند. ترجمه فارسی و مثال‌ها نوشته مستقل پروژه‌اند و ترجمه رسمی ناشر نیستند.',
+        en: 'The designers are Ted Alspach and Akihisa Okui; this edition is published by Bezier Games. The summary follows fingerprinted English base files without claiming an official printing number. The narration copyright of 2023 does not date an outcome-rule revision. Separate Minion, Tanner and Doppelganger rulings are not imported into these decks without those roles. The Persian wording and practice cases are original project writing and are not an official translation.',
       },
       ruleRefs: ['ONUW-S02', 'ONUW-S03', 'ONUW-S04'],
     },
