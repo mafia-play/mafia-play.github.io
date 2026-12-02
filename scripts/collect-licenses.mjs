@@ -6,9 +6,11 @@ import { createHash } from 'node:crypto';
 const packages = ['react', 'react-dom', 'scheduler', 'idb', '@fontsource/noto-sans-arabic', 'ajv', 'vite'];
 const records = [];
 const notices = [
-  'THIRD-PARTY NOTICES — MAFIA PLATFORM\n\nThese notices apply to the named third-party components. They do not license scenario source material or imply publisher endorsement.\n',
+  'THIRD-PARTY NOTICES, MAFIA PLAY\n\nThese notices apply to the named third-party components. They do not license scenario source material or imply publisher endorsement.\n',
 ];
 await mkdir('public/licenses', { recursive: true });
+await writeFile('public/licenses/LICENSE', await readFile('LICENSE', 'utf8'));
+await writeFile('public/licenses/COPYRIGHT.md', await readFile('COPYRIGHT.md', 'utf8'));
 for (const name of packages) {
   const directory = `node_modules/${name}`;
   const metadata = JSON.parse(await readFile(`${directory}/package.json`, 'utf8'));

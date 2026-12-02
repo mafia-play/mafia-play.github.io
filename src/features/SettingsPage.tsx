@@ -359,8 +359,16 @@ export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }
         </div>
       )}
       <p className="help-text">
+        <a href="./licenses/LICENSE" target="_blank" rel="noopener noreferrer">
+          {t('مجوز کد و آثار اصلی برنامه (MIT)', 'Project code and original artwork license (MIT)')}
+        </a>
+        {' · '}
         <a href="./licenses/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener noreferrer">
           {t('مجوز فونت‌ها و اجزای برنامه', 'Font and component licenses')}
+        </a>
+        {' · '}
+        <a href="./licenses/COPYRIGHT.md" target="_blank" rel="noopener noreferrer">
+          {t('دامنه حقوق اثر', 'Copyright scope')}
         </a>
       </p>
       {creating && <CreateWorkspaceDialog onClose={() => setCreating(false)} />}
