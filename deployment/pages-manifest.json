@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "channel": "public-test",
   "ownerApproved": true,
-  "sourceCommit": "da48d5071650fd1799bc97c893a1421f83fdac7d",
-  "offlineBuildId": "3e099824443e6935d3d8",
+  "sourceCommit": "303e168c9f30851fca1907171eff4042df115980",
+  "offlineBuildId": "7da84c9c13fd2cdb37ae",
   "siteDirectory": "deployment/site",
   "files": [
     {
@@ -17,19 +17,19 @@
       "sha256": "d9b2b60c8d1fc35119dc1e542fd933ca3f2d7fcd7c8c3b49dd28a9133f169747"
     },
     {
-      "path": "assets/BuilderPage-p79hCYbq.js",
+      "path": "assets/BuilderPage-COpJmqX7.js",
       "size": 120485,
-      "sha256": "3766312e309e270b6d706519cb3672e5717fe6ab99d734627640e1e8bea8e9fd"
+      "sha256": "ce5c89c2abd84de36361c691bfa93959aaa911fbecc3f1d7b02a30e8853ee1d0"
     },
     {
-      "path": "assets/GamePage-BBc9yykM.js",
-      "size": 127932,
-      "sha256": "14afe86224638cd7a2c5e3130e3744295c1eb5f2518710cc6524aeba1267909c"
+      "path": "assets/GamePage-iKfuVx0p.js",
+      "size": 128035,
+      "sha256": "e18972e5db74dcaeee1b67b0b7e965cd655192a3c639b5e732cdf7080639b2ac"
     },
     {
-      "path": "assets/GroupsPage-DrsX9zfY.js",
+      "path": "assets/GroupsPage-COZE8jjs.js",
       "size": 13713,
-      "sha256": "71ee747c57f6b49ec6d3ac6fd89224041d64f6acc547937797aca544a7906ee2"
+      "sha256": "6264f56a751d3c269a951bf6dc31d80fb7c838cc6f35dfbe3deca677bc79ac1f"
     },
     {
       "path": "assets/Icons-C5F9O6U3.js",
@@ -37,14 +37,14 @@
       "sha256": "f9b044ee24c8c44519025761d907ca51c6ad96420b249aa203eed61247b544f4"
     },
     {
-      "path": "assets/LearningPage-C_tRfZV-.js",
-      "size": 39408,
-      "sha256": "5b6b0c96172a69a6a5975e3d374dc5c07bfc527bdda60a8a36cc19b80b87bf14"
+      "path": "assets/LearningPage-B6WYNX0B.js",
+      "size": 39361,
+      "sha256": "b9c7cb1e3b8e4814b5cc3b8d5f63f205b9017efaf3e707f88870eee039472bb8"
     },
     {
-      "path": "assets/LibraryPage-CmRx0YL6.js",
+      "path": "assets/LibraryPage-eoCBaM1v.js",
       "size": 1745974,
-      "sha256": "b9f57b65400979fdf7e22aa69143bf96f8ad0ae9a4e46029f2021333bbdb10de"
+      "sha256": "a8e18034353522ed49f0516dd128ebb24da58bda1c1e50fbe72a7b41e34cc95a"
     },
     {
       "path": "assets/PublicDisplay-W1rDNyoe.js",
@@ -52,24 +52,24 @@
       "sha256": "9436a04982372f43c9fb1b3d85893ce00a5523a4c946627e5f221896e03e80fc"
     },
     {
-      "path": "assets/ScenarioGuideContent-DlKd35_i.js",
+      "path": "assets/ScenarioGuideContent-DzE1givx.js",
       "size": 862,
-      "sha256": "db71453469da47f68a3d48516abe0b86ac197f2670dffae0e480350eaf8cb940"
+      "sha256": "88e8698089762a7277ad2e92e40e5c50e3dc3b84ff41e3fb119e3957518cbbdf"
     },
     {
-      "path": "assets/SettingsPage-wKYfI-rb.js",
+      "path": "assets/SettingsPage-DO5xXygW.js",
       "size": 26539,
-      "sha256": "5835dd400008a11674f59adb5c2150d316d7970df94dbf7a387afa5d790fbabb"
+      "sha256": "5eaa38df98ecd7c677c2ad6dc4bd67a07dd270170e37af072a36f4edd5f30836"
     },
     {
-      "path": "assets/SetupPage-eUh4PRTk.js",
+      "path": "assets/SetupPage-OFWmBjrC.js",
       "size": 41843,
-      "sha256": "d26b12ecddab917833df391dbbb72c2a07eafe0f4fcdfba457ee6c084ba34a6a"
+      "sha256": "8444fdd28de0eb945d1ebfd44208c6716a8c7b967df74341f0e4d73b210e1be2"
     },
     {
-      "path": "assets/StatsPage-B7d_CAEr.js",
+      "path": "assets/StatsPage-C1HYK1c8.js",
       "size": 26342,
-      "sha256": "7399edd3dc297c582c9301a499e65d1247f68e487e481baf2f16acc15b630d82"
+      "sha256": "f44a001efdf9b22a6d2a57c6b73cc7249a5c66997c34304d07bd04fd8e5e80e3"
     },
     {
       "path": "assets/Timer-BuPpX7mM.js",
@@ -77,9 +77,9 @@
       "sha256": "b9b7138f773fc55131a5dc5194c1cf0bd4d8ce31d383160ab32b5ce0bc0a74e6"
     },
     {
-      "path": "assets/builtins-BWLCsKSA.js",
-      "size": 45893,
-      "sha256": "ef78355326f3b59ac51c6c540e86f0c63bf57e5e4f9cbf9ba846814d373aaa5e"
+      "path": "assets/builtins-CRcyA_hP.js",
+      "size": 86770,
+      "sha256": "60f3849ba2bd497af70749225ae39ed2a551a242d6f54a45a428e8aa7acf7829"
     },
     {
       "path": "assets/catalog-BtEwVLkz.css",
@@ -87,9 +87,9 @@
       "sha256": "319fccf22416ac2cc1a9ded9b64317461ca2ff98939ea115e29f1fe961bb4ecb"
     },
     {
-      "path": "assets/catalog-DnXbHt4R.js",
+      "path": "assets/catalog-DHjW7MnW.js",
       "size": 38090,
-      "sha256": "1b3309c66c7229fd6dd856868c74401716fa9923a77d7cea084ca2f56c85ae00"
+      "sha256": "dbeab40eb082633e54b72b8ba814abfee27fff110de28831be5e7ef1b5342e56"
     },
     {
       "path": "assets/domain-B4HuTiIi.js",
@@ -102,9 +102,9 @@
       "sha256": "ac1d71dea333f20dfafb8792be1628c67d8fff612384d6cddd98321e706e1a5e"
     },
     {
-      "path": "assets/index-BBN8qjy6.js",
-      "size": 394434,
-      "sha256": "4d55e0eb76ae555e5da7c07f650cc917e45af209254ff100c299431f114ded8d"
+      "path": "assets/index-BrwrVm9t.js",
+      "size": 394465,
+      "sha256": "ce9f7adbe30ddbc7f66eb73db8ca19d0c757607178b70a63b20f1c286e3891d1"
     },
     {
       "path": "assets/index-YLOHQIrW.css",
@@ -152,9 +152,9 @@
       "sha256": "af60fcbe44c16cd9c824693f0590b22fdb723c1885d2fdebbd32a183691d3aa7"
     },
     {
-      "path": "assets/useDraft-0VWO-Fp2.js",
+      "path": "assets/useDraft-CkLCQzEr.js",
       "size": 4375,
-      "sha256": "2de865bcb4d172efe732565ed284605873e9c98482715ef5324bc4eab02dd1b0"
+      "sha256": "252751e82d9af3c6d006fd903141a571513bba86e30d27cf8cc77a99149b0231"
     },
     {
       "path": "icon-180.png",
@@ -179,7 +179,7 @@
     {
       "path": "index.html",
       "size": 2212,
-      "sha256": "a04b719c67e047cced92ddc068f0fddf1b911c047e4edfdb81e1ec588b989cd8"
+      "sha256": "c22964f8e31b14092f5ac3cdc5a4039cccee91a0ed3698feca0a9c3cc3a62a30"
     },
     {
       "path": "licenses/COPYRIGHT.md",
@@ -244,20 +244,20 @@
     {
       "path": "offline-manifest.json",
       "size": 7647,
-      "sha256": "fffdd52e1bc6e4317376b7670db920fa40a147d753a7e28a84f8f60016e10690"
+      "sha256": "5202de7638d68de0c2d38c389b540dc6491f1832900dc42d53305b60ea4f9c62"
     },
     {
       "path": "sw.js",
       "size": 10284,
-      "sha256": "cf5d454785833d95083436d30b9f3d1a91c58d4f55902c39c5be6d02f919eb2e"
+      "sha256": "02a41ba7c56d5b29710f94f28a76a22790b56365568d1f3e53129658c3410161"
     }
   ],
   "localVerification": {
-    "testsPassed": 1302,
-    "testsTotal": 1302,
+    "testsPassed": 1350,
+    "testsTotal": 1350,
     "failed": 0,
     "pending": 0,
     "nodeVersion": "v24.23.0",
-    "verifiedAt": "2026-12-02T18:47:15.320Z"
+    "verifiedAt": "2026-12-02T19:42:23Z"
   }
 }
