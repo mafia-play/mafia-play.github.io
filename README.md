@@ -2,19 +2,19 @@
 
 I am building Mafia Play (مافیابازی) to run an in-person Mafia game from role allocation to the final result. I want the moderator to keep games, rules and backups on their own device. The application uses React, TypeScript and IndexedDB, with Persian and English interfaces and a static build for offline use after preparation.
 
-Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The intended site is [mafia-play.github.io](https://mafia-play.github.io/), with publication gated until release checks pass. A public code commit does not mean the application is ready for public play. Required product flows, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
+The public test is live at [mafia-play.github.io](https://mafia-play.github.io/). Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). Required product flows, scenario editions and device acceptance still have open work in `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md`.
 
-I have now authorized a public test for friends at that address, while the full-release checks remain incomplete. The [public-test record](docs/public-test-release.md) preserves that exception. Research rules and device compatibility are still under review; this is not a completed full release.
+I authorized this public test for friends while the full-release checks remain incomplete. The interface labels the test in both languages. The [public-test record](docs/public-test-release.md) preserves that exception and [live verification](quality/public-test-release-2026-12-02.md) records the deployment. Scenario rules and device compatibility are still under review.
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
-The latest tested code checkpoint is `0363d70`, with 1,216 tests in 98 files, TypeScript and the production build passing. Quick, Beginner and Expert flows share the game model; the recoverable composer mixes pinned roles under explicit manual rules. Reviewed legacy setup recovery and same-name source labels are implemented. Earlier protection, voting, victory review, deferred effects, inventory and ability transfers remain. [The verification receipt](quality/integrated-verification-2026-12-01.json) and [root/nested offline report](quality/github-pages-path-2026-12-01.md) record the actual checks. These results do not certify named scenario rules, real devices or public release. [Progress](docs/progress.md) preserves earlier checkpoints.
+The published source checkpoint is `048cbf5`, with 1,263 tests in 99 files, TypeScript and the production build passing locally. Quick, Beginner and Expert flows share the game model; the recoverable composer mixes pinned roles under explicit manual rules. Reviewed legacy setup recovery and same-name source labels are implemented. Earlier protection, voting, victory review, deferred effects, inventory and ability transfers remain. [The public-test receipt](quality/public-test-release-2026-12-02.json) records live encrypted restore, Worker replay, private/public views and offline readiness. The [earlier root/nested offline report](quality/github-pages-path-2026-12-01.md) retains its own source/build. These results do not certify named scenario rules or real devices. [Progress](docs/progress.md) preserves earlier checkpoints.
 
 ## Run locally
 
 Use Node 24 LTS for local development and verification. GitHub CI is not used. The folder containing this file and `package.json` is the repository root.
 
-GitHub Actions is disabled for this repository, and no workflow is installed. Before pushing, run `npm run check:pages-source` and verify that Actions remains disabled. Builds and tests stay local. The owner permits only a free Pages deployment after all release conditions pass. The final hosting address is the domain root, not a project subdirectory. No site has been published by this checkpoint.
+GitHub Actions is disabled again after the successful manual Pages run. `.github/workflows/pages.yml` only accepts an explicit dispatch for a reviewed static artifact; source pushes do not deploy. Before pushing, run `npm run check:pages-source` and inspect Actions and workflow triggers. Builds and tests stay local. Only free Pages deployment is permitted for the approved public test or an accepted full release. The hosting address is the domain root, not a project subdirectory.
 
 ```sh
 npm ci
@@ -51,4 +51,4 @@ The visible brand does not change `mafia-platform:` database names, `mafia-platf
 
 The encrypted fixture in `tests/fixtures/` contains synthetic test data. Its documented passphrase is a test constant. It is not part of the site build.
 
-The user approved MIT for the project code and original artwork on 2026-12-01. See `LICENSE` and [asset provenance](docs/asset-provenance.md). Third-party fonts/dependencies keep their own notices, and research sources retain their separate rights. The build generates the original dependency notices into `public/licenses/`; those generated files are not committed.
+The user approved MIT for the project code and original artwork on 2026-12-01. See `LICENSE` and [asset provenance](docs/asset-provenance.md). Third-party fonts/dependencies keep their own notices, and research sources retain their separate rights. The build generates the original dependency notices into ignored `public/licenses/`. The reviewed deployment snapshot includes those notices unchanged.

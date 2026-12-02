@@ -1,12 +1,12 @@
 # Release acceptance on real devices
 
-This is a procedure, not a test result. Keep each row pending until its recorded run has passed. Use synthetic players and a separate test workspace. No public deployment is needed to run this procedure.
+This is a procedure, not a test result. Keep each row pending until its recorded run has passed. Use synthetic players and a separate test workspace. The owner-approved public test is now available at [mafia-play.github.io](https://mafia-play.github.io/), from source `048cbf5`, build `967d0338fd4ead6b9e30`. Friends can use this HTTPS origin without arranging another host. [Live in-app-browser checks](public-test-release-2026-12-02.md) are separate from the pending device and human rows below.
 
 ## Record the tested build
 
 Record the source commit, offline build ID, date, device model, operating system, browser/version and whether the app was installed. Save failures and screenshots with the step that produced them. A later code change needs a rerun of the affected cases.
 
-Serve the production `dist/` output on the same local origin throughout a run. HTTPS or localhost is required for service workers and encryption APIs. A phone's plain HTTP connection to a computer's LAN address does not establish an offline-ready or encryption-capable test. Record the actual secure origin used; do not bypass certificate warnings.
+Use the published HTTPS origin or serve the frozen production `dist/` output on the same secure local origin throughout a run. HTTPS or localhost is required for service workers and encryption APIs. A phone's plain HTTP connection to a computer's LAN address does not establish an offline-ready or encryption-capable test. Record the actual secure origin used; do not bypass certificate warnings. Data from localhost or another browser does not automatically appear at the public origin; use Backup and Restore when moving a test game.
 
 ## Required device runs
 

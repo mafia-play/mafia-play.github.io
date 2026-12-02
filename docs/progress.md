@@ -1,6 +1,18 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current tested code is `0363d70` on main, 2026-12-01. Later documentation commits do not change the tested runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `048cbf5`, deployed from artifact commit `0196e86` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
+
+## Owner-approved public test, 2026-12-02 UTC
+
+The owner asked to launch on github.io for friends after receiving the internal device packet. This explicit [public-test exception](public-test-release.md) supersedes the older no-early-preview restriction without marking full-release gates passed. Source commit `048cbf5` adds the bilingual test label and a strict artifact verifier with 47 regression cases. It and artifact/workflow commit `0196e86` were pushed to main using only the owner's identity.
+
+All 1,263 tests in 99 files passed locally on Node 24.23.0, with TypeScript, production build, 45 local asset hashes, 300 token-contrast checks and root/nested static path checks. Build `967d0338fd4ead6b9e30` has 4,314,560 essential bytes. The copied 48-file site has 4,332,181 bytes and an exact SHA-256 receipt. A fresh local tab opened the prepared build after every app client closed and port 5175's verified preview process stopped. The browser process remained running.
+
+Manual [Pages run 46811263115](https://github.com/mafia-play/mafia-play.github.io/actions/runs/46811263115) succeeded on a standard Ubuntu runner, deploying only the prepared site with one-day artifact retention. Its pinned action allowlist, source ancestry, manifest hashes, build ID and two main-tip checks passed. No dependency installation, build or tests ran in Actions. Repository Actions was disabled again immediately after success; Pages uses the workflow source, HTTPS enforced. Historical run records were preserved.
+
+The real [HTTPS site](https://mafia-play.github.io/) passed bilingual startup, encrypted collection creation, a four-event v1 restore into a new encrypted workspace, hash refresh/unlock and Worker replay. Public display omitted roles/private controls; one private card showed its source/version and Hide/Next removed that origin before the next reveal. That disclosure added the fifth event. A newly exported encrypted compressed v2 workspace restored into another encrypted workspace and replayed all five events. All 45 offline files reported ready after rechecking. Actual page assets included the expected entry and replay Worker. After all clients closed, a fresh live-root tab returned to the locked collection gate. No browser warnings/errors were recorded in the checked live flow.
+
+[The receipt](../quality/public-test-release-2026-12-02.json) and [scope report](../quality/public-test-release-2026-12-02.md) distinguish live readiness from real network loss and cold-process/device evidence. The full-release command still refuses 45 findings. Exact catalog commitments, researched guides/rules, physical Android/iOS, the desktop matrix, interrupted updates, quota/eviction, large-history/performance, accessibility/print and human studies remain open. Friends can use the published HTTPS origin and return the device/browser details they actually used.
 
 ## Guided modes, composition, recovery and path acceptance, 2026-12-01
 

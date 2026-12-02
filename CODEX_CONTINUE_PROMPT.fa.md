@@ -1,10 +1,10 @@
 # Continue and complete Mafia Play for mafia-play
 
-Latest owner steering, after the frozen internal packet: launch on github.io so friends can test. [docs/public-test-release.md](docs/public-test-release.md) records the explicit early public-test exception. It supersedes older no-public-test restrictions in this file. Build/test CI remains prohibited; only manual free Pages deployment is allowed. Do not mark the incomplete full-release matrix passed or present this test as the complete product.
+The owner-approved public test is live at [mafia-play.github.io](https://mafia-play.github.io/). [docs/public-test-release.md](docs/public-test-release.md) records the explicit early public-test exception and [live verification](quality/public-test-release-2026-12-02.md) records the successful deployment. It supersedes older no-public-test restrictions in this file. Actions is disabled again. Build/test CI remains prohibited; only manual free Pages deployment is allowed. Do not mark the incomplete full-release matrix passed or present this test as the complete product.
 
 Continue the existing project until it is a complete, publishable product. Do not rewrite it from scratch or stop at a plan, report or demonstration. The user has authorized specification completion, research, implementation, fixes, tests and code pushes to the repository below. Routine choices consistent with these specifications do not need repeated approval.
 
-Current tested code checkpoint: `0363d70` on main, 2026-12-01. All 1,216 tests in 98 files passed with Node 24.23.0, along with production build, 45 local assets, 300 contrast checks and Pages path preflight. Read `handoff/LATEST_HANDOFF.md`, `quality/integrated-verification-2026-12-01.json` and `quality/github-pages-path-2026-12-01.md` for exact root/nested browser and offline restore scope. Historical statements below retain their recorded boundaries. Engineering, handoff and status documentation must be English; product UI and original question/source text keep their appropriate language.
+Published source checkpoint: `048cbf5` on main, artifact commit `0196e86`, deployed on 2026-12-02 UTC. All 1,263 tests in 99 files passed with Node 24.23.0, along with production build, 45 local assets, 300 contrast checks and Pages path preflight. Read `handoff/LATEST_HANDOFF.md` and `quality/public-test-release-2026-12-02.json` for exact live HTTPS, local offline reopening and encrypted restore scope. `quality/github-pages-path-2026-12-01.md` keeps its earlier root/nested build. Historical statements below retain their recorded boundaries. Engineering, handoff and status documentation must be English; product UI and original question/source text keep their appropriate language.
 
 ## Product identity and fixed destination
 
@@ -34,7 +34,7 @@ Preserve newer repository code, user changes and real history. Compare the archi
 
 ## Fixed goals and boundaries
 
-- A free public product for in-person Mafia sessions, allocation, moderation, scenario authoring, learning and statistics. A public incomplete MVP with essential features postponed is not authorized.
+- A complete free public product for in-person Mafia sessions, allocation, moderation, scenario authoring, learning and statistics. The owner-authorized public test does not postpone approved essentials or satisfy full-release acceptance.
 - Final hosting is GitHub Pages with static output. Do not add a runtime backend, central database, server accounts/login, payments, paid API, external AI model, analytics, CDN or online font to core functionality.
 - Preserve client-side logic, local IndexedDB, independent Backup, PWA and offline operation after preparation. Required resources belong in the build.
 - React, TypeScript, Vite, idb and existing modules are the baseline. Add a framework, state manager or abstraction only for a demonstrated problem with a proportionate reason.
@@ -87,7 +87,7 @@ The directory containing `package.json` is the root, without an outer ZIP direct
 
 Push code, lockfile, authorized research and real evidence with clear commits. Exclude dependencies, caches, secrets, private game data and backups. Original archive documents were outside the code root; check publication rights before adding documents/assets. Do not change visibility, delete history or bypass branch protection. If required access is blocked, report the concrete barrier and continue local work.
 
-The user has no GitHub CI budget. Build/test CI is prohibited and remains local. Actions stays disabled during development. The user explicitly permits only a free Pages deployment after all release gates pass, without paid runners or spending changes. This supersedes the archive's CI/development-branch suggestion. Before every push, inspect triggers and Pages Source, run `npm run check:pages-source`, and verify no deployment workflow. Branch-based Pages can publish without a dedicated workflow; source pushes must not accidentally deploy an incomplete build. Publication remains separate from a public code commit.
+The user has no GitHub CI budget. Build/test CI is prohibited and remains local. Actions stays disabled between approved manual Pages deployments. The later public-test exception permits the labeled test before full-release acceptance, with no paid runners or spending changes. This supersedes the archive's CI/development-branch suggestion. Before every push, inspect triggers and Pages Source, run `npm run check:pages-source`, and verify the deployment workflow has only workflow_dispatch. Pages must use the workflow source; source pushes must not deploy. Publication remains separate from a public code commit.
 
 The user explicitly approved MIT for the project code and original artwork on 2026-12-01; use the root `LICENSE`. Preserve third-party dependency/font notices and research-source rights. The archive's earlier unresolved-license note is historical. Device and tester availability has also been confirmed, but availability is not test execution or a pass.
 

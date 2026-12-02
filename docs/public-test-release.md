@@ -4,6 +4,12 @@ On 2026-12-01, after receiving the frozen internal acceptance packet and its rem
 
 This authorizes a public test at `https://mafia-play.github.io/` before the unfinished full-release acceptance matrix is complete. It supersedes the earlier prohibition on early public testing for this deployment. The project goal remains a complete product. No scenario, device study or release gate becomes passed through this permission, and scope is not silently reduced.
 
+## Verified deployment
+
+The test is live at [mafia-play.github.io](https://mafia-play.github.io/). Manual [Pages run 46811263115](https://github.com/mafia-play/mafia-play.github.io/actions/runs/46811263115) succeeded on 2026-12-02 UTC using source `048cbf5`, artifact commit `0196e86` and offline build `967d0338fd4ead6b9e30`. Actions was then disabled again. No build/test CI ran in this deployment. [The evidence](../quality/public-test-release-2026-12-02.md) records the actual HTTPS checks and pending acceptance.
+
+Friends can open that link directly. They can record their actual device, OS, browser/version, language, steps, expected result and observed result when returning feedback. Screenshots should omit private roles, passphrases and real participant details. The [device/moderator procedure](../quality/device-acceptance-protocol.md) keeps required runs pending until observed.
+
 ## Deployment boundary
 
 Publish locally built, checked static files from the existing repository on main. Keep package.json at the repository root. Create no branch, repository, backend, account system or alternate host. Use only a manually dispatched Pages deployment on a standard free runner. No build/test CI, dependency installation, paid runner, cache workflow or spending change is authorized.
@@ -15,3 +21,12 @@ The interface identifies the public test. Research support limits and manual-rul
 Verify the real HTTPS origin after deployment: root startup, assets, hash navigation/refresh, scoped offline preparation, Worker/replay, privacy and Backup/Restore. Keep Android/iOS, actual cold process/device restart, accessibility, performance and moderator/novice studies pending until performed. Friends may report the device/browser versions they actually used when returning observations.
 
 Data at localhost or another origin does not automatically appear on GitHub Pages. Existing users should export Backup from their old origin and restore into a new workspace at the published site. No private workspace, dealt roles, passphrase or browser backup belongs in the public artifact.
+
+## Repeat an approved manual deployment
+
+1. Freeze and locally test the source and production build. Keep the public-test label while full acceptance remains incomplete. Commit and push the source on main with Actions disabled.
+2. Prepare an exact static snapshot under `deployment/site/`, without old extra chunks. Record its complete file hashes, source commit, offline build ID and actual local test result in `deployment/pages-manifest.json`.
+3. Run `node scripts/verify-pages-artifact.mjs`, review the workflow and scan the files before committing. Push the artifact only after inspecting Pages source, remote main, Actions and dispatch-only triggers.
+4. Temporarily enable only selected actions, then apply `deployment/actions-policy.json`. The selected-actions API requires Actions enabled; if that policy fails, disable Actions again. Keep default workflow permission read and the main-only Pages environment.
+5. Dispatch `pages.yml` on main with the exact `source_commit` and `build_id`. Wait for that run to finish before another push; both main-tip checks must match its artifact commit. Never substitute an older run's artifact.
+6. Disable Actions again and verify the real HTTPS app. Record actual results separately from full-release gates. Do not claim a device, cold-process or source-rule pass from a deployment success.

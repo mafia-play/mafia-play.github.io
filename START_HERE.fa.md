@@ -1,10 +1,10 @@
 # Start here
 
-Latest owner steering: publish a public test at mafia-play.github.io for friends. [The authorization](docs/public-test-release.md) permits only manual free Pages deployment, with builds/tests local and full-release checks still incomplete. This supersedes older no-public-test instructions. Deployment is being prepared; do not claim a live URL before verification.
+The owner-approved public test is live at [mafia-play.github.io](https://mafia-play.github.io/). [The authorization](docs/public-test-release.md) permits only manual free Pages deployment, with builds/tests local and full-release checks still incomplete. This supersedes older no-public-test instructions. [Live verification](quality/public-test-release-2026-12-02.md) records the successful deployment and remaining limits. Actions is disabled again.
 
-Current tested code checkpoint: `0363d70` on `main`, 2026-12-01. All 1,216 tests in 98 files, TypeScript, production build, 45 asset checks, 300 contrast checks and static Pages path preflight passed. Build `e75725c9c55990245e90` also passed the actual root/nested browser run, including offline lazy routes, Worker replay, export and encrypted gzip restore. Read [the receipt](quality/integrated-verification-2026-12-01.json), [path evidence](quality/github-pages-path-2026-12-01.md) and [latest handoff](handoff/LATEST_HANDOFF.md). Physical devices, cold process recovery, source commitments and human sessions remain pending.
+Published source checkpoint: `048cbf5` on `main`, deployed from artifact commit `0196e86` on 2026-12-02 UTC. All 1,263 tests in 99 files, TypeScript, production build, 45 asset checks, 300 contrast checks and static Pages path preflight passed locally. Build `967d0338fd4ead6b9e30` reopened with the local host stopped and passed live HTTPS encrypted Backup/Restore, Worker replay, private/public checks and offline readiness. Read [the current receipt](quality/public-test-release-2026-12-02.json), [earlier nested-path evidence](quality/github-pages-path-2026-12-01.md) and [latest handoff](handoff/LATEST_HANDOFF.md). Physical devices, cold process recovery, source commitments and human sessions remain pending.
 
-The selected English name is Mafia Play; the Persian UI name is “مافیابازی”. The existing public repository is [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). The final site address is [mafia-play.github.io](https://mafia-play.github.io/), after the publication gates pass. Do not ask again for the owner or repository, create another destination, or publish an incomplete build.
+The selected English name is Mafia Play; the Persian UI name is “مافیابازی”. The existing public repository is [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io). Keep that destination. Do not ask again for the owner or repository, create another destination or present the public test as an accepted full release.
 
 The source and continuation records are present. The product has not passed every final release condition. Research dossiers are not automatically executable, certified scenarios. Engineering and handoff prose is English; historical `.fa.md` filenames stay unchanged so links and references continue to work.
 
@@ -30,7 +30,7 @@ npm run check:themes
 npm run preview
 ```
 
-`dist/` contains the built output. Opening HTML through `file://` does not replace testing the application and PWA over local HTTP or HTTPS. Installing development dependencies requires package downloads; users of the static build do not need Node or npm. GitHub Actions stays disabled during development. Build/test CI is prohibited. Only a free Pages deployment is authorized after all release conditions pass.
+`dist/` contains the built output. Opening HTML through `file://` does not replace testing the application and PWA over local HTTP or HTTPS. Installing development dependencies requires package downloads; users of the static build do not need Node or npm. GitHub Actions stays disabled between approved manual deployments. Build/test CI is prohibited. Only free Pages deployment is authorized for the approved public test or an accepted full release.
 
 ## Read before continuing
 
@@ -48,7 +48,7 @@ Earlier reports remain as history. Compare old counts and limitations with curre
 
 - Versioned custom-rule capabilities now cover final outcome correction, sequential protection/blocking/redirection, explicit shared-actor seat order, staged single-target voting, individual winner selection, deferred phase-entry effects, private item inventory and ability transfers with preserved resources/history. Their exact boundaries are in `docs/engine-contract.md`.
 - The descriptive catalog has 30 scenario dossiers and 202 role/version rows. The earlier inventory had 199 source records; source records do not necessarily represent independent publishers. Consult the current research ledger for later additions.
-- The questionnaire retains all 178 stable numbers and IDs. The current second-pass classification is 18 documented within a profile, 109 partial, 26 unresolved and 25 version-dependent, with both passes retained. No named scenario was promoted to certified automatic execution.
+- The questionnaire retains all 178 stable numbers and IDs. Four review passes now classify 19 documented within a profile, 109 partial, 25 unresolved and 25 version-dependent, with 368 historical reviews preserved. No named scenario was promoted to certified automatic execution.
 - The fresh-game built-in catalog `projectScenarios` is empty. Personal/imported definitions and explicit manual handling are available. The older workshop remains for saved-data compatibility.
 - Panahban was removed as a separate scenario following the user's clarification; the Panah-ban role in Dadsetan remains. Dadsetan uses transcriptions of 11 user-supplied images, and ambiguous rules remain unresolved.
 - There are 128 original local SVG designs. Artwork does not establish rule correctness or automatic support.
@@ -67,9 +67,9 @@ At that archive checkpoint, `npm run check:release` exited 1 because publication
 
 The directory containing `package.json` is the repository root. Preserve the real Git history and user changes; do not replace current code with an old snapshot or add an outer archive directory. Work on main only. The root integrator commits and pushes complete changes using only the user's identity, no coauthor line, messages under 50 characters, and no history rewrite. Do not create branches, rebase, amend existing commits or force-push.
 
-Before every push, run `npm run check:pages-source`, verify that Actions remains disabled, and inspect the absence of deployment workflows. Pages uses the workflow source without an installed deployment workflow. Pushing code and publishing the site are separate actions.
+Before every push, run `npm run check:pages-source`, verify that Actions remains disabled between approved deployments, and inspect the dispatch-only Pages workflow. Pages uses the workflow source; the installed workflow has no push trigger or build/test CI. Pushing code and publishing the site are separate actions.
 
-After essential features, committed scenario editions and all pre-publication gates actually pass, publish to the selected Pages destination. The URL is the domain root, not `/mafia-play/` or `/miz-mafia/`. Then verify the real URL and run `npm run check:release -- --post-publish`. Do not bypass a gate by changing a label or deleting a check.
+The explicit owner instruction has already authorized the current public test. A full release still requires essential features, committed scenario editions and all pre-publication gates to pass, followed by the complete real-URL checks and `npm run check:release -- --post-publish`. The URL is the domain root, not `/mafia-play/` or `/miz-mafia/`. Do not bypass a gate by changing a label or deleting a check.
 
 The display name must not rename the database, encryption AAD, storage keys or PWA identity. The operational database name also depends on pathname. Old-host data does not automatically appear on the new origin; Backup and Restore are the migration path.
 

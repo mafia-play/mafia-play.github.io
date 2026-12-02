@@ -2,7 +2,7 @@
 
 ## Goal and definition of completion
 
-Build a complete free, independent product for in-person play, with Persian/English interfaces and offline use after initial preparation. This is an internal implementation plan; no intermediate phase authorizes publication of an incomplete product.
+Build a complete free, independent product for in-person play, with Persian/English interfaces and offline use after initial preparation. This is the full-product implementation plan. The owner's later [public-test exception](public-test-release.md) authorized the labeled test now live at mafia-play.github.io; it does not complete P9 or waive full-release acceptance.
 
 Every capability has an ID, dependencies, acceptance checks and evidence. Status in `quality/release-manifest.json` is the publication record; missing evidence is not a pass. Actual execution and failures belong in `docs/progress.md`. A pending capability is not necessarily missing implementation. Generic mechanics can satisfy a supported custom profile; unsupported mechanics block automatic execution only for a committed profile that requires them. The explicit manual fallback in ADR-004 remains valid.
 
