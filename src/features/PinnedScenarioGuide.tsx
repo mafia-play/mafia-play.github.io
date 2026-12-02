@@ -1,6 +1,7 @@
 import type { GameState } from '../domain/types';
 import { Modal, safeLink } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
+import { ScenarioGuideContent } from './ScenarioGuideContent';
 
 export function PinnedScenarioGuide({ game, onClose }: { game: GameState; onClose: () => void }) {
   const { t, prefs, n } = usePrefs();
@@ -18,6 +19,9 @@ export function PinnedScenarioGuide({ game, onClose }: { game: GameState; onClos
           'This is the version saved when the game was created. Library edits do not replace it. Missing rules require an explicit moderator decision.',
         )}
       </p>
+      {scenario.guide && (
+        <ScenarioGuideContent guide={scenario.guide} sources={scenario.provenance.sources} />
+      )}
       {scenario.provenance.unresolved.length > 0 && (
         <section>
           <h3>{t('قواعد نیازمند بررسی', 'Rules requiring review')}</h3>

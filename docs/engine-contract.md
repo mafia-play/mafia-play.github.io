@@ -37,6 +37,8 @@ Identifiers are opaque stable strings. Labels are display text, never lookup key
 
 Three versions stay separate: file schema version, scenario-rule version and engine-semantics contract version. A compatible JSON schema alone does not prove compatible execution semantics. Unknown contracts are refused for automatic execution.
 
+An optional `guide` stores version 1 inert bilingual prose inside the scenario snapshot. It has a title and 1 through 24 sections, each with a unique ID, title, body and source references into that definition's provenance. Existing localized-text/string and whole-scenario limits still apply. Unknown guide versions/fields, duplicate section IDs and missing source references are refused. This content travels unchanged through game creation, scenario packages and Backup; a later catalog edit never replaces a saved game's guide. Rendering escapes the text and only uses separately checked source links. A guide is not executable data, a new ability or a source-certification badge. Existing definitions without it remain unchanged. Older builds may refuse new guide-bearing files; the exporter does not silently discard the guide to make them fit.
+
 The product has no assumption that all scenarios alternate day/night, that every game has only two teams, or that role, team, card, life status, voting rights and winning eligibility are the same thing.
 
 ## 3. State and lifecycle

@@ -249,6 +249,17 @@ export function validateScenario(input: unknown): ScenarioValidationResult {
     ['provenance', 'sources'],
     issues,
   );
+  if (scenario.guide) {
+    const sourceIds = new Set(scenario.provenance.sources.map((source) => source.id));
+    checkUnique(
+      scenario.guide.sections.map((section) => section.id),
+      ['guide', 'sections'],
+      issues,
+    );
+    for (const [index, section] of scenario.guide.sections.entries())
+      for (const [refIndex, ref] of section.ruleRefs.entries())
+        reference(ref, sourceIds, ['guide', 'sections', index, 'ruleRefs', refIndex], issues);
+  }
   reference(scenario.initialPhaseId, phases, ['initialPhaseId'], issues);
   if (scenario.items)
     checkUnique(

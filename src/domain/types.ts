@@ -369,6 +369,17 @@ export interface AbilityOwnershipV1 {
   readonly grants: readonly AbilityGrant[];
 }
 
+export interface ScenarioGuideV1 {
+  readonly version: 1;
+  readonly title: LocalizedText;
+  readonly sections: readonly {
+    readonly id: string;
+    readonly title: LocalizedText;
+    readonly body: LocalizedText;
+    readonly ruleRefs: readonly string[];
+  }[];
+}
+
 export interface ScenarioDefinition {
   readonly schemaVersion: typeof DOMAIN_SCHEMA_VERSION;
   readonly engineContract: typeof ENGINE_CONTRACT_VERSION;
@@ -387,6 +398,8 @@ export interface ScenarioDefinition {
   readonly presets: readonly CompositionPreset[];
   readonly winRules: readonly WinRule[];
   readonly provenance: Provenance;
+  /** Optional inert prose, pinned with this exact definition and its game snapshots. */
+  readonly guide?: ScenarioGuideV1;
   readonly items?: ItemRegistryV1;
   readonly abilityOwnership?: AbilityOwnershipModeV1;
   readonly composition?: CompositionProvenanceV1;
