@@ -5,6 +5,7 @@ import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-gui
 import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
+import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
 import { Button } from '../../src/ui/components';
@@ -51,6 +52,20 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('offers the selected Classic table guide in both languages', () => {
+    const view = mount();
+    view.choose(mafiaPlayClassic10.name.en);
+    expect(view.content().props.guide).toBe(mafiaPlayClassic10.guide);
+    expect(view.content().props.sources).toBe(mafiaPlayClassic10.provenance.sources);
+    expect(text(view.runner.value)).toContain('Manual moderation');
+    expect(text(view.runner.value)).toContain('Set up a game');
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(mafiaPlayClassic10.guide);
+    const selected = elements(view.runner.value).find((node) => node.props['aria-pressed'] === true)!;
+    expect(text(selected)).toBe(mafiaPlayClassic10.name.fa);
+  });
+
   it('opens the Capo source reference without presenting a complete playable profile', () => {
     const view = mount();
     view.choose(rofaghaCapoReferenceEntry.guide.title.en);

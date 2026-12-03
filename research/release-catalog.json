@@ -595,6 +595,53 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original bilingual summaries and source locators, without publisher artwork or copied page bodies."
       }
+    },
+    {
+      "candidateId": "mafia-play-classic10-owner-table-2026-12-02",
+      "baselineResearchIds": ["fa_classic_mp10"],
+      "versionBasis": "A separate Mafia Play table version with explicit owner decisions received on 2026-12-02; not a publisher printing or replacement of its research dossier.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Mafia Play Classic10",
+      "ownerDecisionRecord": "docs/classic10-table-rules.md",
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "A distinct manual table profile with 22 bilingual guide sections, an exact fixed deck, private role instructions and explicit recorded outcomes. Automatic powers, ballots and wins are not configured.",
+        "definition": "src/data/scenarios/mafia-play-classic10.ts",
+        "definitionId": "mafia-play-classic10@1.0.0",
+        "sourceReview": "docs/classic10-table-rules.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, offline and human-moderator acceptance remains part of full-release verification; no publisher or automatic certification follows from these table choices.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "Preserve publisher-edition research questions and all existing games. This separately named profile pins the chosen table rules and guide in each new game and Backup.",
+      "sourceRefs": [
+        {
+          "id": "MPC10-01",
+          "url": "https://t.me/mafia_persian_ch/976",
+          "title": "Mafia Persian: ten-card Classic roster",
+          "accessedAt": "2026-12-02",
+          "accessType": "Ten-card roster only: Don, two Mafia, Doctor, Detective and five Town. Entire post read in-session on 2026-12-02 by the coordinating reviewer; post timestamp 2025-07-29T06:35:05+00:00. Its different opening and ballot clauses are not this owner table."
+        },
+        {
+          "id": "MPC10-13",
+          "url": "https://tgmafia.com/mafia-game/mafia-roles/detective/",
+          "title": "Mafia Persian: general Detective team results only",
+          "accessedAt": "2026-12-02",
+          "accessType": "Opening Detective description and FAQ: ordinary Mafia give a positive inquiry and Town a negative inquiry. Only these ordinary results are selected. The generic always-negative Don clause is excluded and replaced by MPC10-05. Full article read in-session by the coordinating reviewer on 2026-12-02; displayed author Ali Father and date 2025-11-23. See research/verification/classic10-profile-readiness-2026-12-02.md."
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
+      }
     }
   ],
   "researchQueues": [

@@ -426,6 +426,7 @@ describe('game setup interaction flow', () => {
       'plotkin-werewolf-base@1.0.0',
       'looney-werewolf-base@1.0.0',
       'mafia-persian-russian-base@1.0.0',
+      'mafia-play-classic10@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });
@@ -454,6 +455,36 @@ describe('game setup interaction flow', () => {
     expect(submitted.players).toHaveLength(10);
     expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+  });
+
+  it('creates the Classic ten-player table with its exact owner rules and retained roster', async () => {
+    const { runner } = mount();
+    const players = structuredClone(bridge.draft.value.players);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'mafia-play-classic10@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-play-classic10@1.0.0',
+      mode: 'standard',
+      presetId: 'classic10',
+      counts: { don: 1, mafia: 2, doctor: 1, detective: 1, citizen: 5 },
+      players,
+    });
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toMatchObject({
+      id: 'mafia-play-classic10',
+      version: '1.0.0',
+      execution: 'manual',
+      initialPhaseId: 'intro-day',
+      winRules: [],
+    });
+    expect(submitted.scenario.guide.sections).toHaveLength(22);
+    expect(submitted.players).toEqual(players);
   });
 
   it('creates the distinct Looney manual profile with an app-example deck and its saved guide', async () => {

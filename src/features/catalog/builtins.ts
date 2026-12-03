@@ -2,6 +2,7 @@ import { workshopScenario } from '../../data/workshop-scenario';
 import { plotkinWerewolfBase } from '../../data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../data/looney-werewolf';
 import { mafiaPersianRussianBase } from '../../data/scenarios/mafia-persian-russian';
+import { mafiaPlayClassic10 } from '../../data/scenarios/mafia-play-classic10';
 import type { ScenarioDefinition } from '../../domain/types';
 import { scenarioKey } from './packages';
 
@@ -11,6 +12,7 @@ export const projectScenarios: readonly ScenarioDefinition[] = [
   plotkinWerewolfBase,
   looneyWerewolfBase,
   mafiaPersianRussianBase,
+  mafiaPlayClassic10,
 ];
 const legacyProjectScenarios: readonly ScenarioDefinition[] = [workshopScenario];
 export const projectBuilderId = (s: ScenarioDefinition) => `project:${scenarioKey(s)}`;

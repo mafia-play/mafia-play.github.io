@@ -54,7 +54,6 @@ describe('Dadsetan primary carousel provenance', () => {
     ]);
     expect(primary.questions).toEqual([]);
     expect(primary.rolePatches).toEqual([]);
-    expect(projectScenarios).toHaveLength(3);
     expect(projectScenarios.some((row) => row.id.includes('dadestan'))).toBe(false);
     expect(catalog.scenarios).toHaveLength(30);
     expect(catalog.roles).toHaveLength(202);
