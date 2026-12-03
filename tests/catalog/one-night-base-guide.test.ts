@@ -234,6 +234,126 @@ describe('additional One Night base role guide', () => {
     expect(body).toContain('other Tanner dying does not automatically win');
   });
 
+  it('states every ordinary group branch when final Tanners survive and no player is Minion', () => {
+    const body = section('outcomes').body;
+    expect(body.en).toContain('With no final player Minion');
+    expect(body.en).toContain('each dead Tanner wins and each surviving Tanner loses');
+    expect(body.en).toContain('If any Tanner dies, the werewolf team loses');
+    expect(body.en).toContain('the village wins if at least one Werewolf also dies and otherwise loses');
+    expect(body.en).toContain('if no Tanner dies, including when no Tanner is among the players');
+    expect(body.en).toContain('any Werewolf death makes the village win and the werewolf team lose');
+    expect(body.en).toContain('if no Werewolf dies, the werewolf team wins and the village loses');
+    expect(body.en).toContain('With no player Werewolves, nobody dying makes the village win');
+    expect(body.en).toContain('if one or more village players die while all Tanners survive, nobody wins');
+    expect(body.fa).toContain('هر دباغ مرده می‌برد و هر دباغ زنده می‌بازد');
+    expect(body.fa).toContain(
+      'اگر یک یا چند روستایی بمیرند و همه دباغ‌ها زنده بمانند، هیچ بازیکنی برنده نیست',
+    );
+    expect(body.en).toContain('not a dedicated publisher example');
+  });
+
+  it.each([
+    {
+      votes: { A: 'B', B: 'C', C: 'A' },
+      tallies: { A: 1, B: 1, C: 1 },
+      resultEn: 'Village players B and C win; Tanner A loses',
+      resultFa: 'روستاییان B و C می‌برند و دباغ A می‌بازد',
+    },
+    {
+      votes: { A: 'B', B: 'C', C: 'B' },
+      tallies: { B: 2, C: 1 },
+      resultEn: 'B dies on two votes while A survives; nobody wins',
+      resultFa: 'B با دو رأی می‌میرد و A زنده می‌ماند؛ هیچ بازیکنی برنده نیست',
+    },
+  ])(
+    'checks the surviving-Tanner three-player case with literal ballot totals ($resultEn)',
+    ({ votes, tallies, resultEn, resultFa }) => {
+      const finalPlayers = { A: 'tanner', B: 'seer', C: 'robber' };
+      const center = ['werewolf', 'werewolf', 'villager'];
+      const counts = new Map<string, number>();
+      for (const [voter, target] of Object.entries(votes)) {
+        expect(target).not.toBe(voter);
+        expect(Object.hasOwn(finalPlayers, target)).toBe(true);
+        counts.set(target, (counts.get(target) ?? 0) + 1);
+      }
+      expect(Object.fromEntries([...counts].sort())).toEqual(tallies);
+      expect(Object.values(finalPlayers)).not.toContain('werewolf');
+      expect(center).toHaveLength(3);
+      expect(section('tanner').body.en).toContain('Robber passes');
+      expect(section('tanner').body.en).toContain(resultEn);
+      expect(section('tanner').body.fa).toContain(resultFa);
+      expect(section('tanner').ruleRefs).toContain('ONUW-B10');
+    },
+  );
+
+  it('keeps the two-Tanner comparison inside base inventory and labels the ballots as alternatives', () => {
+    const selected = [
+      'hunter',
+      'tanner',
+      'doppelganger',
+      'werewolf',
+      'villager',
+      'villager',
+      'villager',
+      'werewolf',
+      'seer',
+      'robber',
+    ];
+    expect(selected).toHaveLength(7 + 3);
+    for (const role of new Set(selected)) {
+      const copies = selected.filter((value) => value === role).length;
+      expect(copies).toBeLessThanOrEqual(entry.inventory.find((item) => item.roleId === role)!.count);
+    }
+    expect(selected).not.toContain('minion');
+    expect(selected).not.toContain('drunk');
+    const body = section('example-two-tanners').body;
+    expect(body.en).toContain('C copies B and no cards move, so C finishes as Doppelganger-Tanner');
+    expect(body.en).toContain('alternative ballots, not a second vote in one game');
+    expect(body.fa).toContain('در یک دور واقعی فقط یک بار رأی می‌دهید');
+    expect(section('example-two-tanners').ruleRefs).toEqual([
+      'ONUW-B01',
+      'ONUW-B06',
+      'ONUW-B07',
+      'ONUW-B08',
+      'ONUW-B10',
+    ]);
+  });
+
+  it.each([
+    {
+      votes: { A: 'B', B: 'A', C: 'D', D: 'A', E: 'C', F: 'E', G: 'F' },
+      tallies: { A: 2, B: 1, C: 1, D: 1, E: 1, F: 1 },
+      hunterTarget: 'B',
+      resultEn: 'Deaths are A and B. Only B wins. C survives and loses despite copying Tanner',
+      resultFa: 'مرگ‌ها A و B هستند. فقط B برنده است',
+    },
+    {
+      votes: { A: 'C', B: 'A', C: 'B', D: 'A', E: 'B', F: 'D', G: 'F' },
+      tallies: { A: 2, B: 2, C: 1, D: 1, F: 1 },
+      hunterTarget: 'C',
+      resultEn: 'Deaths are A, B and C. B and C each win by their own death',
+      resultFa: 'مرگ‌ها A و B و C هستند. B و C هر دو با مرگ خودشان برنده‌اند',
+    },
+  ])(
+    'checks the original/copied Tanner and Hunter comparison from seven literal ballots ($hunterTarget)',
+    ({ votes, tallies, hunterTarget, resultEn, resultFa }) => {
+      const counts = new Map<string, number>();
+      for (const [voter, target] of Object.entries(votes)) {
+        expect(target).not.toBe(voter);
+        expect(Object.hasOwn(votes, target)).toBe(true);
+        counts.set(target, (counts.get(target) ?? 0) + 1);
+      }
+      expect(Object.fromEntries([...counts].sort())).toEqual(tallies);
+      expect(votes.A).toBe(hunterTarget);
+      expect(counts.get(hunterTarget)).toBe(1);
+      const body = section('example-two-tanners').body;
+      expect(body.en).toContain(resultEn);
+      expect(body.fa).toContain(resultFa);
+      expect(body.en).toContain('Werewolf D and village members A, E, F and G lose');
+      expect(body.en).toContain('neither case answers the excluded Minion/Tanner combination');
+    },
+  );
+
   it('keeps Hunter on the final role, using the fixed vote target only after Hunter dies', () => {
     const body = section('hunter').body.en;
     expect(body).toContain('If the final Hunter dies');
@@ -306,8 +426,8 @@ describe('additional One Night base role guide', () => {
 
   it('keeps bilingual sections and source references inside the inert guide bounds', () => {
     expect(oneNightBaseGuide.version).toBe(1);
-    expect(oneNightBaseGuide.sections).toHaveLength(23);
-    expect(new Set(oneNightBaseGuide.sections.map((item) => item.id)).size).toBe(23);
+    expect(oneNightBaseGuide.sections).toHaveLength(24);
+    expect(new Set(oneNightBaseGuide.sections.map((item) => item.id)).size).toBe(24);
     for (const value of [
       oneNightBaseGuide.title,
       ...oneNightBaseGuide.sections.flatMap((item) => [item.title, item.body]),
