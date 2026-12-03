@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "localDate": "2026-12-02",
+  "sourceCommit": "4f8a5ab",
+  "fontCommit": "d1ee32a",
+  "offlineBuildId": "afe5199b6c6faef749d1",
+  "environment": {
+    "node": "v24.23.0",
+    "browser": "in-session Chromium",
+    "desktopBrowserMatrixComplete": false,
+    "physicalDeviceRun": false
+  },
+  "tests": {
+    "passed": 1467,
+    "total": 1467,
+    "failed": 0,
+    "pending": 0,
+    "files": 110,
+    "reportSha256": "e065689ac5fd25af423990c89bef408828e09dde64cd13df2ffbb285b46adf63"
+  },
+  "staticChecks": {
+    "typescript": true,
+    "productionBuild": true,
+    "essentialAssets": 50,
+    "essentialBytes": 4537847,
+    "assetHashes": true,
+    "rootAndNestedPaths": true,
+    "themeContrastChecksPassed": 300,
+    "themeContrastChecksTotal": 300
+  },
+  "browser": {
+    "exactEntry": "index-CgSO0qI3.js",
+    "worker": "engine.worker-DPfOiQMn.js",
+    "bulkGroupToScenario": true,
+    "duplicateNamesRetained": true,
+    "unaddedListAfterCloseAndRefresh": true,
+    "matchingStandardGroupSelection": true,
+    "wrongSizePresetsDisabled": true,
+    "outOfRoleRangeReasonVisible": true,
+    "editedSetupAfterRefresh": true,
+    "createdGameEventsReplayed": 2,
+    "persianAndEnglish": true,
+    "narrowViewport": {
+      "width": 390,
+      "height": 844,
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375
+    },
+    "computedFontStack": "Nunito Sans, Vazirmatn, system-ui, sans-serif"
+  },
+  "hostAbsent": {
+    "allPreviewClientsClosedBeforeStopping": true,
+    "ownedPreviewStopped": true,
+    "port": 5185,
+    "listenerAbsent": true,
+    "httpUnavailable": true,
+    "freshCachedTabOpened": true,
+    "browserProcessKeptRunning": true,
+    "encryptedGzipVersion": 2,
+    "restoredNewEncryptedWorkspaces": 1,
+    "restoredGames": 1,
+    "restoredEvents": 12,
+    "replayRevisionBeforeAndAfterRefreshUnlock": 12,
+    "savedGuideSections": 14,
+    "fontFilesObserved": true,
+    "appWarningErrorLogs": []
+  },
+  "fullReleaseAccepted": false,
+  "releaseFindingsPrePublish": 45,
+  "remaining": "Physical devices, other browsers, process/device interruption, interrupted installation/update, eviction/quota, accessibility/print, large mobile Backup/performance, moderator studies and exact edition commitments remain open."
+}

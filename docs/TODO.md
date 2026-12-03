@@ -1,0 +1,94 @@
+# Mafia Play questions, problems and TODOs
+
+Reviewed on December 2, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's early publication approval. Full-release acceptance remains incomplete.
+
+## Problems found in the group flow
+
+- Saved groups offered Edit/Delete but no direct game setup action.
+- Selecting a Standard composition disabled every saved group, even one with the right number of players.
+- Entering a roster required adding players one at a time.
+- A differently sized preset could shorten the setup roster without explaining which names would be removed. The saved group itself was unchanged.
+- The catalog describes 30 researched scenarios, but fresh game setup currently has three built-in manual profiles plus Custom composition and personal/imported definitions. A research entry is not a complete playable definition. This difference makes the scenario choice feel smaller than the catalog suggests.
+
+The group-flow work adds bulk name entry, Save and choose scenario, a direct Set up game action, isolated group setup drafts and explicit size matching. Same-size groups can be used with Standard compositions. A group-backed setup refuses mismatching presets/favorites rather than dropping names. Local Vazirmatn and Nunito Sans replace the previous interface font. Verification and publication receipts are linked from the latest handoff.
+
+## Questions still open
+
+The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Five review passes and 376 historical review records are preserved.
+
+The main decisions and evidence needs are:
+
+1. **Exact scenario editions and support levels.** Freeze the versions that will ship, and whether each is a manual guide, manual app profile or tested automatic profile. Ten catalog candidates and null committed counts are not a final commitment. Keep different publishers' editions separate.
+2. **Missing rule clauses.** Obtain authoritative voting, action order, target restrictions, consumption, death/cancellation, exceptions and victory clauses where the current sources do not define them. Do not turn a table convention into a publisher rule.
+3. **Conflicting source versions.** Attribute each answer to its edition, date and locator. Resolve identities such as Coolly and retain the separate Destroyer source variants. Panahban's identity clarification is already answered; do not ask it again.
+4. **Capo interactions.** Ordinary voting, the full night order, Yakuza/recruitment, poison/inheritance collisions and formal victory still have missing clauses in the reviewed Rofagha material. The eight newest findings do not settle those gaps.
+5. **Local table choices.** Russian voting rounding, ties and voting rights need an agreed table procedure. That profile labels those choices explicitly. Other profiles' stated local choices need the same treatment.
+6. **Post-disclosure corrections.** Finish the explicit reallocation workflow without erasing the disclosure/history barriers. Confirm metric meanings before extending statistics that depend on it.
+7. **The older workspace observation.** What caused the recorded DATABASE_CLOSED/missing workspace? Its cause is not established. Preserve data while reproducing connection, origin/path, upgrade and tab lifecycle conditions.
+8. **Real-use results.** Which failures occur on the actual Android/iPhone/browser combinations, under interruption and during novice/experienced moderator sessions? Availability is confirmed; the results have not yet been supplied or measured.
+
+Repository/owner, hosting destination, MIT for original code/art and the free manual Pages-only deployment policy are already decided. Device models can be recorded when friends actually use the site; another inventory question is not a prerequisite for useful work.
+
+## Product and research TODOs
+
+- [ ] Finish and source the exact-edition scenario and role definitions that are committed for release. Every essential ability, use limit, target rule, timing, exception and win clause needs a locator and scope.
+- [ ] Complete practical bilingual guides and full-round examples for those editions. Current guides cover Plotkin, Looney, Russian and two distinct physical-card One Night scopes.
+- [ ] Review and close each item in the 159-question list, preserving version-dependent answers where there is no universal rule.
+- [ ] Finalize `research/release-catalog.json`, including exact committed counts and support levels. Obtain independent expected outcomes for automatic profiles.
+- [ ] Extend engine/Builder contracts only for mechanics required by a committed automatic profile. Potential work includes simultaneous effects, reactive transfers, executable item powers and specialized weighted or multiple-target votes. These are conditional requirements, not all universally absent features.
+- [ ] Complete any required defense/day-power and post-disclosure correction workflows with replay/statistics consistency.
+- [ ] Investigate the historical workspace observation using recoverable synthetic data; fix a demonstrated cause without Reset or storage renaming.
+- [ ] Review the improved group flow with the owner and moderators, especially mismatching counts, unfinished drafts, favorite compositions and small screens.
+- [ ] Review the new fonts at larger text sizes, mixed-script names, long rules, printing and real phone sizes.
+
+## Every feature's remaining acceptance
+
+Implementation exists for all rows below. A pending acceptance row is not proof that its whole feature is missing. The [full capability matrix](../handoff/REMAINING_WORK.fa.md#full-approved-capability-matrix) retains implemented behavior, principal paths and closure criteria.
+
+| ID  | Remaining work or acceptance                                                                                                                        |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 | Multiple games/workspaces through refresh, background/resume and correct reopening; explain the historical missing-workspace observation.           |
+| F02 | Process/OS interruption, I/O/quota and closure during saves on target devices; recover only committed state.                                        |
+| F03 | Frozen tabs, BFCache, late notifications, conflicting writers and concurrent lock/Reset without silent text loss.                                   |
+| F04 | Committed-edition composition guidance and device/human/accessibility acceptance; no unsupported balance claims.                                    |
+| F05 | Refresh during allocation/reveal, seating changes and long mixed names without redealing.                                                           |
+| F06 | Shared-phone background/back/forward, keyboard and real paper/PDF privacy, with only the current private card disclosed.                            |
+| F07 | Independent source-backed night/action cases for committed editions, including death/use/conflict policies and explicit manual handling.            |
+| F08 | Required defense/day powers and exact voting conventions; specialized ballots only for profiles needing them.                                       |
+| F09 | Committed-profile triggers, interactions, timing and wins; retain the implemented nonmanual finish-checkpoint evidence.                             |
+| F10 | Explicit post-disclosure reallocation and large-history browser correction/replay, plus device/human acceptance.                                    |
+| F11 | Complete source-backed role definitions and interactions, keeping same-name roles separate.                                                         |
+| F12 | Final exact-edition catalog commitments, guides and independent expectations; resolve remaining source identities.                                  |
+| F13 | Builder behavior examples and coverage of any newly supported operations; imported data cannot add executable code.                                 |
+| F14 | Real package selection, revision conflicts, quota, cancellation and visible partial outcomes without changing old games.                            |
+| F15 | Large Backup memory/quota/performance on phones/Safari, full UI matrix and single large-game history; preserve all bounded/cancellation checks.     |
+| F16 | Phone key-derivation benchmarks and background/multiple-tab lock behavior, with no sensitive DOM after lock.                                        |
+| F17 | Denied storage, eviction, absent estimates and full storage, with clear Backup recovery and scoped deletion.                                        |
+| F18 | Improved Groups/favorites on real devices, refresh and multiple tabs; preserve stale drafts and explicit conflict recovery.                         |
+| F19 | Complete essential translated forms/errors/guides and mixed names during play.                                                                      |
+| F20 | Themes/styles, focus, disabled states, zoom, motion and readable font combinations on the actual interface.                                         |
+| F21 | Novice and experienced moderator sessions for the implemented use modes.                                                                            |
+| F22 | Public-display DOM/print/URL/channel privacy through publisher closure, BFCache and workspace changes.                                              |
+| F23 | Remaining edition-specific offline learning and complex interaction guides; novice/moderator comprehension.                                         |
+| F24 | Large statistics history, cancellation, workspace changes, export, final corrections and documented metric meaning.                                 |
+| F25 | Phone timer/audio background/resume and Safari/Chrome gesture behavior; silence must not block play.                                                |
+| F26 | Cold lazy routes, incomplete install/cache, interrupted two-build updates, eviction, real installation and offline Backup.                          |
+| F27 | Manual WCAG 2.2 AA checks, screen reader, keyboard, announcements, focus, touch, zoom and rotation.                                                 |
+| F28 | Card/art readability at small/large/print/light/dark sizes, same-name distinction and public privacy.                                               |
+| F29 | Hostile input/display audit through import/restore, quota/abort/compression limits and prior-data preservation on phones.                           |
+| F30 | Android/iPhone and Chrome/Safari/Firefox/Edge, 30/50/100-player UI, memory, serialization, key derivation, weak network, migration and old Backups. |
+
+## Final validation and publication TODOs
+
+- [ ] Run the full browser/device matrix, not only the in-session Chromium browser.
+- [ ] Complete actual process/device termination, interrupted installation/update, storage eviction and quota tests.
+- [ ] Complete physical Android/iOS offline use, Backup/Restore, lock/background/resume and performance measurements.
+- [ ] Complete manual accessibility and paper/PDF printing review.
+- [ ] Run and record experienced moderator and new moderator sessions using the [acceptance procedure](../quality/device-acceptance-protocol.md).
+- [ ] Close the remaining security/import, privacy, offline, multiple-tab, desktop, accessibility, performance, source-rule and human validation rows with evidence tied to a build.
+- [ ] Update all 30 feature acceptance rows and the release manifest only when their actual criteria pass. Run both pre-publication and post-publication release checks; do not remove gates to make them pass.
+- [ ] Continue verified live updates through locally built, hashed artifacts and manual free Pages deployment only. Keep build/test CI off and Actions disabled between dispatches.
+- [ ] Finish real HTTPS installation, interrupted update and network-loss acceptance at `https://mafia-play.github.io/`. A cached page in a still-running browser is only partial offline evidence.
+- [ ] Keep recovery/user guidance current, including origin/path limits and independent Backup. Do not promise browser storage can never be cleared.
+
+QR transfer, WebRTC and spoken offline guidance remain optional proposals. They are not hidden release blockers. Existing staged voting, guards, redirection, deferred effects, item inventory, ability grants/transfers, individual wins, compressed Backup, composition and use modes should not be reimplemented because an old checklist still says pending.
