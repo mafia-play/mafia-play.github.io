@@ -1,0 +1,97 @@
+{
+  "recordedAt": "2026-12-03T04:05:08.968130Z",
+  "scope": "Builder return flow, synthetic encrypted data and same-process cached-origin checks; not full-release acceptance",
+  "runtimeCommit": "5a96efbd4e9d56eff5c07a1c7680b56dba36bd7b",
+  "buildId": "01732368fb36b1cb6036",
+  "entry": "index-oEAULFHq.js",
+  "nodeVersion": "v24.23.0",
+  "tests": {
+    "passed": 1681,
+    "total": 1681,
+    "files": 118,
+    "failed": 0,
+    "pending": 0,
+    "reportSha256": "02c8c5b584fc3749ef7ae09ae9fe50b287be1bdaa8fb51082b1ff99de0b1c18c",
+    "newBuilderCases": 83
+  },
+  "assets": {
+    "essentialCount": 51,
+    "essentialBytes": 4576900,
+    "completeCount": 54,
+    "completeBytes": 4596407,
+    "pathChecks": "root and subdirectory passed",
+    "themeTokenChecks": 300
+  },
+  "browser": {
+    "surface": "In-session Chromium browser only",
+    "origin": "http://127.0.0.1:5187/",
+    "sourceSnapshotAndSameGroupReturn": true,
+    "namesSeatsAndCardCountsPreserved": true,
+    "backResumeAndEncryptedRefreshPreservedEdits": true,
+    "personalVersionRetainedIdAndName": true,
+    "partialManualChoicesRequiredExplicitReview": true,
+    "twoActualTabs": {
+      "newerSetupPreserved": true,
+      "versionSavedDespiteTargetConflict": true,
+      "reviewLatestDidNotApplyAutomatically": true
+    },
+    "persianMobile": {
+      "viewportRequested": [390, 844],
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375,
+      "abilityLimitAndReturnControlsVisible": true,
+      "observedBuildId": "098b61bf9c509e66c997"
+    },
+    "hostStoppedAndNoListener": true,
+    "freshFinalBuildCachedTabWithHostAbsent": true,
+    "finalBuildSavedVersionMessageAndUseCap3": true,
+    "finalBuildOfflineReturnCreateAndReplay": {
+      "players": 7,
+      "events": 2,
+      "beforeRefresh": true,
+      "afterRefreshUnlock": true,
+      "cardsCoveredAndGameUnstarted": true
+    },
+    "compressedEncryptedRestore": {
+      "observedBuildId": "d09793794e00f3cc4247",
+      "formatVersion": 2,
+      "bytes": 134881,
+      "sha256": "a58eacfbcd3c57b69e836e9ec53cd9747aac3940b1dbc7b124bada217fb0b833",
+      "newEncryptedCollections": 1,
+      "games": 1,
+      "savedRecords": 9,
+      "events": 2,
+      "originalCollectionRetained": true,
+      "unfinishedBuilderDraftResumed": true,
+      "savedPersonalVersionReused": true,
+      "newerSetupNameAndSevenAssignmentsRetained": true,
+      "createdGameReplayBeforeAndAfterRefresh": true,
+      "earlierGameReplayVerified": true,
+      "boundary": "The final build changes only the identical-version status message; the full final-build restore is checked separately at HTTPS."
+    },
+    "checkedFinalAppConsoleWarningsAndErrors": 0,
+    "browserProcessStayedRunning": true,
+    "refreshObservation": "Welcome defaulted to the original collection. Selecting the restored collection explicitly allowed its phrase to unlock it; the earlier wrong-selection error did not alter data."
+  },
+  "research": {
+    "classicFollowupCommit": "d6c939520e01f4d6b373c2060f5f0e0bf79d8890",
+    "oneNightFollowupCommit": "9bf698df33c10f377fe91e7e63d7ef99188c925b",
+    "newRuleStatesClosed": 0,
+    "scope": "Primary pages and native overview captions reviewed in-session, with independent subagent review. Generic Classic conflicts and community One Night retractions do not freeze an edition."
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold browser-process or OS restart",
+    "installation and interrupted update",
+    "live network disconnection",
+    "manual screen-reader and print acceptance",
+    "experienced and novice moderator sessions"
+  ],
+  "fullRelease": {
+    "allowed": false,
+    "gateExitCode": 1,
+    "prePublishFindings": 45,
+    "catalogFinalized": false
+  },
+  "deployment": "Separate actual HTTPS receipt required"
+}
