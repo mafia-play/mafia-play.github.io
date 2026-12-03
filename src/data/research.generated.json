@@ -1076,12 +1076,12 @@
     },
     {
       "id": "fa_dadestan_club_lahijan",
-      "recordType": "سناریوی شناسایی‌شده از رونویسی کاربر؛ قواعد جزئی",
+      "recordType": "Research scenario with a source-linked role-card reference; incomplete rules",
       "name": "دادستان / Prosecutor Scenario، CLUB LAHIJAN",
-      "creator": "CLUB LAHIJAN، نام درج‌شده در رونویسی؛ انتساب سازنده مستقل تایید نشده",
+      "creator": "WIN CLUB LAHIJAN is the visible brand; kooleh.ir receives a content credit. The rules designer is not independently established.",
       "fields": [
-        "CLD-S01 همچنان رونویسی کاربر از CLUB LAHIJAN است. CORE-WIN-DADESTAN-VIDEO هویت انتشار وین کامپلکس در ۲۰۲۶-۱۰-۲۱ را از عنوان و توضیحات تایید می‌کند؛ CORE-FARID-DADESTAN شرح ثانویه منتسب به آن است.",
-        "رابطه نسخه CLUB LAHIJAN با نسخه وین کامپلکس هنوز تایید نشده است. تفاوت متن نابودگر اجازه ادغام خودکار این دو را نمی‌دهد.",
+        "CLD-S01 همچنان رونویسی کاربر از CLUB LAHIJAN است. CORE-WIN-DADESTAN-VIDEO هویت انتشار وین کامپلکس در ۲۰۲۶-۱۰-۲۱ را از عنوان و توضیحات تایید می‌کند؛ CORE-FARID-DADESTAN شرح ثانویه منتسب به آن است.\nThe eleven-image Win Club Lahijan carousel was read visually on December 2, 2026. The post has an exact November 10 timestamp and a separate edited-caption timestamp; neither is a numbered rules edition. [CLD-WIN-PRIMARY-20261202]",
+        "رابطه نسخه CLUB LAHIJAN با نسخه وین کامپلکس هنوز تایید نشده است. تفاوت متن نابودگر اجازه ادغام خودکار این دو را نمی‌دهد.\nThe newly read carousel corroborates the supplied role clauses and WIN CLUB LAHIJAN branding. Original user-image byte identity and equivalence with the October Win Complex video remain unverified. [CLD-WIN-PRIMARY-20261202]",
         "۱۰ بازیکن: ۷ شهروند و ۳ مافیا در تصویر ۱. دو شهروند ساده در تصویر ۸؛ تک‌نسخه بودن هشت نقش دیگر بازسازی حسابی از فهرست نقش‌ها و جمع تیم‌هاست، نه جدول تعداد صریح ناشر.",
         "مافیا: رئیس مافیا، نابودگر، تردست (تصاویر ۲ تا ۵). شهروند: کارآگاه، پناه‌بان، تک‌تیرانداز، دکتر، دو شهروند ساده، دادستان (تصاویر ۶ تا ۱۰).",
         "دو شهروند ساده صریح است (تصویر ۸). مجوز نقش تکراری یا ترکیب برای تعدادهای دیگر مشخص نیست.",
@@ -1094,20 +1094,21 @@
         "رئیس از تک‌تیرانداز مصون و استعلامش منفی است (تصویر ۳). دکتر/پناه‌بان شات تک‌تیرانداز را خنثی می‌کنند (تصویر ۷). پناه قابلیت شب پذیرنده را متوقف می‌کند (تصویر ۶). امان‌نامه و دفاعیه خود دادستان اکت را لغو می‌کنند (تصاویر ۵ و ۱۰).",
         "هیچ شرط برد تیمی/فردی یا زمان بررسی برد در رونویسی مشخص نشده؛ قانون رایج مافیا جایگزین نشده است.",
         "حفاظت در برابر ناتویی، اثر مرگ عامل/هدف، جانشینی رئیس، امان‌نامه همراه رای عادی و مصرف پناه پس از رد باز هستند (تصاویر ۳ تا ۱۰).",
-        "CLD-S01 خروج روز بعد نابودگر و هدف را پس از حدس صحیح بیان می‌کند؛ Farid آن را مشروط به خروج خود نابودگر در روز بعد می‌داند. همچنین امان‌نامه در Farid مانع رای عادی نیست. این تفاوت‌ها برای CLUB LAHIJAN حل نشده‌اند. [CLD-S01، تصاویر ۴ و ۱۰؛ CORE-FARID-DADESTAN، نابودگر و تردست]",
+        "CLD-S01 خروج روز بعد نابودگر و هدف را پس از حدس صحیح بیان می‌کند؛ Farid آن را مشروط به خروج خود نابودگر در روز بعد می‌داند. همچنین امان‌نامه در Farid مانع رای عادی نیست. این تفاوت‌ها برای CLUB LAHIJAN حل نشده‌اند. [CLD-S01، تصاویر ۴ و ۱۰؛ CORE-FARID-DADESTAN، نابودگر و تردست]\nThe original carousel itself retains both a night-kill purpose and a following-day joint exit on slide 4. It does not print Farid’s later-exit condition. Amnesty versus ordinary-vote qualification is still not fully specified on slides 5 and 10. [CLD-WIN-PRIMARY-20261202]",
         "برآورد تحریری: متوسط تا زیاد به دلیل دو توانایی تردست، پذیرش پناه، خروج معوق نابودگر و فاز دادستان؛ ارزیابی انسانی یا تعادل تایید نشده است.",
         "فقط پژوهشی و مرجع دستی ناقص؛ تعریف اجرایی، Golden Test، تایید رسمی یا تعهد انتشار خودکار ندارد. شروع استاندارد تا رفع ابهام‌های اجرایی مجاز نیست.",
         "دو مثال تحریری جزئی در پرونده برای مرزهای صریح؛ دور کامل یا نتیجه قطعی بازی ساخته نشده است. این مثال‌ها آزمون موتور نیستند.",
-        "رونویسی کاربر، راهنمای ثانویه Farid و هویت انتشار ویدیوی وین کامپلکس بررسی شدند. متن یا صدای آموزش ویدیو دریافت نشده و همسانی نسخه‌ها قطعی نیست. کاربر روشن کرد نام قبلی پناهبان به همین دادستان اشاره می‌کرد؛ مدخل مستقل حذف شد و نقش حفظ شد. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123]",
+        "رونویسی کاربر، راهنمای ثانویه Farid و هویت انتشار ویدیوی وین کامپلکس بررسی شدند. متن یا صدای آموزش ویدیو دریافت نشده و همسانی نسخه‌ها قطعی نیست. کاربر روشن کرد نام قبلی پناهبان به همین دادستان اشاره می‌کرد؛ مدخل مستقل حذف شد و نقش حفظ شد. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123]\nNew primary access: all eleven club rule-card images were visually read and independently reviewed, with slide-level capture hashes recorded in the English memo. The historical CLD-S01 remains a user transcription. The content credit does not identify the rules designer, and no original questionnaire status or runtime support was promoted. [CLD-WIN-PRIMARY-20261202]",
         "اعتبارسنجی داده و ارجاع‌ها از صحت قواعد مستقل است؛ اجرای موتور، Golden Test سناریو و آزمون گرداننده انجام نشده‌اند."
       ],
       "sourceIds": [
         "CLD-S01",
         "CORE-WIN-DADESTAN-VIDEO",
         "CORE-FARID-DADESTAN",
-        "USR-PANAHBAN-20261123"
+        "USR-PANAHBAN-20261123",
+        "CLD-WIN-PRIMARY-20261202"
       ],
-      "url": "",
+      "url": "https://www.instagram.com/p/DfjvT7vCCB8/",
       "support": "research"
     }
   ],
@@ -8868,6 +8869,17 @@
       "limits": "این رکورد شاهد اعلان و پیوندهاست؛ متن پیوست تلگرام از همین اعلان خوانده نشده و بایت آن با فایل عمومی Drive مقایسه نشده است."
     },
     {
+      "id": "CLD-WIN-PRIMARY-20261202",
+      "title": "Win Club Lahijan: Dadsetan, eleven rule cards",
+      "publisher": "Instagram account winclub.lahijan; content credit kooleh.ir; rules designer unverified",
+      "url": "https://www.instagram.com/p/DfjvT7vCCB8/",
+      "sourceDate": "Post time 2026-11-10T10:54:45.000Z; edited-caption time 2026-11-17T17:15:37.000Z; no numbered rules edition",
+      "accessedAt": "2026-12-03T06:19:03.137260Z",
+      "access": "All eleven carousel images visually read through the in-session browser and independently compared with the historical transcription. Original capture scope is recorded in research/verification/dadestan-primary-carousel-2026-12-02.md.",
+      "relationship": "Primary publication of this club carousel, with visible content credit; not independent designer confirmation",
+      "limits": "No raw-image identity with the user-supplied originals, complete ordinary voting, full night order, win rule or precedence amendment was established. The Destroyer timing tension and Farid source differences remain. Screenshots and raw post data stay outside Git."
+    },
+    {
       "id": "PROJECT-ART-20261123",
       "title": "آیکون‌های اختصاصی نقش‌ها در این پروژه",
       "publisher": "پروژه پلتفرم مافیا",
@@ -12515,6 +12527,19 @@
       ],
       "access": "از متن‌های منبع خوانده‌شده در همین پژوهش و رجیستری فعلی استفاده شد؛ منبع تازه‌ای به مجموعه افزوده نشد.",
       "conclusion": "کلاسیک ناقص، نقش‌های کاپوی فاقد شرح، ترتیب جک و ابهام‌های دادستان با فرض پر نشدند. برای توانایی فعال شهروندهای صریحا بدون توانایی، کاربرد ندارد ثبت شد."
+    },
+    {
+      "scenarioIds": [
+        "fa_dadestan_club_lahijan"
+      ],
+      "queries": [
+        "آموزش سناریو دادستان مافیا CLUB LAHIJAN"
+      ],
+      "access": "December 2, 2026: in-session Google result followed to the original Instagram carousel",
+      "conclusion": "Original club carousel accessible without sign-in. All eleven slides read; source identity and explicit clauses strengthened, formal edition and remaining mechanics not completed.",
+      "urls": [
+        "https://www.instagram.com/p/DfjvT7vCCB8/"
+      ]
     }
   ],
   "scenarioAliases": {
@@ -14690,15 +14715,6 @@
         "kind": "scenario",
         "field": 14,
         "category": "rule",
-        "status": "partial"
-      },
-      {
-        "id": "fa_dadestan_club_lahijan:creator",
-        "scenarioId": "fa_dadestan_club_lahijan",
-        "recordId": "fa_dadestan_club_lahijan",
-        "kind": "scenario",
-        "field": "creator",
-        "category": "provenance",
         "status": "partial"
       },
       {

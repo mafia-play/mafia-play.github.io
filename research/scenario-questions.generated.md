@@ -2,7 +2,7 @@
 
 تاریخ بازبینی: 2026-11-23
 
-دامنه: 30 پرونده سناریو، 202 رکورد نقش و نسخه، 202 منبع.
+دامنه: 30 پرونده سناریو، 202 رکورد نقش و نسخه، 203 منبع.
 
 پرسش‌های مشخص: 177؛ پاسخ مستند ثبت‌شده: 8؛ موارد باز، اختلافی یا وابسته به انتخاب نسخه: 169.
 
@@ -47,7 +47,7 @@
 | Werewolf / گرگینه؛ گونه Plotkin | 0 | 2 | 0 | 0 |
 | One Night Ultimate Werewolf / گرگینه یک‌شب؛ پایه | 0 | 7 | 0 | 8 |
 | Are You A Werewolf? / نسخه Looney Labs | 0 | 5 | 0 | 1 |
-| دادستان / Prosecutor Scenario، CLUB LAHIJAN | 1 | 20 | 0 | 48 |
+| دادستان / Prosecutor Scenario، CLUB LAHIJAN | 1 | 20 | 0 | 47 |
 
 ## کلاسیک / Classic؛ مافیا پرشین ۱۰
 
@@ -3774,14 +3774,13 @@
 
 متن فعلی هر بخش در ادامه آمده است. این موارد علاوه بر پرسش‌های بالا هستند و می‌توانند به همان پرسش‌ها مربوط باشند.
 
-- **دادستان / Prosecutor Scenario، CLUB LAHIJAN، انتساب سازنده** (fa_dadestan_club_lahijan:creator؛ بخش نیازمند بازبینی): CLUB LAHIJAN، نام درج‌شده در رونویسی؛ انتساب سازنده مستقل تایید نشده
-- **دادستان / Prosecutor Scenario، CLUB LAHIJAN، نسخه‌ها و اختلاف‌ها** (fa_dadestan_club_lahijan:1؛ بخش نیازمند بازبینی): رابطه نسخه CLUB LAHIJAN با نسخه وین کامپلکس هنوز تایید نشده است. تفاوت متن نابودگر اجازه ادغام خودکار این دو را نمی‌دهد.
+- **دادستان / Prosecutor Scenario، CLUB LAHIJAN، نسخه‌ها و اختلاف‌ها** (fa_dadestan_club_lahijan:1؛ بخش نیازمند بازبینی): رابطه نسخه CLUB LAHIJAN با نسخه وین کامپلکس هنوز تایید نشده است. تفاوت متن نابودگر اجازه ادغام خودکار این دو را نمی‌دهد. The newly read carousel corroborates the supplied role clauses and WIN CLUB LAHIJAN branding. Original user-image byte identity and equivalence with the October Win Complex video remain unverified. [CLD-WIN-PRIMARY-20261202]
 - **دادستان / Prosecutor Scenario، CLUB LAHIJAN، تکرار و محدودیت نقش** (fa_dadestan_club_lahijan:4؛ بخش نیازمند بازبینی): دو شهروند ساده صریح است (تصویر ۸). مجوز نقش تکراری یا ترکیب برای تعدادهای دیگر مشخص نیست.
 - **دادستان / Prosecutor Scenario، CLUB LAHIJAN، شروع و معارفه** (fa_dadestan_club_lahijan:5؛ بخش نیازمند بازبینی): شروع و شب معارفه بیان نشده است. اکشن دادستان در پایان روز اول پیش از رای‌گیری ذکر شده (تصویر ۹).
 - **دادستان / Prosecutor Scenario، CLUB LAHIJAN، ترتیب اثرها** (fa_dadestan_club_lahijan:7؛ بخش نیازمند بازبینی): خروج موفق نابودگر و هدف در روز بعد ذکر شده (تصویر ۴)؛ لحظه دقیق و تقدم شات، نجات، دستکاری و استعلام مشخص نیست.
 - **دادستان / Prosecutor Scenario، CLUB LAHIJAN، صحبت و رأی** (fa_dadestan_club_lahijan:8؛ بخش نیازمند بازبینی): دادستان هدف را بدون نصاب به دفاعیه می‌برد (تصویر ۹). ورود عادی با نصاب نیز ممکن است؛ انتساب هدفی که رای عادی آورده اعلام نمی‌شود (تصویر ۱۰). زمان صحبت/چالش/دفاع و مراحل رای نامعلوم‌اند.
 - **دادستان / Prosecutor Scenario، CLUB LAHIJAN، پیچیدگی** (fa_dadestan_club_lahijan:15؛ بخش نیازمند بازبینی): برآورد تحریری: متوسط تا زیاد به دلیل دو توانایی تردست، پذیرش پناه، خروج معوق نابودگر و فاز دادستان؛ ارزیابی انسانی یا تعادل تایید نشده است.
-- **دادستان / Prosecutor Scenario، CLUB LAHIJAN، دامنه پژوهش** (fa_dadestan_club_lahijan:18؛ بخش نیازمند بازبینی): رونویسی کاربر، راهنمای ثانویه Farid و هویت انتشار ویدیوی وین کامپلکس بررسی شدند. متن یا صدای آموزش ویدیو دریافت نشده و همسانی نسخه‌ها قطعی نیست. کاربر روشن کرد نام قبلی پناهبان به همین دادستان اشاره می‌کرد؛ مدخل مستقل حذف شد و نقش حفظ شد. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123]
+- **دادستان / Prosecutor Scenario، CLUB LAHIJAN، دامنه پژوهش** (fa_dadestan_club_lahijan:18؛ بخش نیازمند بازبینی): رونویسی کاربر، راهنمای ثانویه Farid و هویت انتشار ویدیوی وین کامپلکس بررسی شدند. متن یا صدای آموزش ویدیو دریافت نشده و همسانی نسخه‌ها قطعی نیست. کاربر روشن کرد نام قبلی پناهبان به همین دادستان اشاره می‌کرد؛ مدخل مستقل حذف شد و نقش حفظ شد. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123] New primary access: all eleven club rule-card images were visually read and independently reviewed, with slide-level capture hashes recorded in the English memo. The historical CLD-S01 remains a user transcription. The content credit does not identify the rules designer, and no original questionnaire status or runtime support was promoted. [CLD-WIN-PRIMARY-20261202]
 - **رئیس مافیا، زمان فعال شدن** (CLD-R01:0؛ بخش نیازمند بازبینی): شب برای تصمیم شات؛ زمان دقیق اثرها نامعلوم. [تصویر ۳]
 - **رئیس مافیا، تعداد استفاده** (CLD-R01:1؛ بخش نیازمند بازبینی): نوبت و مصرف شات تیم پس از خروج یا پناه‌گرفتن رئیس مشخص نیست.
 - **رئیس مافیا، هدف‌های مجاز** (CLD-R01:2؛ بخش نیازمند بازبینی): هدف شات و محدودیت انتخاب خود/هم‌تیمی در متن مشخص نیست.
@@ -6633,6 +6632,20 @@ https://www.youtube.com/watch?v=ZutG6ku6qqU
 
 https://t.me/Rofagha_Kanal/629
 
+### CLD-WIN-PRIMARY-20261202: Win Club Lahijan: Dadsetan, eleven rule cards
+
+ناشر: Instagram account winclub.lahijan; content credit kooleh.ir; rules designer unverified
+
+تاریخ منبع: Post time 2026-11-10T10:54:45.000Z; edited-caption time 2026-11-17T17:15:37.000Z; no numbered rules edition؛ تاریخ دسترسی: 2026-12-03T06:19:03.137260Z
+
+مشاهده: All eleven carousel images visually read through the in-session browser and independently compared with the historical transcription. Original capture scope is recorded in research/verification/dadestan-primary-carousel-2026-12-02.md.
+
+نسبت منبع: Primary publication of this club carousel, with visible content credit; not independent designer confirmation
+
+حدود شاهد: No raw-image identity with the user-supplied originals, complete ordinary voting, full night order, win rule or precedence amendment was established. The Destroyer timing tension and Farid source differences remain. Screenshots and raw post data stay outside Git.
+
+https://www.instagram.com/p/DfjvT7vCCB8/
+
 ### PROJECT-ART-20261123: آیکون‌های اختصاصی نقش‌ها در این پروژه
 
 ناشر: پروژه پلتفرم مافیا
@@ -6969,3 +6982,13 @@ https://t.me/Rofagha_Kanal/629
 - https://tgmafia.com/mafia-game/mafia-scenario/namayande/
 - https://whiteshow.online/scenarios/capo
 - https://whiteshow.online/scenarios/zodiac
+
+### fa_dadestan_club_lahijan
+
+عبارت‌ها: آموزش سناریو دادستان مافیا CLUB LAHIJAN
+
+دسترسی: December 2, 2026: in-session Google result followed to the original Instagram carousel
+
+نتیجه: Original club carousel accessible without sign-in. All eleven slides read; source identity and explicit clauses strengthened, formal edition and remaining mechanics not completed.
+
+- https://www.instagram.com/p/DfjvT7vCCB8/
