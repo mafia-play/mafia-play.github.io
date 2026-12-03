@@ -70,6 +70,9 @@ interface ResearchCatalog {
   }[];
 }
 export const research = data as ResearchCatalog;
+// Owner scope decision: retain the unidentified lead in research history only.
+// See research/verification/coolly-discovery-retirement-2026-12-02.md.
+export const productResearchScenarios = research.scenarios.filter((record) => record.id !== 'unknown_coolly');
 export const isMissingResearchValue = (value: string) =>
   !value.trim() || /^نامشخص[\s،,:;\u2014-]*استخراج نشده[.\s]*$/.test(value);
 export const normalizeSearch = (value: string) =>

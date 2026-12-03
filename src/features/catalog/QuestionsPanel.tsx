@@ -3,7 +3,14 @@ import { downloadBlob } from '../../app/utilities';
 import { Badge, Button, Field, safeLink } from '../../ui/components';
 import { usePrefs } from '../../ui/preferences';
 import { researchScenarioName, researchRoleName } from './displayNames';
-import { research, scenarioFields, roleFields, type ResearchQuestion, type ResearchGap } from './research';
+import {
+  research,
+  productResearchScenarios,
+  scenarioFields,
+  roleFields,
+  type ResearchQuestion,
+  type ResearchGap,
+} from './research';
 import {
   latestQuestionReview,
   questionReviewAsOf,
@@ -407,15 +414,19 @@ function SharedQuestionReviews() {
 export function ResearchQuestionsOverview() {
   const { t, n, prefs } = usePrefs();
   const [scenarioId, setScenarioId] = useState('all');
-  const scenarios = research.scenarios.filter(
+  const scenarios = productResearchScenarios.filter(
     (scenario) => scenarioId === 'all' || scenario.id === scenarioId,
+  );
+  const displayedReviews = questionReviews.filter(
+    (review) =>
+      !review.scenarioId || productResearchScenarios.some((scenario) => scenario.id === review.scenarioId),
   );
   return (
     <section className="research-overview">
       <p>
         {t(
-          `${n(questionReviews.length)} پرسش با پاسخ و حدود شواهد در دسترس است.`,
-          `${n(questionReviews.length)} questions include findings and evidence limits.`,
+          `${n(displayedReviews.length)} پرسش با پاسخ و حدود شواهد در دسترس است.`,
+          `${n(displayedReviews.length)} questions include findings and evidence limits.`,
         )}
       </p>
       <p className="field-hint">
@@ -432,7 +443,7 @@ export function ResearchQuestionsOverview() {
       <Field label={t('سناریو', 'Scenario')}>
         <select value={scenarioId} onChange={(event) => setScenarioId(event.target.value)}>
           <option value="all">{t('همه سناریوها', 'All scenarios')}</option>
-          {research.scenarios.map((scenario) => (
+          {productResearchScenarios.map((scenario) => (
             <option key={scenario.id} value={scenario.id}>
               {researchScenarioName(scenario, prefs.language)}
             </option>

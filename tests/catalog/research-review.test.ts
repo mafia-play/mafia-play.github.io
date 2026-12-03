@@ -6,7 +6,7 @@ import {
   ResearchQuestionsOverview,
   ResearchQuestionsPanel,
 } from '../../src/features/catalog/QuestionsPanel';
-import { research } from '../../src/features/catalog/research';
+import { research, productResearchScenarios } from '../../src/features/catalog/research';
 import {
   latestQuestionReview,
   questionReviewAsOf,
@@ -173,7 +173,7 @@ describe.each([
   it('leaves question bodies unmounted while the complete overview is collapsed', () => {
     const html = renderWithLanguage(createElement(ResearchQuestionsOverview), language);
     expect(html).toContain(heading);
-    expect(html.match(/class="research-scenario-review"/g)).toHaveLength(research.scenarios.length);
+    expect(html.match(/class="research-scenario-review"/g)).toHaveLength(productResearchScenarios.length);
     expect(html).not.toContain('class="research-question"');
     for (const question of research.questions) {
       expect(html, question.id).not.toContain(renderToStaticMarkup(question.questionFa));

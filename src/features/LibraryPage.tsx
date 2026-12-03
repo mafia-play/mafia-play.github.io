@@ -10,6 +10,7 @@ import { RoleGlyph, resolveRoleGlyph } from '../ui/RoleGlyph';
 import { usePrefs } from '../ui/preferences';
 import {
   research,
+  productResearchScenarios,
   matchesSearch,
   scenarioFields,
   roleFields,
@@ -234,7 +235,7 @@ export function LibraryPage({
     [scenarios, query, prefs.language],
   );
   const researchScenarios = useMemo(
-    () => research.scenarios.filter((s) => matchesSearch(query, s.name, s.creator, s.id)),
+    () => productResearchScenarios.filter((s) => matchesSearch(query, s.name, s.creator, s.id)),
     [query],
   );
   const personalRoles = scenarios
@@ -410,7 +411,7 @@ export function LibraryPage({
                     {label(s.name)} · {t('قواعد همراه برنامه', 'Built-in rules')}
                   </option>
                 ))}
-                {research.scenarios.map((s) => (
+                {productResearchScenarios.map((s) => (
                   <option value={s.id} key={s.id}>
                     {researchScenarioName(s, prefs.language)}
                   </option>
