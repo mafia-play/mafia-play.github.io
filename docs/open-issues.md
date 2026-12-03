@@ -1,6 +1,6 @@
 # Open implementation issues
 
-This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `b653900`; [current evidence](../quality/russian-capo-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
+This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `17fbd98`; [current evidence](../quality/groups-fonts-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
 
 ## Current release blockers and implementation queue
 
