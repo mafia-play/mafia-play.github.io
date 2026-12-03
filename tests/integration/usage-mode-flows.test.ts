@@ -319,21 +319,39 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
     bridge.mode = 'quick';
     const runner = mount(() => SetupPage({ navigate: vi.fn() }));
     await runner.settle();
-    expect(button(runner.value, 'Create game').props.disabled).toBe(true);
-    button(runner.value, 'Create game').props.onClick();
-    button(runner.value, 'Create and open game').props.onClick();
-    await runner.settle();
-    expect(bridge.app.create).not.toHaveBeenCalled();
+    const labels = ['1. Scenario', '2. Roles and abilities', '3. Players', '4. Assign and create'];
+    const navigation = elements(runner.value).find(
+      (node) => node.props['aria-label'] === 'Go to setup step',
+    )!;
+    expect(
+      elements(navigation)
+        .filter((node) => node.type === Button)
+        .map((node) => text(node).replace(/\s+\./gu, '.')),
+    ).toEqual(labels);
+    const stepButtons = () => {
+      const currentNav = elements(runner.value).find(
+        (node) => node.props['aria-label'] === 'Go to setup step',
+      )!;
+      return elements(currentNav).filter((node) => node.type === Button);
+    };
+    for (let step = 0; step < 3; step++) {
+      expect(stepButtons()[step].props['aria-current']).toBe('step');
+      expect(button(runner.value, 'Create game').props.disabled).toBe(true);
+      expect(button(runner.value, 'Create and open game').props.disabled).toBe(true);
+      button(runner.value, 'Create game').props.onClick();
+      button(runner.value, 'Create and open game').props.onClick();
+      await runner.settle();
+      expect(bridge.app.create).not.toHaveBeenCalled();
+      button(runner.value, 'Next step').props.onClick();
+      runner.render();
+    }
+    expect(stepButtons()[3].props['aria-current']).toBe('step');
     change(runner, 'Dealing method', 'ordered');
-    button(runner.value, 'Next step').props.onClick();
-    runner.render();
-    expect(button(runner.value, 'Create game').props.disabled).toBe(true);
-    button(runner.value, 'Next step').props.onClick();
-    runner.render();
     expect(button(runner.value, 'Create game').props.disabled).toBe(false);
     const review = elements(runner.value).find(
-      (node) => node.type === 'aside' && node.props.hidden === false,
+      (node) => node.type === 'section' && node.props['aria-label'] === '4. Assign and create',
     )!;
+    expect(review.props.hidden).toBe(false);
     expect(text(review)).toContain('In seat order');
     expect(bridge.app.create).not.toHaveBeenCalled();
   });
@@ -699,13 +717,13 @@ describe('private guide integration and one command model', () => {
       initializeApp(`TEST_ONLY_${mode}`);
       const setup = mount(() => SetupPage({ navigate: vi.fn() }));
       await setup.settle();
-      change(setup, 'Dealing method', 'ordered');
       if (mode === 'quick') {
-        button(setup.value, 'Next step').props.onClick();
-        setup.render();
-        button(setup.value, 'Next step').props.onClick();
-        setup.render();
+        for (let step = 0; step < 3; step++) {
+          button(setup.value, 'Next step').props.onClick();
+          setup.render();
+        }
       }
+      change(setup, 'Dealing method', 'ordered');
       expect(bridge.app.create).not.toHaveBeenCalled();
       button(setup.value, 'Create game').props.onClick();
       await setup.settle();

@@ -28,6 +28,32 @@ const lessons = [
     ],
   },
   {
+    fa: 'انتخاب سناریو و نقش هر بازیکن',
+    en: 'Choose a scenario and each player’s role',
+    items: [
+      [
+        'از «بازی جدید» شروع کن، یا در «گروه‌ها» گروه ذخیره‌شده را با «آماده‌سازی بازی» باز کن. در گام ۱ سناریو و ترکیب هم‌اندازه گروه را انتخاب کن.',
+        'Start with New game, or open a saved group with Set up game in Groups. In step 1, choose the scenario and a composition matching your group size.',
+      ],
+      [
+        'در گام ۲ تعداد کارت‌های هر نقش را ببین و «توانایی‌ها و روش اجرای نقش» را باز کن. توانایی به همان نقش و نسخه قواعد تعلق دارد. در ترکیب آماده، تعداد کارت‌ها ثابت است.',
+        'In step 2, review the role counts and expand Abilities and role actions. Abilities belong to that role and rules version. A preset keeps its required card counts.',
+      ],
+      [
+        'در گام ۳ نام‌ها و صندلی‌ها را بررسی کن. در گام ۴، از «روش تقسیم نقش» گزینه «خودم نقش هر بازیکن را انتخاب می‌کنم» را بزن و کنار هر نام نقش را تعیین کن. تکمیل جای خالی، انتخاب‌های قبلی را نگه می‌دارد.',
+        'In step 3, check names and seats. In step 4, set Dealing method to I choose each player’s role, then choose beside each name. Filling empty seats keeps your previous choices.',
+      ],
+      [
+        'با «ساخت بازی و ورود» انتخاب‌ها ذخیره می‌شوند. کارت‌ها هنوز پوشیده‌اند و بازی شروع نشده است. سپس کارت هر نفر را خصوصی نشان بده، ببند و بازی را جداگانه شروع کن. تغییر سناریو، ترکیب یا اعضا به بررسی دوباره تخصیص نیاز دارد.',
+        'Create and open game saves the assignments with cards still covered and the game unstarted. Reveal each card privately, hide it, then start separately. Changing the scenario, deck or roster membership requires reviewing assignments again.',
+      ],
+      [
+        'در سناریوهای دستی، متن نقش و راهنمای سناریو روش اجرای توانایی را مشخص می‌کند و گرداننده نتیجه را ثبت می‌کند. برای تغییر خود توانایی‌ها، پیش از ساخت بازی نسخه شخصی سناریو را در سناریوساز ذخیره و انتخاب کن.',
+        'In manual scenarios, the role text and scenario guide explain the ability and the moderator records its outcome. To change the abilities themselves, save and select a personal version in Scenario builder before creating the game.',
+      ],
+    ],
+  },
+  {
     fa: 'راهنمای گرداننده',
     en: 'Moderator checklist',
     items: [

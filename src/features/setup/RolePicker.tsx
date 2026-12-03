@@ -5,6 +5,7 @@ import { roleControlText, roleOriginCaption, roleOriginText } from '../../ui/rol
 import { Icon, TeamSymbol } from '../../ui/Icons';
 import { RoleGlyph } from '../../ui/RoleGlyph';
 import { usePrefs } from '../../ui/preferences';
+import { RoleAbilityPreview } from './RoleAbilityPreview';
 
 interface RolePickerProps {
   scenario: ScenarioDefinition;
@@ -72,6 +73,12 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
             role.name.en,
             role.description.fa,
             role.description.en,
+            ...role.abilities.flatMap((ability) => [
+              ability.name.fa,
+              ability.name.en,
+              ability.description.fa,
+              ability.description.en,
+            ]),
             ...(origins.get(role.id)
               ? [roleOriginText(origins.get(role.id)!, 'fa'), roleOriginText(origins.get(role.id)!, 'en')]
               : []),
@@ -154,7 +161,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                 onClick={() => setTeamId(team.id)}
               >
                 <TeamSymbol symbol={team.symbol} />
-                {team.name[prefs.language]}
+                {team.name[prefs.language] || team.name.fa || team.name.en || team.id}
               </button>
             ))}
             <button
@@ -174,10 +181,10 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
         {visibleRoles.map(({ role }) => {
           const count = counts[role.id] || 0;
           const team = teams.get(role.teamId);
-          const name = role.name[prefs.language];
+          const name = role.name[prefs.language] || role.name.fa || role.name.en || role.id;
           const origin = origins.get(role.id);
           const controlName = roleControlText(name, origin, role.id, prefs.language);
-          const description = role.description[prefs.language];
+          const description = role.description[prefs.language] || role.description.fa || role.description.en;
           const preview = excerpt(description);
           // The engine enforces copy limits in custom and standard modes alike.
           const minimum = role.minCopies;
@@ -213,7 +220,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                   {roleOriginCaption(origin, prefs.language)}
                   <span className="role-choice-team">
                     {team && <TeamSymbol symbol={team.symbol} size={13} />}
-                    {team?.name[prefs.language]}
+                    {team && (team.name[prefs.language] || team.name.fa || team.name.en || team.id)}
                   </span>
                 </div>
                 <div
@@ -285,6 +292,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                   <p>{description}</p>
                 </details>
               )}
+              <RoleAbilityPreview role={role} scenario={scenario} />
               {(role.minCopies > 0 || role.maxCopies !== null) && (
                 <small className="role-choice-limit">
                   {role.minCopies === role.maxCopies
@@ -296,7 +304,7 @@ export function RolePicker({ scenario, counts, playerCount, locked, onChange }: 
                       ? t(`حداقل ${n(role.minCopies)} کارت`, `At least ${n(role.minCopies)} cards`)
                       : t(
                           `تعداد مجاز: ${n(role.minCopies)} تا ${n(role.maxCopies)} کارت`,
-                          `Allowed: ${n(role.minCopies)}–${n(role.maxCopies)} cards`,
+                          `Allowed: ${n(role.minCopies)} to ${n(role.maxCopies)} cards`,
                         )}
                 </small>
               )}

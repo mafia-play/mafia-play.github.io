@@ -2,6 +2,7 @@ import type { GameMode, PlayerInput } from '../../domain/types';
 import { sameJson, validateJsonSafety } from '../../domain/safety';
 import type { LocalStore, WorkspaceSession } from '../../storage/types';
 import type { DraftReplacementResult } from '../../app/draftQueue';
+import { validManualAssignmentDraft, type ManualAssignmentDraft } from './manualAssignmentDraft';
 
 export interface SetupDraft {
   name: string;
@@ -10,7 +11,8 @@ export interface SetupDraft {
   presetId: string | null;
   players: PlayerInput[];
   counts: Record<string, number>;
-  method: 'random' | 'ordered';
+  method: 'random' | 'ordered' | 'manual';
+  manualAssignment?: ManualAssignmentDraft;
   favoriteId?: string | null;
   favoriteRevision?: number | null;
   groupId?: string | null;
@@ -29,7 +31,8 @@ export function validSetupDraft(value: unknown): value is SetupDraft {
     d.players.every((p) => typeof p.id === 'string' && typeof p.name === 'string') &&
     !!d.counts &&
     Object.values(d.counts).every((v) => Number.isSafeInteger(v) && v >= 0 && v <= 1000) &&
-    ['random', 'ordered'].includes(d.method) &&
+    ['random', 'ordered', 'manual'].includes(d.method) &&
+    (d.manualAssignment === undefined || validManualAssignmentDraft(d.manualAssignment)) &&
     (d.favoriteId === undefined || d.favoriteId === null || typeof d.favoriteId === 'string') &&
     (d.favoriteRevision === undefined ||
       d.favoriteRevision === null ||

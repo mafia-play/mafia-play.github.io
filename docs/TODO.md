@@ -31,6 +31,10 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 
 ## Product and research TODOs
 
+- [x] Make scenario, role deck, named players and assignment four visible setup steps. Keep manual role choice before game creation and preserve each role's defined abilities.
+- [x] Add an explicit role choice beside each player, bounded remaining-card filling, exact-deck validation and recoverable saved manual choices.
+- [x] Explain the setup sequence in bilingual offline Learn and preview role actions, limits and target policies before dealing.
+- [ ] Carry a setup draft's scenario and return location into Scenario builder, with explicit Save and use in this game after a new personal version is saved. Existing drafts remain recoverable when using the current separate Builder route.
 - [ ] Finish and source the exact-edition scenario and role definitions that are committed for release. Every essential ability, use limit, target rule, timing, exception and win clause needs a locator and scope.
 - [ ] Complete practical bilingual guides and full-round examples for those editions. Current guides cover Plotkin, Looney, Russian and two distinct physical-card One Night scopes.
 - [ ] Review and close each item in the 159-question list, preserving version-dependent answers where there is no universal rule.

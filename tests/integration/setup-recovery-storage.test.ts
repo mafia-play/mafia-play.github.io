@@ -13,6 +13,11 @@ import {
 import { makeStore } from '../storage/helpers';
 import { validateDocument } from '../../src/app/validation';
 import type { LocalStore } from '../../src/storage';
+import {
+  createManualAssignmentDraft,
+  manualAssignmentMatches,
+} from '../../src/features/setup/manualAssignmentDraft';
+import { buildManualAllocation } from '../../src/features/setup/manualAllocation';
 
 const value = (name: string): SetupDraft => ({
   name,
@@ -332,6 +337,56 @@ describe('typed setup keys and reviewed source storage', () => {
       expect((await f.store.read(fresh, 'settings', f.legacyId))!.value).toEqual(f.old);
       expect((await f.store.read(fresh, 'settings', f.draftId))!.value).toEqual(f.old);
       expect((await f.store.read(f.session, 'settings', f.legacyId))!.revision).toBe(1);
+    },
+  );
+
+  it.each([undefined, 'gzip'] as const)(
+    'retains manual choices and legacy drafts through encrypted %s backup and reopening',
+    async (compression) => {
+      const f = await fixture(true, 'encrypted');
+      const manual: SetupDraft = {
+        ...f.current,
+        method: 'manual',
+        manualAssignment: createManualAssignmentDraft(
+          f.current.scenarioKey,
+          f.current.players,
+          f.current.counts,
+          [{ playerId: 'TEST_ONLY_player', roleId: 'TEST_ONLY_role' }],
+        ),
+      };
+      expect(f.queue.update(manual)).toBe(true);
+      expect(await f.queue.flush()).toBe(true);
+      const backup = await f.store.exportBackup(
+        { kind: 'workspaces', sessions: [f.session] },
+        { compression, passphrase: 'TEST_ONLY manual backup phrase' },
+      );
+      expect(await backup.text()).not.toContain('TEST_ONLY_role');
+      const staged = await f.store.stageImport(backup, { passphrase: 'TEST_ONLY manual backup phrase' });
+      expect(staged.summary).toMatchObject({ version: compression ? 2 : 1, encrypted: true });
+      const restored = await f.store.restoreImport(staged, {
+        protection: { mode: 'encrypted', passphrase: 'TEST_ONLY manual restored phrase' },
+      });
+      f.stop();
+      f.store.close();
+      const reopened = (await makeStore({ name: f.name, validateDocument })).store;
+      const session = await reopened.unlockWorkspace(restored[0].id, 'TEST_ONLY manual restored phrase');
+      const recovered = (await reopened.read<SetupDraft>(session, 'settings', f.draftId))!.value;
+      expect(recovered).toEqual(manual);
+      expect(validSetupDraft(recovered)).toBe(true);
+      expect(
+        manualAssignmentMatches(
+          recovered.manualAssignment!,
+          recovered.scenarioKey,
+          recovered.players,
+          recovered.counts,
+        ),
+      ).toBe(true);
+      expect(
+        buildManualAllocation(recovered.players, recovered.counts, recovered.manualAssignment!.assignments),
+      ).toEqual({ ok: true, allocation: [{ playerId: 'TEST_ONLY_player', roleId: 'TEST_ONLY_role' }] });
+      expect((await reopened.read<SetupDraft>(session, 'settings', f.legacyId))!.value).toEqual(f.old);
+      const original = await reopened.unlockWorkspace(f.session.workspaceId, 'TEST_ONLY collection phrase');
+      expect((await reopened.read<SetupDraft>(original, 'settings', f.draftId))!.value).toEqual(manual);
     },
   );
 });

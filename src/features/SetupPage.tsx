@@ -22,7 +22,18 @@ import { RolePicker } from './setup/RolePicker';
 import { findProjectScenario, projectScenarios } from './catalog/builtins';
 import { SetupDraftRecovery } from './setup/SetupDraftRecovery';
 import { validSetupDraft, type SetupDraft } from './setup/setupRecovery';
+import {
+  buildManualAllocation,
+  fillManualAllocation,
+  type ManualRoleAssignment,
+} from './setup/manualAllocation';
+import { createManualAssignmentDraft, manualAssignmentMatches } from './setup/manualAssignmentDraft';
+import { ManualAssignmentEditor } from './setup/ManualAssignmentEditor';
+import { roleOrigin } from '../domain/composition';
+import { roleControlText } from '../ui/role-origin';
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
+const setupSteps = ['rules', 'roles', 'players', 'review'] as const;
+type SetupStep = (typeof setupSteps)[number];
 
 export function SetupPage({
   navigate,
@@ -89,9 +100,26 @@ export function SetupPage({
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const recoveringRef = useRef(false);
-  const [quickStep, setQuickStep] = useState<'rules' | 'players' | 'review'>('rules');
+  const [quickStep, setQuickStep] = useState<SetupStep>('rules');
+  const [focusStep, setFocusStep] = useState<SetupStep | null>(null);
+  const rulesRef = useRef<HTMLElement>(null),
+    rolesRef = useRef<HTMLElement>(null),
+    playersRef = useRef<HTMLElement>(null),
+    reviewRef = useRef<HTMLElement>(null);
   const quick = prefs.usageMode === 'quick';
   const beginner = prefs.usageMode === 'beginner';
+  useEffect(() => {
+    if (!focusStep) return;
+    const target = { rules: rulesRef, roles: rolesRef, players: playersRef, review: reviewRef }[focusStep]
+      .current;
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    setFocusStep(null);
+  }, [focusStep, quickStep]);
+  const openStep = (step: SetupStep) => {
+    setQuickStep(step);
+    setFocusStep(step);
+  };
   const scope = useMemo(
     () => ({ store: app.store, session: app.session, originKey }),
     [app.store, app.session, originKey],
@@ -152,22 +180,57 @@ export function SetupPage({
   };
   const count = d.players.length,
     total = Object.values(d.counts).reduce((a, b) => a + b, 0);
-  const allocation = useMemo(() => {
+  const manualCurrent =
+    !!d.manualAssignment && manualAssignmentMatches(d.manualAssignment, d.scenarioKey, d.players, d.counts);
+  const manualResult = manualCurrent
+    ? buildManualAllocation(d.players, d.counts, d.manualAssignment!.assignments)
+    : null;
+  const restartManual = () => {
+    if (!validation.valid || total !== count) return;
+    set({ manualAssignment: createManualAssignmentDraft(d.scenarioKey, d.players, d.counts) });
+  };
+  const setManualChoices = (assignments: readonly ManualRoleAssignment[]) => {
+    if (manualCurrent)
+      set({ manualAssignment: createManualAssignmentDraft(d.scenarioKey, d.players, d.counts, assignments) });
+  };
+  const fillManual = () => {
+    if (
+      !manualCurrent ||
+      !isCurrent() ||
+      inFlight.current ||
+      recoveringRef.current ||
+      !draft.ready ||
+      draft.conflict ||
+      app.saving
+    )
+      return;
+    const result = fillManualAllocation(d.players, d.counts, d.manualAssignment!.assignments);
+    if (result.ok) setManualChoices(result.allocation);
+    else
+      app.notify(
+        'انتخاب‌های قبلی با ترکیب فعلی سازگار نیستند. نقش‌ها و تعداد کارت‌ها را بررسی کن.',
+        'The existing choices do not fit this deck. Review the roles and card counts.',
+        'warn',
+      );
+  };
+  const deckAllocation = useMemo(() => {
     try {
       return makeAllocation(d.players, d.counts, 'ordered');
     } catch {
       return [];
     }
   }, [d.players, d.counts]);
+  const allocation =
+    d.method === 'manual' ? (manualResult?.ok ? [...manualResult.allocation] : []) : deckAllocation;
   const seats = d.players.map((p, i) => ({ number: i + 1, playerId: p.id }));
   const validation = validateSetup(scenario, {
     mode: d.mode,
     presetId: d.presetId,
     players: d.players,
     seats,
-    allocation,
+    allocation: deckAllocation,
   });
-  const creationBlocked =
+  const compositionBlocked =
     busy ||
     recovering ||
     app.saving ||
@@ -179,6 +242,7 @@ export function SetupPage({
     !d.name.trim() ||
     !validation.valid ||
     total !== count;
+  const creationBlocked = compositionBlocked || (d.method === 'manual' && !manualResult?.ok);
   const changeCount = (value: number) => {
     if (!Number.isSafeInteger(value) || value < 1 || value > 1000) return;
     const players = d.players.slice(0, value);
@@ -243,7 +307,7 @@ export function SetupPage({
       if (!game) return;
       const assigned = await app.command(game, {
         type: 'set-allocation',
-        allocation: makeAllocation(d.players, d.counts, d.method),
+        allocation: d.method === 'manual' ? allocation : makeAllocation(d.players, d.counts, d.method),
         method: d.method,
       });
       if (isCurrent()) navigate(`/game/${(assigned || game).id}`);
@@ -274,7 +338,7 @@ export function SetupPage({
   };
   const savePreset = async (update = false) => {
     if (
-      creationBlocked ||
+      compositionBlocked ||
       inFlight.current ||
       recoveringRef.current ||
       (update && (!favorite || favoriteStale))
@@ -433,7 +497,43 @@ export function SetupPage({
           </>
         }
       />
-      {d.groupId && (
+      <section className="setup-journey" aria-label={t('گام‌های آماده‌سازی', 'Setup steps')}>
+        <p>
+          {t(
+            'سناریو را انتخاب کن، نقش‌ها و توانایی‌هایشان را بررسی کن، بعد مشخص کن نقش‌ها چطور به بازیکنان برسند. ساخت بازی، کارت‌ها را آشکار نمی‌کند.',
+            'Choose a scenario, review its roles and abilities, then decide how players receive those roles. Creating a game keeps its cards covered.',
+          )}
+        </p>
+        <nav className="setup-journey-options" aria-label={t('رفتن به گام آماده‌سازی', 'Go to setup step')}>
+          {setupSteps.map((step, index) => (
+            <Button
+              key={step}
+              variant={quickStep === step ? 'primary' : 'secondary'}
+              aria-current={quickStep === step ? 'step' : undefined}
+              disabled={busy || recovering || app.saving}
+              onClick={() => openStep(step)}
+            >
+              {n(index + 1)}.{' '}
+              {step === 'rules'
+                ? t('سناریو', 'Scenario')
+                : step === 'roles'
+                  ? t('نقش‌ها و توانایی‌ها', 'Roles and abilities')
+                  : step === 'players'
+                    ? t('بازیکنان', 'Players')
+                    : t('تخصیص و ساخت', 'Assign and create')}
+            </Button>
+          ))}
+        </nav>
+        {beginner && (
+          <p className="help-text">
+            {t(
+              'توانایی به نقش تعلق دارد. اگر می‌خواهی هر نام نقش مشخصی بگیرد، در گام چهارم انتخاب دستی را بزن.',
+              'Abilities belong to roles. To give a named player a specific role, choose manual assignment in step four.',
+            )}
+          </p>
+        )}
+      </section>
+      {d.groupId && (!quick || quickStep === 'rules') && (
         <section
           className="panel group-scenario-choice"
           aria-label={t('انتخاب سناریو برای گروه', 'Choose a scenario for your group')}
@@ -520,493 +620,302 @@ export function SetupPage({
           }}
         />
       )}
-      {(quick || beginner) && (
-        <section className="panel" aria-label={t('راهنمای آماده‌سازی', 'Setup guidance')}>
-          <p>
-            {t(
-              'نسخه قواعد، بازیکنان و ترکیب را بررسی کن. ساخت بازی، نقش‌ها را با روش انتخابی تقسیم می‌کند؛ کارت‌ها پوشیده می‌مانند و شروع بازی جداست.',
-              'Review the rules version, players and composition. Creating the game deals roles using the selected method; cards remain covered and starting is a separate action.',
-            )}
-          </p>
-          {quick ? (
-            <nav className="actions" aria-label={t('گام‌های آماده‌سازی', 'Setup steps')}>
-              {(['rules', 'players', 'review'] as const).map((step, index) => (
-                <Button
-                  key={step}
-                  variant={quickStep === step ? 'primary' : 'secondary'}
-                  aria-current={quickStep === step ? 'step' : undefined}
-                  onClick={() => setQuickStep(step)}
-                >
-                  {n(index + 1)}.{' '}
-                  {step === 'rules'
-                    ? t('قواعد و ترکیب ذخیره‌شده', 'Rules and saved composition')
-                    : step === 'players'
-                      ? t('بازیکنان', 'Players')
-                      : t('ترکیب و تایید', 'Composition and review')}
-                </Button>
-              ))}
-            </nav>
-          ) : (
-            <ol>
-              <li>
-                {t(
-                  'نسخه دقیق سناریو یا یک ترکیب ذخیره‌شده را انتخاب کن. پژوهشی بودن یک عنوان، به معنی کامل بودن قواعد آن نیست.',
-                  'Choose the exact scenario version or a saved composition. A research entry alone does not establish complete rules.',
-                )}
-              </li>
-              <li>
-                {t(
-                  'نام‌ها و ترتیب صندلی‌ها را بررسی کن؛ گروه ذخیره‌شده هم قابل انتخاب است.',
-                  'Check names and seat order, or choose a saved group.',
-                )}
-              </li>
-              <li>
-                {t(
-                  'تعداد کارت‌ها باید با بازیکنان برابر باشد و وابستگی نقش‌ها رعایت شود. خطاهای کنار ترکیب، دلیل غیرفعال بودن ساخت را نشان می‌دهند.',
-                  'Match the card total to the player count and satisfy role dependencies. Composition messages explain why creation is blocked.',
-                )}
-              </li>
-            </ol>
-          )}
-        </section>
-      )}
       <fieldset
         disabled={busy || recovering}
         className={`setup-grid setup-fieldset${quick ? ' setup-quick' : ''}`}
       >
-        <div className="stack">
-          <section className="panel" hidden={quick && quickStep !== 'rules'}>
-            <div className="section-heading">
-              <Icon name="cards" size={21} />
-              <h2>{t('مشخصات بازی', 'Game details')}</h2>
-            </div>
-            <Field label={t('نام بازی', 'Game name')}>
-              <input
-                value={d.name}
-                required
-                maxLength={160}
-                placeholder={t('مثلا مافیای جمعه با دوستان', 'e.g. Friday night with friends')}
-                onChange={(e) => set({ name: e.target.value })}
-              />
-            </Field>
-            {app.presets.length > 0 && (
-              <Field label={t('شروع از ترکیب ذخیره‌شده', 'Start from a saved composition')}>
-                <select
-                  value={d.favoriteId || ''}
-                  onChange={(event) => {
-                    const saved = app.presets.find((entry) => entry.id === event.target.value);
-                    if (saved) applyFavorite(saved);
-                    else set({ favoriteId: null, favoriteRevision: null });
-                  }}
-                >
-                  <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
-                  {app.presets.map((entry) => (
-                    <option
-                      key={entry.id}
-                      value={entry.id}
-                      disabled={!!d.groupId && entry.value.playerCount !== count}
-                    >
-                      {entry.value.name} · {entry.value.scenarioVersion} · {n(entry.value.playerCount)}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-            )}
-            <Field label={t('سناریو', 'Scenario')}>
-              <select value={d.scenarioKey} onChange={(e) => selectScenario(e.target.value)}>
-                {available.map((s) => (
-                  <option key={keyOf(s)} value={keyOf(s)}>
-                    {s.name[prefs.language]} · {s.version}
+        <section
+          className="panel"
+          ref={rulesRef}
+          tabIndex={-1}
+          aria-label={t('۱. سناریو', '1. Scenario')}
+          hidden={quick && quickStep !== 'rules'}
+        >
+          <div className="section-heading">
+            <Icon name="cards" size={21} />
+            <h2>{t('۱. انتخاب سناریو', '1. Choose a scenario')}</h2>
+          </div>
+          <Field label={t('نام بازی', 'Game name')}>
+            <input
+              value={d.name}
+              required
+              maxLength={160}
+              placeholder={t('مثلا مافیای جمعه با دوستان', 'e.g. Friday night with friends')}
+              onChange={(e) => set({ name: e.target.value })}
+            />
+          </Field>
+          {app.presets.length > 0 && (
+            <Field label={t('شروع از ترکیب ذخیره‌شده', 'Start from a saved composition')}>
+              <select
+                value={d.favoriteId || ''}
+                onChange={(event) => {
+                  const saved = app.presets.find((entry) => entry.id === event.target.value);
+                  if (saved) applyFavorite(saved);
+                  else set({ favoriteId: null, favoriteRevision: null });
+                }}
+              >
+                <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
+                {app.presets.map((entry) => (
+                  <option
+                    key={entry.id}
+                    value={entry.id}
+                    disabled={!!d.groupId && entry.value.playerCount !== count}
+                  >
+                    {entry.value.name} · {entry.value.scenarioVersion} · {n(entry.value.playerCount)}
                   </option>
                 ))}
               </select>
             </Field>
-            <p className="help-text">
-              {scenario.execution === 'manual'
-                ? t(
-                    'نتیجه‌ها و تصمیم‌های بازی را گرداننده ثبت می‌کند.',
-                    'The moderator records decisions and results.',
-                  )
-                : t(
-                    'اجرای توانایی‌ها به قواعد و مراحل تعریف‌شده این سناریو بستگی دارد.',
-                    'Ability resolution follows this scenario’s defined rules and phases.',
-                  )}
-            </p>
-            {scenario.presets.length > 0 && (
-              <div className="setup-presets">
-                <strong>{t('شروع با ترکیب آماده', 'Start with a preset')}</strong>
-                <div
-                  className="setup-preset-options"
-                  role="group"
-                  aria-label={t('ترکیب‌های آماده سناریو', 'Scenario compositions')}
-                >
-                  {scenario.presets.map((preset) => (
-                    <button
-                      type="button"
-                      className="setup-preset-button"
-                      key={preset.id}
-                      title={preset.name[prefs.language]}
-                      aria-label={preset.name[prefs.language]}
-                      aria-pressed={d.mode === 'standard' && d.presetId === preset.id}
-                      disabled={!!d.groupId && preset.playerCount !== count}
-                      onClick={() => applyStandard(preset.id)}
-                    >
-                      <Icon name="users" size={17} />
-                      <strong>{n(preset.playerCount)}</strong>
-                      <span>{t('نفر', 'players')}</span>
-                      {scenario.presets.filter((entry) => entry.playerCount === preset.playerCount).length >
-                        1 && <span className="setup-preset-name">{preset.name[prefs.language]}</span>}
-                    </button>
-                  ))}
-                </div>
-                {d.groupId && (
-                  <p className="help-text">
-                    {t(
-                      'فقط ترکیب‌های هم‌اندازه گروه قابل انتخاب‌اند. برای تعداد دیگر، فهرست بازیکنان را خودت ویرایش کن.',
-                      'Only presets matching your roster are available. To use another size, edit the player list deliberately.',
-                    )}
-                  </p>
+          )}
+          <Field label={t('سناریو', 'Scenario')}>
+            <select value={d.scenarioKey} onChange={(e) => selectScenario(e.target.value)}>
+              {available.map((s) => (
+                <option key={keyOf(s)} value={keyOf(s)}>
+                  {s.name[prefs.language]} · {s.version}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <p className="help-text">
+            {scenario.execution === 'manual'
+              ? t(
+                  'نتیجه‌ها و تصمیم‌های بازی را گرداننده ثبت می‌کند.',
+                  'The moderator records decisions and results.',
+                )
+              : t(
+                  'اجرای توانایی‌ها به قواعد و مراحل تعریف‌شده این سناریو بستگی دارد.',
+                  'Ability resolution follows this scenario’s defined rules and phases.',
                 )}
-                <p className="setup-preset-note help-text">
-                  {d.mode === 'standard'
-                    ? t(
-                        'تعداد بازیکنان و نقش‌ها با ترکیب آماده هماهنگ شده است.',
-                        'Player and role counts now match this preset.',
-                      )
-                    : t(
-                        'با یک انتخاب، تعداد بازیکنان و کارت‌ها تنظیم می‌شود.',
-                        'Choose once to set both player and role counts.',
-                      )}
-                </p>
-                {d.mode === 'standard' && (
-                  <Button variant="ghost" icon="edit" onClick={() => set({ mode: 'custom', presetId: null })}>
-                    {t('ویرایش این ترکیب', 'Customize this composition')}
-                  </Button>
-                )}
+          </p>
+          {scenario.presets.length > 0 && (
+            <div className="setup-presets">
+              <strong>{t('شروع با ترکیب آماده', 'Start with a preset')}</strong>
+              <div
+                className="setup-preset-options"
+                role="group"
+                aria-label={t('ترکیب‌های آماده سناریو', 'Scenario compositions')}
+              >
+                {scenario.presets.map((preset) => (
+                  <button
+                    type="button"
+                    className="setup-preset-button"
+                    key={preset.id}
+                    title={preset.name[prefs.language]}
+                    aria-label={preset.name[prefs.language]}
+                    aria-pressed={d.mode === 'standard' && d.presetId === preset.id}
+                    disabled={!!d.groupId && preset.playerCount !== count}
+                    onClick={() => applyStandard(preset.id)}
+                  >
+                    <Icon name="users" size={17} />
+                    <strong>{n(preset.playerCount)}</strong>
+                    <span>{t('نفر', 'players')}</span>
+                    {scenario.presets.filter((entry) => entry.playerCount === preset.playerCount).length >
+                      1 && <span className="setup-preset-name">{preset.name[prefs.language]}</span>}
+                  </button>
+                ))}
               </div>
-            )}
-            <details className="setup-options">
-              <summary>{t('تنظیمات بیشتر', 'More options')}</summary>
-              <div className="stack-tight">
-                <Field label={t('حالت اجرا', 'Game mode')}>
-                  <select
-                    value={d.mode}
-                    onChange={(e) => {
-                      const mode = e.target.value as GameMode;
-                      if (mode === 'standard') {
-                        const preset =
-                          scenario.presets.find((entry) => entry.playerCount === count) ||
-                          (d.groupId ? undefined : scenario.presets[0]);
-                        if (preset) applyStandard(preset.id, scenario, 'standard');
-                      } else set({ mode, presetId: null });
-                    }}
-                  >
-                    <option value="custom">{t('گردانندگی با ترکیب آزاد', 'Moderate a custom game')}</option>
-                    <option value="distributor">{t('تقسیم نقش', 'Role distributor')}</option>
-                    {scenario.presets.length > 0 && (
-                      <option value="standard">{t('ترکیب آماده سناریو', 'Scenario preset')}</option>
-                    )}
-                  </select>
-                </Field>
-                <Field label={t('روش تقسیم نقش', 'Dealing method')}>
-                  <select
-                    value={d.method}
-                    onChange={(e) => set({ method: e.target.value as 'random' | 'ordered' })}
-                  >
-                    <option value="random">{t('تصادفی', 'Random')}</option>
-                    <option value="ordered">{t('به ترتیب صندلی‌ها', 'In seat order')}</option>
-                  </select>
-                </Field>
-                <p className="help-text">{scenario.description[prefs.language]}</p>
+              {d.groupId && (
                 <p className="help-text">
                   {t(
-                    'پیش از شروع، قوانین و ترکیب انتخابی را با بازیکنان هماهنگ کن.',
-                    'Agree on the selected rules and composition with your players before starting.',
+                    'فقط ترکیب‌های هم‌اندازه گروه قابل انتخاب‌اند. برای تعداد دیگر، فهرست بازیکنان را خودت ویرایش کن.',
+                    'Only presets matching your roster are available. To use another size, edit the player list deliberately.',
                   )}
                 </p>
-              </div>
-            </details>
-          </section>
-          <section className="panel" hidden={quick && quickStep !== 'players'}>
-            <div className="section-heading">
-              <Icon name="users" size={21} />
-              <h2>{t('بازیکنان', 'Players')}</h2>
-              <Badge>
-                {n(count)} {t('نفر', 'players')}
-              </Badge>
+              )}
+              <p className="setup-preset-note help-text">
+                {d.mode === 'standard'
+                  ? t(
+                      'تعداد بازیکنان و نقش‌ها با ترکیب آماده هماهنگ شده است.',
+                      'Player and role counts now match this preset.',
+                    )
+                  : t(
+                      'با یک انتخاب، تعداد بازیکنان و کارت‌ها تنظیم می‌شود.',
+                      'Choose once to set both player and role counts.',
+                    )}
+              </p>
+              {d.mode === 'standard' && (
+                <Button variant="ghost" icon="edit" onClick={() => set({ mode: 'custom', presetId: null })}>
+                  {t('ویرایش این ترکیب', 'Customize this composition')}
+                </Button>
+              )}
             </div>
-            <div className="form-grid">
-              <Field
-                label={t('تعداد بازیکنان', 'Player count')}
-                hint={t(
-                  'تعداد کارت‌ها هم باید با این عدد برابر باشد.',
-                  'The total number of role cards must match this count.',
-                )}
-              >
-                <input
-                  type="number"
-                  min="1"
-                  max="1000"
-                  value={count}
-                  disabled={d.mode === 'standard'}
-                  onChange={(e) => changeCount(Number(e.target.value))}
-                />
-              </Field>
-              <Field label={t('گروه ذخیره‌شده', 'Saved group')}>
+          )}
+          <details className="setup-options">
+            <summary>{t('تنظیمات بیشتر', 'More options')}</summary>
+            <div className="stack-tight">
+              <Field label={t('حالت اجرا', 'Game mode')}>
                 <select
-                  value=""
-                  disabled={app.groups.length === 0}
+                  value={d.mode}
                   onChange={(e) => {
-                    const group = app.groups.find((g) => g.id === e.target.value);
-                    if (!group || (d.mode === 'standard' && group.value.players.length !== count)) return;
+                    const mode = e.target.value as GameMode;
+                    if (mode === 'standard') {
+                      const preset =
+                        scenario.presets.find((entry) => entry.playerCount === count) ||
+                        (d.groupId ? undefined : scenario.presets[0]);
+                      if (preset) applyStandard(preset.id, scenario, 'standard');
+                    } else set({ mode, presetId: null });
+                  }}
+                >
+                  <option value="custom">{t('گردانندگی با ترکیب آزاد', 'Moderate a custom game')}</option>
+                  <option value="distributor">{t('تقسیم نقش', 'Role distributor')}</option>
+                  {scenario.presets.length > 0 && (
+                    <option value="standard">{t('ترکیب آماده سناریو', 'Scenario preset')}</option>
+                  )}
+                </select>
+              </Field>
+              <p className="help-text">{scenario.description[prefs.language]}</p>
+              <p className="help-text">
+                {t(
+                  'پیش از شروع، قوانین و ترکیب انتخابی را با بازیکنان هماهنگ کن.',
+                  'Agree on the selected rules and composition with your players before starting.',
+                )}
+              </p>
+            </div>
+          </details>
+        </section>
+        <section
+          className="panel"
+          ref={rolesRef}
+          tabIndex={-1}
+          aria-label={t('۲. نقش‌ها و توانایی‌ها', '2. Roles and abilities')}
+          hidden={quick && quickStep !== 'roles'}
+        >
+          <div className="section-heading">
+            <Icon name="mask" size={21} />
+            <h2>{t('۲. نقش‌ها و توانایی‌ها', '2. Roles and abilities')}</h2>
+          </div>
+          {app.presets.some(
+            (p) => p.value.scenarioId === scenario.id && p.value.scenarioVersion === scenario.version,
+          ) && (
+            <Field label={t('ترکیب محبوب', 'Favorite composition')}>
+              <select
+                value={d.favoriteId || ''}
+                onChange={(e) => {
+                  const p = app.presets.find((p) => p.id === e.target.value);
+                  if (p) applyFavorite(p);
+                }}
+              >
+                <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
+                {app.presets
+                  .filter(
+                    (p) => p.value.scenarioId === scenario.id && p.value.scenarioVersion === scenario.version,
+                  )
+                  .map((p) => (
+                    <option key={p.id} value={p.id} disabled={!!d.groupId && p.value.playerCount !== count}>
+                      {p.value.name} · {n(p.value.playerCount)}
+                    </option>
+                  ))}
+              </select>
+            </Field>
+          )}
+          <RolePicker
+            key={keyOf(scenario)}
+            scenario={scenario}
+            counts={d.counts}
+            playerCount={count}
+            locked={d.mode === 'standard'}
+            onChange={(roleId, value) =>
+              set({ counts: { ...d.counts, [roleId]: value }, groupScenarioChosen: true })
+            }
+          />
+          {unrecognizedCounts.length > 0 && (
+            <section
+              className="notice notice-warn"
+              aria-label={t('تعداد نقش‌های ناشناخته', 'Unrecognized role counts')}
+            >
+              <div>
+                <p>
+                  {t(
+                    'این شناسه‌های نقش در نسخه انتخاب‌شده نیستند.',
+                    'These role IDs are not defined in the selected version.',
+                  )}{' '}
+                  {t('تعداد شناسه', 'Role IDs')}: {n(unrecognizedCounts.length)}. {t('تعداد کارت', 'Cards')}:{' '}
+                  {n(unrecognizedTotal)}.
+                </p>
+                <ul>
+                  {unrecognizedCounts.slice(0, 5).map(([id, copies]) => (
+                    <li key={id}>
+                      <bdi>{id}</bdi>: {n(copies)}
+                    </li>
+                  ))}
+                </ul>
+                {unrecognizedCounts.length > 5 && (
+                  <p>{t('فقط پنج شناسه اول نمایش داده شده است.', 'Only the first five IDs are shown.')}</p>
+                )}
+                <p>
+                  {t(
+                    'حذف زیر فقط تعدادهای ناشناخته را از همین فرم پاک می‌کند. نقش‌های شناخته‌شده، شناسه بازیکنان و نسخه قدیمی حفظ می‌شوند.',
+                    'The action below removes only unrecognized counts from this form. Known roles, player IDs and the older record are retained.',
+                  )}
+                </p>
+                <Button
+                  variant="secondary"
+                  disabled={busy || recovering || app.saving || draft.pending || draft.conflict}
+                  onClick={() => {
+                    if (
+                      inFlight.current ||
+                      recoveringRef.current ||
+                      app.saving ||
+                      draft.pending ||
+                      draft.conflict
+                    )
+                      return;
                     set({
-                      players: group.value.players.map((p) => ({ ...p })),
-                      groupId: group.id,
-                      groupName: group.value.name,
-                      groupScenarioChosen: d.groupScenarioChosen ?? true,
+                      counts: Object.fromEntries(
+                        Object.entries(d.counts).filter(([id]) => knownRoleIds.has(id)),
+                      ),
                     });
                   }}
                 >
-                  <option value="">{t('انتخاب گروه', 'Select a group')}</option>
-                  {app.groups.map((g) => (
-                    <option
-                      key={g.id}
-                      value={g.id}
-                      disabled={d.mode === 'standard' && g.value.players.length !== count}
-                    >
-                      {g.value.name} · {n(g.value.players.length)} {t('نفر', 'players')}
-                    </option>
-                  ))}
-                </select>
-              </Field>
-            </div>
-            <div className="players-editor">
-              {d.mode === 'standard' && (
-                <p className="help-text">
-                  {t(
-                    'گروه هم‌اندازه را مستقیم انتخاب کن. برای گروهی با تعداد دیگر، ابتدا ویرایش ترکیب را انتخاب کن.',
-                    'Choose a group of the same size directly. For a different size, choose Customize this composition first.',
-                  )}
-                </p>
-              )}
-              {app.groups.length === 0 && (
-                <Button variant="ghost" icon="users" onClick={() => navigate('/groups')}>
-                  {t('ذخیره نام‌های گروه برای بازی‌های بعدی', 'Save a group for future games')}
+                  {t('حذف تعداد نقش‌های ناشناخته', 'Remove unrecognized role counts')}
                 </Button>
-              )}
-              {d.players.map((p, i) => (
-                <div className="player-input" key={p.id}>
-                  <span className="seat-number">{n(i + 1)}</span>
-                  <input
-                    aria-label={`${t('بازیکن صندلی', 'Player at seat')} ${i + 1}`}
-                    value={p.name}
-                    maxLength={100}
-                    dir="auto"
-                    placeholder={t(`نام بازیکن صندلی ${n(i + 1)}`, `Name at seat ${n(i + 1)}`)}
-                    onChange={(e) =>
-                      set({
-                        players: d.players.map((x) => (x.id === p.id ? { ...x, name: e.target.value } : x)),
-                      })
-                    }
-                  />
-                  <button
-                    type="button"
-                    className="icon-button"
-                    disabled={i === 0}
-                    aria-label={`${t('جابه‌جایی با صندلی قبلی', 'Move to previous seat')}: ${p.name}`}
-                    onClick={() => {
-                      const players = [...d.players];
-                      [players[i - 1], players[i]] = [players[i], players[i - 1]];
-                      set({ players });
-                    }}
-                  >
-                    {t('بالا', 'Up')}
-                  </button>
-                </div>
-              ))}
-            </div>
-            <small className="muted">
-              {t('ترتیب این فهرست، ترتیب صندلی‌هاست.', 'This list follows the seating order.')}
-            </small>
-          </section>
-        </div>
-        <aside className="stack" hidden={quick && quickStep !== 'review'}>
-          {quick && (
-            <p className="info-callout">
-              {t('نسخه انتخاب‌شده', 'Selected version')}: <bdi>{scenario.name[prefs.language]}</bdi> ·{' '}
-              <bdi>{scenario.version}</bdi>. {n(count)} {t('بازیکن', 'players')}.{' '}
-              {t('روش تقسیم', 'Dealing method')}:{' '}
-              {d.method === 'random' ? t('تصادفی', 'Random') : t('به ترتیب صندلی‌ها', 'In seat order')}.{' '}
-              {t(
-                'پیش از ساخت، ترکیب و روش تقسیم را تایید کن.',
-                'Confirm the composition and dealing method before creating.',
-              )}
-            </p>
-          )}
-          <section className="panel sticky-panel">
-            <div className="section-heading">
-              <Icon name="mask" size={21} />
-              <h2>{t('ترکیب نقش‌ها', 'Roles')}</h2>
-            </div>
-            {app.presets.some(
-              (p) => p.value.scenarioId === scenario.id && p.value.scenarioVersion === scenario.version,
-            ) && (
-              <Field label={t('ترکیب محبوب', 'Favorite composition')}>
-                <select
-                  value={d.favoriteId || ''}
-                  onChange={(e) => {
-                    const p = app.presets.find((p) => p.id === e.target.value);
-                    if (p) applyFavorite(p);
-                  }}
-                >
-                  <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
-                  {app.presets
-                    .filter(
-                      (p) =>
-                        p.value.scenarioId === scenario.id && p.value.scenarioVersion === scenario.version,
-                    )
-                    .map((p) => (
-                      <option key={p.id} value={p.id} disabled={!!d.groupId && p.value.playerCount !== count}>
-                        {p.value.name} · {n(p.value.playerCount)}
-                      </option>
-                    ))}
-                </select>
-              </Field>
-            )}
-            <RolePicker
-              key={keyOf(scenario)}
-              scenario={scenario}
-              counts={d.counts}
-              playerCount={count}
-              locked={d.mode === 'standard'}
-              onChange={(roleId, value) =>
-                set({ counts: { ...d.counts, [roleId]: value }, groupScenarioChosen: true })
-              }
-            />
-            {unrecognizedCounts.length > 0 && (
-              <section
-                className="notice notice-warn"
-                aria-label={t('تعداد نقش‌های ناشناخته', 'Unrecognized role counts')}
-              >
-                <div>
-                  <p>
-                    {t(
-                      'این شناسه‌های نقش در نسخه انتخاب‌شده نیستند.',
-                      'These role IDs are not defined in the selected version.',
-                    )}{' '}
-                    {t('تعداد شناسه', 'Role IDs')}: {n(unrecognizedCounts.length)}. {t('تعداد کارت', 'Cards')}
-                    : {n(unrecognizedTotal)}.
-                  </p>
-                  <ul>
-                    {unrecognizedCounts.slice(0, 5).map(([id, copies]) => (
-                      <li key={id}>
-                        <bdi>{id}</bdi>: {n(copies)}
-                      </li>
-                    ))}
-                  </ul>
-                  {unrecognizedCounts.length > 5 && (
-                    <p>{t('فقط پنج شناسه اول نمایش داده شده است.', 'Only the first five IDs are shown.')}</p>
-                  )}
-                  <p>
-                    {t(
-                      'حذف زیر فقط تعدادهای ناشناخته را از همین فرم پاک می‌کند. نقش‌های شناخته‌شده، شناسه بازیکنان و نسخه قدیمی حفظ می‌شوند.',
-                      'The action below removes only unrecognized counts from this form. Known roles, player IDs and the older record are retained.',
-                    )}
-                  </p>
-                  <Button
-                    variant="secondary"
-                    disabled={busy || recovering || app.saving || draft.pending || draft.conflict}
-                    onClick={() => {
-                      if (
-                        inFlight.current ||
-                        recoveringRef.current ||
-                        app.saving ||
-                        draft.pending ||
-                        draft.conflict
-                      )
-                        return;
-                      set({
-                        counts: Object.fromEntries(
-                          Object.entries(d.counts).filter(([id]) => knownRoleIds.has(id)),
-                        ),
-                      });
-                    }}
-                  >
-                    {t('حذف تعداد نقش‌های ناشناخته', 'Remove unrecognized role counts')}
-                  </Button>
-                </div>
-              </section>
-            )}
-            <div className="team-summary">
-              {scenario.teams.map((team) => (
-                <span key={team.id}>
-                  <TeamSymbol symbol={team.symbol} /> {team.name[prefs.language]}{' '}
-                  <strong>
-                    {n(
-                      scenario.roles
-                        .filter((r) => r.teamId === team.id)
-                        .reduce((sum, r) => sum + (d.counts[r.id] || 0), 0),
-                    )}
-                  </strong>
-                </span>
-              ))}
-            </div>
-            <p className="help-text">
-              {t(
-                'ترکیب را با قواعد سناریو و تجربه گروه هماهنگ کن.',
-                'Choose a composition that fits the scenario and your group.',
-              )}
-            </p>
-            {validation.issues.length > 0 && (
-              <div className="validation-list" role="status">
-                {validation.issues.map((issue, i) => (
-                  <div key={i}>
-                    <Badge tone={issue.severity === 'error' ? 'danger' : 'warn'}>
-                      {issue.severity === 'error'
-                        ? t('نیاز به اصلاح', 'Review required')
-                        : t('هشدار', 'Warning')}
-                    </Badge>
-                    <span>
-                      {engineMessage(issue.code, prefs.language)}{' '}
-                      {issueContext(issue, scenario, undefined, prefs.language)}
-                    </span>
-                  </div>
-                ))}
               </div>
+            </section>
+          )}
+          <div className="team-summary">
+            {scenario.teams.map((team) => (
+              <span key={team.id}>
+                <TeamSymbol symbol={team.symbol} /> {team.name[prefs.language]}{' '}
+                <strong>
+                  {n(
+                    scenario.roles
+                      .filter((r) => r.teamId === team.id)
+                      .reduce((sum, r) => sum + (d.counts[r.id] || 0), 0),
+                  )}
+                </strong>
+              </span>
+            ))}
+          </div>
+          <p className="help-text">
+            {t(
+              'ترکیب را با قواعد سناریو و تجربه گروه هماهنگ کن.',
+              'Choose a composition that fits the scenario and your group.',
             )}
-
-            <div className="stack-tight">
-              <Button icon="cards" onClick={() => void create()} disabled={creationBlocked}>
-                {busy ? t('در حال ساخت…', 'Creating…') : t('ساخت بازی و ورود', 'Create and open game')}
-              </Button>
-              <Button
-                variant="ghost"
-                icon="star"
-                onClick={() => void savePreset()}
-                disabled={creationBlocked}
-              >
-                {d.favoriteId
-                  ? t('ذخیره به عنوان ترکیب جدید', 'Save as a new composition')
-                  : t('ذخیره ترکیب محبوب', 'Save favorite composition')}
-              </Button>
-              {d.favoriteId && (
-                <Button
-                  variant="secondary"
-                  icon="edit"
-                  disabled={creationBlocked || favoriteStale}
-                  onClick={() => void savePreset(true)}
-                >
-                  {t('ذخیره تغییرات همین ترکیب', 'Update this composition')}
-                </Button>
-              )}
+          </p>
+          {validation.issues.length > 0 && (
+            <div className="validation-list" role="status">
+              {validation.issues.map((issue, i) => (
+                <div key={i}>
+                  <Badge tone={issue.severity === 'error' ? 'danger' : 'warn'}>
+                    {issue.severity === 'error'
+                      ? t('نیاز به اصلاح', 'Review required')
+                      : t('هشدار', 'Warning')}
+                  </Badge>
+                  <span>
+                    {engineMessage(issue.code, prefs.language)}{' '}
+                    {issueContext(issue, scenario, undefined, prefs.language)}
+                  </span>
+                </div>
+              ))}
             </div>
-            <small className="muted">
-              {t(
-                'در صفحه بعد، کارت‌ها را نشان بده و بازی را شروع کن. پیش از نمایش، امکان جابه‌جایی نقش‌ها هست.',
-                'Next, reveal the cards and start the game. You can swap roles before revealing them.',
-              )}
-            </small>
-          </section>
+          )}
+
+          <p className="help-text">
+            {t(
+              'اینجا تعداد کارت‌های هر نقش را انتخاب می‌کنی. روش اجرای توانایی‌ها زیر هر نقش است. انتخاب نقش برای یک نام مشخص، در گام چهارم انجام می‌شود.',
+              'Choose how many cards of each role to include here. Expand a role to read its abilities. Assign roles to named players in step four.',
+            )}
+          </p>
           <button className="builder-link" onClick={() => navigate('/builder')}>
             <Icon name="spark" />
             <span>
@@ -1014,20 +923,269 @@ export function SetupPage({
               <strong>{t('ساخت سناریو', 'Create a scenario')}</strong>
             </span>
           </button>
-        </aside>
+        </section>
+        <section
+          className="panel"
+          ref={playersRef}
+          tabIndex={-1}
+          aria-label={t('۳. بازیکنان', '3. Players')}
+          hidden={quick && quickStep !== 'players'}
+        >
+          <div className="section-heading">
+            <Icon name="users" size={21} />
+            <h2>{t('۳. بازیکنان و صندلی‌ها', '3. Players and seats')}</h2>
+            <Badge>
+              {n(count)} {t('نفر', 'players')}
+            </Badge>
+          </div>
+          <div className="form-grid">
+            <Field
+              label={t('تعداد بازیکنان', 'Player count')}
+              hint={t(
+                'تعداد کارت‌ها هم باید با این عدد برابر باشد.',
+                'The total number of role cards must match this count.',
+              )}
+            >
+              <input
+                type="number"
+                min="1"
+                max="1000"
+                value={count}
+                disabled={d.mode === 'standard'}
+                onChange={(e) => changeCount(Number(e.target.value))}
+              />
+            </Field>
+            <Field label={t('گروه ذخیره‌شده', 'Saved group')}>
+              <select
+                value=""
+                disabled={app.groups.length === 0}
+                onChange={(e) => {
+                  const group = app.groups.find((g) => g.id === e.target.value);
+                  if (!group || (d.mode === 'standard' && group.value.players.length !== count)) return;
+                  set({
+                    players: group.value.players.map((p) => ({ ...p })),
+                    groupId: group.id,
+                    groupName: group.value.name,
+                    groupScenarioChosen: d.groupScenarioChosen ?? true,
+                  });
+                }}
+              >
+                <option value="">{t('انتخاب گروه', 'Select a group')}</option>
+                {app.groups.map((g) => (
+                  <option
+                    key={g.id}
+                    value={g.id}
+                    disabled={d.mode === 'standard' && g.value.players.length !== count}
+                  >
+                    {g.value.name} · {n(g.value.players.length)} {t('نفر', 'players')}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          </div>
+          <div className="players-editor">
+            {d.mode === 'standard' && (
+              <p className="help-text">
+                {t(
+                  'گروه هم‌اندازه را مستقیم انتخاب کن. برای گروهی با تعداد دیگر، ابتدا ویرایش ترکیب را انتخاب کن.',
+                  'Choose a group of the same size directly. For a different size, choose Customize this composition first.',
+                )}
+              </p>
+            )}
+            {app.groups.length === 0 && (
+              <Button variant="ghost" icon="users" onClick={() => navigate('/groups')}>
+                {t('ذخیره نام‌های گروه برای بازی‌های بعدی', 'Save a group for future games')}
+              </Button>
+            )}
+            {d.players.map((p, i) => (
+              <div className="player-input" key={p.id}>
+                <span className="seat-number">{n(i + 1)}</span>
+                <input
+                  aria-label={`${t('بازیکن صندلی', 'Player at seat')} ${i + 1}`}
+                  value={p.name}
+                  maxLength={100}
+                  dir="auto"
+                  placeholder={t(`نام بازیکن صندلی ${n(i + 1)}`, `Name at seat ${n(i + 1)}`)}
+                  onChange={(e) =>
+                    set({
+                      players: d.players.map((x) => (x.id === p.id ? { ...x, name: e.target.value } : x)),
+                    })
+                  }
+                />
+                <button
+                  type="button"
+                  className="icon-button"
+                  disabled={i === 0}
+                  aria-label={`${t('جابه‌جایی با صندلی قبلی', 'Move to previous seat')}: ${p.name}`}
+                  onClick={() => {
+                    const players = [...d.players];
+                    [players[i - 1], players[i]] = [players[i], players[i - 1]];
+                    set({ players });
+                  }}
+                >
+                  {t('بالا', 'Up')}
+                </button>
+              </div>
+            ))}
+          </div>
+          <small className="muted">
+            {t('ترتیب این فهرست، ترتیب صندلی‌هاست.', 'This list follows the seating order.')}
+          </small>
+        </section>
+        <section
+          className="panel"
+          ref={reviewRef}
+          tabIndex={-1}
+          aria-label={t('۴. تخصیص و ساخت', '4. Assign and create')}
+          hidden={quick && quickStep !== 'review'}
+        >
+          <h2>{t('۴. تخصیص نقش و ساخت بازی', '4. Assign roles and create')}</h2>
+          <p>
+            <bdi>{scenario.name[prefs.language]}</bdi> · <bdi>{scenario.version}</bdi> · {n(count)}{' '}
+            {t('بازیکن', 'players')} · {n(total)} {t('کارت', 'cards')}
+          </p>
+          <Field label={t('روش تقسیم نقش', 'Dealing method')}>
+            <select
+              value={d.method}
+              onChange={(event) => {
+                const method = event.target.value;
+                if (
+                  !['random', 'ordered', 'manual'].includes(method) ||
+                  (method === 'manual' && (!validation.valid || total !== count))
+                )
+                  return;
+                set({
+                  method: method as SetupDraft['method'],
+                  ...(method === 'manual' && !d.manualAssignment
+                    ? { manualAssignment: createManualAssignmentDraft(d.scenarioKey, d.players, d.counts) }
+                    : {}),
+                });
+              }}
+            >
+              <option value="random">{t('تصادفی', 'Random')}</option>
+              <option value="manual" disabled={!validation.valid || total !== count}>
+                {t('خودم نقش هر بازیکن را انتخاب می‌کنم', 'I choose each player’s role')}
+              </option>
+              <option value="ordered">{t('به ترتیب صندلی‌ها', 'In seat order')}</option>
+            </select>
+          </Field>
+          {total !== count && (
+            <p className="notice notice-warn" role="status">
+              {t(
+                'پیش از تخصیص دستی، تعداد کارت‌ها و بازیکنان را برابر کن.',
+                'Match the card total to the player count before manual assignment.',
+              )}
+            </p>
+          )}
+          {d.method === 'manual' ? (
+            <ManualAssignmentEditor
+              scenario={scenario}
+              players={d.players}
+              counts={d.counts}
+              snapshot={d.manualAssignment}
+              current={manualCurrent}
+              disabled={
+                busy || recovering || app.saving || draft.conflict || !validation.valid || total !== count
+              }
+              complete={!!manualResult?.ok}
+              onChange={setManualChoices}
+              onRestart={restartManual}
+              onFill={fillManual}
+            />
+          ) : d.method === 'random' ? (
+            <p className="info-callout">
+              {t(
+                'نقش هر نام هنگام ساخت بازی تصادفی انتخاب می‌شود و ذخیره می‌ماند. اینجا نقش مخفی کسی از پیش نمایش داده نمی‌شود.',
+                'Each player receives a random role when you create the game. That deal stays saved; no player-role mapping is previewed here.',
+              )}
+            </p>
+          ) : (
+            <details>
+              <summary>
+                {t(
+                  'بررسی تخصیص به ترتیب صندلی‌ها، ویژه گرداننده',
+                  'Review seat-order assignments, moderator only',
+                )}
+              </summary>
+              <ol>
+                {deckAllocation.map((entry) => {
+                  const role = scenario.roles.find((candidate) => candidate.id === entry.roleId);
+                  return (
+                    <li key={entry.playerId}>
+                      <bdi>{d.players.find((player) => player.id === entry.playerId)?.name}</bdi>:{' '}
+                      {role
+                        ? roleControlText(
+                            role.name[prefs.language] || role.name.fa || role.name.en || role.id,
+                            roleOrigin(scenario, role.id),
+                            role.id,
+                            prefs.language,
+                          )
+                        : entry.roleId}
+                    </li>
+                  );
+                })}
+              </ol>
+            </details>
+          )}
+          <p className="help-text">
+            {t(
+              'توانایی‌های نقش با همان کارت به بازیکن می‌رسند. برای تغییر خود توانایی‌ها، پیش از ساخت بازی نسخه شخصی سناریو را در سناریوساز ذخیره کن.',
+              'A player receives the abilities of their role card. To change the abilities themselves, save a personal scenario version in Scenario builder before creating the game.',
+            )}
+          </p>
+          <div className="stack-tight">
+            <Button
+              icon="cards"
+              onClick={() => void create()}
+              disabled={creationBlocked || (quick && quickStep !== 'review')}
+            >
+              {busy ? t('در حال ساخت…', 'Creating…') : t('ساخت بازی و ورود', 'Create and open game')}
+            </Button>
+            <Button
+              variant="ghost"
+              icon="star"
+              onClick={() => void savePreset()}
+              disabled={compositionBlocked}
+            >
+              {d.favoriteId
+                ? t('ذخیره به عنوان ترکیب جدید', 'Save as a new composition')
+                : t('ذخیره ترکیب محبوب', 'Save favorite composition')}
+            </Button>
+            {d.favoriteId && (
+              <Button
+                variant="secondary"
+                icon="edit"
+                disabled={compositionBlocked || favoriteStale}
+                onClick={() => void savePreset(true)}
+              >
+                {t('ذخیره تغییرات همین ترکیب', 'Update this composition')}
+              </Button>
+            )}
+          </div>
+          <small className="muted">
+            {t(
+              'در صفحه بعد، کارت‌ها را نشان بده و بازی را شروع کن. پیش از نمایش، امکان جابه‌جایی نقش‌ها هست.',
+              'Next, reveal the cards and start the game. You can swap roles before revealing them.',
+            )}
+          </small>
+        </section>
       </fieldset>
       {quick && (
         <div className="actions setup-step-actions">
           {quickStep !== 'rules' && (
             <Button
               variant="secondary"
-              onClick={() => setQuickStep(quickStep === 'review' ? 'players' : 'rules')}
+              onClick={() => openStep(setupSteps[Math.max(0, setupSteps.indexOf(quickStep) - 1)])}
             >
               {t('گام قبلی', 'Previous step')}
             </Button>
           )}
           {quickStep !== 'review' && (
-            <Button onClick={() => setQuickStep(quickStep === 'rules' ? 'players' : 'review')}>
+            <Button
+              onClick={() =>
+                openStep(setupSteps[Math.min(setupSteps.length - 1, setupSteps.indexOf(quickStep) + 1)])
+              }
+            >
               {t('گام بعدی', 'Next step')}
             </Button>
           )}

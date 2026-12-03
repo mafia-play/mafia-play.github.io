@@ -1,15 +1,21 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { HookHarness } from './hookHarness';
 
+const bridge = vi.hoisted(() => ({ language: 'en' as 'en' | 'fa' }));
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
   ...(await import('./hookHarness')).mockReactHooks,
 }));
 vi.mock('../../src/ui/preferences', () => ({
-  usePrefs: () => ({ prefs: { language: 'en' }, t: (_fa: string, en: string) => en, n: String }),
+  usePrefs: () => ({
+    prefs: { language: bridge.language },
+    t: (fa: string, en: string) => (bridge.language === 'fa' ? fa : en),
+    n: String,
+  }),
 }));
 import { RolePicker } from '../../src/features/setup/RolePicker';
+import { RoleAbilityPreview } from '../../src/features/setup/RoleAbilityPreview';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import type { ScenarioDefinition } from '../../src/domain/types';
@@ -46,9 +52,115 @@ function mount(scenario = manualScenario, initial = { citizen: 7, mafia: 3 } as 
   runner.render();
   return { runner, state, onChange };
 }
+beforeEach(() => {
+  bridge.language = 'en';
+});
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('role selection controls', () => {
+  it.each(['en', 'fa'] as const)(
+    'falls back to the available role, team and description text when %s is empty',
+    (language) => {
+      bridge.language = language;
+      const fallbackName = language === 'en' ? 'نام جایگزین نقش' : 'Fallback role';
+      const fallbackDescription = language === 'en' ? 'شرح جایگزین نقش' : 'Fallback description';
+      const fallbackTeam = language === 'en' ? 'نام جایگزین تیم' : 'Fallback team';
+      const translated = (value: string) =>
+        language === 'en' ? { fa: value, en: '' } : { fa: '', en: value };
+      const role = manualScenario.roles[0];
+      const scenario: ScenarioDefinition = {
+        ...manualScenario,
+        roles: manualScenario.roles.map((entry) =>
+          entry.id === role.id
+            ? { ...entry, name: translated(fallbackName), description: translated(fallbackDescription) }
+            : entry,
+        ),
+        teams: manualScenario.teams.map((team) =>
+          team.id === role.teamId ? { ...team, name: translated(fallbackTeam) } : team,
+        ),
+      };
+      const before = structuredClone(scenario);
+      const { runner, state, onChange } = mount(scenario);
+      expect(text(runner.value)).toContain(fallbackName);
+      expect(text(runner.value)).toContain(fallbackDescription);
+      expect(text(runner.value)).toContain(fallbackTeam);
+      const input = elements(runner.value).find(
+        (node) => node.props.type === 'number' && node.props['aria-label'].includes(fallbackName),
+      );
+      expect(input?.props.value).toBe('7');
+      expect(state.counts).toEqual({ citizen: 7, mafia: 3 });
+      expect(onChange).not.toHaveBeenCalled();
+      expect(scenario).toEqual(before);
+    },
+  );
+
+  it('keeps role controls and team labels identifiable when both translations are empty', () => {
+    const role = manualScenario.roles[0];
+    const scenario: ScenarioDefinition = {
+      ...manualScenario,
+      roles: manualScenario.roles.map((entry) =>
+        entry.id === role.id
+          ? { ...entry, name: { fa: '', en: '' }, description: { fa: '', en: '' } }
+          : entry,
+      ),
+      teams: manualScenario.teams.map((team) =>
+        team.id === role.teamId ? { ...team, name: { fa: '', en: '' } } : team,
+      ),
+    };
+    const { runner, onChange } = mount(scenario);
+    expect(labelled(runner.value, `Role count: ${role.id}`).props.value).toBe('7');
+    expect(text(runner.value)).toContain(role.teamId);
+    expect(elements(runner.value).some((node) => node.type === RoleAbilityPreview)).toBe(true);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('finds a role by ability name and description in either language without changing the deck', () => {
+    const scenario: ScenarioDefinition = {
+      ...workshopScenario,
+      roles: [
+        ...workshopScenario.roles.map((role) =>
+          role.id === 'investigator'
+            ? {
+                ...role,
+                description: { fa: '', en: '' },
+                abilities: role.abilities.map((ability) => ({
+                  ...ability,
+                  name: { fa: 'بازیابی پنهان', en: 'Hidden beacon' },
+                  description: { fa: 'خواندن نشان آزمایشی', en: 'Returns a violet frequency' },
+                })),
+              }
+            : role,
+        ),
+        { ...workshopScenario.roles.find((role) => role.id === 'citizen')!, id: 'TEST_ONLY_extra_role' },
+      ],
+    };
+    const initial = { attacker: 1, investigator: 1, citizen: 6, mafia: 2 };
+    const { runner, state, onChange } = mount(scenario, initial);
+    for (const query of ['Hidden beacon', 'violet frequency', 'بازیابی پنهان', 'خواندن نشان آزمایشی']) {
+      elements(runner.value)
+        .find((node) => node.props.type === 'search')!
+        .props.onChange({ target: { value: query } });
+      runner.render();
+      expect(elements(runner.value).filter((node) => node.props.type === 'number')).toHaveLength(1);
+      expect(labelled(runner.value, 'Role count: Investigator')).toBeDefined();
+      expect(elements(runner.value).find((node) => node.type === RoleAbilityPreview)?.props.role.id).toBe(
+        'investigator',
+      );
+      expect(state.counts).toEqual(initial);
+    }
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps each selected-version role preview available in a locked composition', () => {
+    const { runner, state, onChange } = mount(workshopScenario);
+    state.locked = true;
+    runner.render();
+    const previews = elements(runner.value).filter((node) => node.type === RoleAbilityPreview);
+    expect(previews.map((node) => node.props.role.id)).toEqual(workshopScenario.roles.map((role) => role.id));
+    expect(previews.every((node) => node.props.scenario === workshopScenario)).toBe(true);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('distinguishes equal composed role and source names with exact origin labels and control identities', () => {
     const { runner, state } = mount(originScenario(), { 'a-citizen': 1, 'b-citizen': 2 });
     const a = 'Citizen · Same source name · TEST_ONLY_source_a · 1.0.0 · citizen · Definition ID: a-citizen';
