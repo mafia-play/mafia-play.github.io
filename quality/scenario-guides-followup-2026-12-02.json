@@ -1,0 +1,105 @@
+{
+  "recordedAt": "2026-12-03T06:35:03.606286Z",
+  "scope": "Scenario reference and guide data, source provenance and same-process cached local use; not complete-edition or full-release acceptance",
+  "runtimeCommit": "b4a5d474557a61ab3deae63d90f1122ee2428ebf",
+  "buildId": "03e0b4a80dcae47bfe51",
+  "entry": "index-Bkz9_iFo.js",
+  "nodeVersion": "v24.23.0",
+  "tests": {
+    "passed": 1706,
+    "total": 1706,
+    "files": 120,
+    "failed": 0,
+    "pending": 0,
+    "newCases": 25,
+    "reportSha256": "e5faf00d2d60dca6d4afcbfa714660e9d3d5bdb7a701bba89130b5ce12a4a36c"
+  },
+  "assets": {
+    "essentialCount": 51,
+    "essentialBytes": 4616102,
+    "completeCount": 54,
+    "completeBytes": 4635611,
+    "pathChecks": "root and subdirectory passed",
+    "themeTokenChecks": 300,
+    "lowestTextContrast": 5.041
+  },
+  "changes": {
+    "oneNight": {
+      "guideSections": 24,
+      "existingSectionIdsRetained": 23,
+      "sourcesRetained": 15,
+      "dedicatedTestsPassed": 25,
+      "survivingTannerGroupOutcomes": true,
+      "originalAndCopiedTannerHunterExamples": true,
+      "minionExclusionsRetained": true,
+      "independentSourceReview": true
+    },
+    "rofaghaCapo": {
+      "guideSections": 20,
+      "sources": 11,
+      "dedicatedTestsPassed": 16,
+      "allTwelvePdfPagesIndependentlyRead": true,
+      "support": "source-reference",
+      "executableScenarioAdded": false,
+      "fullGameRulesComplete": false,
+      "ordinaryVotesNightRecruitmentVictoryGapsRetained": true
+    },
+    "dadestan": {
+      "actualCarouselSlidesRead": 11,
+      "independentVisualComparison": true,
+      "newSourceId": "CLD-WIN-PRIMARY-20261202",
+      "originalTranscriptionPreserved": true,
+      "creatorCreditNotDesignerConfirmation": true,
+      "timingAndEditionConflictsRetained": true
+    },
+    "donNativeCaptions": {
+      "freshNativeExport": true,
+      "bytes": 111452,
+      "sha256": "0d552aab5795a2c0d99505c12baa16dd90d8c8d53aaaaa9c8141df883888e4b7",
+      "timestampedRows": 841,
+      "fullTranscriptOrAudioReadClaimed": false,
+      "damagedDirectionalTokenNotNormalized": true
+    },
+    "researchCounts": {
+      "scenarios": 30,
+      "roleVersions": 202,
+      "sources": 203,
+      "incompleteQuestions": 159,
+      "historicalQuestionReviews": 376,
+      "questionStatesChanged": false
+    }
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:5188/",
+    "normalCacheActivation": true,
+    "essentialFiles": 51,
+    "hostStoppedNoListenerAndHttpUnavailable": true,
+    "freshCachedTab": true,
+    "encryptedUnlock": true,
+    "capoSections": 20,
+    "capoSetupActions": 0,
+    "oneNightSections": 24,
+    "englishAndPersian": true,
+    "antidoteExampleVerified": true,
+    "dualTannerExampleVerified": true,
+    "refreshUnlockAndGuideReopening": true,
+    "appWarningsAndErrors": 0,
+    "browserProcessStayedRunning": true
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold browser-process or OS restart",
+    "installation and interrupted update",
+    "live network disconnection",
+    "manual screen-reader and print acceptance",
+    "experienced and novice moderator sessions",
+    "new browser Backup/Restore cycle in this guide-only update"
+  ],
+  "fullRelease": {
+    "allowed": false,
+    "gateExitCode": 1,
+    "prePublishFindings": 45,
+    "catalogFinalized": false
+  },
+  "deployment": "Separate actual HTTPS receipt required"
+}
