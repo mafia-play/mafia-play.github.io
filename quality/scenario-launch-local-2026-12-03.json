@@ -1,0 +1,72 @@
+{
+  "recordedAt": "2026-12-03T08:36:55.625645Z",
+  "runtimeCommit": "6e611857afb980f468cd454f7dddf70c63ebef34",
+  "buildId": "e2a405eec2c7f49e6197",
+  "entry": "assets/index-BYD7LVvz.js",
+  "nodeVersion": "v24.23.0",
+  "testResult": {
+    "success": true,
+    "numTotalTests": 1823,
+    "numPassedTests": 1823,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "startTime": 1796286332488
+  },
+  "testFiles": 128,
+  "essentialFiles": 51,
+  "essentialBytes": 4773857,
+  "themeContrast": {
+    "passed": 300,
+    "total": 300,
+    "minimumTextRatio": 5.041
+  },
+  "backup": {
+    "path": ".local-work/backups/scenario-launch-2026-12-03/three-guides-v2.encrypted.json",
+    "bytes": 151985,
+    "sha256": "b234a6b7837c7be133fd35dfe26538e1378d7538dddb9602c3923fe7eae26f32",
+    "formatVersion": 2,
+    "encrypted": true,
+    "compressed": true,
+    "workspaces": 1,
+    "games": 3,
+    "events": 6,
+    "wrongPhraseRejected": true,
+    "restoredSeparately": true,
+    "restoredGuides": [22, 16, 16],
+    "eachRestoredReplayEvents": 2
+  },
+  "browser": {
+    "kind": "in-session Chromium",
+    "finalPreviewOrigin": "http://127.0.0.1:5190/",
+    "originalCollection": "ws_977497a7a53cdf5ff62d852ddf06f2e5",
+    "restoredCollection": "ws_d784bcff4fd8318fb6514ee4a3df525a",
+    "dadestanGame": "game-f4f91f5a-139f-40c4-9796-1114f28ad9cf",
+    "dadestanBilingualGuideSections": 22,
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "documentScrollWidth": 375,
+      "language": "fa",
+      "direction": "rtl"
+    },
+    "hostAbsent": true,
+    "listeningSockets": 0,
+    "httpConnectionRefused": true,
+    "newCachedTab": true,
+    "dadestanOfflineGuideSections": 22,
+    "offlineManualStartRulingAnnouncementAdvance": true,
+    "offlineReplayEvents": 6,
+    "reopenedRevision": 6,
+    "reopenedPhase": "recognition",
+    "testedPrivateRulingAndRoleNamesAbsentFromPublicDom": true,
+    "browserProcessRestarted": false,
+    "physicalDeviceTest": false
+  },
+  "fullRelease": {
+    "passed": false,
+    "exitCode": 1,
+    "unresolvedConditions": 45
+  },
+  "buildTestCiRan": false,
+  "scope": "quality/scenario-launch-local-2026-12-03.md"
+}
