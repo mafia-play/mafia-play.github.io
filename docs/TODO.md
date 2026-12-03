@@ -12,6 +12,10 @@ Reviewed on December 2, 2026 (Los Angeles). This is the current work index, not 
 
 The group-flow work adds bulk name entry, Save and choose scenario, a direct Set up game action, isolated group setup drafts and explicit size matching. Same-size groups can be used with Standard compositions. A group-backed setup refuses mismatching presets/favorites rather than dropping names. Local Vazirmatn and Nunito Sans replace the previous interface font. Verification and publication receipts are linked from the latest handoff.
 
+## Current setup sequence
+
+From Groups, use Set up game. Setup now shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the selected deck to named players. Each role includes its own defined abilities. Create saves the deal; private reveal and starting remain separate. `eea1249` implements this path, with [local](../quality/manual-role-setup-2026-12-02.md) and [live](../quality/manual-role-setup-live-2026-12-02.md) evidence. Builder return to the exact setup draft is the next code item.
+
 ## Questions still open
 
 The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Five review passes and 376 historical review records are preserved.

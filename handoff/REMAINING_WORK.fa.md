@@ -1,6 +1,8 @@
 # Actual capability status and remaining work
 
-Baseline audit date: 2026-12-01, from recovered source `fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e`. The original audit read code/existing evidence; fresh execution results were recorded separately in `handoff/VERIFICATION.md`. The package's dev command was corrected to run the actual development server. This English continuation updates current descriptions against published source `17fbd98` while preserving acceptance criteria and historical evidence boundaries. The [owner-approved live site](../docs/public-test-release.md) uses practical session wording without a general test banner; full-release acceptance is still incomplete.
+Baseline audit date: 2026-12-01, from recovered source `fc2685bc6fde7dbfc43a8721ac1a411bbfdf279e`. The original audit read code/existing evidence; fresh execution results were recorded separately in `handoff/VERIFICATION.md`. The package's dev command was corrected to run the actual development server. This English continuation updates current descriptions against published source `058d734` while preserving acceptance criteria and historical evidence boundaries. The [owner-approved live site](../docs/public-test-release.md) uses practical session wording without a general test banner; full-release acceptance is still incomplete.
+
+Current published source is `058d734`, artifact `d75bdc4`, build `7b796e095fd631d729c9`. Manual named-player role assignment and four setup steps are implemented in `eea1249`, with exact-deck recovery, ability previews and an offline bilingual lesson. [Local](../quality/manual-role-setup-2026-12-02.md) and [live](../quality/manual-role-setup-live-2026-12-02.md) evidence include 1,598 passing tests and encrypted partial-draft restore. The acceptance matrix below remains incomplete. Builder return to the originating setup is the next code item.
 
 ## Work completed after the baseline audit
 

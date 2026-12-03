@@ -1,6 +1,12 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Current published source is `b653900`, artifact/deployment commit `6d5c54e`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later evidence-documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source is `058d734`, runtime change `eea1249`, artifact `d75bdc4`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+
+## Verified manual role setup, December 2, 2026
+
+Runtime `eea1249` adds four setup steps, manual named-player role selection, ability previews, recoverable exact-deck choices and the bilingual offline lesson. `4c97309` records independently reviewed Classic readiness without promoting incomplete rules. All 1,598 tests in 114 files, TypeScript/build, 50 asset hashes, root/nested paths and 300 contrast checks passed locally.
+
+Source `058d734`, snapshot `d75bdc4`, build `7b796e095fd631d729c9` and manual [Pages run 47022717742](https://github.com/mafia-play/mafia-play.github.io/actions/runs/47022717742) passed the approved publication path. All 53 live files matched exact hashes. Group/manual/private/public checks and encrypted partial-draft restore/replay passed on HTTPS. All nine earlier collections remained; a tenth restored collection was added. Local host-absent restore also passed in the still-running browser. Actions is disabled again. [Local receipt](../quality/manual-role-setup-2026-12-02.md) and [live receipt](../quality/manual-role-setup-live-2026-12-02.md) preserve limits. Builder return, exact-edition completion and actual device/human acceptance remain work.
 
 ## Verified Russian guide and Capo update, December 2, 2026
 

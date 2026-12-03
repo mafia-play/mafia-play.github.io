@@ -1,0 +1,96 @@
+{
+  "recordedAt": "2026-12-03T02:59:22.320345Z",
+  "origin": "https://mafia-play.github.io/",
+  "runtimeCommit": "eea124936bc0ee8490325b248e74a28e7bd5686c",
+  "sourceCommit": "058d734374e3a2af91e618644ecdd9466f373796",
+  "artifactCommit": "d75bdc4d68c33ed54e76fd0f8a722f0741ce848f",
+  "buildId": "7b796e095fd631d729c9",
+  "entry": "index-CuAFoK3g.js",
+  "deployment": {
+    "runId": 47022717742,
+    "jobId": 143968157868,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "completedAt": "2026-12-03T02:49:46Z",
+    "runner": "ubuntu-24.04",
+    "actionsEnabledAfterRun": false,
+    "buildTestCI": false,
+    "pagesSource": "workflow",
+    "httpsEnforced": true
+  },
+  "http": {
+    "filesVerified": 53,
+    "allSizesAndSha256Match": true,
+    "reportSha256": "8249b812d95a02dc8df5ef8455df37bd34997d355f1826319c9a4b6424432f72"
+  },
+  "localVerification": {
+    "testsPassed": 1598,
+    "testFiles": 114,
+    "nodeVersion": "v24.23.0",
+    "essentialFiles": 50,
+    "essentialBytes": 4558337,
+    "completeFiles": 53,
+    "completeBytes": 4577530
+  },
+  "browser": {
+    "surface": "In-session Chromium",
+    "normalActivationAfterClientClosure": true,
+    "groupSetup": {
+      "rosterSize": 9,
+      "fourStepsVisible": true,
+      "manualSelectionSurvivedRefresh": true,
+      "incompleteCreationBlocked": true,
+      "explicitFillKeptChoice": true,
+      "initialReplayEvents": 2,
+      "privateCardMatchedChoice": true,
+      "hideNextCoveredCard": true,
+      "allocationEditorHiddenAfterDisclosure": true
+    },
+    "publicDisplay": {
+      "showedPreparingAndRoster": true,
+      "omittedPrivateRolesAndControls": true
+    },
+    "restore": {
+      "version": 2,
+      "compression": "gzip",
+      "encryptedFile": true,
+      "newEncryptedCollection": true,
+      "earlierCollectionCount": 9,
+      "earlierCollectionIdsRetained": true,
+      "totalCollectionsAfterRestore": 10,
+      "importedGames": 1,
+      "importedSavedRecords": 2,
+      "importedEvents": 2,
+      "partialManualDraftRetained": true,
+      "createdNinePlayerGameAfterExplicitFill": true,
+      "newGameReplayBeforeRefresh": true,
+      "newGameReplayAfterRefreshUnlock": true,
+      "newGameReplayEvents": 2
+    },
+    "savedRulesDialogOpened": true,
+    "newSetupLessonEnglishAndPersian": true,
+    "offlineReadinessCount": 50,
+    "persianMobile": {
+      "viewportRequested": [390, 844],
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375,
+      "roleSelectorsVisible": true
+    },
+    "checkedFinalTabConsoleWarningsAndErrors": 0,
+    "finishedAtNormalPersianRootStartup": true
+  },
+  "fullRelease": {
+    "allowed": false,
+    "catalogFinalized": false,
+    "prePublicationFindings": 45,
+    "postPublicationFindings": 46
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold process or OS restart",
+    "real installation or interrupted update",
+    "live network disconnection",
+    "manual accessibility and print acceptance",
+    "experienced and novice moderator sessions"
+  ]
+}

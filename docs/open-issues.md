@@ -1,10 +1,12 @@
 # Open implementation issues
 
-This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `17fbd98`; [current evidence](../quality/groups-fonts-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
+This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `058d734`; [current evidence](../quality/manual-role-setup-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
 
 ## Current release blockers and implementation queue
 
 The [current TODO index](TODO.md) lists every F01 through F30 acceptance item and distinguishes actual product gaps from unperformed checks. The [question register](open-questions-2026-12-02.md) lists all 159 currently incomplete numbered questions. The group-flow review found disconnected setup, blocked Standard group selection and single-name-only entry; `4f8a5ab` fixes those paths and preserves saved data. [Scoped verification](../quality/groups-fonts-2026-12-02.md) covers bulk entry, isolated group drafts, explicit size matching, font replacement and host-absent encrypted restore. Wider device and human acceptance is still pending.
+
+The role-choice review is implemented in `eea1249`: four visible setup steps, named-player manual choices, pinned role abilities, exact counts, explicit changed-context recovery and persisted Backup-compatible drafts. [Current local](../quality/manual-role-setup-2026-12-02.md) and [live](../quality/manual-role-setup-live-2026-12-02.md) evidence include the final 1,598-test run and host-absent restore. The next setup code task is carrying the selected scenario into Builder and returning with an explicitly saved personal version.
 
 Generic protection/blocking/redirection, actor order, staged voting, individual winners, deferred entry effects, private item inventory, ability grants/transfers and compressed Backup are implemented and tested within explicit contracts. Simultaneous resolution, weighted/multiple-target voting, item powers and reactive transfers block automatic support only for an actual committed profile that requires them. ADR-004 permits an explicit honest manual fallback; do not invent every possible mechanic as a universal precondition for release.
 

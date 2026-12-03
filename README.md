@@ -4,9 +4,11 @@ I am building Mafia Play (مافیابازی) to run an in-person Mafia game fro
 
 Use Mafia Play at [mafia-play.github.io](https://mafia-play.github.io/). Prepare the players and roles, follow your chosen rules and keep the session on your own device. Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io).
 
-Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/groups-fonts-live-2026-12-02.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
+Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/manual-role-setup-live-2026-12-02.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
 
 For a regular group, open Groups and paste one name per line. Choose Save and choose scenario, or Set up game on an existing group. Setup keeps the roster in its own draft and shows presets matching its size. Names in a saved group and previous games stay unchanged. The interface bundles Vazirmatn for Persian and Nunito Sans for English, including their offline files and license notices.
+
+In setup, choose the scenario in step 1, review role counts and abilities in step 2, and check names in step 3. Step 4 offers I choose each player's role beside Random and In seat order. Each role brings its own abilities. Create saves the deal with cards covered; reveal privately and start play separately. The Learn section explains the same steps offline.
 
 The [current TODO list](docs/TODO.md) separates product gaps, research and all 30 feature acceptance rows. The [numbered question register](docs/open-questions-2026-12-02.md) lists all 159 currently incomplete questions with their remaining evidence needs.
 
