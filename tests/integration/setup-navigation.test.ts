@@ -429,6 +429,7 @@ describe('game setup interaction flow', () => {
       'mafia-play-classic10@1.0.0',
       'mafia-play-jester6-night@1.0.0',
       'mafia-play-jester6-any-vote@1.0.0',
+      'mafia-play-dadestan10@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });
@@ -486,6 +487,52 @@ describe('game setup interaction flow', () => {
       winRules: [],
     });
     expect(submitted.scenario.guide.sections).toHaveLength(22);
+    expect(submitted.players).toEqual(players);
+  });
+
+  it('pins the selected Dadsetan table and first-day window with the retained players', async () => {
+    const { runner } = mount();
+    const players = structuredClone(bridge.draft.value.players);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'mafia-play-dadestan10@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-play-dadestan10@1.0.0',
+      mode: 'standard',
+      presetId: 'dadestan10',
+      counts: {
+        boss: 1,
+        destroyer: 1,
+        trickster: 1,
+        detective: 1,
+        guardian: 1,
+        sniper: 1,
+        doctor: 1,
+        prosecutor: 1,
+        citizen: 2,
+      },
+      players,
+    });
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toMatchObject({
+      id: 'mafia-play-dadestan10',
+      version: '1.0.0',
+      execution: 'manual',
+      initialPhaseId: 'intro-day',
+      winRules: [],
+    });
+    expect(submitted.scenario.guide.sections).toHaveLength(22);
+    expect(
+      submitted.scenario.phases.find((phase: { id: string }) => phase.id === 'recognition').transitions[0].to,
+    ).toBe('first-day');
+    expect(
+      submitted.scenario.roles.find((role: { id: string }) => role.id === 'prosecutor').description.en,
+    ).toContain('one other living player or pass');
     expect(submitted.players).toEqual(players);
   });
 

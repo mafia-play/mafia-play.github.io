@@ -69,7 +69,7 @@ function baseline() {
       value[kind].push(...structuredClone(addition[kind]));
   }
   // The generator appends this unchanged project source after reconciliation.
-  // Retain it in the fixture so the preservation check covers all 203 sources.
+  // Retain it so preservation covers every source, including later additions.
   value.sources.push(
     structuredClone(published.sources.find((source) => source.id === 'PROJECT-ART-20261123')),
   );
@@ -111,11 +111,11 @@ describe('separate Rofagha Representative native-caption profile', () => {
   });
 
   it('adds one exact source while preserving all prior source identities, objects and access history', () => {
-    expect(before.sources).toHaveLength(203);
-    expect(after.sources).toHaveLength(204);
     expect(update.sources).toHaveLength(1);
+    expect(after.sources).toHaveLength(before.sources.length + update.sources.length);
     expect(source).toEqual(update.sources[0]);
-    expect(new Set(after.sources.map((item) => item.id)).size).toBe(204);
+    expect(new Set(before.sources.map((item) => item.id)).size).toBe(before.sources.length);
+    expect(new Set(after.sources.map((item) => item.id)).size).toBe(after.sources.length);
     expect(after.sources.filter((item) => item.id !== sourceId)).toEqual(before.sources);
     for (const prior of before.sources)
       expect(

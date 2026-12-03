@@ -4,6 +4,7 @@ import { looneyWerewolfBase } from '../../data/looney-werewolf';
 import { mafiaPersianRussianBase } from '../../data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../data/scenarios/mafia-play-jester6';
+import { mafiaPlayDadestan10 } from '../../data/scenarios/mafia-play-dadestan10';
 import type { ScenarioDefinition } from '../../domain/types';
 import { scenarioKey } from './packages';
 
@@ -16,6 +17,7 @@ export const projectScenarios: readonly ScenarioDefinition[] = [
   mafiaPlayClassic10,
   mafiaPlayJester6Night,
   mafiaPlayJester6AnyVote,
+  mafiaPlayDadestan10,
 ];
 const legacyProjectScenarios: readonly ScenarioDefinition[] = [workshopScenario];
 export const projectBuilderId = (s: ScenarioDefinition) => `project:${scenarioKey(s)}`;

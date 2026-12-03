@@ -7,6 +7,7 @@ import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../src/data/scenarios/mafia-play-jester6';
+import { mafiaPlayDadestan10 } from '../../src/data/scenarios/mafia-play-dadestan10';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
 import { Button } from '../../src/ui/components';
@@ -53,6 +54,23 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('offers the Dadsetan table guide and retains its explicit choices in both languages', () => {
+    const view = mount();
+    view.choose(mafiaPlayDadestan10.name.en);
+    expect(view.content().props.guide).toBe(mafiaPlayDadestan10.guide);
+    expect(view.content().props.sources).toBe(mafiaPlayDadestan10.provenance.sources);
+    expect(view.content().props.guide.sections).toHaveLength(22);
+    expect(text(view.runner.value)).toContain('Set up a game');
+    const markup = renderToStaticMarkup(createElement(ScenarioGuideContent, view.content().props as any));
+    expect(markup).toContain('one other living player or pass');
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(mafiaPlayDadestan10.guide);
+    const selected = elements(view.runner.value).find((node) => node.props['aria-pressed'] === true)!;
+    expect(text(selected)).toBe(mafiaPlayDadestan10.name.fa);
+    expect(text(view.runner.value)).toContain('آماده‌سازی بازی');
+  });
+
   it('keeps the two Jester guides distinct while switching variants and language', () => {
     const view = mount();
     view.choose(mafiaPlayJester6Night.name.en);

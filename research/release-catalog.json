@@ -750,6 +750,53 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
       }
+    },
+    {
+      "candidateId": "mafia-play-dadestan10-owner-table-2026-12-03",
+      "baselineResearchIds": ["fa_dadestan_club_lahijan"],
+      "versionBasis": "A separate Mafia Play table version with explicit owner decisions received through 2026-12-03; not a publisher printing or replacement of its research dossier.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Mafia Play Dadsetan10",
+      "ownerDecisionRecord": "docs/dadestan10-table-rules.md",
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "A distinct manual table profile with 22 bilingual guide sections, an exact fixed deck, private role instructions and explicit recorded outcomes. Automatic powers, ballots and wins are not configured.",
+        "definition": "src/data/scenarios/mafia-play-dadestan10.ts",
+        "definitionId": "mafia-play-dadestan10@1.0.0",
+        "sourceReview": "docs/dadestan10-table-rules.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, offline and human-moderator acceptance remains part of full-release verification; no publisher or automatic certification follows from these table choices.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "Preserve publisher-edition research questions and all existing games. This separately named profile pins the chosen table rules and guide in each new game and Backup.",
+      "sourceRefs": [
+        {
+          "id": "MPD-01",
+          "url": "https://www.instagram.com/p/DfjvT7vCCB8/",
+          "title": "Win Club Lahijan: eleven Dadsetan role cards",
+          "accessedAt": "2026-12-03",
+          "accessType": "All eleven carousel images visually read and independently reviewed on 2026-12-02; slides 1-10 supply roster and role clauses. Post time 2026-11-10T10:54:45.000Z, edited-caption time 2026-11-17T17:15:37.000Z. See research/verification/dadestan-primary-carousel-2026-12-02.md. User-image byte identity and rules designer remain unproved; content credit is not designer authority."
+        },
+        {
+          "id": "MPD-02",
+          "url": "https://www.youtube.com/watch?v=HiJRI7zdJJ4",
+          "title": "Win Complex: complete Dadsetan native automatic captions",
+          "accessedAt": "2026-12-03",
+          "accessType": "All 45 Persian auto-generated caption rows, 0:00-4:57, read from the native export; 6441 bytes, SHA-256 bd6e84707bae64f0f07025227b42b8f8288a190d741070cd2d4f15b1138e91e3. Root observed winclub_complex, duration 4:58 and publication 2026-10-21. No independent audio verification. 1:17-1:39 describes a conditional next-day exit, not a persistent later-day link. See research/verification/dadestan-win-native-2026-12-02.md."
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
+      }
     }
   ],
   "researchQueues": [

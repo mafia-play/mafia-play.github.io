@@ -1,0 +1,76 @@
+{
+  "format": "mafia-research-update",
+  "version": 1,
+  "asOf": "2026-12-03",
+  "audit": {
+    "purpose": "Reconcile the current Dadsetan source summary with the complete native Win teaching captions while preserving historical access records and the separate owner table profile.",
+    "sourceMemo": "research/verification/dadestan-win-native-2026-12-02.md",
+    "ownerTableRecord": "docs/dadestan10-table-rules.md",
+    "scope": "Five current scenario fields and one source only. No role, questionnaire state, support level, baseline or release promotion.",
+    "nativeCapture": {
+      "path": ".local-work/sources/dadestan-native-2026-12-02/win-dadestan-native.txt",
+      "bytes": 6441,
+      "sha256": "bd6e84707bae64f0f07025227b42b8f8288a190d741070cd2d4f15b1138e91e3",
+      "timestampedRows": 45,
+      "firstTimestamp": "0:00",
+      "lastTimestamp": "4:57",
+      "videoId": "HiJRI7zdJJ4",
+      "language": "fa",
+      "captions": "auto-generated",
+      "fullCaptionTextRead": true,
+      "audioVerified": false
+    },
+    "sourceDestroyerClause": {
+      "locator": "01:17-01:39",
+      "followingDayActorExitIsConditional": true,
+      "laterDayPersistenceEstablished": false,
+      "completeTargetEligibilityEstablished": false
+    },
+    "preservedPriorSourceIds": [
+      "CLD-S01",
+      "CORE-WIN-DADESTAN-VIDEO",
+      "CORE-FARID-DADESTAN",
+      "USR-PANAHBAN-20261123",
+      "CLD-WIN-PRIMARY-20261202"
+    ]
+  },
+  "sources": [
+    {
+      "id": "CLD-WIN-NATIVE-20261203",
+      "title": "آموزش دادستان وین کامپلکس، متن کامل زیرنویس خودکار فارسی",
+      "publisher": "کانال winclub_complex؛ توضیحات ویدیو طراحی را به اتاق فکر وین کامپلکس نسبت می‌دهد",
+      "url": "https://www.youtube.com/watch?v=HiJRI7zdJJ4",
+      "sourceDate": "2026-10-21",
+      "accessedAt": "2026-12-03",
+      "access": "متن کامل ۴۵ ردیف زیرنویس خودکار فارسی در بازه 00:00 تا 04:57 از ویدیوی 4:58 خوانده شد؛ اثرانگشت و اندازه فایل متن ثبت شده‌اند.",
+      "relationship": "آموزش منتشرشده توسط کانال وین کامپلکس؛ ادعای طراحی از توضیحات خود ناشر است",
+      "limits": "صدا مستقلا بررسی نشده و خواندن زیرنویس، تماشای کامل ویدیو نیست. این درس، همسانی نسخه با کاروسل CLUB LAHIJAN یا تصاویر اصلی کاربر را ثابت نمی‌کند. شرط نابودگر در 01:17-01:39 به خروج خودش در روز بعد وابسته است؛ استمرار پیوند در روزهای بعد، جدول کامل هدف‌ها، رأی عادی، ترتیب کامل شب و برد در متن تعیین نشده‌اند. پیوند پایدار و سایر قواعد میز مافیابازی، انتخاب محلی جدا هستند.",
+      "artifactSha256": "bd6e84707bae64f0f07025227b42b8f8288a190d741070cd2d4f15b1138e91e3",
+      "artifactBytes": 6441,
+      "artifactTimestampedRows": 45
+    }
+  ],
+  "scenarioPatches": [
+    {
+      "id": "fa_dadestan_club_lahijan",
+      "fields": {
+        "0": "رونویسی تاریخی کاربر CLD-S01، کاروسل یازده‌تصویری وین کلاب و آموزش وین کامپلکس جدا نگهداری می‌شوند. کاروسل در ۲۰۲۶-۱۲-۰۲ بصری خوانده شد. متن کامل ۴۵ ردیف زیرنویس خودکار آموزش وین، 00:00 تا 04:57، اکنون خوانده و با اثرانگشت ثبت شده است؛ انتشار ویدیو ۲۰۲۶-۱۰-۲۱ است، نه شماره ویرایش قواعد. رکورد قدیمی عنوان و توضیحات با همان تاریخ دسترسی حفظ می‌شود. [CLD-S01؛ CORE-WIN-DADESTAN-VIDEO؛ CLD-WIN-PRIMARY-20261202؛ CLD-WIN-NATIVE-20261203]",
+        "1": "همسانی قواعد کاروسل CLUB LAHIJAN، تصاویر اصلی کاربر و درس وین کامپلکس هنوز ثابت نیست. در کاروسل، خروج مشترک روز بعد پس از حدس درست نوشته شده، اما شرط خروج مستقل نابودگر چاپ نشده است. درس وین صریحا خروج هدف را به خروج نابودگر در روز بعد وابسته می‌کند. نام، تاریخ انتشار و ادعای طراح بودن ناشر، مجوز ادغام این متن‌ها نیست. [CLD-S01؛ CLD-WIN-PRIMARY-20261202، تصویر۴؛ CLD-WIN-NATIVE-20261203، 01:17-01:39]",
+        "14": "درس وین در 01:17-01:39 می‌گوید پس از حدس درست نقش شهروند، اگر نابودگر روز بعد خارج شود، هدف همراه او می‌رود؛ از ادامه این پیوند در روزهای بعد، چند پیوند هم‌زمان یا حدس تازه هنگام انتظار حرفی نمی‌زند. عبارت همه نقش‌ها با مثال شهروند ساده، جدول کامل هدف مرده، خود و مافیا را تعیین نمی‌کند. The carousel retains a night-kill purpose and a following-day joint exit; it does not print Farid’s later-exit condition. در نسخه جداگانه میز مافیابازی، پیوند پایدارِ تنها یک هدف، هدف فقط شهروند زنده، منع حدس هنگام پیوند فعال و مثبت‌شدن استعلام رئیس زیر وارونگی، قواعد انتخابی محلی‌اند؛ این‌ها حل منتشرشده اختلاف منبع نیستند. اثر امان‌نامه بر ورود عادی و جدول کامل تقدم همان نسخه منبع همچنان نباید از قرارداد میز قرض گرفته شوند. [CLD-S01؛ CORE-FARID-DADESTAN؛ CLD-WIN-PRIMARY-20261202، تصویر۴؛ CLD-WIN-NATIVE-20261203]",
+        "16": "این پرونده، مرجع پژوهشی نسخه‌های منبع است و قواعد منتشرشده آن هنوز برای رأی عادی، ترتیب کامل شب و برد کامل نیستند؛ اجرای خودکار این نسخه‌ها تایید نشده است. تعریف دستی جداگانه mafia-play-dadestan10 برای قواعد انتخابی میز مافیابازی است، نه تایید رسمی یا بازنویسی کاروسل و درس وین. انتخاب‌های محلیِ پیوند پایدار و تعامل‌ها در همان تعریف و راهنمای ذخیره‌شده‌اش مشخص می‌شوند. [CLD-WIN-PRIMARY-20261202؛ CLD-WIN-NATIVE-20261203]",
+        "18": "همه یازده تصویر کاروسل، رونویسی تاریخی کاربر و شرح ثانویه Farid بررسی شده‌اند. افزون بر شناسایی قدیمی ویدیو از عنوان و توضیحات، اکنون تمام ۴۵ ردیف زیرنویس خودکار فارسی آموزش وین در 00:00 تا 04:57 خوانده شده است؛ صدا تطبیق مستقل نشده و ویدیو کامل تماشا نشده است. کپشن خودکار شاهد محدود همین متن است، نه شرط برد، جدول رأی یا تایید پیوند پایدار. کاربر نام قبلی پناهبان را به همین پرونده ارجاع داده بود؛ این توضیح هویت، قواعد نامعلوم را نمی‌بندد. رکوردهای قدیمی، اختلاف نسخه‌ها و وضعیت پرسش‌ها حفظ می‌شوند و پروفایل دستی میز جداست. [CLD-S01؛ CORE-FARID-DADESTAN؛ CORE-WIN-DADESTAN-VIDEO؛ USR-PANAHBAN-20261123؛ CLD-WIN-PRIMARY-20261202؛ CLD-WIN-NATIVE-20261203]"
+      },
+      "sourceIds": [
+        "CLD-S01",
+        "CORE-WIN-DADESTAN-VIDEO",
+        "CORE-FARID-DADESTAN",
+        "USR-PANAHBAN-20261123",
+        "CLD-WIN-PRIMARY-20261202",
+        "CLD-WIN-NATIVE-20261203"
+      ]
+    }
+  ],
+  "rolePatches": [],
+  "questions": [],
+  "searchLog": []
+}
