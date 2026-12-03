@@ -18,6 +18,7 @@ export function ManualAssignmentEditor({
   onChange,
   onRestart,
   onFill,
+  onReview,
 }: {
   scenario: ScenarioDefinition;
   players: readonly PlayerInput[];
@@ -29,6 +30,7 @@ export function ManualAssignmentEditor({
   onChange: (assignments: ManualRoleAssignment[]) => void;
   onRestart: () => void;
   onFill: () => void;
+  onReview?: () => void;
 }) {
   const { t, n, prefs } = usePrefs();
   const selected = new Map(snapshot?.assignments.map((entry) => [entry.playerId, entry.roleId]) || []);
@@ -59,10 +61,52 @@ export function ManualAssignmentEditor({
         <div className="notice notice-warn" role="status">
           <p>
             {t(
-              'سناریو، ترکیب یا فهرست بازیکنان عوض شده است. انتخاب‌های قبلی حفظ شده‌اند و برای بازی جدید استفاده نمی‌شوند. برای این ترکیب، تخصیص تازه را شروع کن.',
-              'The scenario, deck or roster changed. Earlier choices are retained and will not be used for this game. Start new assignments for the current deck.',
+              'سناریو، ترکیب یا فهرست بازیکنان عوض شده است. انتخاب‌های قبلی برای بررسی حفظ شده‌اند. تخصیص را مرور کن یا انتخاب تازه را شروع کن.',
+              'The scenario, deck or roster changed. Earlier choices are retained for review. Review them or start new assignments.',
             )}
           </p>
+          {onReview && (
+            <details className="manual-choice-review">
+              <summary>
+                {t('مرور انتخاب‌های قبلی با قواعد فعلی', 'Review earlier choices with the current rules')}
+              </summary>
+              <p>
+                {t(
+                  'نقش هر نام و توانایی‌های نسخه فعلی را بررسی کن. تایید این فهرست، فقط همین انتخاب‌ها را نگه می‌دارد؛ جای خالی را پر نمی‌کند.',
+                  'Check each name’s role and the current version’s abilities. Confirming keeps only these choices; it does not fill empty seats.',
+                )}
+              </p>
+              <div className="manual-assignment-list">
+                {players.map((player, index) => {
+                  const roleId = selected.get(player.id);
+                  const role = roleId ? roles.get(roleId) : undefined;
+                  return (
+                    <div className="manual-assignment-row" key={player.id}>
+                      <strong>
+                        <bdi>
+                          {n(index + 1)}. {player.name}
+                        </bdi>
+                      </strong>
+                      <p>
+                        {role
+                          ? roleControlText(
+                              role.name[prefs.language] || role.name.fa || role.name.en || role.id,
+                              roleOrigin(scenario, role.id),
+                              role.id,
+                              prefs.language,
+                            )
+                          : t('هنوز انتخاب نشده', 'Not chosen yet')}
+                      </p>
+                      {role && <RoleAbilityPreview role={role} scenario={scenario} describe />}
+                    </div>
+                  );
+                })}
+              </div>
+              <Button disabled={disabled} onClick={onReview}>
+                {t('نگه داشتن این انتخاب‌ها با قواعد فعلی', 'Keep these choices with the current rules')}
+              </Button>
+            </details>
+          )}
           <Button variant="secondary" disabled={disabled} onClick={onRestart}>
             {t('شروع تخصیص برای ترکیب فعلی', 'Start assignments for this deck')}
           </Button>

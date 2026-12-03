@@ -48,8 +48,12 @@ const lessons = [
         'Create and open game saves the assignments with cards still covered and the game unstarted. Reveal each card privately, hide it, then start separately. Changing the scenario, deck or roster membership requires reviewing assignments again.',
       ],
       [
-        'در سناریوهای دستی، متن نقش و راهنمای سناریو روش اجرای توانایی را مشخص می‌کند و گرداننده نتیجه را ثبت می‌کند. برای تغییر خود توانایی‌ها، پیش از ساخت بازی نسخه شخصی سناریو را در سناریوساز ذخیره و انتخاب کن.',
-        'In manual scenarios, the role text and scenario guide explain the ability and the moderator records its outcome. To change the abilities themselves, save and select a personal version in Scenario builder before creating the game.',
+        'برای تغییر توانایی‌ها، در گام ۲ «ویرایش نقش‌ها و توانایی‌ها» را بزن. نقش را در سناریوساز ویرایش کن و «ذخیره و استفاده در آماده‌سازی» را بزن تا با همان نام‌ها و تعداد کارت‌ها برگردی. «بازگشت به آماده‌سازی» ویرایش را برای ادامه نگه می‌دارد، اما هنوز قواعد بازی را عوض نمی‌کند.',
+        'To change abilities, choose Edit roles and abilities in step 2. Edit the role in Builder, then Save and use in setup to return with the same names and card counts. Back to setup keeps your edits for Resume without applying them yet.',
+      ],
+      [
+        'پس از تغییر نسخه قواعد، انتخاب‌های قبلی نقش هر بازیکن را در گام ۴ بررسی و تایید کن. در سناریوهای دستی، متن نقش و راهنمای سناریو روش اجرای توانایی را مشخص می‌کند و گرداننده نتیجه را ثبت می‌کند. تغییر متن، اجرای خودکار ایجاد نمی‌کند.',
+        'After changing the rules version, review and confirm earlier player-role choices in step 4. In manual scenarios, the role text and guide explain the ability and the moderator records its outcome. Editing text does not create automatic behavior.',
       ],
     ],
   },

@@ -18,6 +18,7 @@ import { UsageModePicker } from '../ui/UsageModePicker';
 import { getOfflineStatus, type OfflineStatus } from '../offline/client';
 import { Dashboard } from '../features/Dashboard';
 import { setupRouteKey } from './setup';
+import { parseSetupBuilderRoute, setupOriginRouteKey } from '../features/setup/setupBuilderRoutes';
 const SetupPage = lazy(() =>
   import('../features/SetupPage').then((module) => ({ default: module.SetupPage })),
 );
@@ -253,6 +254,7 @@ function Shell({
         favoriteId={parameters.get('favorite') || undefined}
         groupId={parameters.get('group') || undefined}
         task={parameters.get('task') === 'distributor' ? 'distributor' : undefined}
+        initialStep={parameters.get('step') === 'roles' ? 'roles' : undefined}
       />
     );
   else if (path.startsWith('/game/')) {
@@ -277,7 +279,30 @@ function Shell({
     try {
       scenarioId = path.slice(9) ? decodeURIComponent(path.slice(9)) : undefined;
     } catch {}
-    content = <BuilderPage key={scenarioId || 'new'} scenarioId={scenarioId} navigate={go} />;
+    const setupTarget = parseSetupBuilderRoute(parameters);
+    content =
+      setupTarget === null || (setupTarget && scenarioId) ? (
+        <Empty
+          title={t('نشانی ویرایش معتبر نیست', 'This editor link is invalid')}
+          action={<Button onClick={() => go('/new')}>{t('آماده‌سازی بازی', 'Game setup')}</Button>}
+        >
+          {t(
+            'از آماده‌سازی بازی، قواعد موردنظر را برای ویرایش باز کن.',
+            'Open the rules to edit from game setup.',
+          )}
+        </Empty>
+      ) : (
+        <BuilderPage
+          key={
+            setupTarget
+              ? `${setupTarget.requestId}:${setupOriginRouteKey(setupTarget.origin)}`
+              : scenarioId || 'new'
+          }
+          scenarioId={scenarioId}
+          setupTarget={setupTarget}
+          navigate={go}
+        />
+      );
   } else if (path === '/groups') content = <GroupsPage navigate={go} />;
   else if (path === '/stats') content = <StatsPage />;
   else if (path === '/learn') content = <LearningPage navigate={go} />;

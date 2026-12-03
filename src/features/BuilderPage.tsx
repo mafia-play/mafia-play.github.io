@@ -26,6 +26,15 @@ import { AbilityOwnershipEditor } from './catalog/AbilityOwnershipEditor';
 import { CompositionEditor } from './catalog/CompositionEditor';
 import { ScenarioGuideEditor } from './catalog/ScenarioGuideEditor';
 import { canonicalJson } from '../storage/json';
+import { sameJson } from '../domain/safety';
+import { SetupBuilderLoader, type SetupBuilderTarget } from './setup/SetupBuilderLoader';
+import {
+  commitSetupBuilderVersion,
+  readSetupBuilderReview,
+  SetupBuilderError,
+  type SetupBuilderReview,
+} from './setup/setupBuilderTransfer';
+import { setupBuilderDraftId, setupOriginRouteKey, setupPath } from './setup/setupBuilderRoutes';
 import { roleOrigin } from '../domain/composition';
 import { roleControlText, roleOriginCaption } from '../ui/role-origin';
 import {
@@ -51,9 +60,9 @@ import {
 } from './catalog/packages';
 import './catalog/catalog.css';
 
-function draftOf(source?: ScenarioDefinition, projectCopy = false): ScenarioDefinition {
+function draftOf(source?: ScenarioDefinition, projectCopy = false, copyId?: string): ScenarioDefinition {
   const template: ScenarioDefinition = JSON.parse(JSON.stringify(source ?? manualScenario));
-  const id = source && !projectCopy ? source.id : newId('scenario');
+  const id = source && !projectCopy ? source.id : copyId || newId('scenario');
   return {
     ...template,
     id,
@@ -161,35 +170,85 @@ function packageIssueText(error: unknown, t: (fa: string, en: string) => string)
   );
 }
 
-export function BuilderPage(props: { scenarioId?: string; navigate: (path: string) => void }) {
+export function BuilderPage(props: {
+  scenarioId?: string;
+  setupTarget?: SetupBuilderTarget;
+  navigate: (path: string) => void;
+}) {
   const { session } = useApp();
+  if (props.setupTarget) {
+    const target = props.setupTarget;
+    return (
+      <SetupBuilderLoader
+        key={`${session?.workspaceId ?? 'guest'}:${setupOriginRouteKey(target.origin)}:${target.requestId}`}
+        target={target}
+        navigate={props.navigate}
+      >
+        {(review) => (
+          <BuilderEditor
+            key={`${session?.workspaceId ?? 'guest'}:${setupOriginRouteKey(target.origin)}:${target.requestId}`}
+            setup={{ target, review }}
+            navigate={props.navigate}
+          />
+        )}
+      </SetupBuilderLoader>
+    );
+  }
   return <BuilderEditor key={`${session?.workspaceId ?? 'guest'}:${props.scenarioId ?? 'new'}`} {...props} />;
 }
-function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate: (path: string) => void }) {
+function BuilderEditor({
+  scenarioId,
+  navigate,
+  setup,
+}: {
+  scenarioId?: string;
+  navigate: (path: string) => void;
+  setup?: { target: SetupBuilderTarget; review: SetupBuilderReview };
+}) {
   const { scenarios, saveDocument, store, session, saving, notify, report } = useApp();
   const { t, prefs, n } = usePrefs();
+  const [setupReview, setSetupReview] = useState(setup?.review);
+  const [returnBusy, setReturnBusy] = useState(false);
+  const returnInFlight = useRef(false);
+  const [returnIssue, setReturnIssue] = useState(false);
+  const rolesSection = useRef<HTMLDetailsElement>(null);
+  const setupRequest = setupReview?.value.builderRequest;
   const personalSource =
     scenarioId && !scenarioId.startsWith('project:')
       ? scenarios.find((s) => s.id === scenarioId || s.value.id === scenarioId)
       : undefined;
   const projectSource = !personalSource ? findProjectScenario(scenarioId) : undefined;
-  const source =
-    personalSource ??
-    (projectSource ? { id: projectBuilderId(projectSource), value: projectSource } : undefined);
-  const builderDraftKey = `draft.builder.${scenarioId ?? 'new'}`;
-  const persisted = useDraft<ScenarioDefinition>(
+  const source = setupRequest
+    ? { id: 'setup-pinned-source', value: setupRequest.sourceScenario }
+    : (personalSource ??
+      (projectSource ? { id: projectBuilderId(projectSource), value: projectSource } : undefined));
+  const builderDraftKey = setup
+    ? setupBuilderDraftId(setup.target.origin, setup.target.requestId)
+    : `draft.builder.${scenarioId ?? 'new'}`;
+  const storedDraft = useDraft<ScenarioDefinition>(
     builderDraftKey,
-    () => draftOf(source?.value, !!projectSource),
+    () =>
+      setupRequest
+        ? draftOf(
+            setupRequest.sourceScenario,
+            setupRequest.sourceScenario.provenance.kind !== 'user',
+            setupRequest.copyScenarioId,
+          )
+        : draftOf(source?.value, !!projectSource),
     validScenarioDraft,
   );
+  const persisted = {
+    ...storedDraft,
+    update: (next: ScenarioDefinition) => !returnInFlight.current && storedDraft.update(next),
+  };
   const draft = persisted.value;
   const [dirty, setDirty] = useState(false);
   const [compositionOpen, setCompositionOpen] = useState(false);
   const [compositionStored, setCompositionStored] = useState(false);
   const [compositionStarting, setCompositionStarting] = useState(false);
   const compositionStartingRef = useRef(false);
-  const currentBuilder = useRef({ draft, persisted, store, session, scenarios });
-  currentBuilder.current = { draft, persisted, store, session, scenarios };
+  const currentBuilder = useRef({ draft, persisted, store, session, scenarios, setupReview });
+  currentBuilder.current = { draft, persisted, store, session, scenarios, setupReview };
   const compositionTarget = useRef<{
     store: NonNullable<typeof store>;
     session: NonNullable<typeof session>;
@@ -216,7 +275,14 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
     [showDiff, setShowDiff] = useState(false);
   const label = (x: LocalizedText) => x[prefs.language] || x.fa || x.en;
   const openComposition = async () => {
-    if (!store || !session || persisted.conflict || !persisted.ready || compositionStartingRef.current)
+    if (
+      !store ||
+      !session ||
+      persisted.conflict ||
+      !persisted.ready ||
+      compositionStartingRef.current ||
+      returnInFlight.current
+    )
       return;
     compositionStartingRef.current = true;
     setCompositionStarting(true);
@@ -406,7 +472,10 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
   const notes = useMemo(() => structuralNotes(draft), [draft]);
   const exists = scenarios.some((s) => s.id === scenarioKey(draft));
   const titlePresent = !!(draft.name.fa.trim() || draft.name.en.trim());
-  const comparison = scenarios.find((s) => s.id === compareId)?.value ?? findProjectScenario(compareId);
+  const comparison =
+    setupRequest && compareId === 'setup-pinned-source'
+      ? setupRequest.sourceScenario
+      : (scenarios.find((s) => s.id === compareId)?.value ?? findProjectScenario(compareId));
   const diff = comparison ? scenarioDiff(comparison, draft) : [];
   const roleLabel = (role: RoleDefinition) => {
     const origin = roleOrigin(draft, role.id);
@@ -416,22 +485,154 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
   const abilityOptions = draft.roles.flatMap((r) =>
     r.abilities.map((a) => ({ id: a.id, label: `${roleLabel(r)} · ${label(a.name)}` })),
   );
-  const save = async () => {
-    if (!result.valid || !titlePresent || exists) {
+  const preparedValue = {
+    ...draft,
+    provenance: { ...draft.provenance, kind: 'user' as const, declaredRulesStatus: 'custom' as const },
+  };
+  const matchingSaved = scenarios.some(
+    (entry) => entry.id === scenarioKey(preparedValue) && sameJson(entry.value, preparedValue),
+  );
+  const sourceChanged = !!setupReview && setupReview.value.scenarioKey !== setupRequest?.sourceScenarioKey;
+  const setupLocation = () => {
+    const path = setupPath(setup!.target.origin);
+    return `${path}${path.includes('?') ? '&' : '?'}step=roles`;
+  };
+  const beginReturnAction = () => {
+    if (
+      returnInFlight.current ||
+      saving ||
+      !store ||
+      !session ||
+      !persisted.ready ||
+      persisted.conflict ||
+      compositionStartingRef.current ||
+      compositionOpen
+    )
+      return null;
+    returnInFlight.current = true;
+    setReturnBusy(true);
+    const fingerprint = canonicalJson(draft);
+    const reviewed = setupReview;
+    return () =>
+      builderAlive.current &&
+      currentBuilder.current.store === store &&
+      currentBuilder.current.session === session &&
+      currentBuilder.current.setupReview === reviewed &&
+      canonicalJson(currentBuilder.current.draft) === fingerprint &&
+      !currentBuilder.current.persisted.conflict;
+  };
+  const endReturnAction = () => {
+    returnInFlight.current = false;
+    if (
+      builderAlive.current &&
+      currentBuilder.current.store === store &&
+      currentBuilder.current.session === session
+    )
+      setReturnBusy(false);
+  };
+  const leaveBuilder = async (path: string) => {
+    if (!setup && (!store || !session)) {
+      navigate(path);
+      return;
+    }
+    const isCurrent = beginReturnAction();
+    if (!isCurrent) return;
+    try {
+      if ((await persisted.flush()) && isCurrent()) navigate(path);
+    } finally {
+      endReturnAction();
+    }
+  };
+  const reviewLatestSetup = async () => {
+    if (!setup) return;
+    const isCurrent = beginReturnAction();
+    if (!isCurrent) return;
+    try {
+      if (!(await persisted.flush()) || !isCurrent()) return;
+      const latest = await readSetupBuilderReview(
+        store!,
+        session!,
+        setup.target.origin,
+        setup.target.requestId,
+      );
+      if (!isCurrent()) return;
+      setSetupReview(latest);
+      setReturnIssue(false);
+    } catch (error) {
+      if (isCurrent()) report(error);
+    } finally {
+      endReturnAction();
+    }
+  };
+  const save = async (useInSetup = false) => {
+    if (!result.valid || !titlePresent || (exists && (!useInSetup || !matchingSaved))) {
       setCheckOpen(true);
       return;
     }
-    if (!(await persisted.flush())) return;
-    const value = {
-      ...draft,
-      provenance: { ...draft.provenance, kind: 'user' as const, declaredRulesStatus: 'custom' as const },
-    };
-    if (await saveDocument('scenarios', scenarioKey(value), value, null)) {
-      setDirty(false);
+    if (setupRequest && scenarioKey(preparedValue) === setupRequest.sourceScenarioKey) {
       notify(
-        'نسخه جدید ذخیره شد. نسخه‌های قبلی و بازی‌های موجود حفظ شدند.',
-        'New version saved. Earlier versions and existing games were preserved.',
+        'برای تغییر قواعد، شناسه یا نسخه تازه انتخاب کن.',
+        'Choose a new ID or version for edited rules.',
+        'warn',
       );
+      return;
+    }
+    if (useInSetup && (!setup || !setupReview || sourceChanged)) return;
+    const isCurrent = beginReturnAction();
+    if (!isCurrent) return;
+    let versionSaved = false;
+    try {
+      if (!(await persisted.flush()) || !isCurrent()) return;
+      const value = structuredClone(preparedValue);
+      const existing = await store!.read<ScenarioDefinition>(session!, 'scenarios', scenarioKey(value));
+      if (!isCurrent()) return;
+      if (existing && !sameJson(existing.value, value)) {
+        notify(
+          'این شماره نسخه محتوای دیگری دارد. شماره تازه انتخاب کن.',
+          'This version has different saved content. Choose another version number.',
+          'warn',
+        );
+        return;
+      }
+      if (!existing && !(await saveDocument('scenarios', scenarioKey(value), value, null))) return;
+      versionSaved = true;
+      if (!isCurrent()) return;
+      setDirty(false);
+      if (useInSetup) {
+        await commitSetupBuilderVersion(
+          store!,
+          session!,
+          setup!.target.origin,
+          setup!.target.requestId,
+          setupReview!,
+          value,
+          isCurrent,
+        );
+        if (!isCurrent()) return;
+        notify(
+          'قواعد ویرایش‌شده انتخاب شد. ترکیب و تخصیص نقش‌ها را مرور کن.',
+          'Edited rules selected. Review the deck and role assignments.',
+        );
+        navigate(setupLocation());
+      } else {
+        notify(
+          'نسخه جدید ذخیره شد. نسخه‌های قبلی و بازی‌های موجود حفظ شدند.',
+          'New version saved. Earlier versions and existing games were preserved.',
+        );
+      }
+    } catch (error) {
+      if (!isCurrent()) return;
+      if (versionSaved && useInSetup) {
+        setReturnIssue(true);
+        notify(
+          'نسخه ذخیره شد، اما آماده‌سازی تغییر نکرد. اطلاعات تازه را مرور کن و دوباره انتخاب کن.',
+          'The version was saved, but setup was not changed. Review the latest setup before using it.',
+          'warn',
+        );
+      }
+      if (!(error instanceof SetupBuilderError)) report(error);
+    } finally {
+      endReturnAction();
     }
   };
   const exportValues = (values: readonly ScenarioDefinition[]) => {
@@ -627,11 +828,13 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
       <PageTitle
         eyebrow={t('طراحی بازی', 'Game design')}
         title={
-          projectSource
-            ? t('کپی شخصی از قواعد همراه برنامه', 'Personal copy of built-in rules')
-            : source
-              ? t('ساخت نسخه تازه', 'Create a new version')
-              : t('سناریوساز', 'Scenario builder')
+          setup
+            ? t('ویرایش نقش‌ها برای همین بازی', 'Edit roles for this game')
+            : projectSource
+              ? t('کپی شخصی از قواعد همراه برنامه', 'Personal copy of built-in rules')
+              : source
+                ? t('ساخت نسخه تازه', 'Create a new version')
+                : t('سناریوساز', 'Scenario builder')
         }
         description={t(
           'تیم‌ها، نقش‌ها و مسیر بازی را با داده بسازید. هر ذخیره یک نسخه مستقل است.',
@@ -642,1269 +845,1406 @@ function BuilderEditor({ scenarioId, navigate }: { scenarioId?: string; navigate
             <Button
               variant="secondary"
               icon="plus"
-              disabled={!session || !store || persisted.conflict || compositionStarting}
+              disabled={!session || !store || persisted.conflict || compositionStarting || returnBusy}
               onClick={() => void openComposition()}
             >
               {t('ترکیب نقش از چند سناریو', 'Compose roles from scenarios')}
             </Button>
-            <Button variant="secondary" icon="book" onClick={() => navigate('/scenarios')}>
+            {setup && (
+              <Button
+                variant="secondary"
+                disabled={returnBusy || saving}
+                onClick={() => void leaveBuilder(setupLocation())}
+              >
+                {t('بازگشت به آماده‌سازی', 'Back to setup')}
+              </Button>
+            )}
+            <Button
+              variant="secondary"
+              icon="book"
+              disabled={returnBusy || saving}
+              onClick={() => void leaveBuilder('/scenarios')}
+            >
               {t('کتابخانه', 'Library')}
             </Button>
           </>
         }
       />
-      {compositionStored && (
-        <p role="status">
-          {t(
-            'پیش‌نویس ساخته‌شده در حافظه محلی ذخیره شد. پیش از ذخیره نسخه سناریو، نمایش تازه آن را بازیابی کنید.',
-            'The generated draft is stored locally. Reload its saved view before saving a scenario version.',
-          )}
-        </p>
-      )}
-      {compositionOpen && (
-        <CompositionEditor
-          draftKey={builderDraftKey}
-          available={composerAvailable}
-          onUse={useComposition}
-          onClose={() => setCompositionOpen(false)}
-        />
-      )}
-      {draft.composition && (
-        <details className="catalog-notice">
-          <summary>{t('منابع نسخه ترکیبی شخصی', 'Custom composition origins')}</summary>
+      {setup && setupReview && (
+        <section
+          className="panel setup-builder-context"
+          aria-label={t('آماده‌سازی مقصد', 'Return to this setup')}
+        >
+          <h2>
+            <bdi>{setupReview.value.name}</bdi> · {n(setupReview.value.players.length)}{' '}
+            {t('بازیکن', 'players')}
+          </h2>
           <p>
             {t(
-              'این فهرست، ریشه اولیه تعریف‌ها را ثبت می‌کند؛ تغییرهای بعدی شما ممکن است با منبع متفاوت باشند. اثر انگشت، اعتبار ناشر یا آزمون قواعد نیست.',
-              'This records the definitions’ initial origins. Your later edits can differ from the source. Fingerprints do not certify publisher authority or rule tests.',
+              'نقش‌ها و توانایی‌ها را در این نسخه شخصی ویرایش کن. «ذخیره و استفاده در آماده‌سازی» تو را با همان نام‌ها، صندلی‌ها و تعداد کارت‌ها به ترکیب شخصی برمی‌گرداند. تخصیص قبلی برای بررسی نگه داشته می‌شود.',
+              'Edit roles and abilities in this personal version. Save and use in setup returns with the same names, seats and card counts in a custom composition. Earlier role choices stay available for review.',
             )}
           </p>
-          <ul>
-            {draft.composition.sources.map((origin) => (
-              <li key={origin.sha256}>
-                {label(origin.name)} ·{' '}
-                <bdi>
-                  {origin.scenarioId} · {origin.version} · {origin.sha256}
-                </bdi>
-              </li>
-            ))}
-          </ul>
-          <ul>
-            {draft.composition.derivations
-              .filter((origin) => origin.kind === 'role')
-              .map((origin) => (
-                <li key={`${origin.sourceHash}:${origin.sourceId}`}>
-                  <bdi>{origin.outputId}</bdi> ←{' '}
+          <p className="help-text">
+            {t(
+              'در سناریوی دستی، متن نقش و راهنما روش اجرای توانایی را توضیح می‌دهد. تغییر این متن، اکشن خودکار ایجاد نمی‌کند؛ اکشن محاسباتی به تعریف توانایی و مراحل سازگار نیاز دارد.',
+              'In a manual scenario, the role text and guide explain its powers. Changing that text does not create an automatic action; calculated actions need an ability definition and compatible phases.',
+            )}
+          </p>
+          <div className="actions">
+            <Button
+              variant="secondary"
+              disabled={returnBusy}
+              onClick={() => {
+                rolesSection.current?.focus({ preventScroll: true });
+                rolesSection.current?.scrollIntoView({ block: 'start', behavior: 'instant' });
+              }}
+            >
+              {t('رفتن به نقش‌ها و توانایی‌ها', 'Go to roles and abilities')}
+            </Button>
+            <Button variant="ghost" disabled={returnBusy || saving} onClick={() => void reviewLatestSetup()}>
+              {t('مرور تازه‌ترین آماده‌سازی', 'Review latest setup')}
+            </Button>
+          </div>
+          {(sourceChanged || returnIssue) && (
+            <p className="notice notice-warn" role="status">
+              {sourceChanged
+                ? t(
+                    'قواعد انتخابی آماده‌سازی عوض شده است. این ویرایش را می‌توان در کتابخانه ذخیره کرد؛ برای استفاده در بازی، به آماده‌سازی برگرد و از قواعد فعلی نسخه تازه بساز.',
+                    'This setup now uses different rules. You can save these edits to the library. Return to setup and start a copy of its current rules to use further edits.',
+                  )
+                : t(
+                    'نسخه در کتابخانه ذخیره است و آماده‌سازی جایگزین نشد. تازه‌ترین نام‌ها و ترکیب را مرور کن، سپس نسخه ذخیره‌شده را دوباره انتخاب کن.',
+                    'The version is saved in the library and setup was not replaced. Review the latest names and deck, then use the saved version again.',
+                  )}
+            </p>
+          )}
+        </section>
+      )}
+      <fieldset
+        className="builder-edit-fields"
+        disabled={returnBusy}
+        aria-label={t('ویرایش قواعد سناریو', 'Edit scenario rules')}
+      >
+        {compositionStored && (
+          <p role="status">
+            {t(
+              'پیش‌نویس ساخته‌شده در حافظه محلی ذخیره شد. پیش از ذخیره نسخه سناریو، نمایش تازه آن را بازیابی کنید.',
+              'The generated draft is stored locally. Reload its saved view before saving a scenario version.',
+            )}
+          </p>
+        )}
+        {compositionOpen && (
+          <CompositionEditor
+            draftKey={builderDraftKey}
+            available={composerAvailable}
+            onUse={useComposition}
+            onClose={() => setCompositionOpen(false)}
+          />
+        )}
+        {draft.composition && (
+          <details className="catalog-notice">
+            <summary>{t('منابع نسخه ترکیبی شخصی', 'Custom composition origins')}</summary>
+            <p>
+              {t(
+                'این فهرست، ریشه اولیه تعریف‌ها را ثبت می‌کند؛ تغییرهای بعدی شما ممکن است با منبع متفاوت باشند. اثر انگشت، اعتبار ناشر یا آزمون قواعد نیست.',
+                'This records the definitions’ initial origins. Your later edits can differ from the source. Fingerprints do not certify publisher authority or rule tests.',
+              )}
+            </p>
+            <ul>
+              {draft.composition.sources.map((origin) => (
+                <li key={origin.sha256}>
+                  {label(origin.name)} ·{' '}
                   <bdi>
-                    {origin.sourceId} ·{' '}
-                    {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.scenarioId} ·{' '}
-                    {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.version}
+                    {origin.scenarioId} · {origin.version} · {origin.sha256}
                   </bdi>
                 </li>
               ))}
-          </ul>
-        </details>
-      )}
-      <div className="catalog-notice">
-        {t(
-          'سناریوی شخصی خودت را بساز. توانایی‌های پشتیبانی‌شده در مراحل ترتیبی و رای‌گیری نسخه‌دار هنگام بستن رای در اجرای کمکی محاسبه می‌شوند. مراحل دستی دیگر، اثرهای هم‌زمان و قواعد نامشخص به تصمیم گرداننده نیاز دارند.',
-          'Create your own scenario. Supported abilities use sequential phases. Versioned voting calculates ballots at closing in assisted execution. Other manual phases, simultaneous effects and unresolved rules need a moderator decision.',
-        )}
-      </div>
-      {projectSource && (
-        <p className="catalog-notice">
-          {t(
-            'این پیش‌نویس شناسه شخصی تازه دارد. مرجع تألیفی برنامه تغییر نمی‌کند و شواهد آزمون مرجع به تغییرات شما منتقل نمی‌شوند.',
-            'This draft has a new personal ID. The bundled authored reference is preserved, and its test evidence does not transfer to your edits.',
-          )}
-        </p>
-      )}
-      {!scenarioId && projectScenarios.length > 0 && (
-        <div className="actions catalog-spaced">
-          {projectScenarios.map((s) => (
-            <Button
-              key={s.id}
-              variant="secondary"
-              icon="book"
-              onClick={() => navigate(`/builder/${encodeURIComponent(projectBuilderId(s))}`)}
-            >
-              {t('شروع از قواعد همراه برنامه: ', 'Start from built-in rules: ')}
-              {label(s.name)}
-            </Button>
-          ))}
-        </div>
-      )}
-      {!session && (
-        <p role="status">
-          {t(
-            'برای ذخیره یا افزودن بسته، یک فضای محلی باز کنید. پیش‌نویس فقط در این صفحه است.',
-            'Open a local workspace to save or import. This draft exists only on this page.',
-          )}
-        </p>
-      )}
-      {scenarioId && !source && (
-        <p role="alert">
-          {t(
-            'نسخه در این فضای محلی پیدا نشد؛ یک پیش‌نویس تازه نمایش داده می‌شود.',
-            'The version was not found in this workspace; a fresh draft is shown.',
-          )}
-        </p>
-      )}
-      <details className="builder-section" open>
-        <summary>{t('۱ · هویت و نسخه', '1 · Identity and version')}</summary>
-        <div>
-          <LocalizedFields
-            label={['نام سناریو', 'Scenario name']}
-            placeholder={{ fa: 'مثلا: شب‌های باشگاه', en: 'e.g. Club nights' }}
-            value={draft.name}
-            onChange={(name) => patch({ name })}
-          />
-          <LocalizedFields
-            label={['توضیحات و قواعد عمومی', 'Description and general rules']}
-            placeholder={{
-              fa: 'هدف بازی، ترتیب مراحل و قوانین مورد توافق را بنویس…',
-              en: 'Describe the goal, phases and agreed rules…',
-            }}
-            value={draft.description}
-            long
-            onChange={(description) => patch({ description })}
-          />
-          <div className="builder-grid">
-            <Field
-              label={t('شماره نسخه جدید', 'New version')}
-              hint={t('نسخه موجود بازنویسی نمی‌شود.', 'An existing version is never overwritten.')}
-            >
-              <input
-                dir="ltr"
-                value={draft.version}
-                maxLength={80}
-                onChange={(e) => patch({ version: e.target.value })}
-              />
-            </Field>
-            <Field label={t('روش مدیریت این تعریف', 'How this definition is managed')}>
-              <select
-                value={draft.execution}
-                onChange={(e) => patch({ execution: e.target.value as ScenarioDefinition['execution'] })}
-              >
-                <option value="manual">
-                  {t('همه نتایج با داوری دستی', 'All outcomes use manual rulings')}
-                </option>
-                <option value="assisted">
-                  {t('محاسبه مرحله‌های سازگار؛ بقیه دستی', 'Calculate compatible phases; rule on the rest')}
-                </option>
-                {draft.execution === 'automatic' && (
-                  <option value="automatic">
-                    {t(
-                      'درخواست محاسبه کامل؛ نیازمند بررسی مراحل',
-                      'Full calculation requested; inspect phase support',
-                    )}
-                  </option>
-                )}
-              </select>
-            </Field>
-            <Field label={t('مرحله آغاز', 'Initial phase')}>
-              <select
-                value={draft.initialPhaseId}
-                onChange={(e) => patch({ initialPhaseId: e.target.value })}
-              >
-                {draft.phases.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {label(p.name)}
-                  </option>
+            </ul>
+            <ul>
+              {draft.composition.derivations
+                .filter((origin) => origin.kind === 'role')
+                .map((origin) => (
+                  <li key={`${origin.sourceHash}:${origin.sourceId}`}>
+                    <bdi>{origin.outputId}</bdi> ←{' '}
+                    <bdi>
+                      {origin.sourceId} ·{' '}
+                      {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.scenarioId}{' '}
+                      · {draft.composition!.sources.find((pin) => pin.sha256 === origin.sourceHash)?.version}
+                    </bdi>
+                  </li>
                 ))}
-              </select>
-            </Field>
-          </div>
-          <p className="catalog-meta">
-            {t('شناسه پایدار', 'Stable ID')}: <bdi>{draft.id}</bdi>
-          </p>
-          {exists && (
-            <p role="alert">
-              {t(
-                'این شناسه و نسخه از قبل موجود است. شماره نسخه تازه‌ای انتخاب کنید.',
-                'This ID and version already exist. Choose a new version number.',
-              )}
-            </p>
+            </ul>
+          </details>
+        )}
+        <div className="catalog-notice">
+          {t(
+            'سناریوی شخصی خودت را بساز. توانایی‌های پشتیبانی‌شده در مراحل ترتیبی و رای‌گیری نسخه‌دار هنگام بستن رای در اجرای کمکی محاسبه می‌شوند. مراحل دستی دیگر، اثرهای هم‌زمان و قواعد نامشخص به تصمیم گرداننده نیاز دارند.',
+            'Create your own scenario. Supported abilities use sequential phases. Versioned voting calculates ballots at closing in assisted execution. Other manual phases, simultaneous effects and unresolved rules need a moderator decision.',
           )}
         </div>
-      </details>
-      <details className="builder-section">
-        <summary>{t('راهنمای همین نسخه', 'This edition’s guide')}</summary>
-        <div>
-          <ScenarioGuideEditor
-            guide={draft.guide}
-            sources={draft.provenance.sources}
-            onChange={(guide) => {
-              const { guide: previousGuide, ...withoutGuide } = draft;
-              persisted.update(guide ? { ...withoutGuide, guide } : withoutGuide);
-              setDirty(true);
-            }}
-          />
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>
-          {t('۲ · تیم‌ها', '2 · Teams')} · {n(draft.teams.length)}
-        </summary>
-        <div>
-          {draft.teams.map((team) => (
-            <div className="builder-item" key={team.id}>
-              <LocalizedFields
-                label={['نام تیم', 'Team name']}
-                value={team.name}
-                onChange={(name) =>
-                  patch({ teams: draft.teams.map((x) => (x.id === team.id ? { ...x, name } : x)) })
-                }
-              />
-              <Field label={t('نشان تیم', 'Team symbol')}>
+        {projectSource && (
+          <p className="catalog-notice">
+            {t(
+              'این پیش‌نویس شناسه شخصی تازه دارد. مرجع تألیفی برنامه تغییر نمی‌کند و شواهد آزمون مرجع به تغییرات شما منتقل نمی‌شوند.',
+              'This draft has a new personal ID. The bundled authored reference is preserved, and its test evidence does not transfer to your edits.',
+            )}
+          </p>
+        )}
+        {!setup && !scenarioId && projectScenarios.length > 0 && (
+          <div className="actions catalog-spaced">
+            {projectScenarios.map((s) => (
+              <Button
+                key={s.id}
+                variant="secondary"
+                icon="book"
+                onClick={() => navigate(`/builder/${encodeURIComponent(projectBuilderId(s))}`)}
+              >
+                {t('شروع از قواعد همراه برنامه: ', 'Start from built-in rules: ')}
+                {label(s.name)}
+              </Button>
+            ))}
+          </div>
+        )}
+        {!session && (
+          <p role="status">
+            {t(
+              'برای ذخیره یا افزودن بسته، یک فضای محلی باز کنید. پیش‌نویس فقط در این صفحه است.',
+              'Open a local workspace to save or import. This draft exists only on this page.',
+            )}
+          </p>
+        )}
+        {scenarioId && !source && (
+          <p role="alert">
+            {t(
+              'نسخه در این فضای محلی پیدا نشد؛ یک پیش‌نویس تازه نمایش داده می‌شود.',
+              'The version was not found in this workspace; a fresh draft is shown.',
+            )}
+          </p>
+        )}
+        <details className="builder-section" open>
+          <summary>{t('۱ · هویت و نسخه', '1 · Identity and version')}</summary>
+          <div>
+            <LocalizedFields
+              label={['نام سناریو', 'Scenario name']}
+              placeholder={{ fa: 'مثلا: شب‌های باشگاه', en: 'e.g. Club nights' }}
+              value={draft.name}
+              onChange={(name) => patch({ name })}
+            />
+            <LocalizedFields
+              label={['توضیحات و قواعد عمومی', 'Description and general rules']}
+              placeholder={{
+                fa: 'هدف بازی، ترتیب مراحل و قوانین مورد توافق را بنویس…',
+                en: 'Describe the goal, phases and agreed rules…',
+              }}
+              value={draft.description}
+              long
+              onChange={(description) => patch({ description })}
+            />
+            <div className="builder-grid">
+              <Field
+                label={t('شماره نسخه جدید', 'New version')}
+                hint={t('نسخه موجود بازنویسی نمی‌شود.', 'An existing version is never overwritten.')}
+              >
+                <input
+                  dir="ltr"
+                  value={draft.version}
+                  maxLength={80}
+                  onChange={(e) => patch({ version: e.target.value })}
+                />
+              </Field>
+              <Field label={t('روش مدیریت این تعریف', 'How this definition is managed')}>
                 <select
-                  value={team.symbol}
-                  onChange={(e) =>
-                    patch({
-                      teams: draft.teams.map((x) =>
-                        x.id === team.id ? { ...x, symbol: e.target.value } : x,
-                      ),
-                    })
-                  }
+                  value={draft.execution}
+                  onChange={(e) => patch({ execution: e.target.value as ScenarioDefinition['execution'] })}
                 >
-                  {[
-                    ['shield', 'سپر', 'Shield'],
-                    ['mask', 'نقاب', 'Mask'],
-                    ['star', 'ستاره', 'Star'],
-                    ['moon', 'ماه', 'Moon'],
-                    ['sun', 'خورشید', 'Sun'],
-                    ['target', 'هدف', 'Target'],
-                  ].map(([id, fa, en]) => (
-                    <option key={id} value={id}>
-                      {t(fa, en)}
+                  <option value="manual">
+                    {t('همه نتایج با داوری دستی', 'All outcomes use manual rulings')}
+                  </option>
+                  <option value="assisted">
+                    {t('محاسبه مرحله‌های سازگار؛ بقیه دستی', 'Calculate compatible phases; rule on the rest')}
+                  </option>
+                  {draft.execution === 'automatic' && (
+                    <option value="automatic">
+                      {t(
+                        'درخواست محاسبه کامل؛ نیازمند بررسی مراحل',
+                        'Full calculation requested; inspect phase support',
+                      )}
                     </option>
-                  ))}
-                  {!['shield', 'mask', 'star', 'moon', 'sun', 'target'].includes(team.symbol) && (
-                    <option value={team.symbol}>{t('نشان فعلی', 'Current symbol')}</option>
                   )}
                 </select>
               </Field>
-              <p className="catalog-meta">
-                <bdi>{team.id}</bdi>
-              </p>
-              <Button
-                type="button"
-                variant="ghost"
-                disabled={draft.teams.length <= 1}
-                onClick={() => {
-                  if (
-                    draft.roles.some((r) => r.teamId === team.id) ||
-                    draft.winRules.length ||
-                    draft.roles.some((r) =>
-                      r.abilities.some(
-                        (a) =>
-                          a.targets.teams?.includes(team.id) ||
-                          a.effects.some((e) => e.kind === 'change-team' && e.teamId === team.id),
-                      ),
-                    )
-                  ) {
-                    notify(
-                      'ابتدا ارجاع‌های تیم و شرط‌های برد وابسته را ویرایش کنید.',
-                      'Update references and dependent win rules first.',
-                      'warn',
-                    );
-                    return;
-                  }
-                  patch({ teams: draft.teams.filter((x) => x.id !== team.id) });
-                }}
-              >
-                {t('حذف تیم', 'Remove team')}
-              </Button>
-            </div>
-          ))}
-          <Button
-            type="button"
-            variant="secondary"
-            icon="plus"
-            onClick={() =>
-              patch({
-                teams: [
-                  ...draft.teams,
-                  { id: newId('team'), name: { fa: 'تیم تازه', en: 'New team' }, symbol: 'star' },
-                ],
-              })
-            }
-          >
-            {t('افزودن تیم', 'Add team')}
-          </Button>
-        </div>
-      </details>
-      <ItemRegistryEditor
-        value={draft}
-        onChange={(value) => {
-          persisted.update(value);
-          setDirty(true);
-        }}
-      />
-      <AbilityOwnershipEditor
-        value={draft}
-        onChange={(value) => {
-          persisted.update(value);
-          setDirty(true);
-        }}
-      />
-      <details className="builder-section" open>
-        <summary>
-          {t('۳ · نقش‌ها و توانایی‌ها', '3 · Roles and abilities')} · {n(draft.roles.length)}
-        </summary>
-        <div>
-          {draft.roles.map((r) => (
-            <details className="builder-item" key={r.id}>
-              <summary>
-                {label(r.name)} ·{' '}
-                {label(
-                  draft.teams.find((team) => team.id === r.teamId)?.name ?? { fa: r.teamId, en: r.teamId },
-                )}
-                {roleOriginCaption(roleOrigin(draft, r.id), prefs.language)}
-              </summary>
-              <LocalizedFields
-                label={['نام نقش', 'Role name']}
-                placeholder={{ fa: 'یک نام کوتاه و مشخص برای نقش', en: 'A short, distinct role name' }}
-                value={r.name}
-                onChange={(name) => rolePatch(r.id, { name })}
-              />
-              <LocalizedFields
-                label={['شرح نقش', 'Role description']}
-                long
-                value={r.description}
-                onChange={(description) => rolePatch(r.id, { description })}
-              />
-              <div className="builder-grid">
-                <Field label={t('تیم', 'Team')}>
-                  <select value={r.teamId} onChange={(e) => rolePatch(r.id, { teamId: e.target.value })}>
-                    {draft.teams.map((team) => (
-                      <option value={team.id} key={team.id}>
-                        {label(team.name)}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label={t('حداقل تعداد کارت', 'Minimum copies')}>
-                  <input
-                    type="number"
-                    min={0}
-                    value={r.minCopies}
-                    onChange={(e) => rolePatch(r.id, { minCopies: Number(e.target.value) })}
-                  />
-                </Field>
-                <Field label={t('حداکثر کارت؛ خالی یعنی بدون سقف', 'Maximum copies; empty means no cap')}>
-                  <input
-                    type="number"
-                    min={0}
-                    value={r.maxCopies ?? ''}
-                    onChange={(e) =>
-                      rolePatch(r.id, { maxCopies: e.target.value === '' ? null : Number(e.target.value) })
-                    }
-                  />
-                </Field>
-                <RoleArtPicker
-                  name={r.name}
-                  value={r.iconId}
-                  team={r.teamId}
-                  versionKey={`${scenarioKey(draft)}:${r.id}`}
-                  onChange={(iconId) => rolePatch(r.id, { iconId })}
-                />
-              </div>
-              <Choices
-                label={t('منابع این نقش', 'Sources for this role')}
-                options={draft.provenance.sources.map((source) => ({
-                  id: source.id,
-                  label: source.title || source.id,
-                }))}
-                value={r.ruleRefs}
-                onChange={(ruleRefs) => rolePatch(r.id, { ruleRefs })}
-              />
-              <Choices
-                label={t('نقش‌های لازم همراه این نقش', 'Required companion roles')}
-                options={roleOptions.filter((o) => o.id !== r.id)}
-                value={r.requiresRoleIds}
-                onChange={(requiresRoleIds) => rolePatch(r.id, { requiresRoleIds })}
-              />
-              <Choices
-                label={t('نقش‌های ناسازگار', 'Excluded roles')}
-                options={roleOptions.filter((o) => o.id !== r.id)}
-                value={r.excludesRoleIds}
-                onChange={(excludesRoleIds) => rolePatch(r.id, { excludesRoleIds })}
-              />
-              {r.abilities.map((a) => (
-                <details className="builder-item" key={a.id}>
-                  <summary>{label(a.name)}</summary>
-                  <AbilityEditor
-                    value={a}
-                    scenario={draft}
-                    onChange={(next) =>
-                      rolePatch(r.id, { abilities: r.abilities.map((old) => (old.id === a.id ? next : old)) })
-                    }
-                  />
-                  <Button type="button" variant="ghost" onClick={() => removeAbility(r, a)}>
-                    {t('حذف توانایی', 'Remove ability')}
-                  </Button>
-                </details>
-              ))}
-              <div className="actions">
-                <Button type="button" variant="secondary" icon="plus" onClick={() => addAbility(r)}>
-                  {t('افزودن توانایی', 'Add ability')}
-                </Button>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  disabled={draft.roles.length <= 1}
-                  onClick={() => removeRole(r)}
+              <Field label={t('مرحله آغاز', 'Initial phase')}>
+                <select
+                  value={draft.initialPhaseId}
+                  onChange={(e) => patch({ initialPhaseId: e.target.value })}
                 >
-                  {t('حذف نقش', 'Remove role')}
-                </Button>
-              </div>
-            </details>
-          ))}
-          <Button type="button" icon="plus" variant="secondary" onClick={addRole}>
-            {t('افزودن نقش', 'Add role')}
-          </Button>
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>
-          {t('۴ · ترکیب‌های ذخیره‌شده', '4 · Composition presets')} · {n(draft.presets.length)}
-        </summary>
-        <div>
-          {draft.presets.map((p) => (
-            <div className="builder-item" key={p.id}>
-              <LocalizedFields
-                label={['نام ترکیب', 'Preset name']}
-                placeholder={{ fa: 'مثلا: ترکیب ده‌نفره', en: 'e.g. Ten-player deck' }}
-                value={p.name}
-                onChange={(name) =>
-                  patch({ presets: draft.presets.map((x) => (x.id === p.id ? { ...x, name } : x)) })
-                }
-              />
-              <div className="builder-grid">
-                {draft.roles.map((r) => (
-                  <Field key={r.id} label={roleLabel(r)}>
-                    <input
-                      type="number"
-                      min={0}
-                      max={10000}
-                      value={p.roles.find((x) => x.roleId === r.id)?.count ?? 0}
-                      onChange={(e) => {
-                        const count = Number(e.target.value);
-                        const roles = [
-                          ...p.roles.filter((x) => x.roleId !== r.id),
-                          ...(count > 0 ? [{ roleId: r.id, count }] : []),
-                        ];
-                        patch({
-                          presets: draft.presets.map((x) =>
-                            x.id === p.id
-                              ? { ...x, roles, playerCount: roles.reduce((sum, r) => sum + r.count, 0) }
-                              : x,
-                          ),
-                        });
-                      }}
-                    />
-                  </Field>
-                ))}
-              </div>
-              <p>
-                {t('مجموع بازیکنان', 'Total players')}: {n(p.playerCount)}
-              </p>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => patch({ presets: draft.presets.filter((x) => x.id !== p.id) })}
-              >
-                {t('حذف ترکیب', 'Remove preset')}
-              </Button>
+                  {draft.phases.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {label(p.name)}
+                    </option>
+                  ))}
+                </select>
+              </Field>
             </div>
-          ))}
-          <Button
-            type="button"
-            variant="secondary"
-            icon="plus"
-            onClick={() =>
-              patch({
-                presets: [
-                  ...draft.presets,
-                  {
-                    id: newId('preset'),
-                    name: { fa: 'ترکیب تازه', en: 'New preset' },
-                    playerCount: 0,
-                    roles: [],
-                  },
-                ],
-              })
-            }
-          >
-            {t('افزودن ترکیب', 'Add preset')}
-          </Button>
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>
-          {t('۵ · مراحل، بیداری و انتقال', '5 · Phases, wake order and transitions')} ·{' '}
-          {n(draft.phases.length)}
-        </summary>
-        <div>
-          <p>
-            {t(
-              'ترتیب بیداری، جمع‌آوری تصمیم و اثرها مستقل‌اند. از یکی، دیگری استنتاج نمی‌شود.',
-              'Wake order, decision collection and effect order are independent. One is not inferred from another.',
+            <p className="catalog-meta">
+              {t('شناسه پایدار', 'Stable ID')}: <bdi>{draft.id}</bdi>
+            </p>
+            {exists && (
+              <p role={setupReview && matchingSaved ? 'status' : 'alert'}>
+                {setupReview && matchingSaved
+                  ? t(
+                      'این نسخه با همین ویرایش‌ها ذخیره شده است. برای بازگشت، «استفاده از نسخه ذخیره‌شده در آماده‌سازی» را بزنید.',
+                      'This version is already saved with these edits. Choose Use saved version in setup to return.',
+                    )
+                  : t(
+                      'این شناسه و نسخه از قبل موجود است. شماره نسخه تازه‌ای انتخاب کنید.',
+                      'This ID and version already exist. Choose a new version number.',
+                    )}
+              </p>
             )}
-          </p>
-          {draft.phases.map((p) => (
-            <details className="builder-item" key={p.id}>
-              <summary>{label(p.name)}</summary>
-              <LocalizedFields
-                label={['نام خصوصی مرحله برای گرداننده', 'Private phase name for the moderator']}
-                value={p.name}
-                onChange={(name) => phasePatch(p.id, { name })}
-              />
-              <PublicLabelEditor
-                value={p}
-                onChange={(next) =>
-                  patch({ phases: draft.phases.map((old) => (old.id === p.id ? next : old)) })
-                }
-              />
-              <Badge
-                tone={
-                  (p.voting && !p.actorOrder) || phaseSupport(draft, p).status === 'sequential-candidate'
-                    ? 'accent'
-                    : 'warn'
-                }
-              >
-                {p.voting && !p.actorOrder
-                  ? t('قواعد رای‌گیری نسخه‌دار', 'Versioned voting policy')
-                  : phaseSupport(draft, p).status === 'sequential-candidate'
-                    ? t('تعریف سازگار با محاسبه ترتیبی', 'Definition supports sequential calculation')
-                    : t('نیازمند داوری در این تعریف', 'Ruling required by this definition')}
-              </Badge>
-              <div className="builder-grid">
-                <Field label={t('نوع مرحله', 'Phase type')}>
-                  <select
-                    value={p.kind}
-                    onChange={(e) => phasePatch(p.id, { kind: e.target.value as PhaseDefinition['kind'] })}
-                  >
-                    {(['intro', 'day', 'night', 'vote', 'custom'] as const).map((kind, i) => (
-                      <option value={kind} key={kind}>
-                        {t(
-                          ['معارفه', 'روز', 'شب', 'رأی', 'اختصاصی'][i],
-                          ['Introduction', 'Day', 'Night', 'Vote', 'Custom'][i],
-                        )}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Field label={t('روش حل اثرهای این مرحله', 'Resolution method for this phase')}>
-                  <select
-                    value={p.resolution}
-                    disabled={!!p.voting && p.resolution === 'manual'}
-                    onChange={(e) =>
-                      phasePatch(p.id, { resolution: e.target.value as PhaseDefinition['resolution'] })
-                    }
-                  >
-                    <option value="manual">
-                      {p.voting
-                        ? t('باز کردن و بستن رای', 'Ballot opening and closing')
-                        : t('داوری دستی', 'Manual ruling')}
-                    </option>
-                    <option value="sequential">
-                      {t(
-                        'ترتیبی؛ محاسبه با کنترل سازگاری',
-                        'Sequential; calculate with compatibility checks',
-                      )}
-                    </option>
-                    <option value="simultaneous">
-                      {t('همزمان؛ نیازمند داوری', 'Simultaneous; requires ruling')}
-                    </option>
-                  </select>
-                </Field>
-              </div>
-              <label className="builder-check">
-                <input
-                  type="checkbox"
-                  checked={p.requiresAnnouncement}
-                  onChange={(e) => phasePatch(p.id, { requiresAnnouncement: e.target.checked })}
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>{t('راهنمای همین نسخه', 'This edition’s guide')}</summary>
+          <div>
+            <ScenarioGuideEditor
+              guide={draft.guide}
+              sources={draft.provenance.sources}
+              onChange={(guide) => {
+                const { guide: previousGuide, ...withoutGuide } = draft;
+                persisted.update(guide ? { ...withoutGuide, guide } : withoutGuide);
+                setDirty(true);
+              }}
+            />
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>
+            {t('۲ · تیم‌ها', '2 · Teams')} · {n(draft.teams.length)}
+          </summary>
+          <div>
+            {draft.teams.map((team) => (
+              <div className="builder-item" key={team.id}>
+                <LocalizedFields
+                  label={['نام تیم', 'Team name']}
+                  value={team.name}
+                  onChange={(name) =>
+                    patch({ teams: draft.teams.map((x) => (x.id === team.id ? { ...x, name } : x)) })
+                  }
                 />
-                {t('اعلان عمومی پیش از انتقال لازم است', 'Require public announcement before transition')}
-              </label>
-              <OrderEditor
-                label={t('بیداری نقش‌ها', 'Role wake order')}
-                options={roleOptions}
-                value={p.wakeOrder}
-                onChange={(wakeOrder) => phasePatch(p.id, { wakeOrder })}
-              />
-              <OrderEditor
-                label={t('جمع‌آوری توانایی‌ها', 'Ability collection order')}
-                options={abilityOptions}
-                value={p.collectionOrder}
-                onChange={(collectionOrder) => phasePatch(p.id, { collectionOrder })}
-              />
-              <OrderEditor
-                label={t('اثر توانایی‌ها', 'Ability effect order')}
-                options={abilityOptions}
-                value={p.effectOrder}
-                onChange={(effectOrder) => phasePatch(p.id, { effectOrder })}
-              />
-              <PhaseActorOrderEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
-              <VotingPolicyEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
-              <h4>{t('مسیرهای بعدی', 'Next paths')}</h4>
-              {p.transitions.map((edge, i) => (
-                <div className="builder-item" key={i}>
-                  <Field label={t('مقصد', 'Destination')}>
-                    <select
-                      value={edge.to}
-                      onChange={(e) =>
-                        phasePatch(p.id, {
-                          transitions: p.transitions.map((old, k) =>
-                            i === k ? { ...old, to: e.target.value } : old,
-                          ),
-                        })
-                      }
-                    >
-                      {draft.phases.map((next) => (
-                        <option value={next.id} key={next.id}>
-                          {label(next.name)}
-                        </option>
-                      ))}
-                    </select>
-                  </Field>
-                  <PredicateEditor
-                    value={edge.when}
-                    teams={draft.teams}
-                    onChange={(when) =>
-                      phasePatch(p.id, {
-                        transitions: p.transitions.map((old, k) => (i === k ? { ...old, when } : old)),
+                <Field label={t('نشان تیم', 'Team symbol')}>
+                  <select
+                    value={team.symbol}
+                    onChange={(e) =>
+                      patch({
+                        teams: draft.teams.map((x) =>
+                          x.id === team.id ? { ...x, symbol: e.target.value } : x,
+                        ),
                       })
                     }
-                  />
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    onClick={() => phasePatch(p.id, { transitions: p.transitions.filter((_, k) => i !== k) })}
                   >
-                    {t('حذف مسیر', 'Remove path')}
-                  </Button>
-                </div>
-              ))}
-              <div className="actions">
-                <Button
-                  type="button"
-                  variant="secondary"
-                  onClick={() =>
-                    phasePatch(p.id, {
-                      transitions: [
-                        ...p.transitions,
-                        { to: draft.phases[0].id, when: { op: 'literal', value: false }, ruleRefs: [] },
-                      ],
-                    })
-                  }
-                >
-                  {t('افزودن مسیر', 'Add path')}
-                </Button>
+                    {[
+                      ['shield', 'سپر', 'Shield'],
+                      ['mask', 'نقاب', 'Mask'],
+                      ['star', 'ستاره', 'Star'],
+                      ['moon', 'ماه', 'Moon'],
+                      ['sun', 'خورشید', 'Sun'],
+                      ['target', 'هدف', 'Target'],
+                    ].map(([id, fa, en]) => (
+                      <option key={id} value={id}>
+                        {t(fa, en)}
+                      </option>
+                    ))}
+                    {!['shield', 'mask', 'star', 'moon', 'sun', 'target'].includes(team.symbol) && (
+                      <option value={team.symbol}>{t('نشان فعلی', 'Current symbol')}</option>
+                    )}
+                  </select>
+                </Field>
+                <p className="catalog-meta">
+                  <bdi>{team.id}</bdi>
+                </p>
                 <Button
                   type="button"
                   variant="ghost"
-                  disabled={draft.phases.length <= 1}
+                  disabled={draft.teams.length <= 1}
                   onClick={() => {
                     if (
-                      draft.initialPhaseId === p.id ||
-                      draft.phases.some((x) => x.transitions.some((edge) => edge.to === p.id)) ||
-                      draft.roles.some((r) => r.abilities.some((a) => a.phaseIds.includes(p.id)))
+                      draft.roles.some((r) => r.teamId === team.id) ||
+                      draft.winRules.length ||
+                      draft.roles.some((r) =>
+                        r.abilities.some(
+                          (a) =>
+                            a.targets.teams?.includes(team.id) ||
+                            a.effects.some((e) => e.kind === 'change-team' && e.teamId === team.id),
+                        ),
+                      )
                     ) {
                       notify(
-                        'ابتدا مرحله آغاز و ارجاع‌های این مرحله را تغییر دهید.',
-                        'Change the initial phase and references to this phase first.',
+                        'ابتدا ارجاع‌های تیم و شرط‌های برد وابسته را ویرایش کنید.',
+                        'Update references and dependent win rules first.',
                         'warn',
                       );
                       return;
                     }
-                    const phases = draft.phases.filter((x) => x.id !== p.id);
-                    patch({
-                      phases,
-                      requiredCapabilities: draft.requiredCapabilities.filter(
-                        (capability) =>
-                          (capability !== 'phase-voting.v1' || phases.some((phase) => phase.voting)) &&
-                          (capability !== 'phase-actor-order.v1' || phases.some((phase) => phase.actorOrder)),
-                      ),
-                    });
+                    patch({ teams: draft.teams.filter((x) => x.id !== team.id) });
                   }}
                 >
-                  {t('حذف مرحله', 'Remove phase')}
+                  {t('حذف تیم', 'Remove team')}
                 </Button>
               </div>
-            </details>
-          ))}
-          <Button
-            type="button"
-            variant="secondary"
-            icon="plus"
-            onClick={() =>
-              patch({
-                phases: [
-                  ...draft.phases,
-                  {
-                    id: newId('phase'),
-                    name: { fa: 'مرحله تازه', en: 'New phase' },
-                    kind: 'custom',
-                    wakeOrder: [],
-                    collectionOrder: [],
-                    effectOrder: [],
-                    resolution: 'manual',
-                    transitions: [],
-                    requiresAnnouncement: true,
-                  },
-                ],
-              })
-            }
-          >
-            {t('افزودن مرحله', 'Add phase')}
-          </Button>
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>{t('۶ · شرط‌های برد', '6 · Win conditions')}</summary>
-        <div>
-          <p>
-            {t(
-              'بدون شرط، گرداننده پایان را با دلیل ثبت می‌کند. درستی شرط‌ها و تقدم بردهای همزمان با بررسی ساختار ثابت نمی‌شود.',
-              'Without predicates, the moderator records the ending and reason. Structural checks do not verify win semantics or simultaneous priorities.',
-            )}
-          </p>
-          {draft.winRules.map((rule) => (
-            <div className="builder-item" key={rule.id}>
-              <PredicateEditor
-                teams={draft.teams}
-                value={rule.when}
-                onChange={(when) =>
-                  patch({ winRules: draft.winRules.map((x) => (x.id === rule.id ? { ...x, when } : x)) })
-                }
-              />
-              <Choices
-                label={t('تیم‌های برنده این شرط', 'Winning teams for this condition')}
-                options={draft.teams.map((team) => ({ id: team.id, label: label(team.name) }))}
-                value={rule.winnerTeamIds}
-                onChange={(winnerTeamIds) =>
-                  patch({
-                    winRules: draft.winRules.map((x) => (x.id === rule.id ? { ...x, winnerTeamIds } : x)),
-                  })
-                }
-              />
-              <WinPlayerSelectorEditor scenario={draft} ruleId={rule.id} onChange={(next) => patch(next)} />
-              <div className="builder-grid">
-                <Field label={t('زمان بررسی برد', 'Win checkpoint')}>
-                  <select
-                    value={rule.checkpoint}
-                    onChange={(e) =>
-                      patch({
-                        winRules: draft.winRules.map((x) =>
-                          x.id === rule.id
-                            ? { ...x, checkpoint: e.target.value as WinRule['checkpoint'] }
-                            : x,
-                        ),
-                        ...(e.target.value !== 'manual' &&
-                        !draft.requiredCapabilities.includes('win-checkpoints.v1')
-                          ? { requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'] }
-                          : {}),
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              icon="plus"
+              onClick={() =>
+                patch({
+                  teams: [
+                    ...draft.teams,
+                    { id: newId('team'), name: { fa: 'تیم تازه', en: 'New team' }, symbol: 'star' },
+                  ],
+                })
+              }
+            >
+              {t('افزودن تیم', 'Add team')}
+            </Button>
+          </div>
+        </details>
+        <ItemRegistryEditor
+          value={draft}
+          onChange={(value) => {
+            persisted.update(value);
+            setDirty(true);
+          }}
+        />
+        <AbilityOwnershipEditor
+          value={draft}
+          onChange={(value) => {
+            persisted.update(value);
+            setDirty(true);
+          }}
+        />
+        <details className="builder-section" open ref={rolesSection} tabIndex={-1}>
+          <summary>
+            {t('۳ · نقش‌ها و توانایی‌ها', '3 · Roles and abilities')} · {n(draft.roles.length)}
+          </summary>
+          <div>
+            {draft.roles.map((r) => (
+              <details className="builder-item" key={r.id}>
+                <summary>
+                  {label(r.name)} ·{' '}
+                  {label(
+                    draft.teams.find((team) => team.id === r.teamId)?.name ?? { fa: r.teamId, en: r.teamId },
+                  )}
+                  {roleOriginCaption(roleOrigin(draft, r.id), prefs.language)}
+                </summary>
+                <LocalizedFields
+                  label={['نام نقش', 'Role name']}
+                  placeholder={{ fa: 'یک نام کوتاه و مشخص برای نقش', en: 'A short, distinct role name' }}
+                  value={r.name}
+                  onChange={(name) => rolePatch(r.id, { name })}
+                />
+                <LocalizedFields
+                  label={['شرح نقش', 'Role description']}
+                  long
+                  value={r.description}
+                  onChange={(description) => rolePatch(r.id, { description })}
+                />
+                <div className="builder-grid">
+                  <Field label={t('تیم', 'Team')}>
+                    <select value={r.teamId} onChange={(e) => rolePatch(r.id, { teamId: e.target.value })}>
+                      {draft.teams.map((team) => (
+                        <option value={team.id} key={team.id}>
+                          {label(team.name)}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field label={t('حداقل تعداد کارت', 'Minimum copies')}>
+                    <input
+                      type="number"
+                      min={0}
+                      value={r.minCopies}
+                      onChange={(e) => rolePatch(r.id, { minCopies: Number(e.target.value) })}
+                    />
+                  </Field>
+                  <Field label={t('حداکثر کارت؛ خالی یعنی بدون سقف', 'Maximum copies; empty means no cap')}>
+                    <input
+                      type="number"
+                      min={0}
+                      value={r.maxCopies ?? ''}
+                      onChange={(e) =>
+                        rolePatch(r.id, { maxCopies: e.target.value === '' ? null : Number(e.target.value) })
+                      }
+                    />
+                  </Field>
+                  <RoleArtPicker
+                    name={r.name}
+                    value={r.iconId}
+                    team={r.teamId}
+                    versionKey={`${scenarioKey(draft)}:${r.id}`}
+                    onChange={(iconId) => rolePatch(r.id, { iconId })}
+                  />
+                </div>
+                <Choices
+                  label={t('منابع این نقش', 'Sources for this role')}
+                  options={draft.provenance.sources.map((source) => ({
+                    id: source.id,
+                    label: source.title || source.id,
+                  }))}
+                  value={r.ruleRefs}
+                  onChange={(ruleRefs) => rolePatch(r.id, { ruleRefs })}
+                />
+                <Choices
+                  label={t('نقش‌های لازم همراه این نقش', 'Required companion roles')}
+                  options={roleOptions.filter((o) => o.id !== r.id)}
+                  value={r.requiresRoleIds}
+                  onChange={(requiresRoleIds) => rolePatch(r.id, { requiresRoleIds })}
+                />
+                <Choices
+                  label={t('نقش‌های ناسازگار', 'Excluded roles')}
+                  options={roleOptions.filter((o) => o.id !== r.id)}
+                  value={r.excludesRoleIds}
+                  onChange={(excludesRoleIds) => rolePatch(r.id, { excludesRoleIds })}
+                />
+                {r.abilities.map((a) => (
+                  <details className="builder-item" key={a.id}>
+                    <summary>{label(a.name)}</summary>
+                    <AbilityEditor
+                      value={a}
+                      scenario={draft}
+                      onChange={(next) =>
+                        rolePatch(r.id, {
+                          abilities: r.abilities.map((old) => (old.id === a.id ? next : old)),
+                        })
+                      }
+                    />
+                    <Button type="button" variant="ghost" onClick={() => removeAbility(r, a)}>
+                      {t('حذف توانایی', 'Remove ability')}
+                    </Button>
+                  </details>
+                ))}
+                <div className="actions">
+                  <Button type="button" variant="secondary" icon="plus" onClick={() => addAbility(r)}>
+                    {t('افزودن توانایی', 'Add ability')}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    disabled={draft.roles.length <= 1}
+                    onClick={() => removeRole(r)}
+                  >
+                    {t('حذف نقش', 'Remove role')}
+                  </Button>
+                </div>
+              </details>
+            ))}
+            <Button type="button" icon="plus" variant="secondary" onClick={addRole}>
+              {t('افزودن نقش', 'Add role')}
+            </Button>
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>
+            {t('۴ · ترکیب‌های ذخیره‌شده', '4 · Composition presets')} · {n(draft.presets.length)}
+          </summary>
+          <div>
+            {draft.presets.map((p) => (
+              <div className="builder-item" key={p.id}>
+                <LocalizedFields
+                  label={['نام ترکیب', 'Preset name']}
+                  placeholder={{ fa: 'مثلا: ترکیب ده‌نفره', en: 'e.g. Ten-player deck' }}
+                  value={p.name}
+                  onChange={(name) =>
+                    patch({ presets: draft.presets.map((x) => (x.id === p.id ? { ...x, name } : x)) })
+                  }
+                />
+                <div className="builder-grid">
+                  {draft.roles.map((r) => (
+                    <Field key={r.id} label={roleLabel(r)}>
+                      <input
+                        type="number"
+                        min={0}
+                        max={10000}
+                        value={p.roles.find((x) => x.roleId === r.id)?.count ?? 0}
+                        onChange={(e) => {
+                          const count = Number(e.target.value);
+                          const roles = [
+                            ...p.roles.filter((x) => x.roleId !== r.id),
+                            ...(count > 0 ? [{ roleId: r.id, count }] : []),
+                          ];
+                          patch({
+                            presets: draft.presets.map((x) =>
+                              x.id === p.id
+                                ? { ...x, roles, playerCount: roles.reduce((sum, r) => sum + r.count, 0) }
+                                : x,
+                            ),
+                          });
+                        }}
+                      />
+                    </Field>
+                  ))}
+                </div>
+                <p>
+                  {t('مجموع بازیکنان', 'Total players')}: {n(p.playerCount)}
+                </p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => patch({ presets: draft.presets.filter((x) => x.id !== p.id) })}
+                >
+                  {t('حذف ترکیب', 'Remove preset')}
+                </Button>
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              icon="plus"
+              onClick={() =>
+                patch({
+                  presets: [
+                    ...draft.presets,
+                    {
+                      id: newId('preset'),
+                      name: { fa: 'ترکیب تازه', en: 'New preset' },
+                      playerCount: 0,
+                      roles: [],
+                    },
+                  ],
+                })
+              }
+            >
+              {t('افزودن ترکیب', 'Add preset')}
+            </Button>
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>
+            {t('۵ · مراحل، بیداری و انتقال', '5 · Phases, wake order and transitions')} ·{' '}
+            {n(draft.phases.length)}
+          </summary>
+          <div>
+            <p>
+              {t(
+                'ترتیب بیداری، جمع‌آوری تصمیم و اثرها مستقل‌اند. از یکی، دیگری استنتاج نمی‌شود.',
+                'Wake order, decision collection and effect order are independent. One is not inferred from another.',
+              )}
+            </p>
+            {draft.phases.map((p) => (
+              <details className="builder-item" key={p.id}>
+                <summary>{label(p.name)}</summary>
+                <LocalizedFields
+                  label={['نام خصوصی مرحله برای گرداننده', 'Private phase name for the moderator']}
+                  value={p.name}
+                  onChange={(name) => phasePatch(p.id, { name })}
+                />
+                <PublicLabelEditor
+                  value={p}
+                  onChange={(next) =>
+                    patch({ phases: draft.phases.map((old) => (old.id === p.id ? next : old)) })
+                  }
+                />
+                <Badge
+                  tone={
+                    (p.voting && !p.actorOrder) || phaseSupport(draft, p).status === 'sequential-candidate'
+                      ? 'accent'
+                      : 'warn'
+                  }
+                >
+                  {p.voting && !p.actorOrder
+                    ? t('قواعد رای‌گیری نسخه‌دار', 'Versioned voting policy')
+                    : phaseSupport(draft, p).status === 'sequential-candidate'
+                      ? t('تعریف سازگار با محاسبه ترتیبی', 'Definition supports sequential calculation')
+                      : t('نیازمند داوری در این تعریف', 'Ruling required by this definition')}
+                </Badge>
+                <div className="builder-grid">
+                  <Field label={t('نوع مرحله', 'Phase type')}>
+                    <select
+                      value={p.kind}
+                      onChange={(e) => phasePatch(p.id, { kind: e.target.value as PhaseDefinition['kind'] })}
+                    >
+                      {(['intro', 'day', 'night', 'vote', 'custom'] as const).map((kind, i) => (
+                        <option value={kind} key={kind}>
+                          {t(
+                            ['معارفه', 'روز', 'شب', 'رأی', 'اختصاصی'][i],
+                            ['Introduction', 'Day', 'Night', 'Vote', 'Custom'][i],
+                          )}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                  <Field label={t('روش حل اثرهای این مرحله', 'Resolution method for this phase')}>
+                    <select
+                      value={p.resolution}
+                      disabled={!!p.voting && p.resolution === 'manual'}
+                      onChange={(e) =>
+                        phasePatch(p.id, { resolution: e.target.value as PhaseDefinition['resolution'] })
+                      }
+                    >
+                      <option value="manual">
+                        {p.voting
+                          ? t('باز کردن و بستن رای', 'Ballot opening and closing')
+                          : t('داوری دستی', 'Manual ruling')}
+                      </option>
+                      <option value="sequential">
+                        {t(
+                          'ترتیبی؛ محاسبه با کنترل سازگاری',
+                          'Sequential; calculate with compatibility checks',
+                        )}
+                      </option>
+                      <option value="simultaneous">
+                        {t('همزمان؛ نیازمند داوری', 'Simultaneous; requires ruling')}
+                      </option>
+                    </select>
+                  </Field>
+                </div>
+                <label className="builder-check">
+                  <input
+                    type="checkbox"
+                    checked={p.requiresAnnouncement}
+                    onChange={(e) => phasePatch(p.id, { requiresAnnouncement: e.target.checked })}
+                  />
+                  {t('اعلان عمومی پیش از انتقال لازم است', 'Require public announcement before transition')}
+                </label>
+                <OrderEditor
+                  label={t('بیداری نقش‌ها', 'Role wake order')}
+                  options={roleOptions}
+                  value={p.wakeOrder}
+                  onChange={(wakeOrder) => phasePatch(p.id, { wakeOrder })}
+                />
+                <OrderEditor
+                  label={t('جمع‌آوری توانایی‌ها', 'Ability collection order')}
+                  options={abilityOptions}
+                  value={p.collectionOrder}
+                  onChange={(collectionOrder) => phasePatch(p.id, { collectionOrder })}
+                />
+                <OrderEditor
+                  label={t('اثر توانایی‌ها', 'Ability effect order')}
+                  options={abilityOptions}
+                  value={p.effectOrder}
+                  onChange={(effectOrder) => phasePatch(p.id, { effectOrder })}
+                />
+                <PhaseActorOrderEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
+                <VotingPolicyEditor scenario={draft} phaseId={p.id} onChange={(next) => patch(next)} />
+                <h4>{t('مسیرهای بعدی', 'Next paths')}</h4>
+                {p.transitions.map((edge, i) => (
+                  <div className="builder-item" key={i}>
+                    <Field label={t('مقصد', 'Destination')}>
+                      <select
+                        value={edge.to}
+                        onChange={(e) =>
+                          phasePatch(p.id, {
+                            transitions: p.transitions.map((old, k) =>
+                              i === k ? { ...old, to: e.target.value } : old,
+                            ),
+                          })
+                        }
+                      >
+                        {draft.phases.map((next) => (
+                          <option value={next.id} key={next.id}>
+                            {label(next.name)}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <PredicateEditor
+                      value={edge.when}
+                      teams={draft.teams}
+                      onChange={(when) =>
+                        phasePatch(p.id, {
+                          transitions: p.transitions.map((old, k) => (i === k ? { ...old, when } : old)),
+                        })
+                      }
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      onClick={() =>
+                        phasePatch(p.id, { transitions: p.transitions.filter((_, k) => i !== k) })
+                      }
+                    >
+                      {t('حذف مسیر', 'Remove path')}
+                    </Button>
+                  </div>
+                ))}
+                <div className="actions">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    onClick={() =>
+                      phasePatch(p.id, {
+                        transitions: [
+                          ...p.transitions,
+                          { to: draft.phases[0].id, when: { op: 'literal', value: false }, ruleRefs: [] },
+                        ],
                       })
                     }
                   >
-                    <option value="manual">{t('درخواست گرداننده', 'Moderator request')}</option>
-                    <option value="after-phase">{t('پس از مرحله', 'After phase')}</option>
-                    <option value="after-elimination">{t('پس از حذف', 'After elimination')}</option>
-                  </select>
-                </Field>
-                <Field label={t('اولویت عددی', 'Numeric priority')}>
-                  <input
-                    type="number"
-                    value={rule.priority}
-                    onChange={(e) =>
-                      patch({
-                        winRules: draft.winRules.map((x) =>
-                          x.id === rule.id ? { ...x, priority: Number(e.target.value) } : x,
-                        ),
-                      })
-                    }
-                  />
-                </Field>
-              </div>
-              {rule.checkpoint !== 'manual' && (
-                <p className="field-hint">
-                  {t(
-                    'پس از ثبت پایان مرحله یا حذف، پنل پایان بازی امکان بررسی این قاعده را می‌دهد. نتیجه فقط با تایید گرداننده ثبت می‌شود.',
-                    'After a recorded phase completion or elimination, the finish dialog offers this rule for review. The moderator must confirm the result.',
-                  )}
-                  {!draft.requiredCapabilities.includes('win-checkpoints.v1') && (
-                    <Button
-                      variant="secondary"
-                      onClick={() =>
-                        patch({ requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'] })
+                    {t('افزودن مسیر', 'Add path')}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    disabled={draft.phases.length <= 1}
+                    onClick={() => {
+                      if (
+                        draft.initialPhaseId === p.id ||
+                        draft.phases.some((x) => x.transitions.some((edge) => edge.to === p.id)) ||
+                        draft.roles.some((r) => r.abilities.some((a) => a.phaseIds.includes(p.id)))
+                      ) {
+                        notify(
+                          'ابتدا مرحله آغاز و ارجاع‌های این مرحله را تغییر دهید.',
+                          'Change the initial phase and references to this phase first.',
+                          'warn',
+                        );
+                        return;
                       }
-                    >
-                      {t('فعال‌سازی ثبت زمان بررسی برد', 'Enable victory checkpoints')}
-                    </Button>
-                  )}
-                </p>
+                      const phases = draft.phases.filter((x) => x.id !== p.id);
+                      patch({
+                        phases,
+                        requiredCapabilities: draft.requiredCapabilities.filter(
+                          (capability) =>
+                            (capability !== 'phase-voting.v1' || phases.some((phase) => phase.voting)) &&
+                            (capability !== 'phase-actor-order.v1' ||
+                              phases.some((phase) => phase.actorOrder)),
+                        ),
+                      });
+                    }}
+                  >
+                    {t('حذف مرحله', 'Remove phase')}
+                  </Button>
+                </div>
+              </details>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              icon="plus"
+              onClick={() =>
+                patch({
+                  phases: [
+                    ...draft.phases,
+                    {
+                      id: newId('phase'),
+                      name: { fa: 'مرحله تازه', en: 'New phase' },
+                      kind: 'custom',
+                      wakeOrder: [],
+                      collectionOrder: [],
+                      effectOrder: [],
+                      resolution: 'manual',
+                      transitions: [],
+                      requiresAnnouncement: true,
+                    },
+                  ],
+                })
+              }
+            >
+              {t('افزودن مرحله', 'Add phase')}
+            </Button>
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>{t('۶ · شرط‌های برد', '6 · Win conditions')}</summary>
+          <div>
+            <p>
+              {t(
+                'بدون شرط، گرداننده پایان را با دلیل ثبت می‌کند. درستی شرط‌ها و تقدم بردهای همزمان با بررسی ساختار ثابت نمی‌شود.',
+                'Without predicates, the moderator records the ending and reason. Structural checks do not verify win semantics or simultaneous priorities.',
               )}
-              <label className="builder-check">
-                <input
-                  type="checkbox"
-                  checked={rule.allowShared}
-                  onChange={(e) =>
+            </p>
+            {draft.winRules.map((rule) => (
+              <div className="builder-item" key={rule.id}>
+                <PredicateEditor
+                  teams={draft.teams}
+                  value={rule.when}
+                  onChange={(when) =>
+                    patch({ winRules: draft.winRules.map((x) => (x.id === rule.id ? { ...x, when } : x)) })
+                  }
+                />
+                <Choices
+                  label={t('تیم‌های برنده این شرط', 'Winning teams for this condition')}
+                  options={draft.teams.map((team) => ({ id: team.id, label: label(team.name) }))}
+                  value={rule.winnerTeamIds}
+                  onChange={(winnerTeamIds) =>
                     patch({
-                      winRules: draft.winRules.map((x) =>
-                        x.id === rule.id ? { ...x, allowShared: e.target.checked } : x,
-                      ),
+                      winRules: draft.winRules.map((x) => (x.id === rule.id ? { ...x, winnerTeamIds } : x)),
                     })
                   }
                 />
-                {t(
-                  'هم‌زمانی با شرط‌های هم‌اولویت مجاز است',
-                  'Allow other winning rules at the same priority',
-                )}
-              </label>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  const winRules = draft.winRules.filter((x) => x.id !== rule.id);
-                  patch({
-                    winRules,
-                    requiredCapabilities: winRules.some((entry) => entry.winnerPlayers)
-                      ? draft.requiredCapabilities
-                      : draft.requiredCapabilities.filter(
-                          (capability) => capability !== 'individual-winners.v1',
-                        ),
-                  });
-                }}
-              >
-                {t('حذف شرط برد', 'Remove win rule')}
-              </Button>
-            </div>
-          ))}
-          <Button
-            type="button"
-            variant="secondary"
-            icon="plus"
-            onClick={() =>
-              patch({
-                winRules: [
-                  ...draft.winRules,
-                  {
-                    id: newId('win'),
-                    when: { op: 'literal', value: false },
-                    checkpoint: 'manual',
-                    winnerTeamIds: [draft.teams[0].id],
-                    priority: 0,
-                    allowShared: false,
-                    ruleRefs: [],
-                  },
-                ],
-              })
-            }
-          >
-            {t('افزودن شرط برد', 'Add win condition')}
-          </Button>
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>{t('۷ · منابع و تصمیم‌های باز', '7 · Sources and unresolved decisions')}</summary>
-        <div>
-          {draft.provenance.sources.map((s) => (
-            <div className="builder-item" key={s.id}>
-              <div className="builder-grid">
-                <Field label={t('عنوان منبع', 'Source title')}>
-                  <input
-                    value={s.title}
-                    maxLength={1000}
-                    onChange={(e) =>
-                      patch({
-                        provenance: {
-                          ...draft.provenance,
-                          sources: draft.provenance.sources.map((x) =>
-                            x.id === s.id ? { ...x, title: e.target.value } : x,
+                <WinPlayerSelectorEditor scenario={draft} ruleId={rule.id} onChange={(next) => patch(next)} />
+                <div className="builder-grid">
+                  <Field label={t('زمان بررسی برد', 'Win checkpoint')}>
+                    <select
+                      value={rule.checkpoint}
+                      onChange={(e) =>
+                        patch({
+                          winRules: draft.winRules.map((x) =>
+                            x.id === rule.id
+                              ? { ...x, checkpoint: e.target.value as WinRule['checkpoint'] }
+                              : x,
                           ),
-                        },
-                      })
-                    }
-                  />
-                </Field>
-                <Field label={t('پیوند HTTP یا HTTPS', 'HTTP or HTTPS link')}>
-                  <input
-                    dir="ltr"
-                    type="url"
-                    value={s.url ?? ''}
-                    onChange={(e) =>
-                      patch({
-                        provenance: {
-                          ...draft.provenance,
-                          sources: draft.provenance.sources.map((x) =>
-                            x.id === s.id ? { ...x, url: e.target.value || null } : x,
+                          ...(e.target.value !== 'manual' &&
+                          !draft.requiredCapabilities.includes('win-checkpoints.v1')
+                            ? { requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'] }
+                            : {}),
+                        })
+                      }
+                    >
+                      <option value="manual">{t('درخواست گرداننده', 'Moderator request')}</option>
+                      <option value="after-phase">{t('پس از مرحله', 'After phase')}</option>
+                      <option value="after-elimination">{t('پس از حذف', 'After elimination')}</option>
+                    </select>
+                  </Field>
+                  <Field label={t('اولویت عددی', 'Numeric priority')}>
+                    <input
+                      type="number"
+                      value={rule.priority}
+                      onChange={(e) =>
+                        patch({
+                          winRules: draft.winRules.map((x) =>
+                            x.id === rule.id ? { ...x, priority: Number(e.target.value) } : x,
                           ),
-                        },
-                      })
-                    }
-                  />
-                </Field>
-                <Field label={t('بند، صفحه یا زمان ویدیو', 'Section, page or video timecode')}>
-                  <input
-                    value={s.locator ?? ''}
-                    onChange={(e) =>
-                      patch({
-                        provenance: {
-                          ...draft.provenance,
-                          sources: draft.provenance.sources.map((x) =>
-                            x.id === s.id ? { ...x, locator: e.target.value || null } : x,
-                          ),
-                        },
-                      })
-                    }
-                  />
-                </Field>
-              </div>
-              <p className="catalog-meta">
-                {t('تاریخ ثبت منبع', 'Recorded access date')}:{' '}
-                <bdi>{s.accessedAt ?? t('ثبت نشده', 'Not recorded')}</bdi>
-              </p>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() =>
-                  patch({
-                    provenance: {
-                      ...draft.provenance,
-                      sources: draft.provenance.sources.filter((x) => x.id !== s.id),
-                    },
-                  })
-                }
-              >
-                {t('حذف منبع', 'Remove source')}
-              </Button>
-            </div>
-          ))}
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() =>
-              patch({
-                provenance: {
-                  ...draft.provenance,
-                  sources: [
-                    ...draft.provenance.sources,
-                    {
-                      id: newId('source'),
-                      title: '',
-                      url: null,
-                      locator: null,
-                      accessedAt: new Date().toISOString(),
-                    },
-                  ],
-                },
-              })
-            }
-          >
-            {t('افزودن منبع', 'Add source')}
-          </Button>
-          <Field
-            label={t(
-              'قواعد یا استثناهای حل‌نشده؛ هر مورد در یک سطر',
-              'Unresolved rules or exceptions; one per line',
-            )}
-          >
-            <textarea
-              rows={5}
-              value={draft.provenance.unresolved.join('\n')}
-              onChange={(e) =>
-                patch({ provenance: { ...draft.provenance, unresolved: splitLines(e.target.value) } })
-              }
-            />
-          </Field>
-        </div>
-      </details>
-      <details className="builder-section">
-        <summary>
-          {t('۸ · ورود، خروجی و مقایسه نسخه‌ها', '8 · Import, export and version comparison')}
-        </summary>
-        <div>
-          <p>
-            {t(
-              'فایل داده‌ای JSON؛ همه اعضای بسته پیش از افزودن بررسی می‌شوند. نسخه موجود بازنویسی نمی‌شود.',
-              'Data-only JSON. Every package member is validated before import. Existing versions are never overwritten.',
-            )}{' '}
-            {n(PACKAGE_MAX_SCENARIOS)}{' '}
-            {t('سناریو و حداکثر ۴ مگابایت در هر بسته.', 'scenarios and at most 4 MiB per package.')}
-          </p>
-          <Field label={t('انتخاب بسته سناریو', 'Choose scenario package')}>
-            <input
-              className="builder-file"
-              type="file"
-              accept="application/json,.json"
-              disabled={reading || saving}
-              onChange={(e) => {
-                void readFile(e.target.files?.[0]);
-                e.target.value = '';
-              }}
-            />
-          </Field>
-          {reading && <p role="status">{t('در حال بررسی فایل…', 'Checking file…')}</p>}
-          {stageError && (
-            <p role="alert" className="catalog-wrap">
-              {stageError}
-            </p>
-          )}
-          <div className="actions catalog-spaced">
-            <Button
-              type="button"
-              icon="download"
-              variant="secondary"
-              disabled={!result.valid}
-              onClick={() => exportValues([draft])}
-            >
-              {t('خروجی پیش‌نویس معتبر', 'Export valid draft')}
-            </Button>
-            <Button
-              type="button"
-              icon="download"
-              variant="ghost"
-              disabled={!scenarios.length || scenarios.length > PACKAGE_MAX_SCENARIOS}
-              onClick={() => exportValues(scenarios.map((s) => s.value))}
-            >
-              {t('خروجی نسخه‌های شخصی', 'Export personal versions')}
-            </Button>
-          </div>
-          <Field label={t('مقایسه پیش‌نویس با نسخه ذخیره‌شده', 'Compare draft with saved version')}>
-            <select value={compareId} onChange={(e) => setCompareId(e.target.value)}>
-              <option value="">{t('انتخاب نسخه', 'Choose version')}</option>
-              {projectScenarios.map((s) => (
-                <option key={projectBuilderId(s)} value={projectBuilderId(s)}>
-                  {t('مرجع پروژه: ', 'Project reference: ')}
-                  {label(s.name)} · {s.version}
-                </option>
-              ))}
-              {scenarios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {label(s.value.name)} · {s.value.version}
-                </option>
-              ))}
-            </select>
-          </Field>
-          <Button type="button" variant="secondary" disabled={!comparison} onClick={() => setShowDiff(true)}>
-            {t('دیدن تغییرات', 'View changes')}
-          </Button>
-        </div>
-      </details>
-      <div className="builder-validation" aria-live="polite">
-        {!result.valid && (
-          <p>{t('پیش از ذخیره، خطاهای ساختار را برطرف کنید.', 'Fix structural errors before saving.')}</p>
-        )}
-        {result.issues.length > 0 && (
-          <ul>
-            {result.issues.slice(0, 15).map((issue, i) => (
-              <li key={i}>{issueText(issue, t)}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <div className="builder-sticky">
-        <div className="actions">
-          <Button
-            icon="check"
-            disabled={saving || !session || persisted.conflict || !result.valid || !titlePresent || exists}
-            onClick={() => void save()}
-          >
-            {saving ? t('در حال ذخیره…', 'Saving…') : t('ذخیره نسخه جدید', 'Save new version')}
-          </Button>
-          <Button variant="secondary" icon="target" onClick={() => setCheckOpen(true)}>
-            {t('بررسی ساختار', 'Check structure')}
-          </Button>
-          {exists && (
-            <Button variant="ghost" onClick={() => patch({ version: nextVersion(draft.version) })}>
-              {t('شماره نسخه بعدی', 'Next version number')}
-            </Button>
-          )}
-        </div>
-        <p className="builder-status">
-          {persisted.conflict
-            ? t(
-                'ذخیره پیش‌نویس متوقف شد؛ برای جلوگیری از بازنویسی، صفحه را با داده تازه باز کنید.',
-                'Draft saving stopped. Reload the latest data to avoid overwriting another tab.',
-              )
-            : persisted.pending
-              ? t('در حال ذخیره پیش‌نویس محلی…', 'Saving the local draft…')
-              : session
-                ? t(
-                    'پیش‌نویس در این فضای محلی نگهداری می‌شود؛ برای افزودن به کتابخانه، نسخه را ذخیره کنید.',
-                    'The draft is kept in this local workspace. Save a version to add it to the library.',
-                  )
-                : t('پیش‌نویس فعلاً فقط در این صفحه است.', 'The draft currently exists only on this page.')}
-        </p>
-      </div>
-      {checkOpen && (
-        <Modal
-          title={t('بررسی ساختار سناریو', 'Scenario structural check')}
-          onClose={() => setCheckOpen(false)}
-          wide
-        >
-          <Badge tone={result.valid ? 'good' : 'danger'}>
-            {result.valid
-              ? t('ساختار قابل ذخیره', 'Structure can be saved')
-              : t('ساختار نامعتبر', 'Invalid structure')}
-          </Badge>
-          <p>
-            {t(
-              'فقط شکل داده، ارجاع‌ها، محدودیت ترکیب و مسیر مراحل بررسی شده است. هیچ دور واقعی یا نتیجه نقش شبیه‌سازی نشده است.',
-              'Only data shape, references, preset constraints and phase paths were checked. No real round or role outcome was simulated.',
-            )}
-          </p>
-          <ul>
-            {result.issues.map((issue, i) => (
-              <li key={i}>{issueText(issue, t)}</li>
-            ))}
-            {notes.map((note, i) => (
-              <li key={`n-${i}`}>
-                {t(
-                  ...(noteLabels[note.code] ?? ['این بخش نیازمند بررسی است.', 'This section needs review.']),
-                )}
-              </li>
-            ))}
-          </ul>
-          {(result.issues.length > 0 || notes.length > 0) && (
-            <details>
-              <summary>{t('جزئیات فنی بررسی', 'Technical check details')}</summary>
-              <ul>
-                {result.issues.map((issue, i) => (
-                  <li key={`issue-${i}`}>
-                    <code>{issue.code}</code>{' '}
-                    {issue.path?.length ? <bdi>{issue.path.join(' › ')}</bdi> : null}
-                  </li>
-                ))}
-                {notes.map((note, i) => (
-                  <li key={`note-${i}`}>
-                    <code>{note.code}</code> <bdi>{note.detail}</bdi>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          )}
-          <p>
-            {n(draft.teams.length)} {t('تیم', 'teams')} · {n(draft.roles.length)} {t('نقش', 'roles')} ·{' '}
-            {n(draft.phases.length)} {t('مرحله', 'phases')}
-          </p>
-          <Badge tone="warn">
-            {t(
-              'اعتبار منبع و آزمون مستقل از این بررسی به دست نمی‌آید',
-              'Source authority and independent tests are not established by this check',
-            )}
-          </Badge>
-        </Modal>
-      )}
-      {showDiff && comparison && (
-        <Modal title={t('تغییرات نسخه', 'Version changes')} onClose={() => setShowDiff(false)} wide>
-          <p>
-            {t(
-              'حداکثر ۲۰۰ تغییر نمایش داده می‌شود؛ نقش‌ها و توانایی‌ها با شناسه مقایسه می‌شوند.',
-              'Up to 200 changes are shown; roles and abilities are matched by their IDs.',
-            )}
-          </p>
-          {diff.length ? (
-            <div className="builder-diff-wrapper">
-              <table className="builder-diff">
-                <thead>
-                  <tr>
-                    <th>{t('فیلد', 'Field')}</th>
-                    <th>{t('نسخه ذخیره‌شده', 'Saved version')}</th>
-                    <th>{t('پیش‌نویس', 'Draft')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {diff.map((change, i) => (
-                    <tr key={i}>
-                      <td>
-                        <bdi>{change.path}</bdi>
-                      </td>
-                      <td>
-                        <code>{change.before}</code>
-                      </td>
-                      <td>
-                        <code>{change.after}</code>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : (
-            <p>{t('تغییری نیست.', 'No changes.')}</p>
-          )}
-        </Modal>
-      )}
-      {stage && (
-        <Modal
-          title={t('پیش‌نمایش ورود بسته', 'Package import preview')}
-          onClose={() => {
-            if (!saving) setStage(null);
-          }}
-          wide
-        >
-          <p>
-            {t(
-              'همه تعریف‌ها از نظر ساختار پذیرفته شدند. هر نسخه جدا افزوده می‌شود؛ افزودن یک مورد به معنی موفقیت کل بسته نیست. ادعای رسمی یا آزموده بودن فایل اعتبار ایجاد نمی‌کند.',
-              'All definitions passed structural validation. Add versions individually; one successful addition does not mean the whole package succeeded. Claims of official or tested status do not grant trust.',
-            )}
-          </p>
-          <p role="status">
-            {n(stageSaved.length)} / {n(stage.length)}{' '}
-            {t('در این نوبت افزوده شد', 'added in this import session')}
-          </p>
-          {stage.map((s) => {
-            const key = scenarioKey(s),
-              state = classifyImport(
-                s,
-                scenarios.map((x) => x.value),
-              );
-            return (
-              <article key={key} className="builder-item">
-                <h3>
-                  {label(s.name)} · <bdi>{s.version}</bdi>
-                </h3>
-                <p className="catalog-meta">
-                  <bdi>{s.id}</bdi>
-                </p>
-                <Badge tone={state === 'conflict' ? 'danger' : state === 'duplicate' ? 'neutral' : 'accent'}>
-                  {stageSaved.includes(key)
-                    ? t('این نسخه افزوده شد', 'This version was added')
-                    : state === 'duplicate'
-                      ? t('نسخه یکسان موجود است', 'Identical version already exists')
-                      : state === 'conflict'
-                        ? t(
-                            'تعارض: شناسه و نسخه یکسان با محتوای متفاوت',
-                            'Conflict: same ID and version, different content',
-                          )
-                        : t('نسخه تازه', 'New version')}
-                </Badge>
-                <p>
-                  {n(s.roles.length)} {t('نقش', 'roles')} · {n(s.phases.length)} {t('مرحله', 'phases')}
-                </p>
-                <p>{label(s.description)}</p>
-                {state === 'conflict' && (
-                  <p>
+                        })
+                      }
+                    />
+                  </Field>
+                </div>
+                {rule.checkpoint !== 'manual' && (
+                  <p className="field-hint">
                     {t(
-                      'فایل را با شماره نسخه جدید اصلاح کنید؛ داده قبلی جایگزین نمی‌شود.',
-                      'Give the definition a new version in its source file; existing data will not be replaced.',
+                      'پس از ثبت پایان مرحله یا حذف، پنل پایان بازی امکان بررسی این قاعده را می‌دهد. نتیجه فقط با تایید گرداننده ثبت می‌شود.',
+                      'After a recorded phase completion or elimination, the finish dialog offers this rule for review. The moderator must confirm the result.',
+                    )}
+                    {!draft.requiredCapabilities.includes('win-checkpoints.v1') && (
+                      <Button
+                        variant="secondary"
+                        onClick={() =>
+                          patch({
+                            requiredCapabilities: [...draft.requiredCapabilities, 'win-checkpoints.v1'],
+                          })
+                        }
+                      >
+                        {t('فعال‌سازی ثبت زمان بررسی برد', 'Enable victory checkpoints')}
+                      </Button>
                     )}
                   </p>
                 )}
+                <label className="builder-check">
+                  <input
+                    type="checkbox"
+                    checked={rule.allowShared}
+                    onChange={(e) =>
+                      patch({
+                        winRules: draft.winRules.map((x) =>
+                          x.id === rule.id ? { ...x, allowShared: e.target.checked } : x,
+                        ),
+                      })
+                    }
+                  />
+                  {t(
+                    'هم‌زمانی با شرط‌های هم‌اولویت مجاز است',
+                    'Allow other winning rules at the same priority',
+                  )}
+                </label>
                 <Button
-                  disabled={!session || saving || state !== 'new' || stageSaved.includes(key)}
-                  onClick={() => void importOne(s)}
+                  type="button"
+                  variant="ghost"
+                  onClick={() => {
+                    const winRules = draft.winRules.filter((x) => x.id !== rule.id);
+                    patch({
+                      winRules,
+                      requiredCapabilities: winRules.some((entry) => entry.winnerPlayers)
+                        ? draft.requiredCapabilities
+                        : draft.requiredCapabilities.filter(
+                            (capability) => capability !== 'individual-winners.v1',
+                          ),
+                    });
+                  }}
                 >
-                  {t('افزودن این نسخه', 'Add this version')}
+                  {t('حذف شرط برد', 'Remove win rule')}
                 </Button>
-              </article>
-            );
-          })}
-        </Modal>
-      )}
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              icon="plus"
+              onClick={() =>
+                patch({
+                  winRules: [
+                    ...draft.winRules,
+                    {
+                      id: newId('win'),
+                      when: { op: 'literal', value: false },
+                      checkpoint: 'manual',
+                      winnerTeamIds: [draft.teams[0].id],
+                      priority: 0,
+                      allowShared: false,
+                      ruleRefs: [],
+                    },
+                  ],
+                })
+              }
+            >
+              {t('افزودن شرط برد', 'Add win condition')}
+            </Button>
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>{t('۷ · منابع و تصمیم‌های باز', '7 · Sources and unresolved decisions')}</summary>
+          <div>
+            {draft.provenance.sources.map((s) => (
+              <div className="builder-item" key={s.id}>
+                <div className="builder-grid">
+                  <Field label={t('عنوان منبع', 'Source title')}>
+                    <input
+                      value={s.title}
+                      maxLength={1000}
+                      onChange={(e) =>
+                        patch({
+                          provenance: {
+                            ...draft.provenance,
+                            sources: draft.provenance.sources.map((x) =>
+                              x.id === s.id ? { ...x, title: e.target.value } : x,
+                            ),
+                          },
+                        })
+                      }
+                    />
+                  </Field>
+                  <Field label={t('پیوند HTTP یا HTTPS', 'HTTP or HTTPS link')}>
+                    <input
+                      dir="ltr"
+                      type="url"
+                      value={s.url ?? ''}
+                      onChange={(e) =>
+                        patch({
+                          provenance: {
+                            ...draft.provenance,
+                            sources: draft.provenance.sources.map((x) =>
+                              x.id === s.id ? { ...x, url: e.target.value || null } : x,
+                            ),
+                          },
+                        })
+                      }
+                    />
+                  </Field>
+                  <Field label={t('بند، صفحه یا زمان ویدیو', 'Section, page or video timecode')}>
+                    <input
+                      value={s.locator ?? ''}
+                      onChange={(e) =>
+                        patch({
+                          provenance: {
+                            ...draft.provenance,
+                            sources: draft.provenance.sources.map((x) =>
+                              x.id === s.id ? { ...x, locator: e.target.value || null } : x,
+                            ),
+                          },
+                        })
+                      }
+                    />
+                  </Field>
+                </div>
+                <p className="catalog-meta">
+                  {t('تاریخ ثبت منبع', 'Recorded access date')}:{' '}
+                  <bdi>{s.accessedAt ?? t('ثبت نشده', 'Not recorded')}</bdi>
+                </p>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() =>
+                    patch({
+                      provenance: {
+                        ...draft.provenance,
+                        sources: draft.provenance.sources.filter((x) => x.id !== s.id),
+                      },
+                    })
+                  }
+                >
+                  {t('حذف منبع', 'Remove source')}
+                </Button>
+              </div>
+            ))}
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() =>
+                patch({
+                  provenance: {
+                    ...draft.provenance,
+                    sources: [
+                      ...draft.provenance.sources,
+                      {
+                        id: newId('source'),
+                        title: '',
+                        url: null,
+                        locator: null,
+                        accessedAt: new Date().toISOString(),
+                      },
+                    ],
+                  },
+                })
+              }
+            >
+              {t('افزودن منبع', 'Add source')}
+            </Button>
+            <Field
+              label={t(
+                'قواعد یا استثناهای حل‌نشده؛ هر مورد در یک سطر',
+                'Unresolved rules or exceptions; one per line',
+              )}
+            >
+              <textarea
+                rows={5}
+                value={draft.provenance.unresolved.join('\n')}
+                onChange={(e) =>
+                  patch({ provenance: { ...draft.provenance, unresolved: splitLines(e.target.value) } })
+                }
+              />
+            </Field>
+          </div>
+        </details>
+        <details className="builder-section">
+          <summary>
+            {t('۸ · ورود، خروجی و مقایسه نسخه‌ها', '8 · Import, export and version comparison')}
+          </summary>
+          <div>
+            <p>
+              {t(
+                'فایل داده‌ای JSON؛ همه اعضای بسته پیش از افزودن بررسی می‌شوند. نسخه موجود بازنویسی نمی‌شود.',
+                'Data-only JSON. Every package member is validated before import. Existing versions are never overwritten.',
+              )}{' '}
+              {n(PACKAGE_MAX_SCENARIOS)}{' '}
+              {t('سناریو و حداکثر ۴ مگابایت در هر بسته.', 'scenarios and at most 4 MiB per package.')}
+            </p>
+            <Field label={t('انتخاب بسته سناریو', 'Choose scenario package')}>
+              <input
+                className="builder-file"
+                type="file"
+                accept="application/json,.json"
+                disabled={reading || saving}
+                onChange={(e) => {
+                  void readFile(e.target.files?.[0]);
+                  e.target.value = '';
+                }}
+              />
+            </Field>
+            {reading && <p role="status">{t('در حال بررسی فایل…', 'Checking file…')}</p>}
+            {stageError && (
+              <p role="alert" className="catalog-wrap">
+                {stageError}
+              </p>
+            )}
+            <div className="actions catalog-spaced">
+              <Button
+                type="button"
+                icon="download"
+                variant="secondary"
+                disabled={!result.valid}
+                onClick={() => exportValues([draft])}
+              >
+                {t('خروجی پیش‌نویس معتبر', 'Export valid draft')}
+              </Button>
+              <Button
+                type="button"
+                icon="download"
+                variant="ghost"
+                disabled={!scenarios.length || scenarios.length > PACKAGE_MAX_SCENARIOS}
+                onClick={() => exportValues(scenarios.map((s) => s.value))}
+              >
+                {t('خروجی نسخه‌های شخصی', 'Export personal versions')}
+              </Button>
+            </div>
+            <Field label={t('مقایسه پیش‌نویس با نسخه ذخیره‌شده', 'Compare draft with saved version')}>
+              <select value={compareId} onChange={(e) => setCompareId(e.target.value)}>
+                <option value="">{t('انتخاب نسخه', 'Choose version')}</option>
+                {setupRequest && (
+                  <option value="setup-pinned-source">
+                    {t('قواعد انتخاب‌شده پیش از ویرایش', 'Selected rules before editing')}
+                  </option>
+                )}
+                {projectScenarios.map((s) => (
+                  <option key={projectBuilderId(s)} value={projectBuilderId(s)}>
+                    {t('مرجع پروژه: ', 'Project reference: ')}
+                    {label(s.name)} · {s.version}
+                  </option>
+                ))}
+                {scenarios.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {label(s.value.name)} · {s.value.version}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={!comparison}
+              onClick={() => setShowDiff(true)}
+            >
+              {t('دیدن تغییرات', 'View changes')}
+            </Button>
+          </div>
+        </details>
+        <div className="builder-validation" aria-live="polite">
+          {!result.valid && (
+            <p>{t('پیش از ذخیره، خطاهای ساختار را برطرف کنید.', 'Fix structural errors before saving.')}</p>
+          )}
+          {result.issues.length > 0 && (
+            <ul>
+              {result.issues.slice(0, 15).map((issue, i) => (
+                <li key={i}>{issueText(issue, t)}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="builder-sticky">
+          <div className="actions">
+            {setup && (
+              <Button
+                icon="check"
+                disabled={
+                  returnBusy ||
+                  saving ||
+                  persisted.conflict ||
+                  !result.valid ||
+                  !titlePresent ||
+                  sourceChanged ||
+                  (exists && !matchingSaved)
+                }
+                onClick={() => void save(true)}
+              >
+                {returnBusy
+                  ? t('در حال ذخیره…', 'Saving…')
+                  : matchingSaved
+                    ? t('استفاده از نسخه ذخیره‌شده در آماده‌سازی', 'Use saved version in setup')
+                    : t('ذخیره و استفاده در آماده‌سازی', 'Save and use in setup')}
+              </Button>
+            )}
+            <Button
+              icon="check"
+              variant={setup ? 'secondary' : 'primary'}
+              disabled={
+                returnBusy ||
+                saving ||
+                !session ||
+                persisted.conflict ||
+                !result.valid ||
+                !titlePresent ||
+                exists
+              }
+              onClick={() => void save()}
+            >
+              {saving ? t('در حال ذخیره…', 'Saving…') : t('ذخیره نسخه جدید', 'Save new version')}
+            </Button>
+            {setup && (
+              <Button
+                variant="secondary"
+                disabled={returnBusy || saving}
+                onClick={() => void leaveBuilder(setupLocation())}
+              >
+                {t('بازگشت به آماده‌سازی', 'Back to setup')}
+              </Button>
+            )}
+            <Button variant="secondary" icon="target" onClick={() => setCheckOpen(true)}>
+              {t('بررسی ساختار', 'Check structure')}
+            </Button>
+            {exists && (
+              <Button variant="ghost" onClick={() => patch({ version: nextVersion(draft.version) })}>
+                {t('شماره نسخه بعدی', 'Next version number')}
+              </Button>
+            )}
+          </div>
+          <p className="builder-status">
+            {persisted.conflict
+              ? t(
+                  'ذخیره پیش‌نویس متوقف شد؛ برای جلوگیری از بازنویسی، صفحه را با داده تازه باز کنید.',
+                  'Draft saving stopped. Reload the latest data to avoid overwriting another tab.',
+                )
+              : persisted.pending
+                ? t('در حال ذخیره پیش‌نویس محلی…', 'Saving the local draft…')
+                : session
+                  ? t(
+                      'پیش‌نویس در این فضای محلی نگهداری می‌شود؛ برای افزودن به کتابخانه، نسخه را ذخیره کنید.',
+                      'The draft is kept in this local workspace. Save a version to add it to the library.',
+                    )
+                  : t('پیش‌نویس فعلاً فقط در این صفحه است.', 'The draft currently exists only on this page.')}
+          </p>
+        </div>
+        {checkOpen && (
+          <Modal
+            title={t('بررسی ساختار سناریو', 'Scenario structural check')}
+            onClose={() => setCheckOpen(false)}
+            wide
+          >
+            <Badge tone={result.valid ? 'good' : 'danger'}>
+              {result.valid
+                ? t('ساختار قابل ذخیره', 'Structure can be saved')
+                : t('ساختار نامعتبر', 'Invalid structure')}
+            </Badge>
+            <p>
+              {t(
+                'فقط شکل داده، ارجاع‌ها، محدودیت ترکیب و مسیر مراحل بررسی شده است. هیچ دور واقعی یا نتیجه نقش شبیه‌سازی نشده است.',
+                'Only data shape, references, preset constraints and phase paths were checked. No real round or role outcome was simulated.',
+              )}
+            </p>
+            <ul>
+              {result.issues.map((issue, i) => (
+                <li key={i}>{issueText(issue, t)}</li>
+              ))}
+              {notes.map((note, i) => (
+                <li key={`n-${i}`}>
+                  {t(
+                    ...(noteLabels[note.code] ?? [
+                      'این بخش نیازمند بررسی است.',
+                      'This section needs review.',
+                    ]),
+                  )}
+                </li>
+              ))}
+            </ul>
+            {(result.issues.length > 0 || notes.length > 0) && (
+              <details>
+                <summary>{t('جزئیات فنی بررسی', 'Technical check details')}</summary>
+                <ul>
+                  {result.issues.map((issue, i) => (
+                    <li key={`issue-${i}`}>
+                      <code>{issue.code}</code>{' '}
+                      {issue.path?.length ? <bdi>{issue.path.join(' › ')}</bdi> : null}
+                    </li>
+                  ))}
+                  {notes.map((note, i) => (
+                    <li key={`note-${i}`}>
+                      <code>{note.code}</code> <bdi>{note.detail}</bdi>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <p>
+              {n(draft.teams.length)} {t('تیم', 'teams')} · {n(draft.roles.length)} {t('نقش', 'roles')} ·{' '}
+              {n(draft.phases.length)} {t('مرحله', 'phases')}
+            </p>
+            <Badge tone="warn">
+              {t(
+                'اعتبار منبع و آزمون مستقل از این بررسی به دست نمی‌آید',
+                'Source authority and independent tests are not established by this check',
+              )}
+            </Badge>
+          </Modal>
+        )}
+        {showDiff && comparison && (
+          <Modal title={t('تغییرات نسخه', 'Version changes')} onClose={() => setShowDiff(false)} wide>
+            <p>
+              {t(
+                'حداکثر ۲۰۰ تغییر نمایش داده می‌شود؛ نقش‌ها و توانایی‌ها با شناسه مقایسه می‌شوند.',
+                'Up to 200 changes are shown; roles and abilities are matched by their IDs.',
+              )}
+            </p>
+            {diff.length ? (
+              <div className="builder-diff-wrapper">
+                <table className="builder-diff">
+                  <thead>
+                    <tr>
+                      <th>{t('فیلد', 'Field')}</th>
+                      <th>{t('نسخه ذخیره‌شده', 'Saved version')}</th>
+                      <th>{t('پیش‌نویس', 'Draft')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {diff.map((change, i) => (
+                      <tr key={i}>
+                        <td>
+                          <bdi>{change.path}</bdi>
+                        </td>
+                        <td>
+                          <code>{change.before}</code>
+                        </td>
+                        <td>
+                          <code>{change.after}</code>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p>{t('تغییری نیست.', 'No changes.')}</p>
+            )}
+          </Modal>
+        )}
+        {stage && (
+          <Modal
+            title={t('پیش‌نمایش ورود بسته', 'Package import preview')}
+            onClose={() => {
+              if (!saving) setStage(null);
+            }}
+            wide
+          >
+            <p>
+              {t(
+                'همه تعریف‌ها از نظر ساختار پذیرفته شدند. هر نسخه جدا افزوده می‌شود؛ افزودن یک مورد به معنی موفقیت کل بسته نیست. ادعای رسمی یا آزموده بودن فایل اعتبار ایجاد نمی‌کند.',
+                'All definitions passed structural validation. Add versions individually; one successful addition does not mean the whole package succeeded. Claims of official or tested status do not grant trust.',
+              )}
+            </p>
+            <p role="status">
+              {n(stageSaved.length)} / {n(stage.length)}{' '}
+              {t('در این نوبت افزوده شد', 'added in this import session')}
+            </p>
+            {stage.map((s) => {
+              const key = scenarioKey(s),
+                state = classifyImport(
+                  s,
+                  scenarios.map((x) => x.value),
+                );
+              return (
+                <article key={key} className="builder-item">
+                  <h3>
+                    {label(s.name)} · <bdi>{s.version}</bdi>
+                  </h3>
+                  <p className="catalog-meta">
+                    <bdi>{s.id}</bdi>
+                  </p>
+                  <Badge
+                    tone={state === 'conflict' ? 'danger' : state === 'duplicate' ? 'neutral' : 'accent'}
+                  >
+                    {stageSaved.includes(key)
+                      ? t('این نسخه افزوده شد', 'This version was added')
+                      : state === 'duplicate'
+                        ? t('نسخه یکسان موجود است', 'Identical version already exists')
+                        : state === 'conflict'
+                          ? t(
+                              'تعارض: شناسه و نسخه یکسان با محتوای متفاوت',
+                              'Conflict: same ID and version, different content',
+                            )
+                          : t('نسخه تازه', 'New version')}
+                  </Badge>
+                  <p>
+                    {n(s.roles.length)} {t('نقش', 'roles')} · {n(s.phases.length)} {t('مرحله', 'phases')}
+                  </p>
+                  <p>{label(s.description)}</p>
+                  {state === 'conflict' && (
+                    <p>
+                      {t(
+                        'فایل را با شماره نسخه جدید اصلاح کنید؛ داده قبلی جایگزین نمی‌شود.',
+                        'Give the definition a new version in its source file; existing data will not be replaced.',
+                      )}
+                    </p>
+                  )}
+                  <Button
+                    disabled={!session || saving || state !== 'new' || stageSaved.includes(key)}
+                    onClick={() => void importOne(s)}
+                  >
+                    {t('افزودن این نسخه', 'Add this version')}
+                  </Button>
+                </article>
+              );
+            })}
+          </Modal>
+        )}
+      </fieldset>
     </div>
   );
 }

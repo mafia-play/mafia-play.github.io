@@ -3,6 +3,7 @@ import { sameJson, validateJsonSafety } from '../../domain/safety';
 import type { LocalStore, WorkspaceSession } from '../../storage/types';
 import type { DraftReplacementResult } from '../../app/draftQueue';
 import { validManualAssignmentDraft, type ManualAssignmentDraft } from './manualAssignmentDraft';
+import { validSetupBuilderRequest, type SetupBuilderRequest } from './setupBuilderRequest';
 
 export interface SetupDraft {
   name: string;
@@ -13,6 +14,7 @@ export interface SetupDraft {
   counts: Record<string, number>;
   method: 'random' | 'ordered' | 'manual';
   manualAssignment?: ManualAssignmentDraft;
+  builderRequest?: SetupBuilderRequest;
   favoriteId?: string | null;
   favoriteRevision?: number | null;
   groupId?: string | null;
@@ -33,6 +35,7 @@ export function validSetupDraft(value: unknown): value is SetupDraft {
     Object.values(d.counts).every((v) => Number.isSafeInteger(v) && v >= 0 && v <= 1000) &&
     ['random', 'ordered', 'manual'].includes(d.method) &&
     (d.manualAssignment === undefined || validManualAssignmentDraft(d.manualAssignment)) &&
+    (d.builderRequest === undefined || validSetupBuilderRequest(d.builderRequest)) &&
     (d.favoriteId === undefined || d.favoriteId === null || typeof d.favoriteId === 'string') &&
     (d.favoriteRevision === undefined ||
       d.favoriteRevision === null ||

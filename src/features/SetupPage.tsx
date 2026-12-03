@@ -31,6 +31,10 @@ import { createManualAssignmentDraft, manualAssignmentMatches } from './setup/ma
 import { ManualAssignmentEditor } from './setup/ManualAssignmentEditor';
 import { roleOrigin } from '../domain/composition';
 import { roleControlText } from '../ui/role-origin';
+import { sameJson } from '../domain/safety';
+import { createSetupBuilderRequest } from './setup/setupBuilderRequest';
+import { withSetupBuilderRequest } from './setup/setupBuilderTransfer';
+import { setupBuilderPath, setupOriginOf } from './setup/setupBuilderRoutes';
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
 const setupSteps = ['rules', 'roles', 'players', 'review'] as const;
 type SetupStep = (typeof setupSteps)[number];
@@ -41,12 +45,14 @@ export function SetupPage({
   favoriteId,
   groupId,
   task,
+  initialStep,
 }: {
   navigate: (path: string) => void;
   copyId?: string;
   favoriteId?: string;
   groupId?: string;
   task?: 'distributor';
+  initialStep?: 'roles';
 }) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
@@ -100,7 +106,7 @@ export function SetupPage({
   const [busy, setBusy] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const recoveringRef = useRef(false);
-  const [quickStep, setQuickStep] = useState<SetupStep>('rules');
+  const [quickStep, setQuickStep] = useState<SetupStep>(initialStep || 'rules');
   const [focusStep, setFocusStep] = useState<SetupStep | null>(null);
   const rulesRef = useRef<HTMLElement>(null),
     rolesRef = useRef<HTMLElement>(null),
@@ -185,6 +191,29 @@ export function SetupPage({
   const manualResult = manualCurrent
     ? buildManualAllocation(d.players, d.counts, d.manualAssignment!.assignments)
     : null;
+  const manualReviewable =
+    !manualCurrent &&
+    !!d.manualAssignment &&
+    d.manualAssignment.scenarioKey !== d.scenarioKey &&
+    d.manualAssignment.assignments.some((entry) => !!entry.roleId) &&
+    manualAssignmentMatches(
+      { ...d.manualAssignment, scenarioKey: d.scenarioKey },
+      d.scenarioKey,
+      d.players,
+      d.counts,
+    ) &&
+    fillManualAllocation(d.players, d.counts, d.manualAssignment.assignments).ok;
+  const keepManualChoices = () => {
+    if (!manualReviewable || !validation.valid || total !== count) return;
+    set({
+      manualAssignment: createManualAssignmentDraft(
+        d.scenarioKey,
+        d.players,
+        d.counts,
+        d.manualAssignment!.assignments,
+      ),
+    });
+  };
   const restartManual = () => {
     if (!validation.valid || total !== count) return;
     set({ manualAssignment: createManualAssignmentDraft(d.scenarioKey, d.players, d.counts) });
@@ -288,6 +317,38 @@ export function SetupPage({
       favoriteRevision: null,
       groupScenarioChosen: true,
     });
+  };
+  const openBuilder = async (resume = false) => {
+    if (
+      !isCurrent() ||
+      !app.store ||
+      !app.session ||
+      !draft.ready ||
+      draft.conflict ||
+      inFlight.current ||
+      recoveringRef.current ||
+      app.saving ||
+      (scenarioMissing && !(resume && d.builderRequest))
+    )
+      return;
+    inFlight.current = true;
+    setBusy(true);
+    try {
+      const request =
+        resume && d.builderRequest
+          ? d.builderRequest
+          : createSetupBuilderRequest(scenario, newId('setup-edit'), newId('scenario'));
+      const candidate = resume && d.builderRequest ? structuredClone(d) : withSetupBuilderRequest(d, request);
+      if (!draft.update(candidate) || !(await draft.flush()) || !isCurrent()) return;
+      const stored = await app.store.read<SetupDraft>(app.session, 'settings', draftId);
+      if (!isCurrent() || !stored || !sameJson(stored.value, candidate)) return;
+      navigate(setupBuilderPath(setupOriginOf(copyId, favoriteId, task, groupId), request.id));
+    } catch (error) {
+      if (isCurrent()) app.report(error);
+    } finally {
+      inFlight.current = false;
+      if (isCurrent()) setBusy(false);
+    }
   };
   const create = async () => {
     if (creationBlocked || inFlight.current || recoveringRef.current || (quick && quickStep !== 'review'))
@@ -916,13 +977,46 @@ export function SetupPage({
               'Choose how many cards of each role to include here. Expand a role to read its abilities. Assign roles to named players in step four.',
             )}
           </p>
-          <button className="builder-link" onClick={() => navigate('/builder')}>
-            <Icon name="spark" />
-            <span>
-              {t('نقش دیگری نیاز داری؟', 'Need another role?')}
-              <strong>{t('ساخت سناریو', 'Create a scenario')}</strong>
-            </span>
-          </button>
+          <div className="setup-builder-entry">
+            <Button
+              variant="secondary"
+              icon="edit"
+              disabled={
+                busy || recovering || app.saving || draft.conflict || (scenarioMissing && !d.builderRequest)
+              }
+              onClick={() => void openBuilder(!!d.builderRequest)}
+            >
+              {d.builderRequest
+                ? t('ادامه ویرایش توانایی‌ها', 'Resume ability edits')
+                : t('ویرایش نقش‌ها و توانایی‌ها', 'Edit roles and abilities')}
+            </Button>
+            <p className="help-text">
+              {t(
+                'یک نسخه شخصی از همین قواعد را ویرایش کن و به همین آماده‌سازی برگرد. نام‌ها و تعداد کارت‌ها حفظ می‌شوند؛ تغییرها فقط با ذخیره و انتخاب نسخه اعمال می‌شوند.',
+                'Edit a personal version of these rules and return to this setup. Names and card counts stay saved; edits apply only when you save and use the version.',
+              )}
+            </p>
+            {d.builderRequest && (
+              <details>
+                <summary>
+                  {t('شروع از قواعد انتخاب‌شده فعلی', 'Start from the currently selected rules')}
+                </summary>
+                <p className="help-text">
+                  {t(
+                    'پیش از شروع نسخه تازه، ویرایش‌های قبلی را که لازم داری در کتابخانه ذخیره کن.',
+                    'Save any earlier edits you want to reuse to the library before starting another copy.',
+                  )}
+                </p>
+                <Button
+                  variant="ghost"
+                  disabled={busy || recovering || app.saving || draft.conflict || scenarioMissing}
+                  onClick={() => void openBuilder(false)}
+                >
+                  {t('شروع نسخه شخصی تازه', 'Start a fresh personal version')}
+                </Button>
+              </details>
+            )}
+          </div>
         </section>
         <section
           className="panel"
@@ -1091,6 +1185,7 @@ export function SetupPage({
               onChange={setManualChoices}
               onRestart={restartManual}
               onFill={fillManual}
+              onReview={manualReviewable ? keepManualChoices : undefined}
             />
           ) : d.method === 'random' ? (
             <p className="info-callout">
@@ -1129,8 +1224,8 @@ export function SetupPage({
           )}
           <p className="help-text">
             {t(
-              'توانایی‌های نقش با همان کارت به بازیکن می‌رسند. برای تغییر خود توانایی‌ها، پیش از ساخت بازی نسخه شخصی سناریو را در سناریوساز ذخیره کن.',
-              'A player receives the abilities of their role card. To change the abilities themselves, save a personal scenario version in Scenario builder before creating the game.',
+              'توانایی‌های نقش با همان کارت به بازیکن می‌رسند. برای تغییر توانایی‌ها، در گام ۲ «ویرایش نقش‌ها و توانایی‌ها» را بزن، سپس در سناریوساز «ذخیره و استفاده در آماده‌سازی» را انتخاب کن و تخصیص‌ها را دوباره بررسی کن.',
+              'A player receives the abilities of their role card. To change abilities, choose Edit roles and abilities in step 2, then Save and use in setup in Builder and review the assignments again.',
             )}
           </p>
           <div className="stack-tight">

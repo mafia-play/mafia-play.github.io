@@ -10,6 +10,8 @@ For a regular group, open Groups and paste one name per line. Choose Save and ch
 
 In setup, choose the scenario in step 1, review role counts and abilities in step 2, and check names in step 3. Step 4 offers I choose each player's role beside Random and In seat order. Each role brings its own abilities. Create saves the deal with cards covered; reveal privately and start play separately. The Learn section explains the same steps offline.
 
+To change a role's abilities, use Edit roles and abilities in step 2. Save and use in setup returns your personal rules to the same setup with its players and card counts. Back to setup keeps unfinished edits for Resume. Review earlier player-role choices after changing the rules version, then confirm them explicitly before creating the game.
+
 The [current TODO list](docs/TODO.md) separates product gaps, research and all 30 feature acceptance rows. The [numbered question register](docs/open-questions-2026-12-02.md) lists all 159 currently incomplete questions with their remaining evidence needs.
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
