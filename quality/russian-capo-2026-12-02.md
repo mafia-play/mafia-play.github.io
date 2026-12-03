@@ -30,7 +30,23 @@ The static build at `http://127.0.0.1:5184/` opened normal bilingual startup wit
 
 A synthetic encrypted collection created a six-player Standard game with four Town and two Mafia cards. Its saved-rules dialog retained all 14 sections. Opening recognition changed no statuses and required a separate neutral announcement. Two separate manual day exits reached two Mafia/two Town equality without another recognition or attack phase. A separate reasoned final result recorded the Mafia side, without inventing individual winners. Worker replay verified all 12 events at revision 12.
 
-The game exported as encrypted Backup v1, 202,415 bytes, SHA-256 `ccdff62d09f66dcc3d91d497037ce67cc485a7e1c6fb8a60fe9600b087fa9ba0`. The browser download was immediately moved into `.local-work/downloads/russian-b1fa3f708bf35eb4eaad/` with its hash preserved and no external copy left. The file, synthetic collection and phrases are excluded from Git/site output. Restore, host-absent reopening and real-URL observations are recorded only after they occur.
+The game exported as encrypted Backup v1, 202,415 bytes, SHA-256 `ccdff62d09f66dcc3d91d497037ce67cc485a7e1c6fb8a60fe9600b087fa9ba0`. The browser download was immediately moved into `.local-work/downloads/russian-b1fa3f708bf35eb4eaad/` with its hash preserved and no external copy left. It validated as one game, one saved record and 12 events, then restored into a new encrypted collection without replacing the original. All 14 saved sections and revision-12 Worker replay survived. The public display showed completion, the Mafia side and the two announced exits without role labels, private reasons or moderator controls. Checked warning/error logs were empty.
+
+That restored workspace exported encrypted gzip Backup v2, 41,528 bytes, SHA-256 `0b2ff44df34233b5dd28e8ab144a32473c0b9b598cc34755e6467b3ee082a474`. Its download was immediately moved into the same ignored project subdirectory with no external copy left. The files, synthetic collections and phrases are excluded from Git/site output.
+
+## Final-build cached reopening and restore
+
+After the summary correction, ordinary reload and app-client closure activated entry `index-Dlyhrv3x.js` for build `5f3de89995f6c3a15c29`, preserving both encrypted collections without storage reset or forced worker activation. The actual Capo dialog displayed the reconciled source scope, separate editions, ten-player roster and investigation clauses. An explicit file check reported all 46 essential files ready.
+
+Every preview-origin app tab then closed and the owned server stopped. Independent checks found no listener and no HTTP response on port 5184. A fresh cached tab opened the expected final entry, required the encrypted phrase and replayed revision 12. All 14 saved guide sections loaded with the host absent. The encrypted compressed file validated as version 2 with one game, one saved record and 12 events. It restored into a third encrypted collection, preserving both earlier collections. Worker replay verified revision 12 before and after hash refresh/unlock, and the restored guide retained all 14 sections. The collection and final local tab closed; the server stayed stopped.
+
+The browser process remained running. This is a completed local cache/host-absence check, not a physical-device, full browser-process termination or real live-origin network-loss test. The live URL has its own receipt after deployment.
+
+## Frozen Pages artifact
+
+The selected manifest pins source `b6539000dc697748de0461d7c548e5f742fae58a` and build `5f3de89995f6c3a15c29`. Its complete snapshot contains 49 files and 4,572,356 bytes. The artifact verifier checked the exact file set, hashes, paths and worker manifest. The content scan found no credentials or new contact data; unchanged upstream license notices retained their original bytes.
+
+The line-based staged prose scan matched an existing English card range and a React HTML attribute in compiled chunks. Both entire affected modules were proven identical to the preceding reviewed snapshot after normalizing resource hashes; all newly authored source and report text passed its scan. The old deployment is retained privately under `.local-work/deployment-before-russian-capo/`. No raw PDF, transcript, backup, synthetic collection or phrase enters the public snapshot. The manual deployment result remains separate from this artifact verification.
 
 ## Remaining acceptance
 
