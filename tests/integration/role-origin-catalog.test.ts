@@ -62,6 +62,13 @@ function mount(kind: 'scenarios' | 'roles' | 'builder') {
   runner.render();
   return runner;
 }
+function showPersonalRoles(runner: HookHarness<ReactNode>) {
+  const category = elements(runner.value).find((node) => node.props.label === 'Category')!;
+  elements(category.props.children)
+    .find((node) => node.type === 'select')!
+    .props.onChange({ target: { value: 'personal' } });
+  runner.render();
+}
 beforeEach(() => {
   bridge.scenario = originScenario();
   bridge.update.mockReset();
@@ -89,6 +96,7 @@ describe('composed role identity in catalog and Builder', () => {
 
   it('labels role-card actions and searches the recorded source without changing definitions', () => {
     const runner = mount('roles');
+    showPersonalRoles(runner);
     const before = JSON.stringify(bridge.scenario);
     const controls = elements(runner.value).filter((node) =>
       String(node.props['aria-label'] ?? '').startsWith('Description and limits: Citizen'),
@@ -152,6 +160,7 @@ describe('composed role identity in catalog and Builder', () => {
       .filter((option) => option.id === 'a-citizen' || option.id === 'citizen');
     expect(new Set(options.map((option) => option.label))).toEqual(new Set(expected));
     const library = mount('roles');
+    showPersonalRoles(library);
     const actions = elements(library.value).filter((node) =>
       String(node.props['aria-label'] ?? '').startsWith('Description and limits: Citizen'),
     );
