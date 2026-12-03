@@ -2,6 +2,12 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `b65dd2b`, artifact/deployment commit `cc60575` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
 
+## Rofagha Capo rulebook findings, 2026-12-02
+
+The in-session source trail reached the PDF linked from Rofagha's own video description. The 1,633,096-byte file is pinned by SHA-256 and all 12 rendered pages were read by the coordinator, source reviewer and independent reviewer. [The memo](../research/verification/rofagha-capo-rulebook-2026-12-02.md) and [pass-five data](../research/verification/rofagha-capo-rulebook-2026-12-02.json) add eight current answers to the offline question reader and scoped export. All 178 original questions and six earlier bundles remain unchanged. History now contains 376 reviews; the 19 documented, 109 partial, 25 unresolved and 25 edition-dependent classifications are unchanged.
+
+New clauses include the self-trust vote ban, the poisoned-target-only voter exclusion, conditional antidote veto, absent-Apothecary fallback and inherited uses without reset. Review corrected an overbroad live-Apothecary branch, an unsupported secret-ballot label and an overstatement of the earlier Don gun options. Ordinary voting, full night order, recruitment collisions and victory remain incomplete. Twenty-four question-reader/export assertions passed locally; publication of this checkpoint remains a separate verified-artifact action. No scenario or full-release support level was promoted.
+
 ## Verified additional-base guide live update, 2026-12-02
 
 Source `b65dd2b`, exact snapshot `cc60575`, build `a796487cfcfff011a488` and manual [Pages run 46981574956](https://github.com/mafia-play/mafia-play.github.io/actions/runs/46981574956) passed the approved publication path. All 49 snapshot hashes were checked; no build/test CI ran. A rejected disable-request parameter was removed and Actions is confirmed disabled. [The live report](../quality/one-night-base-live-2026-12-02.md) and [receipt](../quality/one-night-base-live-2026-12-02.json) record exact scope.

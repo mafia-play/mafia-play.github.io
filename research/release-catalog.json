@@ -486,6 +486,67 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "PDF و تصویر ناشر در bundle نیستند؛ نمایش خلاصه مستقل و ارجاع، ادعای مجوز ترجمه/آرت نیست."
       }
+    },
+    {
+      "candidateId": "rofagha-capo-rulebook-1dab1815f052",
+      "baselineResearchIds": ["fa_capo"],
+      "versionBasis": "The PDF linked from Rofagha video ZutG6ku6qqU, pinned by SHA-256; no numbered rule edition printed.",
+      "rulesEditionEstablished": "source_artifact_pinned_not_equated_to_other_capo_profiles",
+      "proposedLabel": "Capo; Rofagha rulebook linked on 2024-10-13",
+      "current": {
+        "researchLevel": "L1",
+        "statementEn": "All 12 PDF pages were visually read. The linked video introduction was read through native automatic captions. Specific role and day-one clauses are documented; ordinary voting, full night order and victory remain incomplete.",
+        "executableDefinition": false,
+        "independentGoldenTests": false,
+        "metadataOnly": false,
+        "sourceReview": "research/verification/rofagha-capo-rulebook-2026-12-02.md",
+        "questionReview": "research/verification/rofagha-capo-rulebook-2026-12-02.json"
+      },
+      "conditionalTarget": {
+        "statementEn": "A complete exact-profile guide requires ordinary ballots, victory timing, full night order and unresolved interactions.",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q05", "Q34"],
+      "reviewedQuestionIds": [
+        "CORE-Q025",
+        "CORE-Q026",
+        "CORE-Q027",
+        "CORE-Q028",
+        "CORE-Q029",
+        "CORE-Q030",
+        "CORE-Q031",
+        "CORE-Q032"
+      ],
+      "decisionEn": "Retain a separate research profile. No automatic or complete-guide claim follows from reading the file.",
+      "sourceRefs": [
+        {
+          "id": "P5-CAPO-ROFAGHA-PDF",
+          "url": "https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view",
+          "title": "Capo rules prepared for Rofagha; creator attributed to Don Club",
+          "accessedAt": "2026-12-02",
+          "accessType": "In-session public viewer and authenticated Drive raw download; all 12 rendered pages read locally",
+          "sha256": "1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+          "sizeBytes": 1633096,
+          "pageCount": 12,
+          "telegramAttachmentBytesCompared": false
+        },
+        {
+          "id": "P5-CAPO-ROFAGHA-VIDEO",
+          "url": "https://www.youtube.com/watch?v=ZutG6ku6qqU",
+          "title": "Rofagha Sunday Fun Day, season two episode eight, Capo",
+          "publishedAt": "2024-10-13",
+          "accessedAt": "2026-12-02",
+          "accessType": "Expanded description and contiguous native automatic-caption introduction 00:25-03:20; no full-match or independent audio review",
+          "reviewedRanges": ["00:25-03:20"],
+          "audioVerified": false
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and locators only; no publisher PDF, art or full transcript is bundled."
+      }
     }
   ],
   "researchQueues": [

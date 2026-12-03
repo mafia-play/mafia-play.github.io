@@ -1,0 +1,419 @@
+{
+  "reviewDate": "2026-12-02",
+  "reviewedNumbers": [42, 43, 44, 45, 46, 47, 48, 49],
+  "scope": "Additive fifth pass: actual 12-page Rofagha Capo rulebook and separately scoped introductory captions. Original question identities, all classifications and six historical bundles are preserved.",
+  "sourcePolicy": "Original paraphrases and exact page/time locators only. Drive-byte identity, Telegram-link metadata, coordinator captions and independent audio limits remain separate.",
+  "counts": {
+    "totalQuestions": 8,
+    "verified": 0,
+    "partial": 7,
+    "unresolved": 0,
+    "version-dependent": 1
+  },
+  "baselineChanged": false,
+  "scenarioSupportChanged": false,
+  "statusCountsChanged": false,
+  "frozenInputSha256": {
+    "research/reviews/questions-001-090-2026-12-01.json": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+    "research/reviews/questions-091-178-2026-12-01.json": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+    "research/verification/questions-001-090-2026-12-01.json": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+    "research/verification/questions-091-178-2026-12-01.json": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+    "research/verification/one-night-primary-followup-2026-12-01.json": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930",
+    "research/verification/mythic-capo-primary-followup-2026-12-01.json": "e89dd5d3fab6f5b6143a69d619ef4188af20846c575b6bb1815a144c38fe2464"
+  },
+  "sources": [
+    {
+      "id": "P5-CAPO-ROFAGHA-PDF",
+      "url": "https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view",
+      "title": "قاعده‌نامه کاپو برای گروه رفقا، فایل عمومی پیوندشده از ویدیو",
+      "relationship": "club-publisher-rulebook",
+      "accessedAt": "2026-12-02",
+      "access": "connector-downloaded-pdf-all-pages-visually-read",
+      "reviewedScope": "All 12 actual rendered pages independently inspected by this reviewer after SHA-256 verification. P1 attribution, p2 publisher introduction, pp3-10 role clauses, p11 day-one heading and p12 trusted-gun procedure. The coordinator also read all 12 viewer texts and rendered pages.",
+      "limits": "Public Drive bytes were obtained through the connected Drive download after browser download redirected to authentication; no bypass was used. The same public Rofagha video description links this file. Telegram attachment bytes were not obtained or compared, so filename agreement does not prove byte identity. No official printing number or complete ordinary-voting, night-order, recruitment or victory table is established.",
+      "artifactSha256": "1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+      "artifactBytes": 1633096,
+      "pageCount": 12,
+      "driveModifiedAt": "2024-10-13T16:22:05.733Z",
+      "modifiedTimeIsRuleEdition": false,
+      "officialEditionNumber": null,
+      "origin": "new-primary-document-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "P5-CAPO-ROFAGHA-VIDEO",
+      "url": "https://www.youtube.com/watch?v=ZutG6ku6qqU",
+      "title": "معرفی کاپو در کانال رفقا، بازه آغازین آموزش",
+      "relationship": "club-teaching-caption",
+      "accessedAt": "2026-12-02",
+      "publishedAt": "2024-10-13",
+      "access": "coordinator-in-session-caption-panel-read",
+      "reviewedScope": "Expanded description linked the public Drive PDF. The coordinator read the contiguous Persian automatic-caption intro 00:25-03:20 of a 1:44:06 video, including ten-player roster and stated ordinary role clauses. The native panel exposed 770 segments after initially loading 500. Its poison discussion uses before-night/nap wording, retained separately from the PDF first-following-night identity/vote clause.",
+      "limits": "This child did not open the video; the actual scoped browser reading is attributed to the coordinator. Automatic captions were not independently audio-verified. Neither all 770 segments nor the full game was read. No transcript file or transcript hash was obtained; PDF and captions are separate evidence.",
+      "channel": "Rofagha",
+      "duration": "1:44:06",
+      "captionKind": "automatic-Persian",
+      "audioVerified": false,
+      "transcriptFile": null,
+      "transcriptSha256": null,
+      "origin": "new-coordinator-scoped-caption-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "P5-CAPO-ROFAGHA-ANNOUNCEMENT",
+      "url": "https://t.me/Rofagha_Kanal/629",
+      "title": "اعلان کاپو رفقا و پیوند آموزش",
+      "relationship": "club-publisher-announcement",
+      "accessedAt": "2026-12-02",
+      "publishedAt": "2024-10-13T15:28:38+00:00",
+      "access": "coordinator-native-widget-announcement-and-time-read",
+      "reviewedScope": "The coordinator read post629 and the native widget time datetime, followed its YouTube link, expanded that video description and located the public Drive file. Historical public context was /s/Rofagha_Kanal/640.",
+      "limits": "This is announcement/link metadata, not a download or page reading of the Telegram attachment. The timestamp dates the announcement, not a formal rules edition. Its attachment was not compared byte-for-byte with the Drive PDF.",
+      "origin": "new-announcement-and-link-reading",
+      "reviewedInThisPass": true
+    }
+  ],
+  "questions": [
+    {
+      "number": 42,
+      "questionIds": ["CORE-Q025"],
+      "scenarioId": "fa_capo",
+      "questionFa": "برای کاپو، نسخه مسابقه دن مدنظر است یا اصلاحیه رفقا؟ فایل کامل یا لینک آموزش همان نسخه را دارید؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "قاعده‌نامه ۱۲صفحه‌ای رفقا اکنون از پیوند عمومی Drive در توضیحات ویدیوی همان کانال دریافت و همه صفحات آن خوانده شده است. جلد، متن را برای گروه رفقا و طراحی را به مجموعه دن‌کلاب نسبت می‌دهد. این فایل با اثرانگشت 1dab1815f052 مشخص می‌شود؛ با آموزش دن در ۲۰۲۴ یا روایت برنامه در ۲۰۲۵ یک نسخه فرض نمی‌شود.",
+      "remainingFa": "فایل پیوست تلگرام با فایل Drive از نظر بایت مقایسه نشده است. شماره چاپ رسمی و همسانی همه بندهای سه پروفایل ثابت نیست؛ انتخاب نسخه هدف باید آشکار بماند.",
+      "implementationImplicationFa": "پروفایل رفقا با شناسه منبع و اثرانگشت جدا ثبت شود؛ بندهای مخصوص آن به دن یا فیلم‌نت منتقل نشوند.",
+      "evidenceLimitsFa": "PDF واقعی و همه ۱۲ صفحه آن خوانده شده است؛ تاریخ اعلان و تغییر فایل، شماره ویرایش قواعد نیست. انتساب جلد، تایید مستقل طراح یا یکسانی فایل تلگرام را ثابت نمی‌کند.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱ جلد و انتساب؛ همه صفحات۱ تا۱۲؛ فایل Drive با SHA-256 1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "توضیحات بازشده و پیوند عمومی Drive؛ معرفی۰۰:۲۵ تا۰۳:۲۰",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-ANNOUNCEMENT",
+          "locator": "اعلان۶۲۹ و زمان نمای بومی؛ فایل پیوست برای مقایسه بایت دریافت نشده",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q42",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱ جلد و انتساب؛ همه صفحات۱ تا۱۲؛ فایل Drive با SHA-256 1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "توضیحات بازشده و پیوند عمومی Drive؛ معرفی۰۰:۲۵ تا۰۳:۲۰",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-ANNOUNCEMENT",
+          "locator": "اعلان۶۲۹ و زمان نمای بومی؛ فایل پیوست برای مقایسه بایت دریافت نشده",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "questionIds": ["CORE-Q026"],
+      "scenarioId": "fa_capo",
+      "questionFa": "آیا ترکیب‌های وایت‌شو با نسخه اصلی یکسان‌اند؟ نقش کارآگاهِ موجود در این ترکیب چه قواعدی دارد و ترکیب دقیق ۱۵ نفر چیست؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "در پروفایل رفقا، صفحات نقش‌ها و معرفی ویدیویی، ترکیب ده‌نفره را پشتیبانی می‌کنند: دن، ساحره و جلاد در مافیا؛ آهنگر، کارآگاه، عطار، وارث، مظنون و دو شهروند ساده در شهر. این منبع، ترکیب پانزده‌نفره وایت‌شو نیست. کارآگاه هر شب یک استعلام دارد؛ دن برای او شهروند دیده می‌شود.",
+      "remainingFa": "همسانی با وایت‌شو، ترکیب دقیق پانزده نفر و قواعد نقش‌های اضافی آن از این ده‌نفره نتیجه نمی‌شود.",
+      "implementationImplicationFa": "ترکیب رفقا به همان ده نفر محدود بماند؛ وجود کارآگاه در آن مجوز یکی‌کردن ترکیب‌های بزرگ‌تر نیست.",
+      "evidenceLimitsFa": "ویدیو فقط در بازه معرفی با زیرنویس خودکار خوانده شده و صدا مستقلا بررسی نشده است. PDF و زیرنویس شاهدهای جدا هستند؛ بازی کامل دیده نشده است.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ تا۱۰، هشت صفحه نقش؛ ص۹ به دو شهروند ساده نیز اشاره می‌کند؛ ص۶ کارآگاه",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی پیوسته۰۰:۲۵ تا۰۳:۲۰؛ فهرست ده‌نفره نقش‌ها",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q43",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ تا۱۰، هشت صفحه نقش؛ ص۹ به دو شهروند ساده نیز اشاره می‌کند؛ ص۶ کارآگاه",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی پیوسته۰۰:۲۵ تا۰۳:۲۰؛ فهرست ده‌نفره نقش‌ها",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "questionIds": ["CORE-Q027"],
+      "scenarioId": "fa_capo",
+      "questionFa": "تساوی رای معتمد، امکان خودرای، مرگ معتمد و ترتیب دفاع/شلیک/اعلام سمت در روز اول چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "ص۱۲ رفقا در پایان روز اول، معرفی معتمد به ترتیب صحبت و انتخاب صاحب بیشترین اعتماد را می‌گوید؛ رأی اعتماد به خود ممنوع است. معتمد دو نفر را به دفاع می‌آورد و یک تیر جنگی و یک مشقی دارد. در خواب نیمروزی مافیا ترتیب تیرها را به گرداننده می‌گوید؛ ص۳ تصمیم ترتیب را به دن نسبت می‌دهد. پس از دفاع، شلیک‌ها الزامی معرفی شده‌اند؛ حداکثر یک تیر هوایی مجاز است و یک نفر را نمی‌توان دوبار زد. خروج با تیر با اعلام سمت و ورود به شب همراه است.",
+      "remainingFa": "تساوی اعتماد، مرگ یا جانشینی معتمد، زمان دقیق دفاع و وصیت، و تکلیف شلیک دوم پس از خروج با تیر اول صریح نیست. عبارت الزام شلیک‌ها و عبارت ورود به شب پس از خروج، ترتیب آن حالت را کامل تعیین نمی‌کنند.",
+      "implementationImplicationFa": "ممنوعیت رأی اعتماد به خود و محدودیت یک تیر هوایی فقط برای این رویه در پروفایل رفقا ثبت شود؛ حکم خودرأی در رأی عادی، تساوی یا توقف پس از تیر اول خودکار حدس زده نشود.",
+      "evidenceLimitsFa": "این بندهای مکتوب از ص۱۲ هستند؛ اجازه دو تیر هوایی یا وصیت آموزش دن به رفقا منتقل نشده است. نتیجه حالت بدون خروج نیز جداگانه تعریف نشده است.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۲ همه بندهای انتخاب معتمد؛ بند آخر ممنوعیت رأی اعتماد به خود؛ ص۳ هشدار تعیین ترتیب تیرها به دست دن",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q44",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۲ همه بندهای انتخاب معتمد؛ بند آخر ممنوعیت رأی اعتماد به خود؛ ص۳ هشدار تعیین ترتیب تیرها به دست دن",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "questionIds": ["CORE-Q028"],
+      "scenarioId": "fa_capo",
+      "questionFa": "زهر عطار، پادزهر دون و عطار، حفاظت زره‌ساز و بازتاب جادوگر به چه ترتیب حل می‌شوند و هرکدام چندبار قابل استفاده‌اند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "عطار در ص۱۰ یک زهر و یک پادزهر دارد. زهر شب داده می‌شود؛ اگر هدف در بازی بماند، ابتدای روز بعد فقط ورود زهر به بازی اعلام می‌شود، نه نام هدف. اگر هدف تا شب بعد نرفته باشد، در آغاز همان شب هویتش اعلام و رأی شبانه پادزهر گرفته می‌شود. فقط فرد مسموم حق رأی ندارد و در تعداد حساب نمی‌شود، نه عطار به‌طور مستقل. متن نصاب را نصف به‌علاوه یک می‌نامد. پس از رأی موافقِ دارای نصاب، عطار هنوز می‌تواند پادزهر ندهد؛ با نبود عطار، همان رأی شب مبناست. خوددرمانی عطار مجاز است. آهنگر هر شب یک نجات و فقط یک نجات شخصی دارد؛ نجات شخصی تحمیل‌شده توسط ساحره، مصرف آن فرصت شخصی نیست.",
+      "remainingFa": "اگر رأی به نصاب نرسد ولی عطار هنوز در بازی باشد، مسیر کامل تصمیم در این فایل صریح نیست. گردکردن نصاب فرد، برخورد زهر با نجات یا نامیرایی، تقدم کامل ساحره و زهر و شات، مرگ هم‌زمان عامل‌ها، انتخاب هدف از پیش مرده و بازپرداخت مصرف نیز روشن نشده‌اند. اختیار عطار با رأی مخالف در آموزش دن به این پروفایل منتقل نمی‌شود.",
+      "implementationImplicationFa": "زمان اعلام ورود زهر و زمان معرفی هدف جدا نگه داشته شوند. در رأی رفقا تنها هدف مسموم از رأی و مخرج کنار گذاشته شود. اختیار عطار پس از رأی موافق یا جدول تقدم کامل به شاخه‌های نوشته‌نشده تعمیم داده نشود.",
+      "evidenceLimitsFa": "ص۱۰ فقط فرد دارای زهر را از رأی و مخرج خارج می‌کند؛ حضور عطار پس از رأی موافق هنوز حق رد پادزهر می‌دهد، اما شاخه رأی زیر نصاب کامل نوشته نشده است. زمان آغاز شب در PDF با تعبیر پیش از شب/خواب نیمروزی در معرفی ویدیو یکی فرض نمی‌شود. ص۷ استثنای مصرف نجات خودِ آهنگر را صریح می‌گوید.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۰ عطار: یک زهر/پادزهر، زمان روز بعد و رأی شب، استثنای فقط هدف مسموم، تصمیم عطار و نبود عطار؛ ص۷ آهنگر و هشدار ساحره؛ ص۴ بازتاب توانایی",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ عبارت زمانی زهر و پادزهر پیش از شب/خواب نیمروزی، جدا از عبارت آغاز شب در PDF",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q45",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۰ عطار: یک زهر/پادزهر، زمان روز بعد و رأی شب، استثنای فقط هدف مسموم، تصمیم عطار و نبود عطار؛ ص۷ آهنگر و هشدار ساحره؛ ص۴ بازتاب توانایی",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ عبارت زمانی زهر و پادزهر پیش از شب/خواب نیمروزی، جدا از عبارت آغاز شب در PDF",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "questionIds": ["CORE-Q029"],
+      "scenarioId": "fa_capo",
+      "questionFa": "جلاد دقیقا چه اطلاعاتی را حدس می‌زند، با شات تیم جمع می‌شود یا جای آن است و خطا یا هدف محافظت‌شده چه نتیجه‌ای دارد؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "در ص۵، جلاد رتبه سوم مافیا و معادل ناتوی بازپرس معرفی شده و به تیم یک شب ناتویی می‌دهد؛ ص۳ دستور اکت تیم را با دن می‌داند. معرفی ویدیویی نیز حذف با حدس درست نقش را شرح می‌دهد. PDF برای بازسازی همه جزئیات ناتو، شرح مستقل کامل ندارد.",
+      "remainingFa": "جمع‌شدن یا جایگزینی با شات، مصرف حدس غلط، اثر نجات یا نامیرایی، هدف غیرمجاز و زمان دقیق خروج از خود این منبع کامل تعیین نمی‌شوند. معادل‌خواندن ناتوی بازپرس، مجوز آوردن همه قواعد نسخه دیگری نیست.",
+      "implementationImplicationFa": "وجود فرصت ناتویی ثبت شود، اما منطق حدس و مصرف یا عبور از حفاظت بدون بند روشن خودکار نشود.",
+      "evidenceLimitsFa": "PDF به نقش در بازی دیگر ارجاع می‌دهد؛ شاهد ویدیو همان معرفی خودکار است، نه مشاهده یا شنیدن تمام درس و بازی.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۵ جلاد؛ ص۳ اختیار دستور اکت تیم مافیا",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند جلاد و حدس درست نقش",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q46",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۵ جلاد؛ ص۳ اختیار دستور اکت تیم مافیا",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند جلاد و حدس درست نقش",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "questionIds": ["CORE-Q030"],
+      "scenarioId": "fa_capo",
+      "questionFa": "قواعد استعلام مظنون، خبرچین و ارتباط کدخدا چیست؟ چه کسی چه کسی را می‌شناسد و تغییر تیم این اطلاعات را چگونه عوض می‌کند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "رفقا در ص۶ برای کارآگاه هر شب یک استعلام می‌دهد؛ دن شهروند دیده می‌شود. اگر ساحره کارآگاه را هدف بگیرد، استعلام هرکسی را بگیرد شهروند اعلام می‌شود. مظنون در ص۹ شهروند ساده است ولی برای کارآگاه مافیا دیده می‌شود. خبرچین و کدخدا در این دوازده صفحه شرح داده نشده‌اند.",
+      "remainingFa": "اطلاعات خبرچین و کدخدا در نسخه‌های دیگر یا ترکیب‌های بزرگ‌تر، و اثر تبدیل تیم بر دانش و پاسخ استعلام، از این منبع به دست نمی‌آید.",
+      "implementationImplicationFa": "استثناهای دن، مظنون و کارآگاه هدف ساحره فقط به پروفایل رفقا بسته شوند؛ نقش‌های خارج از ده‌نفره یا قواعد تغییر دانش ساخته نشوند.",
+      "evidenceLimitsFa": "نبود شرح یک نقش در این فایل به معنی منع آن در همه نسخه‌های کاپو نیست. زمان دقیق تبدیل و ترتیب استعلام/ساحره/جذب نوشته نشده است.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ استعلام دن؛ ص۶ کارآگاه و هشدار هدف‌شدن توسط ساحره؛ ص۹ مظنون؛ مرور همه۱۲ صفحه برای دامنه نقش‌ها",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q47",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ استعلام دن؛ ص۶ کارآگاه و هشدار هدف‌شدن توسط ساحره؛ ص۹ مظنون؛ مرور همه۱۲ صفحه برای دامنه نقش‌ها",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "questionIds": ["CORE-Q031"],
+      "scenarioId": "fa_capo",
+      "questionFa": "وارث چه نقش‌هایی را می‌تواند انتخاب کند، چه نوع مرگی ارث را فعال می‌کند و کدام مصرف‌ها یا محدودیت‌ها منتقل می‌شوند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "وارث در ص۸ شب معارفه یک بازیکن را انتخاب می‌کند. با لنگر شهروند، تا حضور آن فرد در بازی نامیراست؛ پس از خروج شهروند نقش‌دار، نقش را می‌گیرد ولی مصرف توانایی‌ها از نو شروع نمی‌شود. مثال صریح، نجات شخصی مصرف‌شده آهنگر است که دوباره به وارث داده نمی‌شود. انتخاب مظنون یا یکی از دو شهروند ساده، ارثِ نقشی نمی‌دهد. انتخاب مافیا وارث را از همان شب میرا می‌کند.",
+      "remainingFa": "خودانتخابی، آگاهی وارث از نقش لنگر، دامنه دقیق نامیرایی و انواع خروج، زمان فعال‌شدن در برخوردهای هم‌زمان و اثر تغییر تیم لنگر کامل مشخص نشده‌اند. انتخاب مافیا به‌خودی‌خود در متن به معنی مافیایی‌شدن یا گرفتن قدرت او نیست.",
+      "implementationImplicationFa": "مصرف و سابقه توانایی ارثی حفظ شود؛ نامیرایی یا تغییر تیم عمومی و بی‌قید از این توصیف ساخته نشود.",
+      "evidenceLimitsFa": "PDF نامیرایی را کلی بیان می‌کند و با محدودیت شات مافیا در روایت دیگر یکسان فرض نمی‌شود. مثال حفظ مصرف در این فایل آهنگر است، نه مثال عطار در آموزش دن.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۸ وارث: شب معارفه، لنگر شهروند، ارث بدون بازنشانی مصرف، استثنای مظنون/دو ساده و میراشدن با انتخاب مافیا",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند وارث با لنگر شهروند و مافیا",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q48",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۸ وارث: شب معارفه، لنگر شهروند، ارث بدون بازنشانی مصرف، استثنای مظنون/دو ساده و میراشدن با انتخاب مافیا",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند وارث با لنگر شهروند و مافیا",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "questionIds": ["CORE-Q032"],
+      "scenarioId": "fa_capo",
+      "questionFa": "سوداگری دون چه پیش‌شرط و بهایی دارد، چه اهدافی مجازند و برد پس از جذب، زهر یا ارث در چه مرحله‌ای سنجیده می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-drive-1dab1815f052",
+      "answerFa": "ص۹ انجام یاکوزا را با مظنون و دو شهروند ساده ممکن می‌داند؛ ص۳ قابلیت یاکوزا و اختیار دستور اکت را برای دن می‌آورد. معرفی ویدیویی فرصت یک‌باره دن را بیان می‌کند. دن در ص۳ یک پادزهر شخصی در برابر زهر عطار دارد. ص۴ فقط می‌گوید با خروج دن در روز اول، پادزهر به ساحره می‌رسد؛ علت آن خروج در همین عبارت محدود نشده است.",
+      "remainingFa": "بها و سرنوشت دن، شکست جذب، هدف نامجاز یا مرده، لحظه تغییر تیم/شناخت، دنِ تنها، مصرف و بازپرداخت، و زمان برد پس از جذب یا زهر/ارث کامل نیستند. شرط روز اول نه به همه خروج‌های دن تعمیم داده می‌شود و نه بی‌دلیل فقط خروج با تفنگ فرض می‌شود.",
+      "implementationImplicationFa": "سه هدف نام‌برده و انتقال محدود روز اول به منبع جدا بسته شوند؛ موتور جذب، مرگ دن یا برنده را بدون قرارداد کامل این نسخه تعیین نکند.",
+      "evidenceLimitsFa": "PDF پیش‌شرط‌های کامل یاکوزا یا هیچ جدول رسمی بردی ندارد. متن ویدیو فقط معرفی خودکار۰۰:۲۵ تا۰۳:۲۰ است و صدا مستقلا بررسی نشده است.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ دن و پادزهر/یاکوزا؛ ص۴ انتقال پادزهر در خروج روز اول؛ ص۹ مظنون و دو شهروند ساده برای یاکوزا",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند یک فرصت یاکوزای دن",
+          "accessedAt": "2026-12-02"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q49",
+      "reviewBasis": {
+        "kind": "separate-primary-rulebook-profile",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۳ دن و پادزهر/یاکوزا؛ ص۴ انتقال پادزهر در خروج روز اول؛ ص۹ مظنون و دو شهروند ساده برای یاکوزا",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند یک فرصت یاکوزای دن",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ]
+    }
+  ]
+}

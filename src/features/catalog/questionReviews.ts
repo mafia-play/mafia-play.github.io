@@ -4,6 +4,7 @@ import firstVerification from '../../../research/verification/questions-001-090-
 import secondVerification from '../../../research/verification/questions-091-178-2026-12-01.json';
 import oneNightPrimary from '../../../research/verification/one-night-primary-followup-2026-12-01.json';
 import mythicCapoPrimary from '../../../research/verification/mythic-capo-primary-followup-2026-12-01.json';
+import rofaghaCapoRulebook from '../../../research/verification/rofagha-capo-rulebook-2026-12-02.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -71,6 +72,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-mythic-capo-primary-2026-12-01',
     pass: 4,
     data: mythicCapoPrimary as ReviewBundleInput,
+  },
+  {
+    id: 'verification-rofagha-capo-rulebook-2026-12-02',
+    pass: 5,
+    data: rofaghaCapoRulebook as ReviewBundleInput,
   },
 ];
 
