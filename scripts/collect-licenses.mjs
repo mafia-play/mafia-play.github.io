@@ -3,7 +3,16 @@ import { createHash } from 'node:crypto';
 
 // Explicit inventory of code/font packages distributed in the static output.
 // AJV emits the validators at build time; Vite emits its preload helper.
-const packages = ['react', 'react-dom', 'scheduler', 'idb', '@fontsource/noto-sans-arabic', 'ajv', 'vite'];
+const packages = [
+  'react',
+  'react-dom',
+  'scheduler',
+  'idb',
+  '@fontsource/vazirmatn',
+  '@fontsource/nunito-sans',
+  'ajv',
+  'vite',
+];
 const records = [];
 const notices = [
   'THIRD-PARTY NOTICES, MAFIA PLAY\n\nThese notices apply to the named third-party components. They do not license scenario source material or imply publisher endorsement.\n',

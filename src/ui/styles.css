@@ -21,7 +21,7 @@
   --radius: 18px;
   --hero: #221b24;
   --hero-muted: #d2c5ca;
-  font-family: 'Noto Sans Arabic', system-ui, sans-serif;
+  font-family: 'Nunito Sans', 'Vazirmatn', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
   font-synthesis: none;
