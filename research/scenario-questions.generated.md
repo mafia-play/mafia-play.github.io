@@ -6638,11 +6638,11 @@ https://t.me/Rofagha_Kanal/629
 
 تاریخ منبع: Post time 2026-11-10T10:54:45.000Z; edited-caption time 2026-11-17T17:15:37.000Z; no numbered rules edition؛ تاریخ دسترسی: 2026-12-03T06:19:03.137260Z
 
-مشاهده: All eleven carousel images visually read through the in-session browser and independently compared with the historical transcription. Original capture scope is recorded in research/verification/dadestan-primary-carousel-2026-12-02.md.
+مشاهده: All eleven carousel images were visually read and independently compared with the historical transcription. The original user-supplied image files were unavailable for byte comparison.
 
 نسبت منبع: Primary publication of this club carousel, with visible content credit; not independent designer confirmation
 
-حدود شاهد: No raw-image identity with the user-supplied originals, complete ordinary voting, full night order, win rule or precedence amendment was established. The Destroyer timing tension and Farid source differences remain. Screenshots and raw post data stay outside Git.
+حدود شاهد: No raw-image identity with the user-supplied originals, complete ordinary voting, full night order, win rule or precedence amendment was established. The Destroyer timing tension and Farid source differences remain.
 
 https://www.instagram.com/p/DfjvT7vCCB8/
 
