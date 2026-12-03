@@ -1,6 +1,6 @@
 # Russian guide and Capo research verification
 
-Review date: December 2, 2026, America/Los_Angeles. The final local suite started at `2026-12-03T00:12:49.949Z`. The source commit and any publication receipt are recorded after integration; these checks describe the tested working tree, not a completed full release.
+Review date: December 2, 2026, America/Los_Angeles. The initial guide suite started at `2026-12-03T00:12:49.949Z`; the final summary-correction suite started at `2026-12-03T00:31:58.021Z`. The source commit and any publication receipt are recorded after integration; these checks do not establish a completed full release.
 
 ## Source and product change
 
@@ -10,11 +10,19 @@ Root read both official site pages in the in-session browser. The source memo at
 
 ## Local checks
 
-All **1,392 tests in 107 files passed** on Node 24.23.0 after the final runtime/source-answer edit. This includes 16 new Russian cases, Setup and Learn integration, 24 question-reader/export cases, encrypted gzip restore/reopen and all preceding engine/storage cases. TypeScript and the production build passed. Root separately checked 46 local asset hashes, root/nested resource paths, Pages workflow source and 300 theme contrast cases. The lowest checked text ratio was 5.041:1.
+At the initial guide checkpoint, **1,392 tests in 107 files passed** on Node 24.23.0. This includes 16 new Russian cases, Setup and Learn integration, 24 question-reader/export cases, encrypted gzip restore/reopen and all preceding engine/storage cases. TypeScript and the production build passed. Root separately checked 46 local asset hashes, root/nested resource paths, Pages workflow source and 300 theme contrast cases. The lowest checked text ratio was 5.041:1.
 
 The initial full run passed 1,391 tests and exposed a scheduler interaction race in an existing composition case. A controlled delay reproduced it; the fixed test waits for the enabled control without changing product code, timeouts or retry policy. [The separate record](composition-test-readiness-2026-12-02.md) preserves that correction. The initial failed run did not produce the candidate build.
 
-The final build is `b1fa3f708bf35eb4eaad`, with 46 essential files and 4,547,092 bytes. Reports and raw source artifacts remain under ignored `.local-work/`. The six earlier research bundle hashes, all 178 question identities and existing classifications are preserved. History has 376 reviews. The release catalog remains unfinalized, both count commitments remain null, and all new profile release approvals remain false.
+That initial build is `b1fa3f708bf35eb4eaad`, with 46 essential files and 4,547,092 bytes. Reports and raw source artifacts remain under ignored `.local-work/`. The six earlier research bundle hashes, all 178 question identities and existing classifications are preserved. History has 376 reviews. The release catalog remains unfinalized, both count commitments remain null, and all new profile release approvals remain false.
+
+## Current summary correction and final candidate
+
+Browser review found the Capo current field summary still saying the PDF was unread even though pass five was already available. The additive update reconciles 17 current fields and attribution, adds three scoped source records and retains all seven previous Capo source IDs and their exact dated objects. Thirty research scenarios, 202 role/version records, 177 raw questions, aliases and execution support stay unchanged; the current numbered review still contains 178 questions. There are now 202 registry source records. Independent comparison found only the intended scenario changed. Nine source-expectation tests cover the corrected summary, edition separation and preserved historical inputs.
+
+Public pass-five source metadata now describes the reading scope and confidence limits without internal work-role or download-tool wording. The engineering memo keeps that acquisition history. Neither rule answers nor source pins changed through this copy edit.
+
+After those final data edits, **1,401 tests in 108 files passed** on Node 24.23.0, along with TypeScript/build, 46 asset hashes, Pages paths and 300 contrast checks. Final report SHA-256 is `116ebac2dcd06fec7be1e5e20e1d512b528016cec96acb6278e7579fb7e04c1f`. The final candidate is `5f3de89995f6c3a15c29`, with 46 essential files and 4,554,423 bytes, entry `index-Dlyhrv3x.js`. The earlier prepared artifact is retained privately and is not the selected publication candidate.
 
 ## Actual in-session browser observations
 
