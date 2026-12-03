@@ -38,6 +38,7 @@ export type IconName =
   | 'detective'
   | 'target'
   | 'star'
+  | 'jester'
   | 'help';
 export function TeamSymbol({ symbol, size = 16 }: { symbol: string; size?: number }) {
   return Object.hasOwn(paths, symbol) ? (
@@ -227,6 +228,14 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   star: <path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1Z" />,
+  jester: (
+    <>
+      <path d="m5 13-2-7 5 3 4-6 4 6 5-3-2 7ZM6 17h12" />
+      <circle cx="3" cy="4" r="1" />
+      <circle cx="12" cy="2" r="1" />
+      <circle cx="21" cy="4" r="1" />
+    </>
+  ),
   help: (
     <>
       <circle cx="12" cy="12" r="9" />
