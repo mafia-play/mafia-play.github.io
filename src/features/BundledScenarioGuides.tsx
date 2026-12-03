@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { oneNightBaseGuideEntry } from '../data/guides/one-night-base-guide';
+import { rofaghaCapoReferenceEntry } from '../data/guides/rofagha-capo-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -15,7 +16,7 @@ const guides = [
             name: scenario.name,
             guide: scenario.guide,
             sources: scenario.provenance.sources,
-            physical: false,
+            kind: 'manual' as const,
           },
         ]
       : [],
@@ -25,8 +26,15 @@ const guides = [
     name: entry.guide.title,
     guide: entry.guide,
     sources: entry.sources,
-    physical: true,
+    kind: 'physical' as const,
   })),
+  {
+    id: rofaghaCapoReferenceEntry.id,
+    name: rofaghaCapoReferenceEntry.guide.title,
+    guide: rofaghaCapoReferenceEntry.guide,
+    sources: rofaghaCapoReferenceEntry.sources,
+    kind: 'reference' as const,
+  },
 ];
 
 export function BundledScenarioGuides({ navigate }: { navigate: (path: string) => void }) {
@@ -57,12 +65,21 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
       </div>
       <p>
         <Badge>
-          {current.physical
-            ? t('بازی با کارت فیزیکی', 'Physical-card play')
-            : t('گردانندگی دستی', 'Manual moderation')}
+          {current.kind === 'reference'
+            ? t('مرجع نقش‌ها و روز اول', 'Role and day-one reference')
+            : current.kind === 'physical'
+              ? t('بازی با کارت فیزیکی', 'Physical-card play')
+              : t('گردانندگی دستی', 'Manual moderation')}
         </Badge>
       </p>
-      {current.physical ? (
+      {current.kind === 'reference' ? (
+        <p>
+          {t(
+            'نقش‌ها و روال روز اول را از همین منبع بخوان. پیش از اجرای یک بازی کامل، قواعد نامشخص رای‌گیری، شب و پایان بازی را روشن کن.',
+            'Read this source’s roles and day-one procedure. Before running a full game, settle its missing voting, night and ending rules.',
+          )}
+        </p>
+      ) : current.kind === 'physical' ? (
         <p>
           {t(
             'کارت‌های بازیکنان و سه کارت مرکز را روی میز بچین. این راهنما برای اجرای بازی با کارت فیزیکی است.',

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-guide';
+import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
@@ -50,6 +51,27 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('opens the Capo source reference without presenting a complete playable profile', () => {
+    const view = mount();
+    view.choose(rofaghaCapoReferenceEntry.guide.title.en);
+    expect(view.content().props.guide).toBe(rofaghaCapoReferenceEntry.guide);
+    expect(view.content().props.sources).toBe(rofaghaCapoReferenceEntry.sources);
+    expect(text(view.runner.value)).toContain('Role and day-one reference');
+    expect(text(view.runner.value)).toContain('missing voting, night and ending rules');
+    expect(text(view.runner.value)).not.toContain('Set up a game');
+    expect(text(view.runner.value)).not.toContain('three center cards');
+    expect(text(view.runner.value)).not.toContain('Manual moderation');
+    expect(view.navigate).not.toHaveBeenCalled();
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(rofaghaCapoReferenceEntry.guide);
+    expect(text(view.runner.value)).toContain('مرجع نقش‌ها و روز اول');
+    expect(text(view.runner.value)).toContain('قواعد نامشخص رای‌گیری، شب و پایان بازی');
+    const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
+    expect(selected).toHaveLength(1);
+    expect(text(selected[0])).toBe(rofaghaCapoReferenceEntry.guide.title.fa);
+  });
+
   it('offers the Russian manual guide and retains it across a language change', () => {
     const view = mount();
     view.choose(mafiaPersianRussianBase.name.en);

@@ -53,7 +53,7 @@ The descriptive research catalog has 30 scenario records and 202 role/version re
 
 The Russian Mafia profile adds two plain roles and exact one-third Mafia presets for 6, 9 or 12 players. It has one opening recognition, then discussion and voting without night kills. Its guide separates source rules from the voting conventions the table must agree on and the general-site victory clause selected for this app profile. A nonplaying recorder handles the app's private roster; the source's physical version can use a playing facilitator. Custom decks need their own ratio review.
 
-Read the five guides in Learn or open a manual profile in Scenarios. An existing game keeps its own guide with its rules; a library update does not replace that text. When making a personal version, edit its guide alongside the roles and rules in Builder.
+Read the five play guides and the Capo role reference in Learn, or open a manual profile in Scenarios. The Capo reference follows the Rofagha source for roles and day one; its missing full-game rules are listed before play. The One Night base-role guide includes surviving Tanner outcomes and Hunter examples with original and copied Tanners. An existing game keeps its own guide with its rules; a library update does not replace that text. When making a personal version, edit its guide alongside the roles and rules in Builder.
 
 ## Keep a backup
 
