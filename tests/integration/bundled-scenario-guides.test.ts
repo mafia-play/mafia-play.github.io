@@ -3,6 +3,7 @@ import { createElement, isValidElement, type ReactElement, type ReactNode } from
 import { renderToStaticMarkup } from 'react-dom/server';
 import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-guide';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
+import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
 import { Button } from '../../src/ui/components';
@@ -49,6 +50,25 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('offers the Russian manual guide and retains it across a language change', () => {
+    const view = mount();
+    view.choose(mafiaPersianRussianBase.name.en);
+    expect(view.content().props.guide).toBe(mafiaPersianRussianBase.guide);
+    expect(text(view.runner.value)).toContain('Manual moderation');
+    expect(text(view.runner.value)).toContain('separate moderator outside the player list');
+    expect(text(view.runner.value)).not.toContain('three center cards');
+    const setup = elements(view.runner.value).find(
+      (node) => node.type === Button && text(node) === 'Set up a game',
+    )!;
+    setup.props.onClick();
+    expect(view.navigate).toHaveBeenCalledExactlyOnceWith('/new');
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(mafiaPersianRussianBase.guide);
+    expect(text(view.runner.value)).toContain('گردانندگی دستی');
+    expect(elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true)).toHaveLength(1);
+  });
+
   it('opens the additional base-role guide as physical-card play without a setup action', () => {
     const view = mount();
     view.choose('One Night Ultimate Werewolf: additional base roles');

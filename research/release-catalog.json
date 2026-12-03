@@ -547,6 +547,54 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original summaries and locators only; no publisher PDF, art or full transcript is bundled."
       }
+    },
+    {
+      "candidateId": "mafia-persian-russian-site-profile-2026-12-02",
+      "baselineResearchIds": [],
+      "versionBasis": "Observed Russian article plus a separately selected general-site victory clause and explicit app table conventions.",
+      "rulesEditionEstablished": "observed_site_text_with_explicit_app_adaptation_not_official_numbered_edition",
+      "proposedLabel": "Russian Mafia; Mafia Persian base app profile",
+      "current": {
+        "researchLevel": "L1",
+        "executableDefinition": true,
+        "execution": "manual",
+        "independentGoldenTests": false,
+        "statementEn": "A distinct manual app profile and 14-section bilingual guide use exact one-third 6/9/12 Standard presets. Voting conventions and Custom deviations require explicit review; no automatic ballot, knowledge or victory rule is configured.",
+        "definition": "src/data/scenarios/mafia-persian-russian.ts",
+        "definitionId": "mafia-persian-russian-base@1.0.0",
+        "sourceReview": "research/verification/russian-base-2026-12-02.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Resolve the remaining source voting procedures and independently accept the exact declared profile before a higher support claim.",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q34"],
+      "decisionEn": "New separate profile, not a completion or rename of Classic or Healer-Killer and not an invented original-question entry.",
+      "sourceRefs": [
+        {
+          "id": "MPR-01",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/russian/",
+          "title": "Mafia Persian Russian article",
+          "accessedAt": "2026-12-02",
+          "accessType": "Complete article read in the in-session browser; no source-byte pin or numbered edition identified",
+          "displayedDate": "2023-03-31",
+          "titleYear": "2025"
+        },
+        {
+          "id": "MPR-04",
+          "url": "https://tgmafia.com/mafia-game/",
+          "title": "Mafia Persian general game rules",
+          "accessedAt": "2026-12-02",
+          "accessType": "Complete page snapshot read; only all-Mafia-out/equal-faction victory clause selected, with no general night-shot inheritance",
+          "displayedDate": "2025-11-20"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original bilingual summaries and source locators, without publisher artwork or copied page bodies."
+      }
     }
   ],
   "researchQueues": [

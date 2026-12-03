@@ -33,6 +33,7 @@ import { SetupPage } from '../../src/features/SetupPage';
 import { RolePicker } from '../../src/features/setup/RolePicker';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
+import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { findProjectScenario, projectScenarios } from '../../src/features/catalog/builtins';
 
 type Props = Record<string, any>;
@@ -174,6 +175,7 @@ describe('game setup interaction flow', () => {
       'custom-manual@1.0.0',
       'plotkin-werewolf-base@1.0.0',
       'looney-werewolf-base@1.0.0',
+      'mafia-persian-russian-base@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });
@@ -231,6 +233,35 @@ describe('game setup interaction flow', () => {
     expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
     expect(submitted.players).toHaveLength(9);
     expect(submitted.presetId).toBe('example-9');
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+  });
+
+  it('creates Russian play with an exact one-third preset and its separate manual guide', async () => {
+    const { runner, navigate } = mount();
+    fieldControl(runner.value, 'Player count').props.onChange({ target: { value: '9' } });
+    runner.render();
+    const playerIds = bridge.draft.value.players.map((player: { id: string }) => player.id);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'mafia-persian-russian-base@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-persian-russian-base@1.0.0',
+      mode: 'standard',
+      presetId: 'russian-9',
+      counts: { mafia: 3, citizen: 6 },
+    });
+    expect(bridge.draft.value.players.map((player: { id: string }) => player.id)).toEqual(playerIds);
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toMatchObject({ id: 'mafia-persian-russian-base', execution: 'manual' });
+    expect(submitted.scenario.guide).toEqual(mafiaPersianRussianBase.guide);
+    expect(submitted.scenario.phases.map((phase: { kind: string }) => phase.kind)).not.toContain('night');
+    expect(submitted.scenario.roles).toHaveLength(2);
+    expect(submitted.players).toHaveLength(9);
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
   });
 

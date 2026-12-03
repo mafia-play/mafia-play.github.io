@@ -67,7 +67,9 @@ describe('Dadestan transcription registration and evidence boundaries', () => {
     }
     expect(projectScenarios.some((scenario) => scenario.id === scenarioId)).toBe(false);
     expect(
-      releaseCatalog.candidates.some((candidate) => candidate.baselineResearchIds.includes(scenarioId)),
+      releaseCatalog.candidates.some((candidate) =>
+        candidate.baselineResearchIds.some((id) => id === scenarioId),
+      ),
     ).toBe(false);
     expect(() => parseScenarioPackage(JSON.stringify(dossier))).toThrow();
     expect(
