@@ -1,0 +1,80 @@
+{
+  "recordedAt": "2026-12-03T02:47:18.010533Z",
+  "scope": "Local setup and same-process cached-origin verification; not full-release acceptance",
+  "runtimeCommit": "eea124936bc0ee8490325b248e74a28e7bd5686c",
+  "sourceReviewCommit": "4c973093c665a131392fd08b2c923dac70a1e6db",
+  "buildId": "7b796e095fd631d729c9",
+  "entry": "index-CuAFoK3g.js",
+  "nodeVersion": "v24.23.0",
+  "tests": {
+    "passed": 1598,
+    "total": 1598,
+    "files": 114,
+    "failed": 0,
+    "pending": 0,
+    "reportSha256": "b70faf8f30c67a425455bfd30c1ce876ada0fdd736ea9a7e13472752150d9c51"
+  },
+  "assets": {
+    "essentialCount": 50,
+    "essentialBytes": 4558337,
+    "completeCount": 53,
+    "completeBytes": 4577530,
+    "pathChecks": "root and subdirectory passed",
+    "themeTokenChecks": 300
+  },
+  "browser": {
+    "surface": "In-session Chromium browser only",
+    "origin": "http://127.0.0.1:5186/",
+    "normalCachedActivation": true,
+    "fourQuickSteps": true,
+    "allFourExpertSectionsVisible": true,
+    "incompleteManualCreationBlocked": true,
+    "incompleteManualFavoriteAllowed": true,
+    "partialChoiceSurvivedRefresh": true,
+    "changedDeckRequiredExplicitReview": true,
+    "persianMobile": {
+      "viewportRequested": [390, 844],
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375,
+      "selectorVisible": true
+    },
+    "hostStoppedAndNoListener": true,
+    "freshCachedTabWithHostAbsent": true,
+    "restoredCompressedEncryptedBackup": {
+      "formatVersion": 2,
+      "bytes": 54544,
+      "sha256": "b8c004d289095b0fa4fb5f73860641e55d88c61c46c8cf4c13d18fd5042c247b",
+      "newEncryptedCollections": 1,
+      "retainedGames": 1,
+      "retainedSavedRecords": 2,
+      "retainedEvents": 2,
+      "partialManualChoicesRetained": true
+    },
+    "completedRestoredDeckOffline": {
+      "players": 9,
+      "createdGameEvents": 2,
+      "replayBeforeRefresh": true,
+      "replayAfterRefreshUnlock": true,
+      "cardsInitiallyCovered": true,
+      "gameNotStartedByCreation": true
+    },
+    "bilingualSetupLessonAvailableWithHostAbsent": true,
+    "checkedAppConsoleWarningsAndErrors": 0,
+    "browserProcessStayedRunning": true
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold browser-process or OS restart",
+    "installation and interrupted update",
+    "live network disconnection",
+    "manual screen-reader and print acceptance",
+    "experienced and novice moderator sessions"
+  ],
+  "fullRelease": {
+    "allowed": false,
+    "gateExitCode": 1,
+    "prePublishFindings": 45,
+    "catalogFinalized": false
+  },
+  "deployment": "Not requested by this local receipt; separate HTTPS receipt required"
+}
