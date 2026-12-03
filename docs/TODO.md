@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed on December 2, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's early publication approval. Full-release acceptance remains incomplete.
+Reviewed on December 3, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's early publication approval. Full-release acceptance remains incomplete.
 
 ## Problems found in the group flow
 
@@ -8,13 +8,13 @@ Reviewed on December 2, 2026 (Los Angeles). This is the current work index, not 
 - Selecting a Standard composition disabled every saved group, even one with the right number of players.
 - Entering a roster required adding players one at a time.
 - A differently sized preset could shorten the setup roster without explaining which names would be removed. The saved group itself was unchanged.
-- The catalog describes 30 researched scenarios, but fresh game setup currently has three built-in manual profiles plus Custom composition and personal/imported definitions. A research entry is not a complete playable definition. This difference makes the scenario choice feel smaller than the catalog suggests.
+- The raw catalog retains 30 researched scenarios (29 active in discovery), while fresh game setup currently has seven built-in manual profiles plus Custom composition and personal/imported definitions. A research entry is not a complete playable definition. This difference makes the scenario choice feel smaller than the catalog suggests.
 
 The group-flow work adds bulk name entry, Save and choose scenario, a direct Set up game action, isolated group setup drafts and explicit size matching. Same-size groups can be used with Standard compositions. A group-backed setup refuses mismatching presets/favorites rather than dropping names. Local Vazirmatn and Nunito Sans replace the previous interface font. Verification and publication receipts are linked from the latest handoff.
 
 ## Current setup sequence
 
-From Groups, use Set up game. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its own defined abilities. In step 2, Edit roles and abilities opens those exact rules in Builder. Save and use in setup returns with the same players and card counts; Back to setup keeps edits for Resume. Review compatible earlier role choices explicitly in step 4. Create saves the deal; private reveal and starting remain separate. The [Builder local](../quality/builder-return-2026-12-02.md) and [live](../quality/builder-return-live-2026-12-02.md) receipts record that 1,681-test checkpoint, exact return, encrypted pending-edit restore and conflict handling. The latest guide/source update has [separate evidence](../quality/scenario-guides-followup-live-2026-12-02.md). Earlier manual allocation evidence retains its own build and scope.
+From Groups, use Set up game. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its own defined abilities. In step 2, Edit roles and abilities opens those exact rules in Builder. Save and use in setup returns with the same players and card counts; Back to setup keeps edits for Resume. Review compatible earlier role choices explicitly in step 4. Create saves the deal; private reveal and starting remain separate. The [Builder local](../quality/builder-return-2026-12-02.md) and [live](../quality/builder-return-live-2026-12-02.md) receipts record that 1,681-test checkpoint, exact return, encrypted pending-edit restore and conflict handling. The latest seven-profile update has [local](../quality/scenario-launch-local-2026-12-03.md) and [live](../quality/scenario-launch-live-2026-12-03.md) evidence. Earlier manual allocation evidence retains its own build and scope.
 
 ## Questions still open
 
@@ -22,9 +22,9 @@ The [full numbered question list](open-questions-2026-12-02.md) retains every cu
 
 The main decisions and evidence needs are:
 
-1. **Exact scenario editions and support levels.** Freeze the versions that will ship, and whether each is a manual guide, manual app profile or tested automatic profile. Ten catalog candidates and null committed counts are not a final commitment. Keep different publishers' editions separate.
+1. **Exact scenario editions and support levels.** Freeze the versions that will ship, and whether each is a manual guide, manual app profile or tested automatic profile. Fourteen catalog candidates and null committed counts are not a final commitment. Keep different publishers' editions separate.
 2. **Missing rule clauses.** Obtain authoritative voting, action order, target restrictions, consumption, death/cancellation, exceptions and victory clauses where the current sources do not define them. Do not turn a table convention into a publisher rule.
-3. **Conflicting source versions.** Attribute each answer to its edition, date and locator. Resolve identities such as Coolly and retain the separate Destroyer source variants. Panahban's identity clarification is already answered; do not ask it again.
+3. **Conflicting source versions.** Attribute each answer to its edition, date and locator. Keep retired Coolly as source history and retain the separate Destroyer source variants. The owner authorized its removal from active discovery after unsuccessful searches; do not ask again for an unknown link. Panahban's identity clarification is already answered; do not ask it again.
 4. **Capo interactions.** Ordinary voting, the full night order, Yakuza/recruitment, poison/inheritance collisions and formal victory still have missing clauses in the reviewed Rofagha material. The eight newest findings do not settle those gaps.
 5. **Local table choices.** Russian voting rounding, ties and voting rights need an agreed table procedure. That profile labels those choices explicitly. Other profiles' stated local choices need the same treatment.
 6. **Post-disclosure corrections.** Finish the explicit reallocation workflow without erasing the disclosure/history barriers. Confirm metric meanings before extending statistics that depend on it.
@@ -42,8 +42,11 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 - [x] Complete the missing surviving-Tanner group outcomes and original/copied Tanner with Hunter examples in both languages, with independent source and ballot review.
 - [x] Add the independently reviewed Rofagha Capo role/day-one reference, clearly separate from a complete playable profile.
 - [x] Read all eleven original Win Club Lahijan Dadsetan carousel cards and link the new primary source while preserving the transcription and edition conflicts.
+- [x] Publish independently reviewed Classic ten-player, both Jester choices and Dadsetan ten-player as separate owner-selected manual tables. Make collection passwords optional; retain existing encrypted access.
+- [x] Verify actual encrypted v2 restore, final-build host-absent continuation and six-event replay; publish and check all 54 HTTPS file hashes with Actions disabled again. These do not complete the wider acceptance matrix.
+- [ ] Complete the pending Negotiation ten-player interactions and independently review its exact deck, roles and guide. The accepted owner choices are in [the decision record](negotiation10-table-decisions.md).
 - [ ] Finish and source the exact-edition scenario and role definitions that are committed for release. Every essential ability, use limit, target rule, timing, exception and win clause needs a locator and scope.
-- [ ] Complete practical bilingual guides and full-round examples for those editions. Current play guides cover Plotkin, Looney, Russian and two distinct physical-card One Night scopes. Rofagha Capo now has a separate role/day-one reference; its full-game gaps remain open.
+- [ ] Complete practical bilingual guides and full-round examples for those editions. Current guides cover seven manual profiles (including Classic, two Jester choices and Dadsetan), plus two distinct physical-card One Night scopes. Rofagha Capo now has a separate role/day-one reference; its full-game gaps remain open.
 - [ ] Review and close each item in the 159-question list, preserving version-dependent answers where there is no universal rule.
 - [ ] Finalize `research/release-catalog.json`, including exact committed counts and support levels. Obtain independent expected outcomes for automatic profiles.
 - [ ] Extend engine/Builder contracts only for mechanics required by a committed automatic profile. Potential work includes simultaneous effects, reactive transfers, executable item powers and specialized weighted or multiple-target votes. These are conditional requirements, not all universally absent features.

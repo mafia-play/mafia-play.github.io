@@ -10,6 +10,10 @@ For exact Persian wording, use the [original questionnaire map](../research/user
 
 Later additive source work read the [original Dadsetan carousel](../research/verification/dadestan-primary-carousel-2026-12-02.md), completed [bounded Tanner guide cases](../research/verification/one-night-tanner-outcomes-2026-12-02.md), added the [Rofagha role/day-one reference](../research/verification/rofagha-capo-reference-2026-12-02.md) and obtained a [scoped native Don transcript](../research/verification/don-capo-native-followup-2026-12-02.md). These findings do not replace the registered question-selection passes or close the remaining designer/edition/interaction gaps. In particular, Q20 now has an observed public carousel, while original-image identity, designer attribution and equivalence remain unproven. The 159 states and 376 history records remain unchanged.
 
+## December 3 continuation
+
+The 159 source-question states remain unchanged. Separate owner-selected Classic, two Jester choices and Dadsetan manual tables are now playable; their [decision records](classic10-table-rules.md) and [live evidence](../quality/scenario-launch-live-2026-12-03.md) do not assert a universal publisher answer. [Dadsetan](dadestan10-table-rules.md) records every final owner answer, including the nonself Prosecutor target. Coolly's Q150 is retained only as unresolved source history after removal from active discovery; do not ask the owner again for a link they do not know. Negotiation's first answers and remaining bounded questions are in [its decision record](negotiation10-table-decisions.md). Complete Representative, Dadsetan and Hannibal caption readings add scoped evidence without changing the registered question-review selector.
+
 ## Status meanings
 
 - `partial`: some scoped evidence exists, but at least one requested rule or interaction remains incomplete.

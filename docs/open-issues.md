@@ -1,10 +1,10 @@
 # Open implementation issues
 
-This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `b4a5d47`; [current evidence](../quality/scenario-guides-followup-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
+This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses reviewed source `bb85c38` (runtime `6e61185`); [current evidence](../quality/scenario-launch-live-2026-12-03.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
 
 ## Current release blockers and implementation queue
 
-The latest guide pass completes surviving-Tanner outcomes and original/copied Tanner with Hunter examples, and adds a source-linked Rofagha Capo role/day-one reference. The new reference has no game-start action. Capo ordinary ballots, full night order, recruitment, wins and incomplete special branches remain work. All eleven original Win Club Lahijan Dadsetan carousel cards were read, preserving the Destroyer/Farid conflict, designer/edition uncertainty and earlier question states. [Current local](../quality/scenario-guides-followup-2026-12-02.md) and [live](../quality/scenario-guides-followup-live-2026-12-02.md) evidence record the exact scope.
+Seven manual profiles are now available, including separate owner-selected Classic ten-player, two Jester choices and Dadsetan ten-player. [Current local](../quality/scenario-launch-local-2026-12-03.md) and [live](../quality/scenario-launch-live-2026-12-03.md) receipts record 1,823 passing tests, real encrypted v2 restore, host-absent continuation, all 54 HTTPS hashes and preserved collection/game state. These local table choices do not close publisher-edition questions. Capo's role/day-one reference and two One Night physical-card guides retain their limited scopes. Complete Representative and Dadsetan caption readings are registered separately; fresh Hannibal evidence remains a memo. Negotiation's accepted choices are recorded separately, with three interaction questions pending. Coolly is retired from active discovery with history preserved.
 
 The [current TODO index](TODO.md) lists every F01 through F30 acceptance item and distinguishes actual product gaps from unperformed checks. The [question register](open-questions-2026-12-02.md) lists all 159 currently incomplete numbered questions. The group-flow review found disconnected setup, blocked Standard group selection and single-name-only entry; `4f8a5ab` fixes those paths and preserves saved data. [Scoped verification](../quality/groups-fonts-2026-12-02.md) covers bulk entry, isolated group drafts, explicit size matching, font replacement and host-absent encrypted restore. Wider device and human acceptance is still pending.
 
@@ -82,7 +82,7 @@ Priority for an edition owner or reference moderator:
 2. Dadsetan safe-conduct scope, Prosecutor cancellation, refuge after refusal, action after day one and voting: remaining questions in the dossier.
 3. Select editions for generic Advanced Classic, Mafia Nights, Citizen and Mafia, and Persian Werewolf before merging rules.
 4. Primary sources for Hannibal Architect use/timing, Octopus Judge and One Night Werewolf win exceptions.
-5. Attributable identity/link for the possible Coolly Teacher source. Unsuccessful search does not prove absence.
+5. Coolly is retired from active discovery under the owner's conditional removal decision; preserve its unresolved historical source identity. An unsuccessful search does not prove absence.
 
 A chosen user answer is not silently attributed to a publisher. A local table decision needs its own version/source and separation from publisher rules. Research is not promoted to automatic execution before contracts and independent tests support it.
 

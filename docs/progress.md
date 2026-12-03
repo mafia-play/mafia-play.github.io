@@ -1,6 +1,12 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source/runtime is `b4a5d47`, artifact `15cf032`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `bb85c38` (runtime `6e61185`), artifact `e312d90`, deployed December 3, 2026. Later documentation commits do not change that runtime.
+
+## Seven manual profiles and optional passwords, December 3, 2026
+
+Classic ten-player, both six-player Jester variants and Dadsetan ten-player are live with explicit owner table decisions, exact decks and pinned bilingual guides. Collection passwords are optional. One Night current summaries and complete Representative/Dadsetan native-caption records retain historical sources and question states. Coolly is retired from active discovery under the owner's instruction, with raw history intact. The registry has 30/202/205 records and 29 active research dossiers. Separate Hannibal native evidence is independently reviewed; Negotiation choices are being completed with the owner.
+
+All 1,823 tests in 128 files, TypeScript/build, 51 essential hashes, 300 contrast checks and static paths passed. The final build is `e2a405eec2c7f49e6197`. [Local evidence](../quality/scenario-launch-local-2026-12-03.md) records actual encrypted v2 restore, a host-absent cached reopen, Dadsetan continuation and six-event replay. [Live evidence](../quality/scenario-launch-live-2026-12-03.md) records all 54 HTTPS hashes, eleven unchanged collection labels, an existing three-event replay, four new guide choices and narrow Persian layout. Only manual Pages run `47068568137` ran; Actions is disabled again. Full-release checks still reject 45/46 conditions. No physical-device, OS-termination or human-study result was invented.
 
 ## Verified source guides and references, December 2, 2026
 
