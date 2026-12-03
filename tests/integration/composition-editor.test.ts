@@ -143,12 +143,22 @@ describe('explicit composition preview and use', () => {
       () => {
         runner.render();
         expect(text(runner.value)).toContain('Explicitly review its retained version.');
+        expect(button(runner, 'Use generated draft').props.disabled).toBe(false);
       },
       { interval: 5 },
     );
     expect(onUse).not.toHaveBeenCalled();
     button(runner, 'Use the retained version').props.onClick();
     runner.render();
+    // Catalog checking can publish a notice before this Use request finishes.
+    const compiled = await compiler.compileComposition(bridge.model.value);
+    let finishCompilation!: (value: typeof compiled) => void;
+    vi.spyOn(compiler, 'compileComposition').mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finishCompilation = resolve;
+        }),
+    );
     bridge.available = [
       { ...original, description: { fa: '', en: 'TEST_ONLY changed local content' } },
       ...bridge.available,
@@ -163,8 +173,19 @@ describe('explicit composition preview and use', () => {
       { interval: 5 },
     );
     expect(onUse).not.toHaveBeenCalled();
+    expect(button(runner, 'Use generated draft').props.disabled).toBe(true);
+    finishCompilation(compiled);
+    await vi.waitFor(
+      () => {
+        runner.render();
+        expect(button(runner, 'Use generated draft').props.disabled).toBe(false);
+        expect(text(runner.value)).toContain('Explicitly review its retained version.');
+      },
+      { interval: 5 },
+    );
     button(runner, 'Use the retained version').props.onClick();
     runner.render();
+    expect(button(runner, 'Use generated draft').props.disabled).toBe(false);
     button(runner, 'Use generated draft').props.onClick();
     await vi.waitFor(() => expect(onUse).toHaveBeenCalledTimes(1), { interval: 5 });
     expect((onUse.mock.calls[0][0] as unknown as ScenarioDefinition).composition?.sources).toContainEqual(
