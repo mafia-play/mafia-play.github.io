@@ -30,11 +30,18 @@
       "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708"
     },
     {
-      "name": "@fontsource/noto-sans-arabic",
+      "name": "@fontsource/vazirmatn",
       "version": "5.3.0",
       "license": "OFL-1.1",
-      "file": "./licenses/_fontsource_noto-sans-arabic.txt",
-      "sha256": "91053c23e8a0fe5fc9b5fdbe5ff74ceffd66f6f996c123f1a6ca4c23487c1fff"
+      "file": "./licenses/_fontsource_vazirmatn.txt",
+      "sha256": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7"
+    },
+    {
+      "name": "@fontsource/nunito-sans",
+      "version": "5.3.0",
+      "license": "OFL-1.1",
+      "file": "./licenses/_fontsource_nunito-sans.txt",
+      "sha256": "6632e6c45fcc18cc03909a0a53d84e9775185e06203ff80d6367cf93959b91a8"
     },
     {
       "name": "ajv",
