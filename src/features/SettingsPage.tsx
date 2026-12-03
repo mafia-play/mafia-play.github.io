@@ -378,7 +378,13 @@ export function SettingsPage({ initialTab = 'display' }: { initialTab?: string }
         <Modal title={t('باز کردن فضای دیگر', 'Open another workspace')} onClose={() => setSwitching('')}>
           <p>{t('فضای فعلی ابتدا قفل می‌شود.', 'The current workspace will be locked first.')}</p>
           {app.workspaces.find((w) => w.id === switching)?.protection === 'encrypted' && (
-            <Field label={t('عبارت عبور', 'Passphrase')}>
+            <Field
+              label={t('رمز مجموعه', 'Collection password')}
+              hint={t(
+                'رمزی که هنگام ساخت این مجموعه انتخاب کردی.',
+                'Enter the password chosen for this collection.',
+              )}
+            >
               <input
                 type="password"
                 autoComplete="current-password"
@@ -434,7 +440,7 @@ function CreateWorkspaceDialog({ onClose }: { onClose: () => void }) {
   const app = useApp();
   const { t } = usePrefs();
   const [name, setName] = useState(''),
-    [encrypted, setEncrypted] = useState(true),
+    [encrypted, setEncrypted] = useState(false),
     [pass, setPass] = useState('');
   return (
     <Modal title={t('فضای جدید', 'New workspace')} onClose={onClose}>
@@ -443,10 +449,22 @@ function CreateWorkspaceDialog({ onClose }: { onClose: () => void }) {
       </Field>
       <label className="check-field">
         <input type="checkbox" checked={encrypted} onChange={(e) => setEncrypted(e.target.checked)} />
-        {t('رمزگذاری اطلاعات', 'Encrypt data')}
+        {t('برای مجموعه رمز بگذار (اختیاری)', 'Protect this collection (optional)')}
       </label>
+      <p className="help-text">
+        {t(
+          'برای استفاده از برنامه به حساب کاربری یا رمز نیاز نداری. رمز مجموعه فقط از بازی‌های ذخیره‌شده روی همین مرورگر محافظت می‌کند.',
+          'No account or password is needed to use the app. An optional collection password protects games saved in this browser.',
+        )}
+      </p>
       {encrypted && (
-        <Field label={t('عبارت عبور: حداقل ۱۲ نویسه', 'Passphrase: at least 12 characters')}>
+        <Field
+          label={t('رمز مجموعه', 'Collection password')}
+          hint={t(
+            'حداقل دوازده نویسه. رمز را نگه دار؛ رمز فراموش‌شده قابل بازیابی نیست.',
+            'At least twelve characters. Keep this password; a forgotten password cannot be recovered.',
+          )}
+        >
           <input
             type="password"
             autoComplete="new-password"

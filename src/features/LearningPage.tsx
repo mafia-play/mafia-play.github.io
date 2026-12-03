@@ -110,8 +110,8 @@ const lessons = [
         'A plain workspace organizes your data. Someone who controls the same browser can access it.',
       ],
       [
-        'فضای رمزگذاری‌شده، داده حساس ذخیره‌شده را با عبارت عبور حفاظت می‌کند. وقتی فضا باز است، دستگاه یا کد مخرب همچنان می‌تواند داده در حال استفاده را ببیند.',
-        'An encrypted workspace protects stored sensitive data with a passphrase. While unlocked, a compromised device or malicious code may still access data in use.',
+        'رمز مجموعه اختیاری است و از داده حساس ذخیره‌شده محافظت می‌کند. وقتی مجموعه باز است، دستگاه یا کد مخرب همچنان می‌تواند داده در حال استفاده را ببیند.',
+        'An optional collection password protects stored sensitive data. While unlocked, a compromised device or malicious code may still access data in use.',
       ],
       [
         'پشتیبان رمزگذاری‌شده قابل انتقال است. رمز فایل و رمز فضای مقصد می‌توانند جدا باشند. هیچ بازیابی سروری برای رمز فراموش‌شده وجود ندارد.',

@@ -100,8 +100,14 @@ export function WorkspaceGate() {
               </Field>
               <label className="check-field">
                 <input type="checkbox" checked={encrypted} onChange={(e) => setEncrypted(e.target.checked)} />
-                <span>{t('برای مجموعه رمز بگذار', 'Protect this collection with a passphrase')}</span>
+                <span>{t('برای مجموعه رمز بگذار (اختیاری)', 'Protect this collection (optional)')}</span>
               </label>
+              <p className="help-text">
+                {t(
+                  'برای استفاده از برنامه به حساب کاربری یا رمز نیاز نداری. رمز مجموعه فقط از بازی‌های ذخیره‌شده روی همین مرورگر محافظت می‌کند.',
+                  'No account or password is needed to use the app. An optional collection password protects games saved in this browser.',
+                )}
+              </p>
             </>
           ) : (
             <Field label={t('مجموعه بازی‌ها', 'Game collection')}>
@@ -119,14 +125,17 @@ export function WorkspaceGate() {
             ? encrypted
             : app.workspaces.find((w) => w.id === selected)?.protection === 'encrypted') && (
             <Field
-              label={t('عبارت عبور', 'Passphrase')}
+              label={t('رمز مجموعه', 'Collection password')}
               hint={
                 creating
                   ? t(
-                      'حداقل دوازده نویسه. بازیابی رمز از سرور وجود ندارد.',
-                      'At least twelve characters. There is no server password recovery.',
+                      'حداقل دوازده نویسه. رمز را نگه دار؛ رمز فراموش‌شده قابل بازیابی نیست.',
+                      'At least twelve characters. Keep this password; a forgotten password cannot be recovered.',
                     )
-                  : undefined
+                  : t(
+                      'رمزی که هنگام ساخت این مجموعه انتخاب کردی. برای بازی‌های جداگانه بدون رمز، یک مجموعه جدید بساز.',
+                      'Enter the password chosen for this collection. You can create a separate collection without a password.',
+                    )
               }
             >
               <input
@@ -149,7 +158,7 @@ export function WorkspaceGate() {
               ? t('در حال آماده‌سازی…', 'Preparing…')
               : creating
                 ? t('شروع کنیم', 'Get started')
-                : t('ورود به بازی‌ها', 'Open my games')}
+                : t('باز کردن بازی‌ها', 'Open my games')}
           </Button>
         </form>
         {app.workspaces.length > 0 && (
