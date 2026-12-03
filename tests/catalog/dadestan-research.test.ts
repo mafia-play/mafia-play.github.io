@@ -66,11 +66,21 @@ describe('Dadestan transcription registration and evidence boundaries', () => {
       }
     }
     expect(projectScenarios.some((scenario) => scenario.id === scenarioId)).toBe(false);
-    expect(
-      releaseCatalog.candidates.some((candidate) =>
-        candidate.baselineResearchIds.some((id) => id === scenarioId),
-      ),
-    ).toBe(false);
+    const related = releaseCatalog.candidates.filter((candidate) =>
+      candidate.baselineResearchIds.some((id) => id === scenarioId),
+    );
+    expect(related).toHaveLength(1);
+    expect(related[0]).toMatchObject({
+      candidateId: 'mafia-play-dadestan10-owner-table-2026-12-03',
+      rulesEditionEstablished: 'owner-selected-table-version',
+      current: {
+        definitionId: 'mafia-play-dadestan10@1.0.0',
+        execution: 'manual',
+        independentGoldenTests: false,
+      },
+      conditionalTarget: { approved: false },
+      releaseApproved: false,
+    });
     expect(() => parseScenarioPackage(JSON.stringify(dossier))).toThrow();
     expect(
       research.roles
