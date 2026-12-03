@@ -1,6 +1,6 @@
 # Static builds and GitHub Pages deployment
 
-The owner's instructions authorized early publication, practical language for real sessions and verified updates at [mafia-play.github.io](https://mafia-play.github.io/). Follow [the publication boundary](public-test-release.md) for manual deployment and [current live evidence](../quality/one-night-base-live-2026-12-02.md) for actual results. Full-release requirements below remain incomplete; their earlier no-public-test restriction is superseded only within this explicit owner authority.
+The owner's instructions authorized early publication, practical language for real sessions and verified updates at [mafia-play.github.io](https://mafia-play.github.io/). Follow [the publication boundary](public-test-release.md) for manual deployment and [current live evidence](../quality/russian-capo-live-2026-12-02.md) for actual results. Full-release requirements below remain incomplete; their earlier no-public-test restriction is superseded only within this explicit owner authority.
 
 ## Current permission boundary
 

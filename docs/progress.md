@@ -1,6 +1,12 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Documentation translation changes no runtime behavior or release evidence. Current published source is `b65dd2b`, artifact/deployment commit `cc60575` on 2026-12-02 UTC. Later evidence-documentation commits do not change that deployed runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical, not new passes or current code findings. Current published source is `b653900`, artifact/deployment commit `6d5c54e`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later evidence-documentation commits do not change that runtime.
+
+## Verified Russian guide and Capo update, December 2, 2026
+
+Source `b653900`, snapshot `6d5c54e`, build `5f3de89995f6c3a15c29` and manual [Pages run 47004848011](https://github.com/mafia-play/mafia-play.github.io/actions/runs/47004848011) passed the approved path. All 1,401 tests in 108 files and local static checks passed. Actions is disabled again, with no build/test CI. [The live report](../quality/russian-capo-live-2026-12-02.md) and [receipt](../quality/russian-capo-live-2026-12-02.json) record the exact scope.
+
+Five guides are live, including the 14-section Russian manual profile and its 6/9/12 Standard decks. Eight pass-five Capo answers and 17 reconciled current fields keep the Rofagha PDF separate from other profiles. All seven earlier live collections remained listed; encrypted gzip restore added one new collection with a finished game, its saved guide and 12 replayable events before/after refresh. Public display omitted roles/private reasons/controls and explicitly marked stale state after the moderator left the game page. Local final-build cached reopening and restore passed with every app client closed and the preview host stopped. Physical/device/human and complete source acceptance remain open.
 
 ## Rofagha Capo rulebook findings, 2026-12-02
 
