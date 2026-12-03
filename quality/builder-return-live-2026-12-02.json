@@ -1,0 +1,114 @@
+{
+  "recordedAt": "2026-12-03T04:14:08.333646Z",
+  "origin": "https://mafia-play.github.io/",
+  "runtimeCommit": "5a96efbd4e9d56eff5c07a1c7680b56dba36bd7b",
+  "sourceCommit": "5a96efbd4e9d56eff5c07a1c7680b56dba36bd7b",
+  "artifactCommit": "984dda085079f629725b062c82b17159cbb9d8fd",
+  "buildId": "01732368fb36b1cb6036",
+  "entry": "index-oEAULFHq.js",
+  "deployment": {
+    "runId": 47032798258,
+    "jobId": 144001532586,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "completedAt": "2026-12-03T04:07:42Z",
+    "runner": "ubuntu-24.04",
+    "actionsEnabledAfterRun": false,
+    "buildTestCI": false,
+    "pagesSource": "workflow",
+    "httpsEnforced": true
+  },
+  "http": {
+    "filesVerified": 54,
+    "allSizesAndSha256Match": true,
+    "reportSha256": "d1233db476a4dcd255266048e97915c87d2756625a2674f830a9d88ee75d0452"
+  },
+  "localVerification": {
+    "testsPassed": 1681,
+    "testFiles": 118,
+    "newBuilderCases": 83,
+    "nodeVersion": "v24.23.0",
+    "essentialCount": 51,
+    "essentialBytes": 4576900,
+    "completeCount": 54,
+    "completeBytes": 4596407,
+    "pathChecks": "root and subdirectory passed",
+    "themeTokenChecks": 300
+  },
+  "browser": {
+    "surface": "In-session Chromium",
+    "normalActivationAfterClientClosure": true,
+    "restore": {
+      "version": 2,
+      "compression": "gzip",
+      "encryptedFile": true,
+      "newEncryptedCollection": true,
+      "earlierCollectionCount": 10,
+      "earlierCollectionIdsRetained": true,
+      "totalCollectionsAfterRestore": 11,
+      "importedGames": 1,
+      "importedSavedRecords": 9,
+      "importedEvents": 2,
+      "pendingBuilderDraftRetained": true,
+      "savedVersionReused": "1.0.1",
+      "retainedUseLimit": 3
+    },
+    "secondPersonalEdit": {
+      "version": "1.0.2",
+      "sameScenarioIdAndName": true,
+      "editedUseLimit": 4,
+      "backResumeAndEncryptedRefreshRetained": true,
+      "returnedToSameGroupSetup": true,
+      "rosterSize": 7,
+      "namesSeatsAndCardCountsPreserved": true,
+      "newerSetupNamePreserved": true,
+      "manualChoicesRequiredExplicitReview": true,
+      "currentAbilityShownBeforeConfirmation": true,
+      "createdGameCardsCoveredAndUnstarted": true,
+      "replayEvents": 2,
+      "replayBeforeAndAfterRefreshUnlock": true
+    },
+    "earlierGameReplayVerified": true,
+    "privateReveal": {
+      "seerMatchedEarlierChoice": true,
+      "personalAbilityNameShown": true,
+      "hideNextCoveredCard": true,
+      "allocationEditorHiddenAfterDisclosure": true
+    },
+    "publicDisplay": {
+      "showedPreparingAndRoster": true,
+      "omittedRolesPrivatePowerAndControls": true
+    },
+    "newSetupLessonEnglishAndPersian": true,
+    "offlineReadinessCount": 51,
+    "persianMobile": {
+      "viewportRequested": [390, 844],
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375,
+      "editedUseLimitAndReturnButtonsVisible": true,
+      "viewportOverrideReset": true
+    },
+    "checkedFinalTabConsoleWarningsAndErrors": 0,
+    "finishedAtNormalPersianRootStartup": true
+  },
+  "research": {
+    "classicFollowupCommit": "d6c939520e01f4d6b373c2060f5f0e0bf79d8890",
+    "oneNightFollowupCommit": "9bf698df33c10f377fe91e7e63d7ef99188c925b",
+    "newRuleStatesClosed": 0,
+    "scope": "Primary pages and native overview captions reviewed in-session, with independent subagent review. Generic Classic conflicts and community One Night retractions do not freeze an edition."
+  },
+  "fullRelease": {
+    "allowed": false,
+    "catalogFinalized": false,
+    "prePublicationFindings": 45,
+    "postPublicationFindings": 46
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold browser-process or OS restart",
+    "installation and interrupted update",
+    "live network disconnection",
+    "manual screen-reader and print acceptance",
+    "experienced and novice moderator sessions"
+  ]
+}

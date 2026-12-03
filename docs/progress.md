@@ -1,6 +1,16 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source is `058d734`, runtime change `eea1249`, artifact `d75bdc4`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source/runtime is `5a96efb`, artifact `984dda0`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+
+## Verified Builder return, December 2, 2026
+
+Runtime `5a96efb` saves exact rules before entering an isolated Builder draft, flushes Back/Resume and returns an explicitly saved personal version to the same setup using CAS. Names, IDs, seats and card counts remain. Earlier compatible manual choices need explicit review; no empty seat is filled by confirmation. Personal rules advance under the same ID/name. Actual two-tab conflict preserved the newer setup and saved version, requiring explicit latest review and retry.
+
+All 1,681 tests in 118 files passed on Node 24.23.0, including 83 new Builder cases. TypeScript/build, 51 asset hashes, root/nested paths and 300 contrast checks passed. The final build `01732368fb36b1cb6036` reopened from a fresh cached tab with the owned preview host absent, resumed the draft, returned the saved rules and replayed a new two-event game before/after encrypted refresh. A full encrypted v2 host-absent restore passed on the predecessor differing only in the final status message; [local evidence](../quality/builder-return-2026-12-02.md) records that boundary.
+
+Artifact `984dda0` and manual [Pages run 47032798258](https://github.com/mafia-play/mafia-play.github.io/actions/runs/47032798258) published the verified source. All 54 live file hashes matched. On HTTPS, encrypted v2 restore retained the pending Builder draft and all ten earlier collections. Applying version 1.0.1, editing again to 1.0.2, Back/Resume/refresh, returning to the same seven-player setup, explicit manual review, replay and private/public checks passed. The Persian mobile view had client/scroll widths of 375. All 51 files reported ready; checked logs were empty. Actions is disabled again. [Live evidence](../quality/builder-return-live-2026-12-02.md) retains scope.
+
+Research commits `d6c9395` and `9bf698d` record independently reviewed Classic source conflicts and One Night publisher-linked native overview captions/community retraction. No exact-edition rule gap was closed. The 159 incomplete questions, catalog commitment, physical devices, process interruption and moderator studies remain open. Full-release checks still refuse 45 pre-publication and 46 post-publication findings. Build/test CI stays off.
 
 ## Verified manual role setup, December 2, 2026
 

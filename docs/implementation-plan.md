@@ -6,7 +6,7 @@ Build a complete free, independent product for in-person play, with Persian/Engl
 
 Every capability has an ID, dependencies, acceptance checks and evidence. Status in `quality/release-manifest.json` is the publication record; missing evidence is not a pass. Actual execution and failures belong in `docs/progress.md`. A pending capability is not necessarily missing implementation. Generic mechanics can satisfy a supported custom profile; unsupported mechanics block automatic execution only for a committed profile that requires them. The explicit manual fallback in ADR-004 remains valid.
 
-Current verified checkpoint: four-step setup, named-player manual role choices, role-action previews and offline instructions in `eea1249`. [The live receipt](../quality/manual-role-setup-live-2026-12-02.md) records build `7b796e095fd631d729c9`, 1,598 passing tests and remaining acceptance. Next code work is explicit Builder return with a saved personal version. All original phase acceptance below remains in force.
+Current verified checkpoint: exact selected rules open in Builder, Back/Resume keeps unfinished edits and an explicitly saved personal version returns to the same setup in `5a96efb`. [The live receipt](../quality/builder-return-live-2026-12-02.md) records build `01732368fb36b1cb6036`, 1,681 passing tests and remaining acceptance. Four-step named-player setup and ability previews remain available. All original phase acceptance below remains in force.
 
 ## Phases and dependencies
 

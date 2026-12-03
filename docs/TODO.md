@@ -14,7 +14,7 @@ The group-flow work adds bulk name entry, Save and choose scenario, a direct Set
 
 ## Current setup sequence
 
-From Groups, use Set up game. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its own defined abilities. In step 2, Edit roles and abilities opens those exact rules in Builder. Save and use in setup returns with the same players and card counts; Back to setup keeps edits for Resume. Review compatible earlier role choices explicitly in step 4. Create saves the deal; private reveal and starting remain separate. The earlier [manual allocation evidence](../quality/manual-role-setup-live-2026-12-02.md) retains its own build and scope.
+From Groups, use Set up game. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its own defined abilities. In step 2, Edit roles and abilities opens those exact rules in Builder. Save and use in setup returns with the same players and card counts; Back to setup keeps edits for Resume. Review compatible earlier role choices explicitly in step 4. Create saves the deal; private reveal and starting remain separate. [Current local](../quality/builder-return-2026-12-02.md) and [live](../quality/builder-return-live-2026-12-02.md) evidence record 1,681 passing tests, exact return, encrypted pending-edit restore and conflict handling. Earlier manual allocation evidence retains its own build and scope.
 
 ## Questions still open
 
