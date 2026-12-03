@@ -1,0 +1,144 @@
+{
+  "recordedAt": "2026-12-03T06:44:05.502191Z",
+  "origin": "https://mafia-play.github.io/",
+  "runtimeCommit": "b4a5d474557a61ab3deae63d90f1122ee2428ebf",
+  "sourceCommit": "b4a5d474557a61ab3deae63d90f1122ee2428ebf",
+  "artifactCommit": "15cf032e85638f2fb30e2245cfd3bfafa6dbc020",
+  "buildId": "03e0b4a80dcae47bfe51",
+  "entry": "index-Bkz9_iFo.js",
+  "deployment": {
+    "runId": 47051269481,
+    "jobId": 144063522681,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "completedAt": "2026-12-03T06:36:49Z",
+    "runner": "ubuntu-24.04",
+    "actionsEnabledAfterRun": false,
+    "buildTestCI": false,
+    "pagesSource": "workflow",
+    "httpsEnforced": true
+  },
+  "http": {
+    "filesVerified": 54,
+    "allSizesAndSha256Match": true,
+    "reportSha256": "0fbe1337ad1595aa9f142c32f8c730d1d439cc3255ec5f72226fa414b682e909"
+  },
+  "localVerification": {
+    "testsPassed": 1706,
+    "testFiles": 120,
+    "newCases": 25,
+    "nodeVersion": "v24.23.0",
+    "essentialCount": 51,
+    "essentialBytes": 4616102,
+    "completeCount": 54,
+    "completeBytes": 4635611,
+    "pathChecks": "root and subdirectory passed",
+    "themeTokenChecks": 300,
+    "lowestTextContrast": 5.041
+  },
+  "changes": {
+    "oneNight": {
+      "guideSections": 24,
+      "existingSectionIdsRetained": 23,
+      "sourcesRetained": 15,
+      "dedicatedTestsPassed": 25,
+      "survivingTannerGroupOutcomes": true,
+      "originalAndCopiedTannerHunterExamples": true,
+      "minionExclusionsRetained": true,
+      "independentSourceReview": true
+    },
+    "rofaghaCapo": {
+      "guideSections": 20,
+      "sources": 11,
+      "dedicatedTestsPassed": 16,
+      "allTwelvePdfPagesIndependentlyRead": true,
+      "support": "source-reference",
+      "executableScenarioAdded": false,
+      "fullGameRulesComplete": false,
+      "ordinaryVotesNightRecruitmentVictoryGapsRetained": true
+    },
+    "dadestan": {
+      "actualCarouselSlidesRead": 11,
+      "independentVisualComparison": true,
+      "newSourceId": "CLD-WIN-PRIMARY-20261202",
+      "originalTranscriptionPreserved": true,
+      "creatorCreditNotDesignerConfirmation": true,
+      "timingAndEditionConflictsRetained": true
+    },
+    "donNativeCaptions": {
+      "freshNativeExport": true,
+      "bytes": 111452,
+      "sha256": "0d552aab5795a2c0d99505c12baa16dd90d8c8d53aaaaa9c8141df883888e4b7",
+      "timestampedRows": 841,
+      "fullTranscriptOrAudioReadClaimed": false,
+      "damagedDirectionalTokenNotNormalized": true
+    },
+    "researchCounts": {
+      "scenarios": 30,
+      "roleVersions": 202,
+      "sources": 203,
+      "incompleteQuestions": 159,
+      "historicalQuestionReviews": 376,
+      "questionStatesChanged": false
+    }
+  },
+  "browser": {
+    "surface": "In-session Chromium only",
+    "normalActivationAfterClientClosure": true,
+    "collections": {
+      "before": 11,
+      "after": 11,
+      "allPriorIdsRetained": true,
+      "newCreated": 0
+    },
+    "capoReference": {
+      "sections": 20,
+      "bothLanguages": true,
+      "sourceReferenceLabelVisible": true,
+      "setupActionCount": 0,
+      "eightVoterFiveApprovalExampleRead": true
+    },
+    "oneNight": {
+      "sections": 24,
+      "bothLanguages": true,
+      "survivingTannerOutcomesRead": true,
+      "originalAndCopiedTannerHunterCasesRead": true
+    },
+    "dadestan": {
+      "originalCarouselLink": "https://www.instagram.com/p/DfjvT7vCCB8/",
+      "researchOnlyAndEditionLimitsVisible": true
+    },
+    "existingGame": {
+      "rulesVersion": "1.0.2",
+      "savedLooneyGuideOpened": true,
+      "replayEvents": 3,
+      "replayBeforeAndAfterEncryptedRefresh": true
+    },
+    "offlineReadinessCount": 51,
+    "persianMobile": {
+      "viewportRequested": [390, 844],
+      "documentClientWidth": 375,
+      "documentScrollWidth": 375,
+      "referenceTextAndBoundariesVisible": true,
+      "viewportOverrideReset": true
+    },
+    "checkedAppWarningsAndErrors": 0,
+    "finishedAtNormalPersianRootStartup": true,
+    "newBackupRestoreCyclePerformed": false
+  },
+  "fullRelease": {
+    "allowed": false,
+    "catalogFinalized": false,
+    "prePublicationFindings": 45,
+    "postPublicationFindings": 46
+  },
+  "notPerformed": [
+    "physical Android/iOS",
+    "cold browser-process or OS restart",
+    "installation and interrupted update",
+    "live network disconnection",
+    "manual screen-reader and print acceptance",
+    "experienced and novice moderator sessions",
+    "new browser Backup/Restore cycle in this guide-only update"
+  ]
+}

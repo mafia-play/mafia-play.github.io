@@ -1,8 +1,10 @@
 # Open implementation issues
 
-This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `5a96efb`; [current evidence](../quality/builder-return-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
+This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses source `b4a5d47`; [current evidence](../quality/scenario-guides-followup-live-2026-12-02.md) preserves remaining conditions. The interface has practical session wording without a general test banner.
 
 ## Current release blockers and implementation queue
+
+The latest guide pass completes surviving-Tanner outcomes and original/copied Tanner with Hunter examples, and adds a source-linked Rofagha Capo role/day-one reference. The new reference has no game-start action. Capo ordinary ballots, full night order, recruitment, wins and incomplete special branches remain work. All eleven original Win Club Lahijan Dadsetan carousel cards were read, preserving the Destroyer/Farid conflict, designer/edition uncertainty and earlier question states. [Current local](../quality/scenario-guides-followup-2026-12-02.md) and [live](../quality/scenario-guides-followup-live-2026-12-02.md) evidence record the exact scope.
 
 The [current TODO index](TODO.md) lists every F01 through F30 acceptance item and distinguishes actual product gaps from unperformed checks. The [question register](open-questions-2026-12-02.md) lists all 159 currently incomplete numbered questions. The group-flow review found disconnected setup, blocked Standard group selection and single-name-only entry; `4f8a5ab` fixes those paths and preserves saved data. [Scoped verification](../quality/groups-fonts-2026-12-02.md) covers bulk entry, isolated group drafts, explicit size matching, font replacement and host-absent encrypted restore. Wider device and human acceptance is still pending.
 

@@ -1,6 +1,16 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source/runtime is `5a96efb`, artifact `984dda0`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published source/runtime is `b4a5d47`, artifact `15cf032`, deployed on 2026-12-03 UTC (December 2 in Los Angeles). Later documentation commits do not change that runtime.
+
+## Verified source guides and references, December 2, 2026
+
+`e1af3ac` completes surviving-Tanner outcomes and original/copied Tanner with Hunter examples without changing One Night's Minion exclusions. `b4a5d47` adds the standalone 20-section Rofagha Capo role/day-one reference. Independent source comparison checked its twelve-page PDF, 11 sources and 16 tests; the One Night reviewer separately passed all 25 guide tests. The reference offers no setup action and leaves missing full-game rules explicit.
+
+`7915bfd` links the original eleven-image Win Club Lahijan Dadsetan carousel, read in-session by root and visually compared independently with the user transcription. `b33c0fe` corrects untested per-slide URL wording; `e676153` keeps product access notes focused on evidence. The direct source does not settle the Destroyer/Farid conflict or designer/edition identity. `7fcf125` records a fresh native Don caption file and exact scoped readings, retaining the damaged direction and open ordinary-vote/recruitment/win clauses. The registry is 30 scenarios/202 role versions/203 sources, with all 159 incomplete question states and 376 historical reviews unchanged.
+
+All 1,706 tests in 120 files, TypeScript/build, 51 asset hashes, root/nested paths and 300 contrast checks passed locally. Final build `03e0b4a80dcae47bfe51` reopened from a fresh cached tab with the preview host absent and after encrypted refresh, displaying both languages and both guide scopes. [Local evidence](../quality/scenario-guides-followup-2026-12-02.md) keeps the same-process and no-new-Backup-cycle limits.
+
+Artifact `15cf032` and manual [Pages run 47051269481](https://github.com/mafia-play/mafia-play.github.io/actions/runs/47051269481) published the checked source. All 54 live files matched. Both guides, the Dadsetan source link, narrow Persian layout and 51-file readiness passed at HTTPS. All eleven collections remained, and an existing version 1.0.2 game retained its Looney guide and replayed three events before/after encrypted refresh. [Live evidence](../quality/scenario-guides-followup-live-2026-12-02.md) records actual scope. Actions is disabled again; no build/test CI ran. Full-release checks still refuse 45 pre-publication and 46 post-publication findings. Exact editions, physical devices, process interruption and moderator studies remain open.
 
 ## Verified Builder return, December 2, 2026
 

@@ -8,6 +8,8 @@ The English questions below translate the original prompts. The remaining-gap co
 
 For exact Persian wording, use the [original questionnaire map](../research/user-questionnaire-map-2026-11-23.json) and the linked current-review bundles below. The existing `onuw_base_2015` research ID is not proof of a particular official printing.
 
+Later additive source work read the [original Dadsetan carousel](../research/verification/dadestan-primary-carousel-2026-12-02.md), completed [bounded Tanner guide cases](../research/verification/one-night-tanner-outcomes-2026-12-02.md), added the [Rofagha role/day-one reference](../research/verification/rofagha-capo-reference-2026-12-02.md) and obtained a [scoped native Don transcript](../research/verification/don-capo-native-followup-2026-12-02.md). These findings do not replace the registered question-selection passes or close the remaining designer/edition/interaction gaps. In particular, Q20 now has an observed public carousel, while original-image identity, designer attribution and equivalence remain unproven. The 159 states and 376 history records remain unchanged.
+
 ## Status meanings
 
 - `partial`: some scoped evidence exists, but at least one requested rule or interaction remains incomplete.

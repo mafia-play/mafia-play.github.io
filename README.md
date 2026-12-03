@@ -4,7 +4,7 @@ I am building Mafia Play (مافیابازی) to run an in-person Mafia game fro
 
 Use Mafia Play at [mafia-play.github.io](https://mafia-play.github.io/). Prepare the players and roles, follow your chosen rules and keep the session on your own device. Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io).
 
-Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/builder-return-live-2026-12-02.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
+Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/scenario-guides-followup-live-2026-12-02.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
 
 For a regular group, open Groups and paste one name per line. Choose Save and choose scenario, or Set up game on an existing group. Setup keeps the roster in its own draft and shows presets matching its size. Names in a saved group and previous games stay unchanged. The interface bundles Vazirmatn for Persian and Nunito Sans for English, including their offline files and license notices.
 
@@ -16,7 +16,7 @@ The [current TODO list](docs/TODO.md) separates product gaps, research and all 3
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
-The published source checkpoint is `5a96efb`, with 1,681 tests in 118 files, TypeScript/build, 51 local asset hashes, 300 contrast checks and Pages paths passing locally. Builder now returns personal ability edits to the same setup and preserves unfinished edits through Back, Resume and encrypted Backup/Restore. [The live receipt](quality/builder-return-live-2026-12-02.md) records the real HTTPS flow, version reuse, explicit manual-role review, replay, narrow Persian layout and all ten prior collections retained. [Local evidence](quality/builder-return-2026-12-02.md) records the two-tab conflict and cached host-absent checks. Physical devices, exact-edition commitments and full-release acceptance remain open. [Progress](docs/progress.md) preserves earlier checkpoints.
+The published source checkpoint is `b4a5d47`, with 1,706 tests in 120 files, TypeScript/build, 51 local asset hashes, 300 contrast checks and Pages paths passing locally. Learn now includes the Rofagha Capo role/day-one reference and completed One Night Tanner cases. The catalog links the freshly read Dadsetan rule cards without inventing missing rules. [The live receipt](quality/scenario-guides-followup-live-2026-12-02.md) records both languages, narrow layout, all eleven collections retained and an existing game replay after encrypted refresh. [Local evidence](quality/scenario-guides-followup-2026-12-02.md) records cached guide reopening with the host stopped. Physical devices, exact-edition commitments and full-release acceptance remain open. [Progress](docs/progress.md) preserves earlier checkpoints.
 
 ## Run locally
 

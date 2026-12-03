@@ -6,7 +6,7 @@ Build a complete free, independent product for in-person play, with Persian/Engl
 
 Every capability has an ID, dependencies, acceptance checks and evidence. Status in `quality/release-manifest.json` is the publication record; missing evidence is not a pass. Actual execution and failures belong in `docs/progress.md`. A pending capability is not necessarily missing implementation. Generic mechanics can satisfy a supported custom profile; unsupported mechanics block automatic execution only for a committed profile that requires them. The explicit manual fallback in ADR-004 remains valid.
 
-Current verified checkpoint: exact selected rules open in Builder, Back/Resume keeps unfinished edits and an explicitly saved personal version returns to the same setup in `5a96efb`. [The live receipt](../quality/builder-return-live-2026-12-02.md) records build `01732368fb36b1cb6036`, 1,681 passing tests and remaining acceptance. Four-step named-player setup and ability previews remain available. All original phase acceptance below remains in force.
+Current verified checkpoint: the 20-section Rofagha Capo source reference, completed 24-section One Night Tanner guidance and newly read Dadsetan primary carousel are integrated through `b4a5d47`. [The live receipt](../quality/scenario-guides-followup-live-2026-12-02.md) records build `03e0b4a80dcae47bfe51`, 1,706 passing tests and remaining acceptance. These bounded guides do not complete other editions or change full-release gates. Four-step setup and Builder return remain implemented. All original phase acceptance below remains in force.
 
 ## Phases and dependencies
 
