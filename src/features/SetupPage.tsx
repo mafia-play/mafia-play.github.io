@@ -28,11 +28,13 @@ export function SetupPage({
   navigate,
   copyId,
   favoriteId,
+  groupId,
   task,
 }: {
   navigate: (path: string) => void;
   copyId?: string;
   favoriteId?: string;
+  groupId?: string;
   task?: 'distributor';
 }) {
   const app = useApp();
@@ -40,36 +42,47 @@ export function SetupPage({
   const source = app.games.find((g) => g.id === copyId);
   const requestedFavorite =
     !copyId && favoriteId ? app.presets.find((preset) => preset.id === favoriteId) : undefined;
-  const originKey = setupRouteKey(copyId, favoriteId, task);
-  const draftId = setupDraftId(copyId, favoriteId, task);
-  const legacyId = legacySetupDraftId(copyId, favoriteId, task);
+  const requestedGroup =
+    !copyId && !favoriteId && groupId ? app.groups.find((group) => group.id === groupId) : undefined;
+  const originKey = setupRouteKey(copyId, favoriteId, task, groupId);
+  const draftId = setupDraftId(copyId, favoriteId, task, groupId);
+  const legacyId = legacySetupDraftId(copyId, favoriteId, task, groupId);
   const draft = useDraft<SetupDraft>(
     draftId,
     () => ({
       name: source
         ? `${t('کپی', 'Copy')} ${source.name}`
-        : requestedFavorite?.value.name || t('بازی جدید', 'New game'),
+        : requestedFavorite?.value.name || requestedGroup?.value.name || t('بازی جدید', 'New game'),
       scenarioKey: source
         ? keyOf(source.scenario)
         : requestedFavorite
           ? `${requestedFavorite.value.scenarioId}@${requestedFavorite.value.scenarioVersion}`
           : keyOf(manualScenario),
-      mode: source?.mode || (task === 'distributor' && !copyId && !favoriteId ? 'distributor' : 'custom'),
+      mode:
+        source?.mode ||
+        (task === 'distributor' && !copyId && !favoriteId && !groupId ? 'distributor' : 'custom'),
       presetId: source?.presetId || null,
       players: source
         ? source.players.map(({ id, name }) => ({ id, name }))
-        : Array.from({ length: requestedFavorite?.value.playerCount ?? 10 }, (_, i) => ({
-            id: newId('player'),
-            name: `${t('بازیکن', 'Player')} ${i + 1}`,
-          })),
+        : requestedGroup
+          ? requestedGroup.value.players.map((player) => ({ ...player }))
+          : Array.from({ length: requestedFavorite?.value.playerCount ?? 10 }, (_, i) => ({
+              id: newId('player'),
+              name: `${t('بازیکن', 'Player')} ${i + 1}`,
+            })),
       counts: source
         ? countRoles(source.players)
         : requestedFavorite
           ? { ...requestedFavorite.value.roleCounts }
-          : { citizen: 7, mafia: 3, independent: 0 },
+          : requestedGroup
+            ? defaultCounts(manualScenario, requestedGroup.value.players.length)
+            : { citizen: 7, mafia: 3, independent: 0 },
       method: 'random',
       favoriteId: requestedFavorite?.id ?? null,
       favoriteRevision: requestedFavorite?.revision ?? null,
+      ...(requestedGroup
+        ? { groupId: requestedGroup.id, groupName: requestedGroup.value.name, groupScenarioChosen: false }
+        : {}),
     }),
     validSetupDraft,
   );
@@ -124,7 +137,19 @@ export function SetupPage({
   const favorite = app.presets.find((preset) => preset.id === d.favoriteId);
   const favoriteStale = !!d.favoriteId && (!favorite || favorite.revision !== d.favoriteRevision);
   const requestedMissing = !!favoriteId && !copyId && !requestedFavorite && !d.favoriteId;
-  const set = (change: Partial<SetupDraft>) => draft.update({ ...d, ...change });
+  const requestedGroupMissing = !!groupId && !copyId && !favoriteId && !requestedGroup && !d.groupId;
+  const set = (change: Partial<SetupDraft>, reviewed = false) => {
+    if (
+      !isCurrent() ||
+      (inFlight.current && !reviewed) ||
+      recoveringRef.current ||
+      !draft.ready ||
+      draft.conflict ||
+      app.saving
+    )
+      return;
+    draft.update({ ...d, ...change });
+  };
   const count = d.players.length,
     total = Object.values(d.counts).reduce((a, b) => a + b, 0);
   const allocation = useMemo(() => {
@@ -148,6 +173,8 @@ export function SetupPage({
     app.saving ||
     draft.conflict ||
     requestedMissing ||
+    requestedGroupMissing ||
+    (!!d.groupId && d.groupScenarioChosen === false) ||
     scenarioMissing ||
     !d.name.trim() ||
     !validation.valid ||
@@ -174,6 +201,7 @@ export function SetupPage({
       counts: defaultCounts(next, count),
       favoriteId: null,
       favoriteRevision: null,
+      groupScenarioChosen: true,
     });
   };
   const applyStandard = (
@@ -182,7 +210,7 @@ export function SetupPage({
     mode: 'standard' | 'distributor' = d.mode === 'distributor' ? 'distributor' : 'standard',
   ) => {
     const preset = definition.presets.find((p) => p.id === id);
-    if (!preset) return;
+    if (!preset || (d.groupId && preset.playerCount !== count)) return;
     const players = d.players.slice(0, preset.playerCount);
     while (players.length < preset.playerCount)
       players.push({ id: newId('player'), name: `${t('بازیکن', 'Player')} ${players.length + 1}` });
@@ -194,6 +222,7 @@ export function SetupPage({
       counts: Object.fromEntries(preset.roles.map((r) => [r.roleId, r.count])),
       favoriteId: null,
       favoriteRevision: null,
+      groupScenarioChosen: true,
     });
   };
   const create = async () => {
@@ -223,20 +252,25 @@ export function SetupPage({
       if (isCurrent()) setBusy(false);
     }
   };
-  const applyFavorite = (record: StoredDocument<Preset>) => {
+  const applyFavorite = (record: StoredDocument<Preset>, reviewed = false) => {
+    if (d.groupId && record.value.playerCount !== count) return;
     const players = d.players.slice(0, record.value.playerCount);
     while (players.length < record.value.playerCount)
       players.push({ id: newId('player'), name: `${t('بازیکن', 'Player')} ${players.length + 1}` });
-    set({
-      name: record.value.name,
-      scenarioKey: `${record.value.scenarioId}@${record.value.scenarioVersion}`,
-      players,
-      counts: { ...record.value.roleCounts },
-      mode: d.mode === 'distributor' ? 'distributor' : 'custom',
-      presetId: null,
-      favoriteId: record.id,
-      favoriteRevision: record.revision,
-    });
+    set(
+      {
+        name: record.value.name,
+        scenarioKey: `${record.value.scenarioId}@${record.value.scenarioVersion}`,
+        players,
+        counts: { ...record.value.roleCounts },
+        mode: d.mode === 'distributor' ? 'distributor' : 'custom',
+        presetId: null,
+        favoriteId: record.id,
+        favoriteRevision: record.revision,
+        groupScenarioChosen: true,
+      },
+      reviewed,
+    );
   };
   const savePreset = async (update = false) => {
     if (
@@ -284,7 +318,7 @@ export function SetupPage({
     try {
       const reloaded = await draft.reload();
       if (!isCurrent() || !reloaded?.ready || reloaded.conflict) return;
-      applyFavorite(record);
+      applyFavorite(record, true);
       await draft.flush();
     } finally {
       inFlight.current = false;
@@ -331,6 +365,19 @@ export function SetupPage({
           </p>
           <Button variant="secondary" onClick={() => navigate('/new')}>
             {t('ساخت بازی جداگانه', 'Start a separate game')}
+          </Button>
+        </div>
+      )}
+      {requestedGroupMissing && (
+        <div className="notice notice-warn" role="alert">
+          <p>
+            {t(
+              'گروه انتخاب‌شده در این فضای محلی پیدا نشد. گروه دیگری انتخاب کن.',
+              'The selected group was not found in this workspace. Choose another group.',
+            )}
+          </p>
+          <Button variant="secondary" onClick={() => navigate('/groups')}>
+            {t('بازگشت به گروه‌ها', 'Back to groups')}
           </Button>
         </div>
       )}
@@ -386,6 +433,77 @@ export function SetupPage({
           </>
         }
       />
+      {d.groupId && (
+        <section
+          className="panel group-scenario-choice"
+          aria-label={t('انتخاب سناریو برای گروه', 'Choose a scenario for your group')}
+        >
+          <div className="section-heading">
+            <Icon name="users" size={21} />
+            <h2>
+              <bdi>{d.groupName || t('گروه شما', 'Your group')}</bdi> · {n(count)} {t('بازیکن', 'players')}
+            </h2>
+          </div>
+          <p>
+            {t(
+              'نام‌ها آماده‌اند. یک سناریو انتخاب کن، ترکیب هم‌اندازه را بررسی کن و سپس بازی را بساز.',
+              'Your names are ready. Choose a scenario, review a matching composition, then create the game.',
+            )}
+          </p>
+          <div
+            className="group-scenario-options"
+            role="group"
+            aria-label={t('سناریوهای قابل انتخاب', 'Available scenarios')}
+          >
+            {available.map((definition) => {
+              const matching = definition.presets.some((preset) => preset.playerCount === count);
+              const minimum = definition.roles.reduce((sum, role) => sum + role.minCopies, 0);
+              const maximum = definition.roles.some((role) => role.maxCopies === null)
+                ? Infinity
+                : definition.roles.reduce((sum, role) => sum + role.maxCopies!, 0);
+              const outsideRoleLimits = count < minimum || count > maximum;
+              return (
+                <button
+                  type="button"
+                  className="group-scenario-button"
+                  key={keyOf(definition)}
+                  disabled={busy || recovering || app.saving || draft.conflict || outsideRoleLimits}
+                  aria-pressed={d.groupScenarioChosen !== false && d.scenarioKey === keyOf(definition)}
+                  onClick={() => selectScenario(keyOf(definition))}
+                >
+                  <strong>{definition.name[prefs.language]}</strong>
+                  <span>
+                    {count < minimum
+                      ? t(
+                          `نقش‌ها حداقل ${n(minimum)} بازیکن نیاز دارند`,
+                          `Role limits need at least ${minimum} players`,
+                        )
+                      : count > maximum
+                        ? t(
+                            `نقش‌ها حداکثر ${n(maximum)} بازیکن می‌پذیرند`,
+                            `Role limits allow at most ${maximum} players`,
+                          )
+                        : matching
+                          ? t('ترکیب آماده برای همین تعداد', 'Preset for this group size')
+                          : t('انتخاب دستی نقش‌ها', 'Choose roles yourself')}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="help-text">
+            {t(
+              'گروه فقط نام‌ها را نگه می‌دارد. انتخاب سناریو و ویرایش صندلی‌ها، گروه ذخیره‌شده یا بازی‌های قبلی را تغییر نمی‌دهد.',
+              'A group stores names. Choosing a scenario or editing seats here leaves the saved group and existing games unchanged.',
+            )}
+          </p>
+          {d.groupScenarioChosen === false && (
+            <p role="status">
+              {t('برای ادامه، سناریوی این بازی را انتخاب کن.', 'Choose this game’s scenario to continue.')}
+            </p>
+          )}
+        </section>
+      )}
       {legacyId && (
         <SetupDraftRecovery
           draftId={draftId}
@@ -483,7 +601,11 @@ export function SetupPage({
                 >
                   <option value="">{t('انتخاب ترکیب', 'Choose a composition')}</option>
                   {app.presets.map((entry) => (
-                    <option key={entry.id} value={entry.id}>
+                    <option
+                      key={entry.id}
+                      value={entry.id}
+                      disabled={!!d.groupId && entry.value.playerCount !== count}
+                    >
                       {entry.value.name} · {entry.value.scenarioVersion} · {n(entry.value.playerCount)}
                     </option>
                   ))}
@@ -526,6 +648,7 @@ export function SetupPage({
                       title={preset.name[prefs.language]}
                       aria-label={preset.name[prefs.language]}
                       aria-pressed={d.mode === 'standard' && d.presetId === preset.id}
+                      disabled={!!d.groupId && preset.playerCount !== count}
                       onClick={() => applyStandard(preset.id)}
                     >
                       <Icon name="users" size={17} />
@@ -536,6 +659,14 @@ export function SetupPage({
                     </button>
                   ))}
                 </div>
+                {d.groupId && (
+                  <p className="help-text">
+                    {t(
+                      'فقط ترکیب‌های هم‌اندازه گروه قابل انتخاب‌اند. برای تعداد دیگر، فهرست بازیکنان را خودت ویرایش کن.',
+                      'Only presets matching your roster are available. To use another size, edit the player list deliberately.',
+                    )}
+                  </p>
+                )}
                 <p className="setup-preset-note help-text">
                   {d.mode === 'standard'
                     ? t(
@@ -565,7 +696,7 @@ export function SetupPage({
                       if (mode === 'standard') {
                         const preset =
                           scenario.presets.find((entry) => entry.playerCount === count) ||
-                          scenario.presets[0];
+                          (d.groupId ? undefined : scenario.presets[0]);
                         if (preset) applyStandard(preset.id, scenario, 'standard');
                       } else set({ mode, presetId: null });
                     }}
@@ -624,22 +755,45 @@ export function SetupPage({
               <Field label={t('گروه ذخیره‌شده', 'Saved group')}>
                 <select
                   value=""
-                  disabled={d.mode === 'standard'}
+                  disabled={app.groups.length === 0}
                   onChange={(e) => {
                     const group = app.groups.find((g) => g.id === e.target.value);
-                    if (group) set({ players: group.value.players.map((p) => ({ ...p })) });
+                    if (!group || (d.mode === 'standard' && group.value.players.length !== count)) return;
+                    set({
+                      players: group.value.players.map((p) => ({ ...p })),
+                      groupId: group.id,
+                      groupName: group.value.name,
+                      groupScenarioChosen: d.groupScenarioChosen ?? true,
+                    });
                   }}
                 >
                   <option value="">{t('انتخاب گروه', 'Select a group')}</option>
                   {app.groups.map((g) => (
-                    <option key={g.id} value={g.id}>
-                      {g.value.name}
+                    <option
+                      key={g.id}
+                      value={g.id}
+                      disabled={d.mode === 'standard' && g.value.players.length !== count}
+                    >
+                      {g.value.name} · {n(g.value.players.length)} {t('نفر', 'players')}
                     </option>
                   ))}
                 </select>
               </Field>
             </div>
             <div className="players-editor">
+              {d.mode === 'standard' && (
+                <p className="help-text">
+                  {t(
+                    'گروه هم‌اندازه را مستقیم انتخاب کن. برای گروهی با تعداد دیگر، ابتدا ویرایش ترکیب را انتخاب کن.',
+                    'Choose a group of the same size directly. For a different size, choose Customize this composition first.',
+                  )}
+                </p>
+              )}
+              {app.groups.length === 0 && (
+                <Button variant="ghost" icon="users" onClick={() => navigate('/groups')}>
+                  {t('ذخیره نام‌های گروه برای بازی‌های بعدی', 'Save a group for future games')}
+                </Button>
+              )}
               {d.players.map((p, i) => (
                 <div className="player-input" key={p.id}>
                   <span className="seat-number">{n(i + 1)}</span>
@@ -712,7 +866,7 @@ export function SetupPage({
                         p.value.scenarioId === scenario.id && p.value.scenarioVersion === scenario.version,
                     )
                     .map((p) => (
-                      <option key={p.id} value={p.id}>
+                      <option key={p.id} value={p.id} disabled={!!d.groupId && p.value.playerCount !== count}>
                         {p.value.name} · {n(p.value.playerCount)}
                       </option>
                     ))}
@@ -725,7 +879,9 @@ export function SetupPage({
               counts={d.counts}
               playerCount={count}
               locked={d.mode === 'standard'}
-              onChange={(roleId, value) => set({ counts: { ...d.counts, [roleId]: value } })}
+              onChange={(roleId, value) =>
+                set({ counts: { ...d.counts, [roleId]: value }, groupScenarioChosen: true })
+              }
             />
             {unrecognizedCounts.length > 0 && (
               <section

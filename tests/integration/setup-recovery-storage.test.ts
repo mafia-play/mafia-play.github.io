@@ -101,6 +101,88 @@ describe('typed setup keys and reviewed source storage', () => {
     expect(legacySetupDraftId(undefined, undefined, 'distributor')).toBeNull();
   });
 
+  it.each(['changed', 'deleted'] as const)(
+    'reopens the captured group setup when its saved group has been %s',
+    async (change) => {
+      const f = await fixture();
+      const group = {
+        id: 'new',
+        name: 'TEST_ONLY saved group',
+        players: [
+          { id: 'TEST_ONLY_group_player_one', name: 'TEST_ONLY same name' },
+          { id: 'TEST_ONLY_group_player_two', name: 'TEST_ONLY same name' },
+        ],
+      };
+      await f.store.put(f.session, 'groups', group.id, group, { expectedRevision: null });
+      const normalBefore = await f.store.read(f.session, 'settings', f.draftId);
+      const legacyBefore = await f.store.read(f.session, 'settings', f.legacyId);
+      const groupDraftId = setupDraftId(undefined, undefined, undefined, group.id);
+      const initial: SetupDraft = {
+        ...value('TEST_ONLY captured group setup'),
+        players: structuredClone(group.players),
+        counts: { TEST_ONLY_role: group.players.length },
+      };
+      const persistence = {
+        read: () => f.store.read<SetupDraft>(f.session, 'settings', groupDraftId),
+        write: (next: SetupDraft, expectedRevision: number | null) =>
+          f.store.put(f.session, 'settings', groupDraftId, next, { expectedRevision }),
+      };
+      const queue = new DraftQueue({
+        initial,
+        valid: validSetupDraft,
+        persistence,
+        onError: f.onError,
+        onChange: vi.fn(),
+      });
+      await queue.load();
+      const captured: SetupDraft = {
+        ...initial,
+        name: 'TEST_ONLY edited group setup',
+        players: [initial.players[1]!, initial.players[0]!].map((player) => ({ ...player })),
+      };
+      expect(queue.update(captured)).toBe(true);
+      expect(await queue.flush()).toBe(true);
+      queue.dispose();
+      expect((await f.store.read(f.session, 'groups', group.id))!.value).toEqual(group);
+      if (change === 'deleted') {
+        await f.store.delete(f.session, 'groups', group.id, { expectedRevision: 1 });
+      } else {
+        await f.store.put(
+          f.session,
+          'groups',
+          group.id,
+          {
+            ...group,
+            players: [{ id: 'TEST_ONLY_replacement', name: 'TEST_ONLY changed member' }],
+          },
+          { expectedRevision: 1 },
+        );
+      }
+      const sourceAfterChange = await f.store.read(f.session, 'groups', group.id);
+      const reopened = new DraftQueue({
+        initial: {
+          ...value('TEST_ONLY replacement initial value'),
+          scenarioKey: 'TEST_ONLY_other_rules@9.0.0',
+          players: [{ id: 'TEST_ONLY_fresh_player', name: 'TEST_ONLY fresh name' }],
+          counts: { TEST_ONLY_other_role: 1 },
+        },
+        valid: validSetupDraft,
+        persistence,
+        onError: f.onError,
+        onChange: vi.fn(),
+      });
+      await reopened.load();
+      expect(reopened.snapshot).toMatchObject({ value: captured, ready: true, conflict: false });
+      expect((await f.store.read(f.session, 'settings', groupDraftId))!.revision).toBe(1);
+      expect(await f.store.read(f.session, 'settings', f.draftId)).toEqual(normalBefore);
+      expect(await f.store.read(f.session, 'settings', f.legacyId)).toEqual(legacyBefore);
+      expect(await f.store.read(f.session, 'groups', group.id)).toEqual(sourceAfterChange);
+      expect(f.onError).not.toHaveBeenCalled();
+      reopened.dispose();
+      f.stop();
+    },
+  );
+
   it('previews an absent destination without writing a baseline and copies exact reviewed IDs and metadata', async () => {
     const f = await fixture(false);
     const before = await f.store.read(f.session, 'settings', f.legacyId);

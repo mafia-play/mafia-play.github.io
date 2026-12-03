@@ -3774,3 +3774,43 @@ progress {
 .setup-step-actions {
   margin-block-start: 1rem;
 }
+
+/* Roster entry and scenario selection share the existing theme tokens. */
+.group-names-entry {
+  padding: 1rem;
+  margin-block: 1rem;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+.group-names-entry textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+.group-scenario-choice {
+  margin-block-end: 1.3rem;
+}
+.group-scenario-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 0.65rem;
+  margin-block: 1rem;
+}
+.group-scenario-button {
+  display: grid;
+  gap: 0.35rem;
+  text-align: start;
+  padding: 1rem;
+  min-height: 84px;
+  border: 1px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.group-scenario-button span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.group-scenario-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}

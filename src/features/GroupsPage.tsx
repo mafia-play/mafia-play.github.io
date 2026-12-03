@@ -9,12 +9,14 @@ import { Icon } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
 import { projectScenarios } from './catalog/builtins';
 import { manualScenario } from '../data/manual-scenario';
+import { parseGroupPlayerNames, MAX_GROUP_NAMES_TEXT } from './groups/playerNames';
 
 type GroupSelection = { kind: 'closed' | 'new' | 'existing'; id: string | null };
 interface GroupFormDraft {
   value: PlayerGroup;
   revision: number | null;
   base: PlayerGroup | null;
+  namesText?: string;
 }
 const validId = (value: unknown): value is string =>
   typeof value === 'string' &&
@@ -23,6 +25,12 @@ const validId = (value: unknown): value is string =>
   /^[A-Za-z0-9][A-Za-z0-9._:-]*$/u.test(value);
 const validText = (value: unknown, max: number): value is string =>
   typeof value === 'string' && [...value].length <= max && !/[\u0000-\u001f\u007f]/u.test(value);
+const validNamesText = (value: unknown): value is string => {
+  if (typeof value !== 'string' || value.length > MAX_GROUP_NAMES_TEXT * 2) return false;
+  let length = 0;
+  for (const _character of value) if (++length > MAX_GROUP_NAMES_TEXT) return false;
+  return true;
+};
 function validGroupDraftValue(value: unknown): value is PlayerGroup {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
   const group = value as PlayerGroup;
@@ -46,6 +54,7 @@ function validForm(value: unknown): value is GroupFormDraft {
   const form = value as GroupFormDraft;
   return (
     validGroupDraftValue(form.value) &&
+    (form.namesText === undefined || validNamesText(form.namesText)) &&
     (form.revision === null || (Number.isSafeInteger(form.revision) && form.revision > 0)) &&
     (form.base === null || (validGroupDraftValue(form.base) && form.base.id === form.value.id)) &&
     (form.revision === null ? form.base === null : form.base !== null)
@@ -68,10 +77,12 @@ function GroupEditor({
   selection,
   source,
   onClose,
+  onStart,
 }: {
   selection: GroupSelection;
   source: StoredDocument<PlayerGroup> | undefined;
   onClose: () => void;
+  onStart: (id: string) => void;
 }) {
   const app = useApp();
   const { t, n } = usePrefs();
@@ -79,11 +90,13 @@ function GroupEditor({
     value: { id: newId('group'), name: t('گروه جدید', 'New group'), players: [] },
     revision: null,
     base: null,
+    namesText: '',
   });
   const fromSource = (record: StoredDocument<PlayerGroup>): GroupFormDraft => ({
     value: structuredClone(record.value),
     revision: record.revision,
     base: structuredClone(record.value),
+    namesText: '',
   });
   const draft = useDraft<GroupFormDraft>(
     selection.kind === 'new' ? 'draft.group.new' : `draft.group.existing.${selection.id}`,
@@ -96,7 +109,8 @@ function GroupEditor({
     validForm,
   );
   const [busy, setBusy] = useState(false),
-    [recoveredName, setRecoveredName] = useState<string | null>(null);
+    [recoveredName, setRecoveredName] = useState<string | null>(null),
+    [namesMessage, setNamesMessage] = useState('');
   const scope = useMemo(() => ({ store: app.store, session: app.session }), [app.store, app.session]);
   const current = useRef(scope),
     mounted = useRef(true),
@@ -110,10 +124,11 @@ function GroupEditor({
   }, []);
   const isCurrent = () => mounted.current && current.current === scope;
   const d = draft.value,
+    namesText = d.namesText ?? '',
     collision = selection.kind === 'new' ? app.groups.find((group) => group.id === d.value.id) : undefined;
   const stale = selection.kind === 'existing' && (!source || source.revision !== d.revision);
   useEffect(() => {
-    if (!draft.ready || draft.pending || draft.conflict || inFlight.current) return;
+    if (!draft.ready || draft.pending || draft.conflict || inFlight.current || namesText.trim()) return;
     if (selection.kind === 'new' && collision && sameGroup(collision.value, d.value)) {
       // Final Save succeeded before a crash, but resetting the new draft did not.
       setRecoveredName(collision.value.name);
@@ -148,8 +163,19 @@ function GroupEditor({
       if (isCurrent()) setBusy(false);
     }
   };
-  const save = async () => {
-    if (inFlight.current || !draft.ready || draft.conflict || stale || collision) return;
+  const save = async (start = false) => {
+    if (
+      inFlight.current ||
+      !isCurrent() ||
+      app.saving ||
+      !draft.ready ||
+      draft.conflict ||
+      stale ||
+      collision ||
+      !validFinal ||
+      namesText.trim()
+    )
+      return;
     inFlight.current = true;
     setBusy(true);
     let committed = false;
@@ -175,7 +201,8 @@ function GroupEditor({
         return;
       }
       app.notify('گروه ذخیره شد.', 'Group saved.');
-      onClose();
+      if (start) onStart(candidate.id);
+      else onClose();
     } catch (error) {
       if (isCurrent()) {
         if (committed)
@@ -195,6 +222,46 @@ function GroupEditor({
     d.value.name.trim().length > 0 &&
     d.value.players.length > 0 &&
     d.value.players.every((player) => player.name.trim().length > 0);
+  const addNames = () => {
+    if (inFlight.current || !draft.ready || draft.conflict || app.saving || !isCurrent()) return;
+    const parsed = parseGroupPlayerNames(namesText, d.value.players.length);
+    if (!parsed.ok) {
+      const error = parsed.error;
+      setNamesMessage(
+        error.code === 'NAME_TOO_LONG'
+          ? t(
+              `نام خط ${n(error.line)} بیشتر از ${n(error.limit)} نویسه است.`,
+              `The name on line ${error.line} exceeds ${error.limit} characters.`,
+            )
+          : error.code === 'NAME_CONTROL_CHARACTER'
+            ? t(
+                `خط ${n(error.line)} نویسه کنترلی نامعتبر دارد.`,
+                `Line ${error.line} contains a control character.`,
+              )
+            : error.code === 'EMPTY_INPUT'
+              ? t('در هر خط یک نام بنویس.', 'Enter one name per line.')
+              : t(
+                  `حداکثر ${n(APP_RECORD_LIMITS.players)} بازیکن با نام‌های حداکثر ${n(APP_RECORD_LIMITS.playerName)} نویسه‌ای اضافه کن.`,
+                  `Add up to ${APP_RECORD_LIMITS.players} players, with at most ${APP_RECORD_LIMITS.playerName} characters per name.`,
+                ),
+      );
+      return;
+    }
+    draft.update({
+      ...d,
+      value: {
+        ...d.value,
+        players: [...d.value.players, ...parsed.names.map((name) => ({ id: newId('player'), name }))],
+      },
+      namesText: '',
+    });
+    setNamesMessage(
+      t(
+        `${n(parsed.names.length)} بازیکن اضافه شد. نام‌ها را در فهرست بررسی کن.`,
+        `${parsed.names.length} players added. Check their names in the list.`,
+      ),
+    );
+  };
   return (
     <Modal
       title={selection.kind === 'new' ? t('گروه جدید', 'New group') : t('ویرایش گروه', 'Edit group')}
@@ -267,7 +334,12 @@ function GroupEditor({
             variant="secondary"
             disabled={busy || draft.conflict}
             onClick={() =>
-              draft.update({ value: { ...d.value, id: newId('group') }, revision: null, base: null })
+              draft.update({
+                value: { ...d.value, id: newId('group') },
+                revision: null,
+                base: null,
+                namesText,
+              })
             }
           >
             {t('ادامه به عنوان گروه جدید', 'Continue as a new group')}
@@ -287,6 +359,60 @@ function GroupEditor({
             onChange={(e) => change({ ...d.value, name: e.target.value })}
           />
         </Field>
+        <div className="group-names-entry">
+          <Field
+            label={t('افزودن چند نام با هم', 'Add several names at once')}
+            hint={t(
+              'در هر خط یک نام یا لقب بنویس یا فهرستت را اینجا بچسبان.',
+              'Type one name or nickname per line, or paste your list here.',
+            )}
+          >
+            <textarea
+              rows={5}
+              dir="auto"
+              value={namesText}
+              placeholder={t(
+                'بازیکن اول\nبازیکن دوم\nبازیکن سوم',
+                'First player\nSecond player\nThird player',
+              )}
+              onChange={(event) => {
+                if (inFlight.current || !isCurrent() || !draft.ready || draft.conflict || app.saving) return;
+                if (!validNamesText(event.target.value)) {
+                  setNamesMessage(
+                    t(
+                      'فهرست خیلی طولانی است. آن را به چند بخش کوتاه‌تر تقسیم کن؛ متن قبلی حفظ شد.',
+                      'This list is too long. Add it in smaller parts; your previous text is retained.',
+                    ),
+                  );
+                  return;
+                }
+                draft.update({ ...d, namesText: event.target.value });
+                setNamesMessage('');
+              }}
+            />
+          </Field>
+          <Button
+            type="button"
+            variant="secondary"
+            icon="plus"
+            onClick={addNames}
+            disabled={!namesText.trim()}
+          >
+            {t('افزودن نام‌ها به فهرست', 'Add names to the list')}
+          </Button>
+          {namesMessage && <p role="status">{namesMessage}</p>}
+          {!!namesText.trim() && (
+            <p className="help-text">
+              {t(
+                'پیش از ذخیره گروه، نام‌های بالا را به فهرست اضافه کن.',
+                'Add the names above to the list before saving the group.',
+              )}
+            </p>
+          )}
+        </div>
+        <h3>
+          {t('فهرست بازیکنان', 'Player list')} · {n(d.value.players.length)}
+        </h3>
         <div className="players-editor">
           {d.value.players.map((player, index) => (
             <div className="player-input" key={player.id}>
@@ -331,8 +457,21 @@ function GroupEditor({
           >
             {t('افزودن بازیکن', 'Add player')}
           </Button>
-          <Button type="button" disabled={!validFinal || stale || !!collision} onClick={() => void save()}>
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={!validFinal || stale || !!collision || !!namesText.trim()}
+            onClick={() => void save()}
+          >
             {t('ذخیره گروه', 'Save group')}
+          </Button>
+          <Button
+            type="button"
+            icon="cards"
+            disabled={!validFinal || stale || !!collision || !!namesText.trim()}
+            onClick={() => void save(true)}
+          >
+            {t('ذخیره و انتخاب سناریو', 'Save and choose scenario')}
           </Button>
         </div>
       </fieldset>
@@ -364,17 +503,28 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
   const [deleting, setDeleting] = useState<{ id: string; revision: number } | null>(null);
   const scope = useMemo(() => ({ store: app.store, session: app.session }), [app.store, app.session]);
   const current = useRef(scope);
+  const mounted = useRef(true);
+  const selectionIntent = useRef(0);
   current.current = scope;
   useEffect(() => {
+    mounted.current = true;
     setDeleting(null);
+    return () => {
+      mounted.current = false;
+    };
   }, [scope]);
   const select = (selection: GroupSelection) => {
     if (editor.ready && !editor.conflict) {
+      selectionIntent.current++;
       editor.update(selection);
       void editor.flush();
     }
   };
   const fresh = () => select({ kind: 'new', id: null });
+  const go = (path: string) => {
+    selectionIntent.current++;
+    navigate(path);
+  };
   const source =
     editor.value.kind === 'existing' ? app.groups.find((group) => group.id === editor.value.id) : undefined;
   const actionsDisabled = !editor.ready || editor.conflict || !app.session || app.saving;
@@ -383,8 +533,8 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
       <PageTitle
         title={t('گروه‌ها و ترکیب‌های من', 'Groups & favorite compositions')}
         description={t(
-          'نام دوستانت را ذخیره کن تا برای بازی بعدی آماده باشند.',
-          'Save your friends’ names so they are ready for your next game.',
+          'نام‌ها را یک بار ذخیره کن، بعد برای همین گروه سناریو و ترکیب انتخاب کن.',
+          'Save names once, then choose a scenario and composition for your group.',
         )}
         actions={
           <Button icon="plus" disabled={actionsDisabled} onClick={fresh}>
@@ -423,6 +573,13 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
               </div>
               <div className="actions">
                 <Button
+                  icon="cards"
+                  disabled={actionsDisabled}
+                  onClick={() => go(`/new?group=${encodeURIComponent(group.id)}`)}
+                >
+                  {t('آماده‌سازی بازی', 'Set up game')}
+                </Button>
+                <Button
                   variant="secondary"
                   icon="edit"
                   disabled={actionsDisabled}
@@ -430,7 +587,15 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
                 >
                   {t('ویرایش', 'Edit')}
                 </Button>
-                <Button variant="ghost" icon="trash" disabled={app.saving} onClick={() => setDeleting(group)}>
+                <Button
+                  variant="ghost"
+                  icon="trash"
+                  disabled={app.saving}
+                  onClick={() => {
+                    selectionIntent.current++;
+                    setDeleting(group);
+                  }}
+                >
                   {t('حذف', 'Delete')}
                 </Button>
               </div>
@@ -484,7 +649,7 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
               <div className="actions">
                 <Button
                   variant="secondary"
-                  onClick={() => navigate(`/new?favorite=${encodeURIComponent(preset.id)}`)}
+                  onClick={() => go(`/new?favorite=${encodeURIComponent(preset.id)}`)}
                 >
                   {t('استفاده و ویرایش ترکیب', 'Use or edit composition')}
                 </Button>
@@ -508,7 +673,7 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
           <p className="muted">
             {t('هنوز ترکیب محبوبی ذخیره نشده است.', 'No favorite composition has been saved yet.')}
           </p>
-          <Button variant="secondary" onClick={() => navigate('/new')}>
+          <Button variant="secondary" onClick={() => go('/new')}>
             {t('آماده کردن یک ترکیب', 'Prepare a composition')}
           </Button>
         </div>
@@ -520,6 +685,15 @@ export function GroupsPage({ navigate }: { navigate: (path: string) => void }) {
           source={source}
           onClose={() => {
             if (current.current === scope) select({ kind: 'closed', id: null });
+          }}
+          onStart={(id) => {
+            if (!mounted.current || current.current !== scope || !editor.ready || editor.conflict) return;
+            const intent = ++selectionIntent.current;
+            editor.update({ kind: 'closed', id: null });
+            void editor.flush().then((saved) => {
+              if (saved && mounted.current && current.current === scope && selectionIntent.current === intent)
+                navigate(`/new?group=${encodeURIComponent(id)}`);
+            });
           }}
         />
       )}

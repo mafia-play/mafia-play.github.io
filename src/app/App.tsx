@@ -246,10 +246,12 @@ function Shell({
           parameters.get('copy') || undefined,
           parameters.get('favorite') || undefined,
           parameters.get('task') === 'distributor' ? 'distributor' : undefined,
+          parameters.get('group') || undefined,
         )}
         navigate={go}
         copyId={parameters.get('copy') || undefined}
         favoriteId={parameters.get('favorite') || undefined}
+        groupId={parameters.get('group') || undefined}
         task={parameters.get('task') === 'distributor' ? 'distributor' : undefined}
       />
     );

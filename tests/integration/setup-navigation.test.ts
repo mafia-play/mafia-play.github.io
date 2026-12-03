@@ -2,14 +2,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { HookHarness } from './hookHarness';
 
-const bridge = vi.hoisted(() => ({ app: {} as Record<string, unknown>, draft: null as any }));
+const bridge = vi.hoisted(() => ({
+  app: {} as Record<string, unknown>,
+  draft: null as any,
+  draftKey: '',
+}));
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
   ...(await import('./hookHarness')).mockReactHooks,
 }));
 vi.mock('../../src/app/AppProvider', () => ({ useApp: () => bridge.app }));
 vi.mock('../../src/app/useDraft', () => ({
-  useDraft: (_key: string, initial: () => unknown) => {
+  useDraft: (key: string, initial: () => unknown) => {
+    bridge.draftKey = key;
     if (!bridge.draft) {
       bridge.draft = {
         value: initial(),
@@ -30,6 +35,7 @@ vi.mock('../../src/ui/preferences', () => ({
   usePrefs: () => ({ prefs: { language: 'en' }, t: (_fa: string, en: string) => en, n: String }),
 }));
 import { SetupPage } from '../../src/features/SetupPage';
+import { GroupsPage } from '../../src/features/GroupsPage';
 import { RolePicker } from '../../src/features/setup/RolePicker';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -48,7 +54,9 @@ function fieldControl(tree: ReactNode, label: string): ReactElement<Props> {
   return field.props.children;
 }
 const mounted: HookHarness<ReactNode>[] = [];
-function mount(options: { favoriteId?: string; copyId?: string } = {}) {
+function mount(
+  options: { favoriteId?: string; copyId?: string; groupId?: string; task?: 'distributor' } = {},
+) {
   const navigate = vi.fn();
   const runner = new HookHarness<ReactNode>(() => SetupPage({ navigate, ...options }));
   mounted.push(runner);
@@ -57,7 +65,10 @@ function mount(options: { favoriteId?: string; copyId?: string } = {}) {
 }
 beforeEach(() => {
   bridge.draft = null;
+  bridge.draftKey = '';
   bridge.app = {
+    store: {},
+    session: { workspaceId: 'TEST_ONLY_workspace' },
     games: [],
     scenarios: [],
     groups: [],
@@ -71,6 +82,245 @@ beforeEach(() => {
   };
 });
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
+
+describe('saved group setup flow', () => {
+  const savedGroup = (id = 'TEST_ONLY_group', count = 9) => ({
+    id,
+    revision: 3,
+    value: {
+      id,
+      name: `TEST_ONLY group ${id}`,
+      players: Array.from({ length: count }, (_, index) => ({
+        id: `${id}_player_${index + 1}`,
+        name: index < 2 ? 'TEST_ONLY same name' : `TEST_ONLY name ${index + 1}`,
+      })),
+    },
+  });
+  const createButton = (tree: ReactNode) =>
+    elements(tree).find((node) => node.props.children === 'Create game')!;
+  const chooseRussian = (runner: HookHarness<ReactNode>) => {
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'mafia-persian-russian-base@1.0.0' },
+    });
+    runner.render();
+  };
+
+  it('opens group setup from its card without creating a game or changing the group', () => {
+    const group = savedGroup('TEST_ONLY_group:one');
+    const before = structuredClone(group);
+    bridge.app.groups = [group];
+    const navigate = vi.fn();
+    const runner = new HookHarness<ReactNode>(() => GroupsPage({ navigate }));
+    mounted.push(runner);
+    runner.render();
+    const action = elements(runner.value).find((node) => node.props.children === 'Set up game')!;
+    expect(action.props.disabled).toBe(false);
+    action.props.onClick();
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/new?group=TEST_ONLY_group%3Aone');
+    expect(bridge.app.create).not.toHaveBeenCalled();
+    expect(bridge.app.command).not.toHaveBeenCalled();
+    expect(bridge.app.saveDocument).not.toHaveBeenCalled();
+    expect(group).toEqual(before);
+  });
+
+  it('clones group names and distinct IDs and requires an explicit scenario choice', async () => {
+    const group = savedGroup();
+    bridge.app.groups = [group];
+    const { runner } = mount({ groupId: group.id });
+    expect(bridge.draftKey).toBe(`draft.setup-v2.group.${group.id}`);
+    expect(bridge.draft.value).toMatchObject({
+      name: group.value.name,
+      groupId: group.id,
+      groupName: group.value.name,
+      groupScenarioChosen: false,
+      scenarioKey: 'custom-manual@1.0.0',
+    });
+    expect(bridge.draft.value.players).toEqual(group.value.players);
+    expect(bridge.draft.value.players).not.toBe(group.value.players);
+    expect(bridge.draft.value.players[0]).not.toBe(group.value.players[0]);
+    expect(new Set(bridge.draft.value.players.map((player: { id: string }) => player.id)).size).toBe(9);
+    expect(createButton(runner.value).props.disabled).toBe(true);
+    createButton(runner.value).props.onClick();
+    await runner.settle();
+    expect(bridge.app.create).not.toHaveBeenCalled();
+
+    fieldControl(runner.value, 'Saved group').props.onChange({ target: { value: group.id } });
+    runner.render();
+    expect(bridge.draft.value.groupScenarioChosen).toBe(false);
+    expect(createButton(runner.value).props.disabled).toBe(true);
+  });
+
+  it('keeps the entire named roster when choosing a matching scenario preset', async () => {
+    const group = savedGroup();
+    const before = structuredClone(group);
+    bridge.app.groups = [group];
+    const { runner, navigate } = mount({ groupId: group.id });
+    chooseRussian(runner);
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-persian-russian-base@1.0.0',
+      mode: 'standard',
+      presetId: 'russian-9',
+      counts: { mafia: 3, citizen: 6 },
+      groupScenarioChosen: true,
+      players: group.value.players,
+    });
+    expect(createButton(runner.value).props.disabled).toBe(false);
+    createButton(runner.value).props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.players).toEqual(group.value.players);
+    expect(submitted.scenario).toEqual(mafiaPersianRussianBase);
+    expect(submitted.presetId).toBe('russian-9');
+    expect(group).toEqual(before);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+  });
+
+  it('refuses mismatching presets and favorites even through captured handlers without losing names', () => {
+    const group = savedGroup();
+    bridge.app.groups = [group];
+    bridge.app.presets = [
+      {
+        id: 'TEST_ONLY_favorite_seven',
+        revision: 2,
+        value: {
+          id: 'TEST_ONLY_favorite_seven',
+          name: 'TEST_ONLY seven-player deck',
+          scenarioId: 'mafia-persian-russian-base',
+          scenarioVersion: '1.0.0',
+          playerCount: 7,
+          roleCounts: { mafia: 2, citizen: 5 },
+        },
+      },
+    ];
+    const { runner } = mount({ groupId: group.id });
+    chooseRussian(runner);
+    const before = structuredClone(bridge.draft.value);
+    const sixPreset = elements(runner.value).find((node) => node.key === 'russian-6')!;
+    expect(sixPreset.props.disabled).toBe(true);
+    sixPreset.props.onClick();
+    runner.render();
+    expect(bridge.draft.value).toEqual(before);
+    for (const label of ['Start from a saved composition', 'Favorite composition']) {
+      const control = fieldControl(runner.value, label);
+      expect(
+        elements(control.props.children).find((node) => node.props.value === 'TEST_ONLY_favorite_seven')!
+          .props.disabled,
+      ).toBe(true);
+      control.props.onChange({ target: { value: 'TEST_ONLY_favorite_seven' } });
+      runner.render();
+      expect(bridge.draft.value).toEqual(before);
+    }
+    expect(group.value.players).toEqual(before.players);
+  });
+
+  it('accepts a same-size saved group in Standard and refuses a different-size group', () => {
+    const matching = savedGroup('TEST_ONLY_matching', 10);
+    const wrongSize = savedGroup('TEST_ONLY_wrong_size', 9);
+    bridge.app.groups = [matching, wrongSize];
+    const { runner } = mount();
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'plotkin-werewolf-base@1.0.0' },
+    });
+    runner.render();
+    const before = structuredClone(bridge.draft.value);
+    let control = fieldControl(runner.value, 'Saved group');
+    expect(control.props.disabled).toBe(false);
+    expect(
+      elements(control.props.children).find((node) => node.props.value === wrongSize.id)!.props.disabled,
+    ).toBe(true);
+    control.props.onChange({ target: { value: wrongSize.id } });
+    runner.render();
+    expect(bridge.draft.value).toEqual(before);
+    control = fieldControl(runner.value, 'Saved group');
+    control.props.onChange({ target: { value: matching.id } });
+    runner.render();
+    expect(bridge.draft.value.players).toEqual(matching.value.players);
+    expect(bridge.draft.value.players).not.toBe(matching.value.players);
+    expect(bridge.draft.value.players[0]).not.toBe(matching.value.players[0]);
+    expect(bridge.draft.value).toMatchObject({
+      mode: 'standard',
+      presetId: before.presetId,
+      counts: before.counts,
+      scenarioKey: before.scenarioKey,
+      groupId: matching.id,
+      groupScenarioChosen: true,
+    });
+    expect(createButton(runner.value).props.disabled).toBe(false);
+    bridge.draft.value.players[0].name = 'TEST_ONLY local edit';
+    expect(matching.value.players[0].name).toBe('TEST_ONLY same name');
+  });
+
+  it.each(['changed', 'deleted'] as const)(
+    'retains the loaded captured group draft when its source is %s',
+    (change) => {
+      const group = savedGroup();
+      bridge.app.groups = [group];
+      const { runner } = mount({ groupId: group.id });
+      chooseRussian(runner);
+      bridge.draft.value.players.reverse();
+      bridge.draft.value.name = 'TEST_ONLY edited setup';
+      bridge.draft.value.method = 'ordered';
+      const captured = structuredClone(bridge.draft.value);
+      bridge.app.groups =
+        change === 'deleted' ? [] : [{ ...savedGroup(group.id, 6), revision: group.revision + 1 }];
+      runner.render();
+      expect(bridge.draft.value).toEqual(captured);
+      expect(createButton(runner.value).props.disabled).toBe(false);
+      runner.unmount();
+      const reopened = mount({ groupId: group.id });
+      expect(bridge.draft.value).toEqual(captured);
+      expect(createButton(reopened.runner.value).props.disabled).toBe(false);
+    },
+  );
+
+  it.each(['route', 'workspace', 'unmount'] as const)(
+    'ignores a late group-draft flush after a %s boundary',
+    async (boundary) => {
+      const first = savedGroup('TEST_ONLY_first'),
+        second = savedGroup('TEST_ONLY_second');
+      bridge.app.groups = [first, second];
+      const options = { groupId: first.id };
+      const { runner, navigate } = mount(options);
+      chooseRussian(runner);
+      const oldDraft = bridge.draft;
+      let release!: (ok: boolean) => void;
+      oldDraft.flush = vi.fn(() => new Promise<boolean>((resolve) => (release = resolve)));
+      createButton(runner.value).props.onClick();
+      await runner.settle(2);
+      expect(oldDraft.flush).toHaveBeenCalledOnce();
+      if (boundary === 'route') options.groupId = second.id;
+      if (boundary === 'workspace')
+        bridge.app = {
+          ...bridge.app,
+          store: {},
+          session: { workspaceId: 'TEST_ONLY_next_workspace' },
+        };
+      if (boundary === 'unmount') runner.unmount();
+      else {
+        bridge.draft = null;
+        runner.render();
+      }
+      const destination = bridge.draft,
+        before = structuredClone(destination.value);
+      release(true);
+      await runner.settle();
+      expect(bridge.app.create).not.toHaveBeenCalled();
+      expect(bridge.app.command).not.toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
+      expect(destination.value).toEqual(before);
+      expect(destination.value.groupId).toBe(boundary === 'route' ? second.id : first.id);
+    },
+  );
+
+  it('blocks a missing requested group instead of creating a generic replacement', async () => {
+    const { runner, navigate } = mount({ groupId: 'TEST_ONLY_missing_group' });
+    expect(createButton(runner.value).props.disabled).toBe(true);
+    createButton(runner.value).props.onClick();
+    await runner.settle();
+    expect(bridge.app.create).not.toHaveBeenCalled();
+    expect(navigate).not.toHaveBeenCalled();
+  });
+});
 
 describe('game setup interaction flow', () => {
   const favorite = () => ({

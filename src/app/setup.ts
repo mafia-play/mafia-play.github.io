@@ -1,15 +1,27 @@
 import type { AllocationEntry, PlayerInput, ScenarioDefinition } from '../domain/types';
 import { shuffle } from './utilities';
 
-export function setupRouteKey(copyId?: string, favoriteId?: string, task?: 'distributor'): string {
+export function setupRouteKey(
+  copyId?: string,
+  favoriteId?: string,
+  task?: 'distributor',
+  groupId?: string,
+): string {
   if (copyId) return `copy:${copyId}`;
   if (favoriteId) return `favorite:${favoriteId}`;
+  if (groupId) return `group:${groupId}`;
   return task ? `task:${task}` : 'new';
 }
 
-export function setupDraftId(copyId?: string, favoriteId?: string, task?: 'distributor'): string {
+export function setupDraftId(
+  copyId?: string,
+  favoriteId?: string,
+  task?: 'distributor',
+  groupId?: string,
+): string {
   if (copyId) return `draft.setup-v2.copy.${copyId}`;
   if (favoriteId) return `draft.setup-v2.favorite.${favoriteId}`;
+  if (groupId) return `draft.setup-v2.group.${groupId}`;
   return task ? `draft.task.setup.${task}` : 'draft.setup-v2.new';
 }
 
@@ -17,9 +29,11 @@ export function legacySetupDraftId(
   copyId?: string,
   favoriteId?: string,
   task?: 'distributor',
+  groupId?: string,
 ): string | null {
   if (copyId) return `draft.setup.${copyId}`;
   if (favoriteId) return `draft.setup.favorite.${favoriteId}`;
+  if (groupId) return null;
   return task ? null : 'draft.setup.new';
 }
 

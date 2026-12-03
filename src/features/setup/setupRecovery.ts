@@ -13,6 +13,9 @@ export interface SetupDraft {
   method: 'random' | 'ordered';
   favoriteId?: string | null;
   favoriteRevision?: number | null;
+  groupId?: string | null;
+  groupName?: string | null;
+  groupScenarioChosen?: boolean;
 }
 export function validSetupDraft(value: unknown): value is SetupDraft {
   const d = value as SetupDraft;
@@ -30,7 +33,10 @@ export function validSetupDraft(value: unknown): value is SetupDraft {
     (d.favoriteId === undefined || d.favoriteId === null || typeof d.favoriteId === 'string') &&
     (d.favoriteRevision === undefined ||
       d.favoriteRevision === null ||
-      (Number.isSafeInteger(d.favoriteRevision) && d.favoriteRevision > 0))
+      (Number.isSafeInteger(d.favoriteRevision) && d.favoriteRevision > 0)) &&
+    (d.groupId === undefined || d.groupId === null || typeof d.groupId === 'string') &&
+    (d.groupName === undefined || d.groupName === null || typeof d.groupName === 'string') &&
+    (d.groupScenarioChosen === undefined || typeof d.groupScenarioChosen === 'boolean')
   );
 }
 export interface SetupRecoveryContext {
