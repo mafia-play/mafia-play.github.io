@@ -6,6 +6,7 @@ import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-re
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
+import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../src/data/scenarios/mafia-play-jester6';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
 import { Button } from '../../src/ui/components';
@@ -52,6 +53,23 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('keeps the two Jester guides distinct while switching variants and language', () => {
+    const view = mount();
+    view.choose(mafiaPlayJester6Night.name.en);
+    expect(view.content().props.guide).toBe(mafiaPlayJester6Night.guide);
+    view.choose(mafiaPlayJester6AnyVote.name.en);
+    expect(view.content().props.guide).toBe(mafiaPlayJester6AnyVote.guide);
+    expect(view.content().props.guide).not.toBe(mafiaPlayJester6Night.guide);
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(mafiaPlayJester6AnyVote.guide);
+    const selected = elements(view.runner.value).find((node) => node.props['aria-pressed'] === true)!;
+    expect(text(selected)).toBe(mafiaPlayJester6AnyVote.name.fa);
+    view.choose(mafiaPlayJester6Night.name.fa);
+    expect(view.content().props.guide).toBe(mafiaPlayJester6Night.guide);
+    expect(text(view.runner.value)).toContain('آماده‌سازی بازی');
+  });
+
   it('offers the selected Classic table guide in both languages', () => {
     const view = mount();
     view.choose(mafiaPlayClassic10.name.en);

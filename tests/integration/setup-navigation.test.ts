@@ -427,6 +427,8 @@ describe('game setup interaction flow', () => {
       'looney-werewolf-base@1.0.0',
       'mafia-persian-russian-base@1.0.0',
       'mafia-play-classic10@1.0.0',
+      'mafia-play-jester6-night@1.0.0',
+      'mafia-play-jester6-any-vote@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });
@@ -486,6 +488,38 @@ describe('game setup interaction flow', () => {
     expect(submitted.scenario.guide.sections).toHaveLength(22);
     expect(submitted.players).toEqual(players);
   });
+
+  it.each(['night', 'any-vote'])(
+    'pins the Jester %s choice when creating a six-player game',
+    async (variant) => {
+      const { runner } = mount();
+      fieldControl(runner.value, 'Player count').props.onChange({ target: { value: '6' } });
+      runner.render();
+      const players = structuredClone(bridge.draft.value.players);
+      fieldControl(runner.value, 'Scenario').props.onChange({
+        target: { value: `mafia-play-jester6-${variant}@1.0.0` },
+      });
+      runner.render();
+      expect(bridge.draft.value).toMatchObject({
+        scenarioKey: `mafia-play-jester6-${variant}@1.0.0`,
+        mode: 'standard',
+        presetId: 'jester6',
+        counts: { don: 1, doctor: 1, citizen: 3, jester: 1 },
+        players,
+      });
+      const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+      expect(create.props.disabled).toBe(false);
+      create.props.onClick();
+      await runner.settle();
+      const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+      expect(submitted.scenario.id).toBe(`mafia-play-jester6-${variant}`);
+      expect(submitted.scenario.guide.sections).toHaveLength(16);
+      expect(
+        submitted.scenario.phases.find((phase: { id: string }) => phase.id === 'night').wakeOrder,
+      ).toEqual(variant === 'night' ? ['don', 'jester', 'doctor'] : ['don', 'doctor']);
+      expect(submitted.players).toEqual(players);
+    },
+  );
 
   it('creates the distinct Looney manual profile with an app-example deck and its saved guide', async () => {
     const { runner, navigate } = mount();

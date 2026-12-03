@@ -642,6 +642,114 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
       }
+    },
+    {
+      "candidateId": "mafia-play-jester6-night-owner-table-2026-12-02",
+      "baselineResearchIds": ["fa_jester"],
+      "versionBasis": "A separate Mafia Play table version with explicit owner decisions received on 2026-12-02; not a publisher printing or replacement of its research dossier.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Jester for six: night activation",
+      "ownerDecisionRecord": "docs/mafia-play-jester6-rules.md",
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "A distinct manual table profile with 16 bilingual guide sections, an exact fixed deck, private role instructions and explicit recorded outcomes. Automatic powers, ballots and wins are not configured.",
+        "definition": "src/data/scenarios/mafia-play-jester6.ts",
+        "definitionId": "mafia-play-jester6-night@1.0.0",
+        "sourceReview": "docs/mafia-play-jester6-rules.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, offline and human-moderator acceptance remains part of full-release verification; no publisher or automatic certification follows from these table choices.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "Preserve publisher-edition research questions and all existing games. This separately named profile pins the chosen table rules and guide in each new game and Backup.",
+      "sourceRefs": [
+        {
+          "id": "MPJ-01",
+          "url": "https://roundgangs.com/fa/games/mafia/scenarios/jester/",
+          "title": "RoundGangs: six-player Jester scenario",
+          "accessedAt": "2026-12-02",
+          "accessType": "Historical body read on 2026-12-01 and cached text reread on 2026-12-02: fixed six-card deck, blind day, two ordinary speaking rounds without challenges, defense-entry counts and reveal after each exit. Night list is approximate; target and cover are named without a procedure"
+        },
+        {
+          "id": "MPJ-02",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/jester/",
+          "title": "RoundGangs: Jester role",
+          "accessedAt": "2026-12-02",
+          "accessType": "Historical body read on 2026-12-01 and cached text reread on 2026-12-02: two nonconsecutive night smiles, night immunity and immediate solo victory only on the following day vote exit. The source living-Jester parity restriction is replaced by the explicit owner table condition MPJ-07"
+        },
+        {
+          "id": "MPJ-03",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/doctor/",
+          "title": "RoundGangs: general Doctor description",
+          "accessedAt": "2026-12-02",
+          "accessType": "Cached opening paragraph reread on 2026-12-02: one protected player against that night’s Mafia shot. Self-save and multi-target permissions vary by scenario; this general page does not establish a Jester self-save quota"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
+      }
+    },
+    {
+      "candidateId": "mafia-play-jester6-any-vote-owner-table-2026-12-02",
+      "baselineResearchIds": ["fa_jester"],
+      "versionBasis": "A separate Mafia Play table version with explicit owner decisions received on 2026-12-02; not a publisher printing or replacement of its research dossier.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Jester for six: every vote exit",
+      "ownerDecisionRecord": "docs/mafia-play-jester6-rules.md",
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "A distinct manual table profile with 16 bilingual guide sections, an exact fixed deck, private role instructions and explicit recorded outcomes. Automatic powers, ballots and wins are not configured.",
+        "definition": "src/data/scenarios/mafia-play-jester6.ts",
+        "definitionId": "mafia-play-jester6-any-vote@1.0.0",
+        "sourceReview": "docs/mafia-play-jester6-rules.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, offline and human-moderator acceptance remains part of full-release verification; no publisher or automatic certification follows from these table choices.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "Preserve publisher-edition research questions and all existing games. This separately named profile pins the chosen table rules and guide in each new game and Backup.",
+      "sourceRefs": [
+        {
+          "id": "MPJ-01",
+          "url": "https://roundgangs.com/fa/games/mafia/scenarios/jester/",
+          "title": "RoundGangs: six-player Jester scenario",
+          "accessedAt": "2026-12-02",
+          "accessType": "Historical body read on 2026-12-01 and cached text reread on 2026-12-02: fixed six-card deck, blind day, two ordinary speaking rounds without challenges, defense-entry counts and reveal after each exit. Night list is approximate; target and cover are named without a procedure"
+        },
+        {
+          "id": "MPJ-02",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/jester/",
+          "title": "RoundGangs: Jester role",
+          "accessedAt": "2026-12-02",
+          "accessType": "Historical body read on 2026-12-01 and cached text reread on 2026-12-02: two nonconsecutive night smiles, night immunity and immediate solo victory only on the following day vote exit. The source living-Jester parity restriction is replaced by the explicit owner table condition MPJ-07"
+        },
+        {
+          "id": "MPJ-03",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/doctor/",
+          "title": "RoundGangs: general Doctor description",
+          "accessedAt": "2026-12-02",
+          "accessType": "Cached opening paragraph reread on 2026-12-02: one protected player against that night’s Mafia shot. Self-save and multi-target permissions vary by scenario; this general page does not establish a Jester self-save quota"
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
+      }
     }
   ],
   "researchQueues": [
