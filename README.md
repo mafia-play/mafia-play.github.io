@@ -4,7 +4,7 @@ I am building Mafia Play (مافیابازی) to run an in-person Mafia game fro
 
 Use Mafia Play at [mafia-play.github.io](https://mafia-play.github.io/). Prepare the players and roles, follow your chosen rules and keep the session on your own device. Development continues in [mafia-play/mafia-play.github.io](https://github.com/mafia-play/mafia-play.github.io).
 
-Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/welcome-return-live-2026-12-12.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
+Each scenario keeps its version and sources. Check its listed support before a session; manual moderation and automatic resolution have different scopes. The [verification records](quality/interface-redesign-live-2026-12-12.md), `handoff/REMAINING_WORK.fa.md` and `docs/open-issues.md` record unfinished acceptance and rule research.
 
 For a regular group, open Groups and paste one name per line. Choose Save and choose scenario, or Set up game on an existing group. Setup keeps the roster in its own draft and shows presets matching its size. Names in a saved group and previous games stay unchanged. The interface bundles Vazirmatn for Persian and Nunito Sans for English, including their offline files and license notices.
 
@@ -20,7 +20,7 @@ The [current TODO list](docs/TODO.md) separates product gaps, research and all 3
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
-The published source checkpoint is `f97660e`, with 1,923 tests in 139 files, TypeScript/build, 57 essential hashes, 300 contrast checks and Pages paths passing locally. I made choosing a scenario lead directly into the same setup, added guide search and section navigation, and put Backup restore on the welcome screen. [The live receipt](quality/welcome-return-live-2026-12-12.md) records the exact build, preserved data and corrected return flow. [Local evidence](quality/welcome-return-local-2026-12-12.md) records encrypted restore, replay and deferred questions with the host stopped. Physical devices, other editions and full-release acceptance remain open. [Progress](docs/progress.md) preserves earlier checkpoints.
+The published source checkpoint is `7668144`, with 1,923 tests in 139 files, TypeScript/build, 57 essential hashes, 300 contrast checks and Pages paths passing locally. I gave the game room its own table illustration and made scenario editions easier to compare, with complete summaries and visible preset sizes. [The live receipt](quality/interface-redesign-live-2026-12-12.md) records the exact build and preserved data. [Local evidence](quality/interface-redesign-local-2026-12-12.md) covers enlarged Persian/English layouts, appearance choices, encrypted restore and replay with the preview host stopped. Physical devices, other editions and full-release acceptance remain open. [Progress](docs/progress.md) preserves earlier checkpoints.
 
 ## Run locally
 

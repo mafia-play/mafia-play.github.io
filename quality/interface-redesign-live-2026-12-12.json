@@ -1,0 +1,446 @@
+{
+  "recordedAt": "2026-12-12T23:09:26.089Z",
+  "origin": "https://mafia-play.github.io/",
+  "sourceCommit": "7668144fa94f2d6a27fb08ae91151e84af2cc633",
+  "buildId": "b5d4ab537a99dbca0a1a",
+  "verifiedFiles": [
+    {
+      "path": ".nojekyll",
+      "status": 200,
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "assets/BackupPanel-DDWzK3UP.js",
+      "status": 200,
+      "size": 11362,
+      "sha256": "02a24cd55801a2c13502e03f84d110ed774581c9c43131770e493692d4baa3df"
+    },
+    {
+      "path": "assets/BuilderPage--slFWJWD.js",
+      "status": 200,
+      "size": 128934,
+      "sha256": "1f97952a335a57f6d74637804634653ee5e558410c93c6e9f7ca57f52612b113"
+    },
+    {
+      "path": "assets/BuilderPage-6rSBNPcR.css",
+      "status": 200,
+      "size": 1712,
+      "sha256": "d9b2b60c8d1fc35119dc1e542fd933ca3f2d7fcd7c8c3b49dd28a9133f169747"
+    },
+    {
+      "path": "assets/builtins-D1UAYfJV.js",
+      "status": 200,
+      "size": 260549,
+      "sha256": "3db4dee05f0767ae072582b02f6fd9cc07ca496e01d21c36be5d9060b7d3b697"
+    },
+    {
+      "path": "assets/catalog-DXhmW3hx.js",
+      "status": 200,
+      "size": 38090,
+      "sha256": "df2e0e6346b11570a94f75b4c09b2beaa8c4ac32cc72bd78fd975a67c47d6189"
+    },
+    {
+      "path": "assets/catalog-DxYM2GPm.css",
+      "status": 200,
+      "size": 13719,
+      "sha256": "f3f1e4e76134f58734d59912aafc03c46cef54a0b54db5cdce3efd5ebd7b3199"
+    },
+    {
+      "path": "assets/domain-m8XVAylJ.js",
+      "status": 200,
+      "size": 9092,
+      "sha256": "467f96f6af1efcac31937758312998efa94cb411f6d4e0ca92618cb64354d14f"
+    },
+    {
+      "path": "assets/engine.worker-DPfOiQMn.js",
+      "status": 200,
+      "size": 633366,
+      "sha256": "ac1d71dea333f20dfafb8792be1628c67d8fff612384d6cddd98321e706e1a5e"
+    },
+    {
+      "path": "assets/GamePage-uZ7wnr8R.js",
+      "status": 200,
+      "size": 128083,
+      "sha256": "ff9b12e40e188a1c9f135e1fd2cd96ce1f173d563870f9c3e7fc73f42d72b1a9"
+    },
+    {
+      "path": "assets/GroupsPage-DJwSB_sp.js",
+      "status": 200,
+      "size": 18075,
+      "sha256": "02b247def09f41def511f3830be37fc87e8dc70e5bd10b59d83ba72e2f24fc95"
+    },
+    {
+      "path": "assets/Icons-CIsGV8XT.js",
+      "status": 200,
+      "size": 17388,
+      "sha256": "d3ca1b7c28f2c29af458dfe616e96d42366efdadc42bb27161c8e817fb952c16"
+    },
+    {
+      "path": "assets/index-D00ZM7Se.js",
+      "status": 200,
+      "size": 349444,
+      "sha256": "5ee0c3633388272355256c2c7f2c16364e5499d6dd2e0dff040855933625c8d0"
+    },
+    {
+      "path": "assets/index-kjSUFfHo.css",
+      "status": 200,
+      "size": 70396,
+      "sha256": "fb4e13e50730de7615bf000bb84c67444ecd5189b28ce7f7a9ed690e4813182a"
+    },
+    {
+      "path": "assets/LearningPage-B4IS5QPw.js",
+      "status": 200,
+      "size": 135318,
+      "sha256": "0fc799531364dedebd1f75af8c8b83ec27177330a8f098be3ae739ccb2c32504"
+    },
+    {
+      "path": "assets/LearningPage-DerCBU3m.css",
+      "status": 200,
+      "size": 850,
+      "sha256": "41abe398b03f5d5a86e49657b27a46bdc8839c663b0507b310ae22002ff105c0"
+    },
+    {
+      "path": "assets/LibraryPage-BsUCLGlD.js",
+      "status": 200,
+      "size": 899224,
+      "sha256": "d5d6f84939aff42f0c1eb8bb67d667cdb2938153b16eb1348f6cf064075ba3ca"
+    },
+    {
+      "path": "assets/manual-scenario-B4DOq8om.js",
+      "status": 200,
+      "size": 1899,
+      "sha256": "007cfe14bd895f536f42f56d4c62245dc06d78082112eb1dd74e3019f7e38a65"
+    },
+    {
+      "path": "assets/nunito-sans-latin-400-normal-AkRraKH2.woff2",
+      "status": 200,
+      "size": 13892,
+      "sha256": "d9976dd1dc9c0d65046b52810e7cc69cfc229ee9939628ffe637e17efe4ef1ed"
+    },
+    {
+      "path": "assets/nunito-sans-latin-600-normal-BtVRvDNj.woff2",
+      "status": 200,
+      "size": 14008,
+      "sha256": "e03e312b8b7abd8b69ecef4060ded626f80e45723becd13676ad8273cf568a6e"
+    },
+    {
+      "path": "assets/nunito-sans-latin-700-normal-CICRJDmU.woff2",
+      "status": 200,
+      "size": 13836,
+      "sha256": "cb84238e7b852f2d22b91a598289f13b31cbc7a2d618fd2c0628ecb69459fbeb"
+    },
+    {
+      "path": "assets/nunito-sans-latin-ext-400-normal-BoHsJHPR.woff2",
+      "status": 200,
+      "size": 13704,
+      "sha256": "0eb529364e9d9b7220cd296d80b2bae4df772d156e30f7c56c2975602c48fbe7"
+    },
+    {
+      "path": "assets/nunito-sans-latin-ext-600-normal-nHO2odcJ.woff2",
+      "status": 200,
+      "size": 13768,
+      "sha256": "dbdebff032a168f84b2deab4a6665d01f2622628e9fdf2086f0caa62dff8cfdd"
+    },
+    {
+      "path": "assets/nunito-sans-latin-ext-700-normal-DBq_Pukt.woff2",
+      "status": 200,
+      "size": 13720,
+      "sha256": "edc1a60bbc8687b7147d2053e02f8c1bb0f51f060626a5913f50c5b3f83aa60d"
+    },
+    {
+      "path": "assets/PublicDisplay-DvicR7dO.js",
+      "status": 200,
+      "size": 13521,
+      "sha256": "509f0554a390191a0ad2448db43b31bab06e95258115c90310b1ef429228b468"
+    },
+    {
+      "path": "assets/QuestionsPanel-B5WMjORw.js",
+      "status": 200,
+      "size": 911504,
+      "sha256": "389948aa2c267bf1f78299600110636ae9f149b9df343e09b0a51be2a6bb664b"
+    },
+    {
+      "path": "assets/role-origin-BK3ujTg3.js",
+      "status": 200,
+      "size": 55377,
+      "sha256": "fd2e195b3055a053634250b437019c7308cc18cddfdcfec46610c0ec52c26d34"
+    },
+    {
+      "path": "assets/ScenarioGuideContent-D4UgZcNx.js",
+      "status": 200,
+      "size": 3929,
+      "sha256": "9e72661fd552dbfbcbc3c24c1ab87f83d4918181fc17453afe44928bd5af1704"
+    },
+    {
+      "path": "assets/ScenarioGuideContent-Dr1GRts2.css",
+      "status": 200,
+      "size": 1827,
+      "sha256": "d8661008bf09d2839b28851dc1018cb31e1a81f1781e02d714dcd36afa712fe2"
+    },
+    {
+      "path": "assets/SettingsPage-xVkEmgRw.js",
+      "status": 200,
+      "size": 17133,
+      "sha256": "e5053ba8aad805088b269bef09637a676aeab7957abc153b4e5b918e0e5e052e"
+    },
+    {
+      "path": "assets/setupBuilderTransfer-CfAUVfye.js",
+      "status": 200,
+      "size": 7401,
+      "sha256": "fba8c089a9691043c9da5a8f494aacf3636148c0d6ef247d17006368b7a6a31e"
+    },
+    {
+      "path": "assets/SetupPage-CiAu9r3T.css",
+      "status": 200,
+      "size": 454,
+      "sha256": "d4cc61d3ad2856554d846f1cb43c98a665200bf82b6d3cca361607c399e772e0"
+    },
+    {
+      "path": "assets/SetupPage-xDJwJj-z.js",
+      "status": 200,
+      "size": 64680,
+      "sha256": "84be051a62897e0d8388889041228f8a0699e473a457dd227ebc6763e891bf2a"
+    },
+    {
+      "path": "assets/StatsPage-ChmLR-cs.js",
+      "status": 200,
+      "size": 26342,
+      "sha256": "e7e8a00c18e85d2244484e1cc9bf788b51bb6263fe294705869dee03b9750d4c"
+    },
+    {
+      "path": "assets/Timer-CEVQHXDu.js",
+      "status": 200,
+      "size": 1646,
+      "sha256": "31c9f2053f5405cb0090511487a501e359eebefa697ac5bef497eb0d1aa695ee"
+    },
+    {
+      "path": "assets/useDraft-D_uD21g_.js",
+      "status": 200,
+      "size": 4413,
+      "sha256": "68ebea2e7e12b985e48223845073b7af49b6733eee23286e183009bdb9915038"
+    },
+    {
+      "path": "assets/validation-Dk2ZhIyM.js",
+      "status": 200,
+      "size": 579096,
+      "sha256": "44a7399176708ecf0ee65919c7f626ebdbc0cfb0214cbd7c41cf8b9dc8d65dab"
+    },
+    {
+      "path": "assets/vazirmatn-arabic-400-normal-DMZFCm7K.woff2",
+      "status": 200,
+      "size": 21088,
+      "sha256": "e31830d3a52e0259b176326385d82bc469581a9898046300de46e5c00f6b7064"
+    },
+    {
+      "path": "assets/vazirmatn-arabic-600-normal-CPKvAnd1.woff2",
+      "status": 200,
+      "size": 21792,
+      "sha256": "98a9ca6ced63728b3b407877eda9896ccc9d88e3fc19a469e4e590cc40499605"
+    },
+    {
+      "path": "assets/vazirmatn-arabic-700-normal-Dge_DOjm.woff2",
+      "status": 200,
+      "size": 21728,
+      "sha256": "aa79f9419fa0f5efcf301158b7405d188c4d434c86c32efad1e8669752feb344"
+    },
+    {
+      "path": "icon-180.png",
+      "status": 200,
+      "size": 7309,
+      "sha256": "97c62c9ab7f77189745ff3e806b892aec1cf4bacd541d0accbf20086c180e0f2"
+    },
+    {
+      "path": "icon-192.png",
+      "status": 200,
+      "size": 7551,
+      "sha256": "53ba0f82b679d1f5a44a5900e313654716cdd9f27d15bbc08de2153957f0662a"
+    },
+    {
+      "path": "icon-512.png",
+      "status": 200,
+      "size": 17912,
+      "sha256": "dc61a1e698817a5ef768b0f1c04e8709998e12c3fcdb3568b323fd66ea091a94"
+    },
+    {
+      "path": "icon.svg",
+      "status": 200,
+      "size": 616,
+      "sha256": "c6818ebea4856d24502147583b467ed5dae66654df5c214c64194d23f2b37b56"
+    },
+    {
+      "path": "index.html",
+      "status": 200,
+      "size": 2294,
+      "sha256": "7df4713265d4054cd8ac7835cbdda24592abd38a42d705ecb038a8fbc3a8551a"
+    },
+    {
+      "path": "licenses/_fontsource_nunito-sans.txt",
+      "status": 200,
+      "size": 4526,
+      "sha256": "6632e6c45fcc18cc03909a0a53d84e9775185e06203ff80d6367cf93959b91a8"
+    },
+    {
+      "path": "licenses/_fontsource_vazirmatn.txt",
+      "status": 200,
+      "size": 4390,
+      "sha256": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7"
+    },
+    {
+      "path": "licenses/ajv.txt",
+      "status": 200,
+      "size": 1090,
+      "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+    },
+    {
+      "path": "licenses/COPYRIGHT.md",
+      "status": 200,
+      "size": 950,
+      "sha256": "03d95b33f4261f29eb9c0d6b4ce0ca75062482337bf8018964cc0f03f53b5b63"
+    },
+    {
+      "path": "licenses/idb.txt",
+      "status": 200,
+      "size": 776,
+      "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708"
+    },
+    {
+      "path": "licenses/inventory.json",
+      "status": 200,
+      "size": 1789,
+      "sha256": "1ac40b44c17783f2e15df86b3ea192926b937eef449e348e8549fee66fce3e4a"
+    },
+    {
+      "path": "licenses/LICENSE",
+      "status": 200,
+      "size": 1064,
+      "sha256": "da444f6c3c1afa43fa88a68b2e4418d8a37ce4cd851cf0e958af40ee44e0bd66"
+    },
+    {
+      "path": "licenses/react-dom.txt",
+      "status": 200,
+      "size": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/react.txt",
+      "status": 200,
+      "size": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/scheduler.txt",
+      "status": 200,
+      "size": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "licenses/THIRD-PARTY-NOTICES.txt",
+      "status": 200,
+      "size": 112666,
+      "sha256": "2df0c82dcfa2f307b43eac8f92cc5a4eddb407679315356b3656ea50276e5374"
+    },
+    {
+      "path": "licenses/vite.txt",
+      "status": 200,
+      "size": 98196,
+      "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "status": 200,
+      "size": 618,
+      "sha256": "7693f822ffbfdc41fa54d6d804ee88163920c01b241c9b5b6eb08c555bb54e54"
+    },
+    {
+      "path": "offline-manifest.json",
+      "status": 200,
+      "size": 9529,
+      "sha256": "6ae7e2eba93d3eb65b093ec2ea955e43fde7f57c746c5115003a2027c9b7d47e"
+    },
+    {
+      "path": "sw.js",
+      "status": 200,
+      "size": 11792,
+      "sha256": "2b2d0ffe9a7651f192c9cababdf0fdb865c9f2e295d20505cffaddf2857b95d3"
+    }
+  ],
+  "allHashesMatch": true,
+  "deployment": {
+    "runId": 49038336636,
+    "head": "2f518af373c455238d5baf356036ae15b65a18ff",
+    "source": "7668144fa94f2d6a27fb08ae91151e84af2cc633",
+    "buildId": "b5d4ab537a99dbca0a1a",
+    "url": "https://github.com/mafia-play/mafia-play.github.io/actions/runs/49038336636"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "completed_at": "2026-12-12T23:08:42Z",
+        "conclusion": "success",
+        "labels": ["ubuntu-24.04"],
+        "name": "deploy",
+        "runner_name": "GitHub Actions 1000000020",
+        "started_at": "2026-12-12T23:08:12Z"
+      }
+    ],
+    "total_count": 1
+  },
+  "browser": {
+    "recordedAt": "2026-12-12T23:14:43.151Z",
+    "origin": "https://mafia-play.github.io/",
+    "sourceCommit": "7668144fa94f2d6a27fb08ae91151e84af2cc633",
+    "deploymentCommit": "2f518af373c455238d5baf356036ae15b65a18ff",
+    "buildId": "b5d4ab537a99dbca0a1a",
+    "entry": "./assets/index-D00ZM7Se.js",
+    "collectionsBefore": 14,
+    "collectionsAfterUpdate": 14,
+    "allEarlierIdsAndLabelsRetained": true,
+    "collectionsAfterRestore": 15,
+    "allEarlierIdsRetainedAfterRestore": true,
+    "existingGame": {
+      "url": "https://mafia-play.github.io/#/game/game-de41a573-6278-4619-b55d-d3cc488c6217",
+      "replayEvents": 3,
+      "guideSections": 17
+    },
+    "encryptedGzipV2Restore": {
+      "clearedEarlierGameRoute": true,
+      "returnRoute": "#/",
+      "stayedLockedUntilExplicitOpen": true,
+      "explicitOpenShowedGames": true,
+      "replayEvents": 2,
+      "guideSections": 22,
+      "afterEncryptedReloadReplayEvents": 2,
+      "afterEncryptedReloadEntry": "./assets/index-D00ZM7Se.js"
+    },
+    "catalog": {
+      "keyboardExploreAction": true,
+      "setupActions": 7,
+      "completeSummaries": true,
+      "questionCount": 177
+    },
+    "readinessFiles": 57,
+    "checkedConsoleWarningsErrors": [],
+    "cachedUpdate": {
+      "firstTabUsedPreviousCachedEntry": true,
+      "ordinaryCloseAndReopenActivatedNewEntry": true,
+      "forcedActivation": false,
+      "storageReset": false
+    },
+    "finalWelcome": {
+      "url": "https://mafia-play.github.io/",
+      "privateQaTextAbsent": true,
+      "optionalPasswordUnchecked": true
+    },
+    "screenshots": [
+      ".local-work/screenshots/design-2026-12-12/scenarios-en-light-live.jpg",
+      ".local-work/screenshots/design-2026-12-12/scenarios-fa-dark-live.jpg",
+      ".local-work/screenshots/design-2026-12-12/welcome-fa-dark-live-top.jpg"
+    ],
+    "scope": "In-session Chromium UI, retained synthetic QA collections and exact current entry; no physical-device or cold-process claim"
+  },
+  "actionsEnabledAfterDeployment": false,
+  "buildTestCiRan": false,
+  "fullReleasePassed": false,
+  "scope": "quality/interface-redesign-live-2026-12-12.md"
+}

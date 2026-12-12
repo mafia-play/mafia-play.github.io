@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed on December 12, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [Final verification](../quality/welcome-return-live-2026-12-12.md) records the latest update; full-release acceptance remains incomplete. The owner is unavailable and requested no questions now, so pending rule decisions remain pending while independent work continues.
+Reviewed on December 12, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [Final verification](../quality/interface-redesign-live-2026-12-12.md) records the latest update; full-release acceptance remains incomplete. The owner is unavailable and requested no questions now, so pending rule decisions remain pending while independent work continues.
 
 ## Problems found in earlier setup flows
 
@@ -14,7 +14,7 @@ The group-flow work adds bulk name entry, Save and choose scenario, a direct Set
 
 ## Current setup sequence
 
-From Groups, use Set up game, or choose Set up a game on a definition in Scenarios. For a game separates usable definitions from Rule research. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its defined abilities. Edit roles and abilities in step 2 opens those exact rules in Builder; Save and use in setup returns to the same players/card counts, while Back/Resume keeps unfinished edits. A card or guide link carries its exact version; an earlier draft requires Use this scenario or Continue current setup. Names and counts stay until an explicit preset choice. Guide search and section navigation help find powers during play. [Current local](../quality/welcome-return-local-2026-12-12.md), [broader UX](../quality/ux-recovery-local-2026-12-12.md) and [live](../quality/welcome-return-live-2026-12-12.md) receipts retain actual checks. Earlier Builder and allocation receipts keep their own builds and scopes.
+From Groups, use Set up game, or choose Set up a game on a definition in Scenarios. For a game separates usable definitions from Rule research. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its defined abilities. Edit roles and abilities in step 2 opens those exact rules in Builder; Save and use in setup returns to the same players/card counts, while Back/Resume keeps unfinished edits. A card or guide link carries its exact version; an earlier draft requires Use this scenario or Continue current setup. Names and counts stay until an explicit preset choice. Guide search and section navigation help find powers during play. [Current local](../quality/interface-redesign-local-2026-12-12.md), [broader UX](../quality/ux-recovery-local-2026-12-12.md) and [live](../quality/interface-redesign-live-2026-12-12.md) receipts retain actual checks. Earlier Builder and allocation receipts keep their own builds and scopes.
 
 ## Questions still open
 
@@ -39,6 +39,9 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 
 ## Product and research TODOs
 
+- [x] Give the game room and welcome an original table identity, clearer action hierarchy and a quieter sidebar; show saved games as rows with a summary ledger.
+- [x] Present scenario definitions as illustrated editions with complete summaries, preset sizes and distinct setup actions; reduce heading/filter height.
+- [x] Review all 24 style/theme-mode choices and enlarged 320/375-pixel Persian/English layouts. Pass production restore/replay and host-absent recovery; publish the checked snapshot and verify all 60 live hashes with Actions off again. Physical/human acceptance stays open.
 - [x] Put Continue/New first and retain all seven other task paths in a compact disclosure.
 - [x] Separate game definitions from rule research, show actual preset sizes and open exact card/guide choices in setup with explicit draft preservation and query-only keyboard focus.
 - [x] Normalize Persian/Arabic keyboard spelling and search both translations of personal definitions.

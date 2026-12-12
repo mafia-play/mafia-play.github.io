@@ -6,7 +6,7 @@ Reviewed December 12, 2026 (Los Angeles). Source `7668144fa94f2d6a27fb08ae91151e
 
 The game room uses original decorative table artwork, a paper/charcoal palette, clearer game actions and a summary ledger. Existing games appear as rows. Welcome has an accessible main heading and separated start/restore actions. Scenario definitions have illustrated edition jackets, complete summaries, preset sizes and a distinct setup action. The shorter heading/filter area brings the first edition further into view. Research retains its support limits and separate discovery path.
 
-The existing local fonts, six appearance modes, four accents and four style choices remain. Style-specific control radii are deliberate; obsolete artwork and the cinematic gradient were removed. New CSS is screen-scoped, with existing print privacy guards preserved. No game rules, schema, encryption contract, Backup format, stable key, assignment or restore ownership changed. No dependency, remote font or media service was added.
+The existing local fonts, six appearance modes, four accents and four style choices remain. Style-specific control radii are deliberate; obsolete artwork and the cinematic gradient were removed. The new layout rules are screen-scoped, with existing print privacy guards preserved. No game rules, schema, encryption contract, Backup format, stable key, assignment or restore ownership changed. No dependency, remote font or media service was added.
 
 ## Local checks
 

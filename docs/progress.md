@@ -1,6 +1,14 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f97660e`, artifact `f151a83`, build `cf48abce084f3913380a`, deployed December 12, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `7668144`, artifact `2f518af`, build `b5d4ab537a99dbca0a1a`, deployed December 12, 2026. Later documentation commits do not change that runtime.
+
+## Interface identity and scenario editions, December 12, 2026
+
+`7668144` gives the game room and welcome original decorative table artwork, a paper/charcoal palette and clearer actions. Saved games use rows and a summary ledger. Scenario definitions have illustrated edition jackets, full summaries, visible preset sizes and a shorter filter area. Local fonts and appearance choices remain, with obsolete art/cinematic overrides removed. Data, encryption, Backup and rule contracts are unchanged.
+
+All 1,923 tests in 139 files, TypeScript/build, formatting, 57 essential hashes, 300 contrast checks and Pages paths passed. Independent source review found no concrete issue and passed 560 extra token pairs. Actual UI checks covered 24 appearance-style choices; twelve enlarged 320/375-pixel cases in Persian and English had no page-wide overflow. Final production checks included passwordless entry, keyboard selection, encrypted restore, public projection and saved guide/replay. With all preview clients closed and the verified host stopped, a fresh cached tab restored again, replayed two events and loaded all 177 questions. The browser process stayed running. [Local receipt](../quality/interface-redesign-local-2026-12-12.md) records scope and limits.
+
+Snapshot `2f518af` and manual Pages run `49038336636` published the checked source. All 60 HTTPS hashes match; all fourteen previous collection IDs/labels remained. An older three-event game and 17-section guide opened, then an isolated encrypted restore retained those collections and replayed two events before/after reload with its 22-section guide. Ordinary client closing/reopening activated the new cached version without reset. [Live receipt](../quality/interface-redesign-live-2026-12-12.md) records actual checks. Actions is disabled again; no build/test CI ran. Full-release gates still refuse 45/46 conditions. Rule research and physical/human acceptance did not advance through this visual update.
 
 ## Scenario choice, guides and welcome recovery, December 12, 2026
 
