@@ -14,11 +14,21 @@ import { executeCommand } from '../../src/domain';
 import type { EngineWorkerRequest } from '../../src/app/engineClient';
 import { HookHarness } from './hookHarness';
 
-const bridge = vi.hoisted(() => ({ open: vi.fn(), language: 'en' as 'fa' | 'en' }));
-vi.mock('react', async () => ({
-  ...(await vi.importActual<typeof import('react')>('react')),
-  ...(await import('./hookHarness')).mockReactHooks,
-}));
+const bridge = vi.hoisted(() => ({ open: vi.fn(), language: 'en' as 'fa' | 'en', replayEffects: false }));
+vi.mock('react', async () => {
+  const hooks = (await import('./hookHarness')).mockReactHooks;
+  return {
+    ...(await vi.importActual<typeof import('react')>('react')),
+    ...hooks,
+    useEffect: (effect: () => void | (() => void), dependencies?: readonly unknown[]) =>
+      hooks.useEffect(() => {
+        const cleanup = effect();
+        if (!bridge.replayEffects) return cleanup;
+        cleanup?.();
+        return effect();
+      }, dependencies),
+  };
+});
 vi.mock('../../src/storage', () => ({
   openLocalStore: (options: OpenLocalStoreOptions) => bridge.open(options),
 }));
@@ -166,6 +176,7 @@ async function unlock(runner: HookHarness<App>, id: string) {
 beforeEach(() => {
   bridge.open.mockReset();
   bridge.language = 'en';
+  bridge.replayEffects = false;
   workers.splice(0);
   vi.stubGlobal(
     'window',
@@ -588,5 +599,106 @@ describe('AppProvider session and async lifecycle', () => {
     await rejection;
     expect(workers[0].terminate).toHaveBeenCalledTimes(1);
     expect(runner.value.session?.workspaceId).toBe('A');
+  });
+
+  it('validates a backup while locked without reading or unlocking stored collections', async () => {
+    const fixture = setup(),
+      runner = mount();
+    await runner.settle();
+    expect(runner.value.session).toBeNull();
+    const options = bridge.open.mock.calls[0][0] as OpenLocalStoreOptions;
+    const controller = new AbortController();
+    const checked = options.validateGameHistory!({}, [], { signal: controller.signal });
+    const rejected = expect(checked).rejects.toMatchObject({ code: 'ENGINE_CANCELLED' });
+    expect(workers[0].postMessage.mock.calls[0][0]).toMatchObject({ operation: 'replay' });
+    await expect(runner.value.compute('evaluateWin', { state: fixture.games.A })).rejects.toMatchObject({
+      code: 'ENGINE_CONTEXT_CHANGED',
+    });
+    expect(fixture.api.unlockWorkspace).not.toHaveBeenCalled();
+    expect(fixture.api.list).not.toHaveBeenCalled();
+    expect(fixture.api.read).not.toHaveBeenCalled();
+    expect(runner.value.games).toEqual([]);
+    controller.abort();
+    await rejected;
+  });
+
+  it('disposes independent locked validation when the storage connection closes', async () => {
+    const fixture = setup(),
+      runner = mount();
+    await runner.settle();
+    const options = bridge.open.mock.calls[0][0] as OpenLocalStoreOptions;
+    const checked = options.validateGameHistory!({}, [], {});
+    const rejected = expect(checked).rejects.toMatchObject({ code: 'ENGINE_CLOSED' });
+    fixture.emit({ type: 'closed' });
+    await rejected;
+    await runner.settle();
+    expect(workers[0].terminate).toHaveBeenCalledOnce();
+    expect(runner.value.store).toBeNull();
+    expect(runner.value.session).toBeNull();
+    expect(fixture.api.list).not.toHaveBeenCalled();
+  });
+
+  it('recreates the verifier on effect replay and closes a late store without attaching it', async () => {
+    const oldStore = setup().api,
+      currentStore = setup().api;
+    const first = deferred<LocalStore>(),
+      second = deferred<LocalStore>();
+    bridge.open.mockReset().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise);
+    bridge.replayEffects = true;
+    const runner = mount();
+    expect(bridge.open).toHaveBeenCalledTimes(2);
+    const expiredOptions = bridge.open.mock.calls[0][0] as OpenLocalStoreOptions;
+    const currentOptions = bridge.open.mock.calls[1][0] as OpenLocalStoreOptions;
+    await expect(expiredOptions.validateGameHistory!({}, [], {})).rejects.toMatchObject({
+      code: 'ENGINE_CLOSED',
+    });
+    second.resolve(currentStore as unknown as LocalStore);
+    await runner.settle();
+    first.resolve(oldStore as unknown as LocalStore);
+    await runner.settle();
+    expect(oldStore.close).toHaveBeenCalledOnce();
+    expect(oldStore.subscribe).not.toHaveBeenCalled();
+    expect(oldStore.listWorkspaces).not.toHaveBeenCalled();
+    expect(runner.value.store).toBe(currentStore);
+    const controller = new AbortController();
+    const checked = currentOptions.validateGameHistory!({}, [], { signal: controller.signal });
+    const rejected = expect(checked).rejects.toMatchObject({ code: 'ENGINE_CANCELLED' });
+    expect(workers).toHaveLength(1);
+    controller.abort();
+    await rejected;
+    expect(currentStore.close).not.toHaveBeenCalled();
+    expect(currentStore.unlockWorkspace).not.toHaveBeenCalled();
+  });
+
+  it('retains the newest metadata list when an older refresh resolves last', async () => {
+    const fixture = setup(),
+      runner = mount();
+    await runner.settle();
+    const older = deferred<WorkspaceInfo[]>(),
+      newer = deferred<WorkspaceInfo[]>();
+    fixture.api.listWorkspaces.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise);
+    const first = runner.value.refreshWorkspaces(),
+      second = runner.value.refreshWorkspaces();
+    newer.resolve([{ ...fixture.workspaces[0], id: 'RESTORED' }]);
+    await second;
+    await runner.settle();
+    older.resolve(fixture.workspaces);
+    await first;
+    await runner.settle();
+    expect(runner.value.workspaces.map((workspace) => workspace.id)).toEqual(['RESTORED']);
+  });
+
+  it('does not repopulate metadata or unlock after a connection closes during its initial list', async () => {
+    const fixture = setup();
+    const listed = deferred<WorkspaceInfo[]>();
+    fixture.api.listWorkspaces.mockReturnValueOnce(listed.promise);
+    const runner = mount();
+    await runner.settle();
+    fixture.emit({ type: 'closed' });
+    listed.resolve([{ ...fixture.workspaces[0], protection: 'plain' }]);
+    await runner.settle();
+    expect(runner.value.workspaces).toEqual([]);
+    expect(runner.value.store).toBeNull();
+    expect(fixture.api.unlockWorkspace).not.toHaveBeenCalled();
   });
 });

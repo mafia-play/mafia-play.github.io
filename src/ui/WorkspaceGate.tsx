@@ -1,10 +1,28 @@
-import { useState } from 'react';
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from 'react';
 import { useApp } from '../app/AppProvider';
+import type { WorkspaceInfo } from '../storage/types';
 import { usePrefs } from './preferences';
-import { Button, Field } from './components';
+import { Button, Field, Modal } from './components';
 import { Icon } from './Icons';
 import { ThemePicker } from './ThemePicker';
 import { StorageLocationInfo } from './StorageLocationInfo';
+
+const RestoreBackupPanel = lazy(() =>
+  import('../features/BackupPanel').then((module) => ({ default: module.BackupPanel })),
+);
+
+class RestoreErrorBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
 
 export function WorkspaceGate() {
   const app = useApp(),
@@ -12,8 +30,39 @@ export function WorkspaceGate() {
   const [name, setName] = useState(t('بازی‌های من', 'My games')),
     [pass, setPass] = useState(''),
     [encrypted, setEncrypted] = useState(false),
-    [selected, setSelected] = useState(app.workspaces[0]?.id || ''),
-    [creating, setCreating] = useState(!app.workspaces.length);
+    [selected, setSelected] = useState(() => {
+      try {
+        const preferred = localStorage.getItem('mafia-active-workspace');
+        if (preferred && app.workspaces.some((workspace) => workspace.id === preferred)) return preferred;
+      } catch {}
+      return app.workspaces[0]?.id || '';
+    }),
+    [creating, setCreating] = useState(!app.workspaces.length),
+    [restoring, setRestoring] = useState(false),
+    [pendingRestore, setPendingRestore] = useState<{
+      store: typeof app.store;
+      info: WorkspaceInfo;
+      previousList: readonly WorkspaceInfo[];
+    } | null>(null);
+  const pending = pendingRestore?.store === app.store ? pendingRestore : null;
+  const selectedWorkspace =
+    app.workspaces.find((workspace) => workspace.id === selected) ||
+    (pending?.info.id === selected ? pending.info : undefined);
+  useEffect(() => {
+    if (pendingRestore && pendingRestore.store !== app.store) {
+      setPendingRestore(null);
+      setPass('');
+    }
+    if (app.workspaces.some((workspace) => workspace.id === selected)) {
+      if (pending) setPendingRestore(null);
+      return;
+    }
+    if (pending?.info.id === selected && pending.previousList === app.workspaces) return;
+    if (pending) setPendingRestore(null);
+    setSelected(app.workspaces[0]?.id || '');
+    setPass('');
+    if (!app.workspaces.length) setCreating(true);
+  }, [app.store, app.workspaces, selected, pendingRestore]);
   if (app.loading)
     return (
       <main className="boot">
@@ -112,6 +161,10 @@ export function WorkspaceGate() {
           ) : (
             <Field label={t('مجموعه بازی‌ها', 'Game collection')}>
               <select value={selected} onChange={(e) => setSelected(e.target.value)}>
+                {pending?.info.id === selected &&
+                  !app.workspaces.some((workspace) => workspace.id === selected) && (
+                    <option value={pending.info.id}>{pending.info.label}</option>
+                  )}
                 {app.workspaces.map((w) => (
                   <option key={w.id} value={w.id}>
                     {w.label}
@@ -121,9 +174,7 @@ export function WorkspaceGate() {
               </select>
             </Field>
           )}
-          {(creating
-            ? encrypted
-            : app.workspaces.find((w) => w.id === selected)?.protection === 'encrypted') && (
+          {(creating ? encrypted : selectedWorkspace?.protection === 'encrypted') && (
             <Field
               label={t('رمز مجموعه', 'Collection password')}
               hint={
@@ -161,6 +212,16 @@ export function WorkspaceGate() {
                 : t('باز کردن بازی‌ها', 'Open my games')}
           </Button>
         </form>
+        <Button
+          type="button"
+          variant="secondary"
+          icon="upload"
+          className="full"
+          disabled={app.saving || !app.store}
+          onClick={() => setRestoring(true)}
+        >
+          {t('بازیابی از فایل پشتیبان', 'Restore from a backup file')}
+        </Button>
         {app.workspaces.length > 0 && (
           <Button
             variant="ghost"
@@ -191,6 +252,39 @@ export function WorkspaceGate() {
           </p>
         </details>
       </section>
+      {restoring && (
+        <Modal title={t('بازیابی پشتیبان', 'Restore a backup')} onClose={() => setRestoring(false)}>
+          <RestoreErrorBoundary
+            fallback={
+              <div className="notice notice-warn" role="alert">
+                <p>
+                  {t(
+                    'بخش بازیابی باز نشد. برای تلاش دوباره برنامه را بارگذاری کن.',
+                    'Restore could not be loaded. Reload the app to try again.',
+                  )}
+                </p>
+                <Button type="button" variant="secondary" onClick={() => window.location.reload()}>
+                  {t('بارگذاری دوباره برنامه', 'Reload the app')}
+                </Button>
+              </div>
+            }
+          >
+            <Suspense fallback={<p role="status">{t('در حال آماده‌سازی بازیابی…', 'Preparing restore…')}</p>}>
+              <RestoreBackupPanel
+                mode="restore"
+                onRestored={(workspaces) => {
+                  if (!workspaces.length) return;
+                  setPendingRestore({ store: app.store, info: workspaces[0], previousList: app.workspaces });
+                  setPass('');
+                  setSelected(workspaces[0].id);
+                  setCreating(false);
+                  setRestoring(false);
+                }}
+              />
+            </Suspense>
+          </RestoreErrorBoundary>
+        </Modal>
+      )}
     </main>
   );
 }

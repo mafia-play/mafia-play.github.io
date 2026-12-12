@@ -1,62 +1,99 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../app/AppProvider';
 import { downloadBlob } from '../app/utilities';
-import type { BackupSelection, StagedImport, WorkspaceSession } from '../storage/types';
+import type { BackupSelection, StagedImport, WorkspaceInfo, WorkspaceSession } from '../storage/types';
 import { Badge, Button, Field } from '../ui/components';
 import { Icon } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
 
-export function BackupPanel() {
+function useOwnedState<T>(owner: object, initial: T) {
+  const [state, setState] = useState({ owner, value: initial });
+  const set = (next: T | ((previous: T) => T)) => {
+    setState((previous) => {
+      const value = previous.owner === owner ? previous.value : initial;
+      return { owner, value: typeof next === 'function' ? (next as (value: T) => T)(value) : next };
+    });
+  };
+  return [state.owner === owner ? state.value : initial, set] as const;
+}
+
+export function BackupPanel({
+  mode = 'all',
+  onRestored,
+}: {
+  mode?: 'all' | 'restore';
+  onRestored?: (workspaces: readonly WorkspaceInfo[]) => void;
+} = {}) {
   const app = useApp();
   const { t, n } = usePrefs();
-  const [scope, setScope] = useState('workspace'),
-    [encrypted, setEncrypted] = useState(true),
-    [compressed, setCompressed] = useState(false),
-    [exportPass, setExportPass] = useState(''),
-    [workspacePasses, setWorkspacePasses] = useState<Record<string, string>>({});
-  const [file, setFile] = useState<File | null>(null),
-    [importPass, setImportPass] = useState(''),
-    [stage, setStage] = useState<StagedImport | null>(null),
-    [protectRestore, setProtectRestore] = useState(true),
-    [restorePass, setRestorePass] = useState(''),
-    [busy, setBusy] = useState(false),
-    [result, setResult] = useState<{ fa: string; en: string; tone: 'good' | 'warn' } | null>(null);
+  const ownerSequence = useRef(0);
+  const owner = useMemo(
+    () => ({ store: app.store, session: app.session, mode, inputKey: ++ownerSequence.current }),
+    [app.store, app.session, mode],
+  );
+  const activeOwner = useRef(owner);
+  activeOwner.current = owner;
+  const [scope, setScope] = useOwnedState(owner, 'workspace'),
+    [encrypted, setEncrypted] = useOwnedState(owner, true),
+    [compressed, setCompressed] = useOwnedState(owner, false),
+    [exportPass, setExportPass] = useOwnedState(owner, ''),
+    [workspacePasses, setWorkspacePasses] = useOwnedState<Record<string, string>>(owner, {});
+  const [file, setFile] = useOwnedState<File | null>(owner, null),
+    [importPass, setImportPass] = useOwnedState(owner, ''),
+    [stage, setStage] = useOwnedState<StagedImport | null>(owner, null),
+    [protectRestore, setProtectRestore] = useOwnedState(owner, true),
+    [restorePass, setRestorePass] = useOwnedState(owner, ''),
+    [busy, setBusy] = useOwnedState(owner, false),
+    [result, setResult] = useOwnedState<{ fa: string; en: string; tone: 'good' | 'warn' } | null>(
+      owner,
+      null,
+    );
   const success = (fa: string, en: string) => setResult({ fa, en, tone: 'good' });
   const cancelled = () => setResult({ fa: 'عملیات لغو شد.', en: 'Operation cancelled.', tone: 'warn' });
-  const stageRef = useRef<StagedImport | null>(null);
-  const operationRef = useRef<AbortController | null>(null),
+  const stageRef = useRef<{ owner: typeof owner; stage: StagedImport } | null>(null);
+  const operationRef = useRef<{ owner: typeof owner; controller: AbortController } | null>(null),
     mounted = useRef(true);
-  stageRef.current = stage;
   useEffect(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
-      operationRef.current?.abort();
-      if (stageRef.current) app.store?.releaseImport(stageRef.current);
+      if (operationRef.current?.owner === owner) {
+        operationRef.current.controller.abort();
+        operationRef.current = null;
+      }
+      if (stageRef.current?.owner === owner) {
+        owner.store?.releaseImport(stageRef.current.stage);
+        stageRef.current = null;
+      }
     };
-  }, [app.store]);
+  }, [owner]);
   const begin = () => {
-    if (operationRef.current) return null;
+    if (!mounted.current || activeOwner.current !== owner || operationRef.current) return null;
     const controller = new AbortController();
-    operationRef.current = controller;
+    operationRef.current = { owner, controller };
     setBusy(true);
     setResult(null);
     app.clearNotice();
     return controller;
   };
-  const current = (controller: AbortController) =>
-    mounted.current && operationRef.current === controller && !controller.signal.aborted;
+  const owns = (controller: AbortController) =>
+    mounted.current &&
+    activeOwner.current === owner &&
+    operationRef.current?.owner === owner &&
+    operationRef.current.controller === controller;
+  const current = (controller: AbortController) => owns(controller) && !controller.signal.aborted;
   const finish = (controller: AbortController) => {
-    if (operationRef.current === controller) operationRef.current = null;
-    if (mounted.current) setBusy(false);
+    if (!owns(controller)) return;
+    operationRef.current = null;
+    setBusy(false);
   };
   const failed = (controller: AbortController, error: unknown) => {
-    if (!mounted.current) return;
+    if (!owns(controller)) return;
     if (controller.signal.aborted) cancelled();
     else app.report(error);
   };
   const exportData = async () => {
-    if (!app.store || !app.session) return;
+    if (mode === 'restore' || !app.store || !app.session) return;
     const store = app.store,
       controller = begin();
     if (!controller) return;
@@ -99,10 +136,11 @@ export function BackupPanel() {
     }
   };
   const clearStage = () => {
-    if (stage) {
-      app.store?.releaseImport(stage);
-      setStage(null);
+    if (stageRef.current?.owner === owner) {
+      owner.store?.releaseImport(stageRef.current.stage);
+      stageRef.current = null;
     }
+    setStage(null);
   };
   const stageFile = async () => {
     if (!app.store || !file) return;
@@ -120,6 +158,7 @@ export function BackupPanel() {
         store.releaseImport(staged);
         return;
       }
+      stageRef.current = { owner, stage: staged };
       setStage(staged);
       setImportPass('');
     } catch (error) {
@@ -140,14 +179,21 @@ export function BackupPanel() {
         signal: controller.signal,
       });
       if (!current(controller)) return;
+      stageRef.current = null;
       setStage(null);
       setFile(null);
       setRestorePass('');
       await app.refreshWorkspaces();
+      if (!current(controller)) return;
       success(
-        `${restored.length} فضای جدید بازیابی شد. از بخش فضاهای محلی می‌توانی آنها را باز کنی.`,
-        `${restored.length} new workspaces were restored. Open them from the workspace section.`,
+        mode === 'restore'
+          ? `${restored.length} مجموعه جدید بازیابی شد. مجموعه را انتخاب کن و بازی‌ها را باز کن.`
+          : `${restored.length} فضای جدید بازیابی شد. از بخش فضاهای محلی می‌توانی آنها را باز کنی.`,
+        mode === 'restore'
+          ? `${restored.length} new collections were restored. Select one to open your games.`
+          : `${restored.length} new workspaces were restored. Open them from the workspace section.`,
       );
+      onRestored?.(restored);
     } catch (error) {
       failed(controller, error);
     } finally {
@@ -155,103 +201,108 @@ export function BackupPanel() {
     }
   };
   return (
-    <div className="backup-grid">
-      <section className="panel">
-        <div className="section-heading">
-          <Icon name="download" />
-          <h2>{t('گرفتن پشتیبان', 'Create a backup')}</h2>
-        </div>
-        <p>
-          {t(
-            'پشتیبان کامل شامل نقش‌ها، تاریخچه، گروه‌ها، سناریوها و پیش‌نویس‌های این فضاست. فایل بدون رمزگذاری قابل خواندن است.',
-            'A full backup includes roles, history, groups, scenarios and drafts in this workspace. An unencrypted file is readable.',
-          )}
-        </p>
-        <Field label={t('اطلاعات موردنظر', 'Include')}>
-          <select value={scope} disabled={busy} onChange={(e) => setScope(e.target.value)}>
-            <option value="workspace">
-              {t('تمام اطلاعات فضای فعلی', 'Everything in the current workspace')}
-            </option>
-            <option value="all">{t('تمام فضاهای این مرورگر', 'All workspaces in this browser')}</option>
-            <option value="presets">{t('ترکیب‌های محبوب', 'Favorite compositions')}</option>
-            <option value="scenarios">{t('سناریوهای شخصی', 'Personal scenarios')}</option>
-            <option value="groups">{t('گروه‌های بازیکنان', 'Player groups')}</option>
-          </select>
-        </Field>
-        {scope === 'all' && (
-          <div className="stack-tight">
-            {app.workspaces
-              .filter((w) => w.id !== app.session?.workspaceId && w.protection === 'encrypted')
-              .map((workspace) => (
-                <Field key={workspace.id} label={`${t('رمز فضای', 'Passphrase for')} ${workspace.label}`}>
-                  <input
-                    type="password"
-                    autoComplete="current-password"
-                    disabled={busy}
-                    value={workspacePasses[workspace.id] || ''}
-                    onChange={(e) =>
-                      setWorkspacePasses((current) => ({ ...current, [workspace.id]: e.target.value }))
-                    }
-                  />
-                </Field>
-              ))}
-            <p className="help-text">
-              {t(
-                'عبارت‌های عبور فقط برای خواندن پشتیبان همین بار استفاده می‌شوند. نشست‌های موقت پس از پایان کنار گذاشته می‌شوند.',
-                'Passphrases are used for this backup read. Temporary sessions are discarded when the operation ends.',
-              )}
-            </p>
+    <div
+      className="backup-grid"
+      style={mode === 'restore' ? { gridTemplateColumns: 'minmax(0, 1fr)' } : undefined}
+    >
+      {mode === 'all' && (
+        <section className="panel">
+          <div className="section-heading">
+            <Icon name="download" />
+            <h2>{t('گرفتن پشتیبان', 'Create a backup')}</h2>
           </div>
-        )}
-        <label className="check-field">
-          <input
-            type="checkbox"
-            disabled={busy}
-            checked={encrypted}
-            onChange={(e) => setEncrypted(e.target.checked)}
-          />
-          {t('رمزگذاری فایل', 'Encrypt the file')}
-        </label>
-        <label className="check-field">
-          <input
-            type="checkbox"
-            disabled={busy}
-            checked={compressed}
-            onChange={(e) => setCompressed(e.target.checked)}
-          />
-          {t('فشرده‌سازی فایل (نسخه ۲)', 'Compress the file (version 2)')}
-        </label>
-        <p className="help-text">
-          {t(
-            'برای تاریخچه بزرگ، فشرده‌سازی را فعال کن. سقف اندازه و اعتبارسنجی حفظ می‌شود. فایل نسخه ۲ به نسخه‌ای از برنامه نیاز دارد که این قالب را می‌خواند؛ بدون این گزینه، قالب نسخه ۱ حفظ می‌شود.',
-            'Enable compression for a large history. Size and validation bounds still apply. A version 2 file needs a build that reads this format; leaving this off keeps version 1.',
-          )}
-        </p>
-        {encrypted && (
-          <Field label={t('عبارت عبور فایل: حداقل ۱۲ نویسه', 'File passphrase: at least 12 characters')}>
-            <input
-              type="password"
-              autoComplete="new-password"
-              disabled={busy}
-              value={exportPass}
-              onChange={(e) => setExportPass(e.target.value)}
-            />
+          <p>
+            {t(
+              'پشتیبان کامل شامل نقش‌ها، تاریخچه، گروه‌ها، سناریوها و پیش‌نویس‌های این فضاست. فایل بدون رمزگذاری قابل خواندن است.',
+              'A full backup includes roles, history, groups, scenarios and drafts in this workspace. An unencrypted file is readable.',
+            )}
+          </p>
+          <Field label={t('اطلاعات موردنظر', 'Include')}>
+            <select value={scope} disabled={busy} onChange={(e) => setScope(e.target.value)}>
+              <option value="workspace">
+                {t('تمام اطلاعات فضای فعلی', 'Everything in the current workspace')}
+              </option>
+              <option value="all">{t('تمام فضاهای این مرورگر', 'All workspaces in this browser')}</option>
+              <option value="presets">{t('ترکیب‌های محبوب', 'Favorite compositions')}</option>
+              <option value="scenarios">{t('سناریوهای شخصی', 'Personal scenarios')}</option>
+              <option value="groups">{t('گروه‌های بازیکنان', 'Player groups')}</option>
+            </select>
           </Field>
-        )}
-        <Button
-          icon="download"
-          disabled={busy || (encrypted && [...exportPass].length < 12)}
-          onClick={() => void exportData()}
-        >
-          {busy ? t('در حال پردازش…', 'Processing…') : t('دانلود پشتیبان', 'Download backup')}
-        </Button>
-        <p className="help-text">
-          {t(
-            'رمز فایل را جدا نگه دار. رمز فراموش‌شده قابل بازیابی نیست. بعد از ذخیره، یک بار فایل را در دستگاه دیگر آزمایش کن.',
-            'Keep the file passphrase separately. A forgotten passphrase cannot be recovered. Test your saved backup on another device.',
+          {scope === 'all' && (
+            <div className="stack-tight">
+              {app.workspaces
+                .filter((w) => w.id !== app.session?.workspaceId && w.protection === 'encrypted')
+                .map((workspace) => (
+                  <Field key={workspace.id} label={`${t('رمز فضای', 'Passphrase for')} ${workspace.label}`}>
+                    <input
+                      type="password"
+                      autoComplete="current-password"
+                      disabled={busy}
+                      value={workspacePasses[workspace.id] || ''}
+                      onChange={(e) =>
+                        setWorkspacePasses((current) => ({ ...current, [workspace.id]: e.target.value }))
+                      }
+                    />
+                  </Field>
+                ))}
+              <p className="help-text">
+                {t(
+                  'عبارت‌های عبور فقط برای خواندن پشتیبان همین بار استفاده می‌شوند. نشست‌های موقت پس از پایان کنار گذاشته می‌شوند.',
+                  'Passphrases are used for this backup read. Temporary sessions are discarded when the operation ends.',
+                )}
+              </p>
+            </div>
           )}
-        </p>
-      </section>
+          <label className="check-field">
+            <input
+              type="checkbox"
+              disabled={busy}
+              checked={encrypted}
+              onChange={(e) => setEncrypted(e.target.checked)}
+            />
+            {t('رمزگذاری فایل', 'Encrypt the file')}
+          </label>
+          <label className="check-field">
+            <input
+              type="checkbox"
+              disabled={busy}
+              checked={compressed}
+              onChange={(e) => setCompressed(e.target.checked)}
+            />
+            {t('فشرده‌سازی فایل (نسخه ۲)', 'Compress the file (version 2)')}
+          </label>
+          <p className="help-text">
+            {t(
+              'برای تاریخچه بزرگ، فشرده‌سازی را فعال کن. سقف اندازه و اعتبارسنجی حفظ می‌شود. فایل نسخه ۲ به نسخه‌ای از برنامه نیاز دارد که این قالب را می‌خواند؛ بدون این گزینه، قالب نسخه ۱ حفظ می‌شود.',
+              'Enable compression for a large history. Size and validation bounds still apply. A version 2 file needs a build that reads this format; leaving this off keeps version 1.',
+            )}
+          </p>
+          {encrypted && (
+            <Field label={t('عبارت عبور فایل: حداقل ۱۲ نویسه', 'File passphrase: at least 12 characters')}>
+              <input
+                type="password"
+                autoComplete="new-password"
+                disabled={busy}
+                value={exportPass}
+                onChange={(e) => setExportPass(e.target.value)}
+              />
+            </Field>
+          )}
+          <Button
+            icon="download"
+            disabled={busy || (encrypted && [...exportPass].length < 12)}
+            onClick={() => void exportData()}
+          >
+            {busy ? t('در حال پردازش…', 'Processing…') : t('دانلود پشتیبان', 'Download backup')}
+          </Button>
+          <p className="help-text">
+            {t(
+              'رمز فایل را جدا نگه دار. رمز فراموش‌شده قابل بازیابی نیست. بعد از ذخیره، یک بار فایل را در دستگاه دیگر آزمایش کن.',
+              'Keep the file passphrase separately. A forgotten passphrase cannot be recovered. Test your saved backup on another device.',
+            )}
+          </p>
+        </section>
+      )}
       <section className="panel">
         <div className="section-heading">
           <Icon name="upload" />
@@ -265,6 +316,7 @@ export function BackupPanel() {
         </p>
         <Field label={t('انتخاب فایل پشتیبان', 'Choose a backup file')}>
           <input
+            key={owner.inputKey}
             type="file"
             accept=".json,application/json"
             disabled={busy}
@@ -360,8 +412,10 @@ export function BackupPanel() {
           <Button
             variant="secondary"
             onClick={() => {
-              operationRef.current?.abort();
-              cancelled();
+              const operation = operationRef.current;
+              if (!operation || !owns(operation.controller)) return;
+              operation.controller.abort();
+              setResult({ fa: 'درخواست لغو ارسال شد.', en: 'Cancellation requested.', tone: 'warn' });
             }}
           >
             {t('لغو عملیات', 'Cancel operation')}

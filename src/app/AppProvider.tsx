@@ -14,7 +14,6 @@ import type {
   GameCommand,
   GameState,
   ScenarioDefinition,
-  GameEvent,
   EngineResult,
 } from '../domain/types';
 import { newId, plainError } from './utilities';
@@ -22,9 +21,9 @@ import { usePrefs } from '../ui/preferences';
 import { engineMessage } from '../ui/engineMessages';
 import { DialogNoticeContext, type AppNotice } from '../ui/noticeContext';
 import { validateDocument, validateStoredEvent } from './validation';
-import { sameJsonValue } from './history';
 import { SessionRefreshQueue } from './refreshQueue';
 import { localDataLocation } from './storageLocation';
+import { BackupHistoryVerifier } from './backupHistoryVerifier';
 import {
   EngineClient,
   EngineClientError,
@@ -131,6 +130,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const storeRef = useRef<LocalStore | null>(null),
     sessionRef = useRef<WorkspaceSession | null>(null),
     authenticationEpoch = useRef(0),
+    metadataRequest = useRef(0),
     authenticating = useRef(false);
   const begin = () => setPending((count) => count + 1),
     end = () => setPending((count) => Math.max(0, count - 1));
@@ -214,7 +214,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
   const refreshWorkspaces = useCallback(async () => {
     const db = storeRef.current;
-    if (db) setWorkspaces(await db.listWorkspaces());
+    if (!db) return;
+    const request = ++metadataRequest.current;
+    const all = await db.listWorkspaces();
+    if (storeRef.current === db && request === metadataRequest.current) setWorkspaces(all);
   }, []);
   const load = useCallback(
     async (s: WorkspaceSession) => {
@@ -311,19 +314,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let disposed = false;
     let unsubscribe: (() => void) | undefined;
+    const backupHistory = new BackupHistoryVerifier();
     openLocalStore({
       name: localDataLocation(window.location.href).databaseName,
       validateDocument,
       validateEvent: validateStoredEvent,
-      validateGameHistory: async (snapshot, events, options) => {
-        const result = await engine.run(
-          'replay',
-          { base: null, events: events as GameEvent[] },
-          { signal: options?.signal },
-        );
-        if (!result.valid || !sameJsonValue(result.state, snapshot))
-          throw new Error('HISTORY_SNAPSHOT_MISMATCH');
-      },
+      validateGameHistory: backupHistory.validate,
       onBlocked: () =>
         setNotice(
           translatedNotice(
@@ -354,6 +350,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
             const s = sessionRef.current;
             void db.refreshSession(s).catch((error) => report(error, s));
           } else if (change.type === 'closed') {
+            backupHistory.dispose();
             clearSession();
             storeRef.current = null;
             setStore(null);
@@ -374,8 +371,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
             void loadRecord(s, change.collection, change.id).catch((error) => report(error, s));
           } else if (change.type === 'workspace-created') void refreshWorkspaces().catch(report);
         });
+        const request = ++metadataRequest.current;
         const all = await db.listWorkspaces();
-        if (disposed) return;
+        if (disposed || storeRef.current !== db || request !== metadataRequest.current) return;
         setWorkspaces(all);
         let preferred: string | null = null;
         try {
@@ -397,6 +395,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
     return () => {
       disposed = true;
+      backupHistory.dispose();
       authenticationEpoch.current++;
       unsubscribe?.();
       sessionRef.current = null;

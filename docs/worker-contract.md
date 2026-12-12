@@ -76,6 +76,8 @@ For Backup, the trusted asynchronous history callback awaits replay from base=nu
 
 Storage passes `{signal}` to the callback; the adapter forwards it to `run('replay', ..., {signal})`. A rejected Promise blocks export/stage/restore. reset/close/release cancel dependent work. Restore also checks durable resetEpoch in its transaction, so even a missing BroadcastChannel message cannot write an expired stage after Reset. The Worker owns none of those writes or database epochs.
 
+Backup validation uses a separate EngineClient with an opaque lifecycle token created by the store-opening effect. This permits validated restore from the locked welcome screen without opening an existing collection or changing the gameplay context. Consecutive history checks share the client until an idle turn; close and effect cleanup dispose it. Each effect setup creates a new verifier, including React StrictMode setup after cleanup. This token grants no storage access, and restore still requires the storage import token, abort checks and fresh destination IDs.
+
 ## Tests and evidence limits
 
 `tests/app/engineClient.test.ts` uses a mock port with terminate, retained callbacks, actual protocol requests and controlled timers. It covers FIFO, detached inputs, queue bounds, queued/active abort, context change/null, late expired-instance responses, wrong IDs/generations, timeout, dispose, Worker errors, messageerror, incompatible envelopes and no fallback.
