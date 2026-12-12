@@ -222,7 +222,7 @@ function Shell({
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     mainRef.current?.focus({ preventScroll: true });
-  }, [path]);
+  }, [route]);
   const nav: { path: string; label: string; icon: IconName }[] = [
     { path: '/', label: t('بازی‌ها', 'Games'), icon: 'home' },
     { path: '/scenarios', label: t('سناریوها', 'Scenarios'), icon: 'cards' },

@@ -233,9 +233,17 @@ export function LibraryPage({
   const personalScenarios = useMemo(
     () =>
       scenarios.filter((s) =>
-        matchesSearch(query, label(s.value.name), label(s.value.description), s.value.id, s.value.version),
+        matchesSearch(
+          query,
+          s.value.name.fa,
+          s.value.name.en,
+          s.value.description.fa,
+          s.value.description.en,
+          s.value.id,
+          s.value.version,
+        ),
       ),
-    [scenarios, query, prefs.language],
+    [scenarios, query],
   );
   const researchScenarios = useMemo(
     () => productResearchScenarios.filter((s) => matchesSearch(query, s.name, s.creator, s.id)),

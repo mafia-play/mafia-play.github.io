@@ -5,7 +5,7 @@ import { Button, Search } from '../../src/ui/components';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { projectScenarios } from '../../src/features/catalog/builtins';
 
-const bridge = vi.hoisted(() => ({ scenarios: [] as any[] }));
+const bridge = vi.hoisted(() => ({ scenarios: [] as any[], language: 'en' as 'en' | 'fa' }));
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
   ...(await import('./hookHarness')).mockReactHooks,
@@ -20,7 +20,11 @@ vi.mock('../../src/app/AppProvider', () => ({
   }),
 }));
 vi.mock('../../src/ui/preferences', () => ({
-  usePrefs: () => ({ prefs: { language: 'en' }, t: (_fa: string, en: string) => en, n: String }),
+  usePrefs: () => ({
+    prefs: { language: bridge.language },
+    t: (fa: string, en: string) => (bridge.language === 'fa' ? fa : en),
+    n: String,
+  }),
 }));
 import { LibraryPage } from '../../src/features/LibraryPage';
 
@@ -64,6 +68,7 @@ function mount(kind: 'scenarios' | 'roles' = 'scenarios') {
 
 beforeEach(() => {
   bridge.scenarios = [];
+  bridge.language = 'en';
 });
 
 describe('scenario discovery for a real game', () => {
@@ -100,6 +105,36 @@ describe('scenario discovery for a real game', () => {
     const card = view.cards().find((node) => text(node).includes('TEST_ONLY own rules'))!;
     view.button('Set up a game', card).props.onClick();
     expect(view.navigate).toHaveBeenCalledExactlyOnceWith('/new?scenario=TEST_ONLY_personal%401.0.0');
+  });
+
+  it('finds either stored name and description regardless of the interface language', () => {
+    bridge.scenarios = [
+      {
+        id: 'TEST_ONLY_saved',
+        revision: 1,
+        value: {
+          ...manualScenario,
+          id: 'TEST_ONLY_personal',
+          name: { fa: 'روایت کیان', en: 'TEST_ONLY Evening deck' },
+          description: { fa: 'قواعد ویژه علی', en: 'TEST_ONLY Vineyard gathering' },
+        },
+      },
+    ];
+    const before = structuredClone(bridge.scenarios);
+    const view = mount();
+    for (const query of ['روايت كيان', 'قواعد ویژه علي']) {
+      view.search(query);
+      expect(view.cards(), query).toHaveLength(1);
+      expect(text(view.cards()[0])).toContain('TEST_ONLY Evening deck');
+    }
+    bridge.language = 'fa';
+    view.runner.render();
+    for (const query of ['evening DECK', 'vineyard gathering']) {
+      view.search(query);
+      expect(view.cards(), query).toHaveLength(1);
+      expect(text(view.cards()[0])).toContain('روایت کیان');
+    }
+    expect(bridge.scenarios).toEqual(before);
   });
 
   it('offers matching research when a searched name has no game definition', () => {
