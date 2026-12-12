@@ -141,7 +141,7 @@ function PrivateRoot(props: { route: string; navigate: (path: string) => void; o
         <p role="status">{t('در حال باز کردن اطلاعات محلی…', 'Opening local storage…')}</p>
       </main>
     );
-  if (!app.session) return <WorkspaceGate />;
+  if (!app.session) return <WorkspaceGate onRestored={() => props.navigate('/')} />;
   return <Shell key={app.session.workspaceId} {...props} />;
 }
 

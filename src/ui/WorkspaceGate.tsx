@@ -24,7 +24,7 @@ class RestoreErrorBoundary extends Component<
   }
 }
 
-export function WorkspaceGate() {
+export function WorkspaceGate({ onRestored }: { onRestored?: () => void } = {}) {
   const app = useApp(),
     { t, prefs, setPrefs } = usePrefs();
   const [name, setName] = useState(t('بازی‌های من', 'My games')),
@@ -279,6 +279,7 @@ export function WorkspaceGate() {
                   setSelected(workspaces[0].id);
                   setCreating(false);
                   setRestoring(false);
+                  onRestored?.();
                 }}
               />
             </Suspense>

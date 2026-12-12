@@ -23,8 +23,8 @@ function elements(value: ReactNode): ReactElement<Props>[] {
   if (Array.isArray(value)) return value.flatMap(elements);
   return isValidElement<Props>(value) ? [value, ...elements(value.props.children)] : [];
 }
-function mount() {
-  const runner = new HookHarness<ReactNode>(WorkspaceGate);
+function mount(props: Parameters<typeof WorkspaceGate>[0] = {}) {
+  const runner = new HookHarness<ReactNode>(() => WorkspaceGate(props));
   mounted.push(runner);
   runner.render();
   return runner;
@@ -69,6 +69,29 @@ afterEach(() => {
 });
 
 describe('welcome backup recovery entry', () => {
+  it('notifies its parent only after selecting a nonempty successful restore', () => {
+    const onRestored = vi.fn();
+    const runner = mount({ onRestored });
+    click(runner, 'Restore from a backup file');
+    expect(onRestored).not.toHaveBeenCalled();
+    panel(runner).props.onRestored([]);
+    runner.render();
+    expect(onRestored).not.toHaveBeenCalled();
+    elements(runner.value)
+      .find((element) => element.type === Modal)!
+      .props.onClose();
+    runner.render();
+    expect(onRestored).not.toHaveBeenCalled();
+    click(runner, 'Restore from a backup file');
+    panel(runner).props.onRestored([restoredInfo()]);
+    runner.render();
+    expect(onRestored).toHaveBeenCalledOnce();
+    expect(selection(runner).props.value).toBe('RESTORED_ID');
+    expect(panel(runner)).toBeUndefined();
+    expect(bridge.app.unlock).not.toHaveBeenCalled();
+    expect(bridge.app.session).toBeNull();
+  });
+
   it('selects the last opened encrypted collection while keeping it locked', async () => {
     const first = { ...restoredInfo(), id: 'FIRST_ID' },
       second = restoredInfo();

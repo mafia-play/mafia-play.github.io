@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { App } from '../../src/app/App';
+import { Button, Modal } from '../../src/ui/components';
 import { HookHarness } from './hookHarness';
 
 const bridge = vi.hoisted(() => ({
@@ -67,6 +68,39 @@ function mountShell(initialRoute: string) {
     },
   };
 }
+function mountLockedGate(initialRoute: string) {
+  window.location.hash = `#${initialRoute}`;
+  bridge.app.session = null;
+  bridge.app.store = {};
+  bridge.app.workspaces = [
+    { id: 'TEST_ONLY_original', label: 'TEST_ONLY original collection', protection: 'encrypted' },
+  ];
+  bridge.app.unlock = vi.fn(async (workspaceId: string) => {
+    bridge.app.session = { workspaceId };
+    return true;
+  });
+  const root = mountRoot();
+  const privateRoot = new HookHarness<ReactNode>(() => {
+    const element = (root.value as ReactElement<Props>).props.children as ReactElement<Props>;
+    return (element.type as (props: Props) => ReactNode)(element.props);
+  });
+  privateRoot.render();
+  mounted.push(privateRoot);
+  const gate = new HookHarness<ReactNode>(() => {
+    const element = privateRoot.value as ReactElement<Props>;
+    return (element.type as (props: Props) => ReactNode)(element.props);
+  });
+  gate.render();
+  mounted.push(gate);
+  return { root, privateRoot, gate };
+}
+function openRestore(gate: HookHarness<ReactNode>) {
+  elements(gate.value)
+    .find((element) => element.type === Button && element.props.children === 'Restore from a backup file')!
+    .props.onClick();
+  gate.render();
+  return elements(gate.value).find((element) => element.props.mode === 'restore')!;
+}
 
 beforeEach(() => {
   bridge.language = 'en';
@@ -92,6 +126,7 @@ beforeEach(() => {
   );
   vi.stubGlobal('document', Object.assign(new EventTarget(), { activeElement: null }));
   vi.stubGlobal('navigator', {});
+  vi.stubGlobal('localStorage', { getItem: () => null });
   vi.stubGlobal('matchMedia', () => ({
     matches: false,
     addEventListener: vi.fn(),
@@ -147,5 +182,66 @@ describe('focus after route content changes', () => {
     const root = mountRoot();
     expect(elements(root.value).some((node) => node.props.id === 'main-content')).toBe(false);
     expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+});
+
+describe('private routes after welcome recovery', () => {
+  it.each([
+    '/game/TEST_ONLY_old_game',
+    '/new?scenario=mafia-play-classic10%401.0.0&group=TEST_ONLY_old_group&copy=TEST_ONLY_old_game',
+  ])('clears the old %s route only after selecting a restored collection', async (oldRoute) => {
+    const view = mountLockedGate(oldRoute);
+    const restore = openRestore(view.gate);
+    expect(window.location.hash).toBe(`#${oldRoute}`);
+    restore.props.onRestored([
+      { id: 'TEST_ONLY_restored', label: 'TEST_ONLY restored collection', protection: 'encrypted' },
+    ]);
+    view.gate.render();
+    expect(window.location.hash).toBe('/');
+    expect(bridge.app.session).toBeNull();
+    expect(bridge.app.unlock).not.toHaveBeenCalled();
+    window.dispatchEvent(new Event('hashchange'));
+    view.root.render();
+    elements(view.gate.value)
+      .find((element) => element.props.type === 'password')!
+      .props.onChange({
+        target: { value: 'TEST_ONLY restored collection phrase' },
+      });
+    view.gate.render();
+    const form = elements(view.gate.value).find((element) => element.type === 'form')!;
+    await form.props.onSubmit({ preventDefault: vi.fn() });
+    view.privateRoot.render();
+    expect(bridge.app.unlock).toHaveBeenCalledExactlyOnceWith(
+      'TEST_ONLY_restored',
+      'TEST_ONLY restored collection phrase',
+    );
+    expect((view.privateRoot.value as ReactElement<Props>).props.route).toBe('/');
+  });
+
+  it('preserves a same-collection game deep link when restore is cancelled or empty', async () => {
+    const oldRoute = '/game/TEST_ONLY_original_game';
+    const view = mountLockedGate(oldRoute);
+    openRestore(view.gate).props.onRestored([]);
+    view.gate.render();
+    expect(window.location.hash).toBe(`#${oldRoute}`);
+    elements(view.gate.value)
+      .find((element) => element.type === Modal)!
+      .props.onClose();
+    view.gate.render();
+    elements(view.gate.value)
+      .find((element) => element.props.type === 'password')!
+      .props.onChange({
+        target: { value: 'TEST_ONLY original collection phrase' },
+      });
+    view.gate.render();
+    const form = elements(view.gate.value).find((element) => element.type === 'form')!;
+    await form.props.onSubmit({ preventDefault: vi.fn() });
+    view.privateRoot.render();
+    expect(window.location.hash).toBe(`#${oldRoute}`);
+    expect(bridge.app.unlock).toHaveBeenCalledExactlyOnceWith(
+      'TEST_ONLY_original',
+      'TEST_ONLY original collection phrase',
+    );
+    expect((view.privateRoot.value as ReactElement<Props>).props.route).toBe(oldRoute);
   });
 });
