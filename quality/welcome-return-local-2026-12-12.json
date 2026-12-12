@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-12T19:44:36.743024Z",
+  "sourceCommit": "f97660e15f9a99feae5f8a5aef14924fc67bad49",
+  "buildId": "cf48abce084f3913380a",
+  "entry": "assets/index-Cg2BmT23.js",
+  "nodeVersion": "v24.23.0",
+  "testResult": {
+    "success": true,
+    "numTotalTests": 1923,
+    "numPassedTests": 1923,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "startTime": 1797104416450
+  },
+  "testFiles": 139,
+  "essentialFiles": 57,
+  "essentialBytes": 4803758,
+  "snapshotFiles": 60,
+  "snapshotBytes": 4825073,
+  "themeContrast": {
+    "passed": 300,
+    "total": 300,
+    "minimumTextRatio": 5.041
+  },
+  "browser": {
+    "kind": "in-session Chromium",
+    "origin": "http://127.0.0.1:5199/",
+    "initialOldGameRoute": "#/game/game-de41a573-6278-4619-b55d-d3cc488c6217",
+    "restoreClearedRouteTo": "#/",
+    "restoredCollectionRemainedLocked": true,
+    "explicitUnlockOpenedGames": true,
+    "cancelPreservedCurrentGameRoute": true,
+    "normalUnlockPreservedCurrentGameRoute": true,
+    "onlineRestoredCollection": "ws_a6f350fed63984121401d0332ee81a31",
+    "offlineRestoredCollection": "ws_afba7d4a880ce98a22178d2ca0f180cc",
+    "earlierCollectionRetained": true,
+    "encryptedCompressedV2Restore": true,
+    "replayEvents": 2,
+    "guideSections": 22,
+    "readinessFiles": 57,
+    "allEarlierOriginClientsClosed": true,
+    "hostAbsent": true,
+    "listeningSockets": 0,
+    "httpConnectionRefused": true,
+    "newCachedTab": true,
+    "offlineRestoreClearedOldGameRoute": true,
+    "offlineDeferredQuestionCount": 177,
+    "lastOpenedSelectionRetainedAfterOfflineReload": true,
+    "privateGameTextAbsentAfterLock": true,
+    "passwordFieldLengthAfterLock": 0,
+    "checkedConsoleWarningsErrors": [],
+    "browserProcessRestarted": false,
+    "physicalDeviceTest": false
+  },
+  "bundleAudit": {
+    "method": "Existing Rolldown/Oxc AST parser inspected emitted JavaScript import/export declarations and literal dynamic imports; file/hash checks only. No application bundle was executed.",
+    "libraryBytes": 898038,
+    "deltas": {
+      "initialStaticBytes": 4834,
+      "libraryChunkBytes": -899356,
+      "libraryStaticClosureBytes": -891417,
+      "essentialFileCount": 6,
+      "essentialPackageBytes": 29901
+    },
+    "reviewDataDeferred": true,
+    "deferredDataPrecached": true
+  },
+  "artifactScan": {
+    "files": 63,
+    "credentialContactFindings": 0,
+    "unchangedInheritedLiteralContexts": 22,
+    "upstreamLicenseBytesVerified": true
+  },
+  "fullRelease": {
+    "passed": false,
+    "prePublishExitCode": 1,
+    "prePublishUnresolvedConditions": 45,
+    "postPublishExitCode": 1,
+    "postPublishUnresolvedConditions": 46
+  },
+  "buildTestCiRan": false,
+  "precedingUxScope": "quality/ux-recovery-local-2026-12-12.md",
+  "scope": "quality/welcome-return-local-2026-12-12.md"
+}
