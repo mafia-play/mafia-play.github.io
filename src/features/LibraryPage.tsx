@@ -20,7 +20,7 @@ import { exportScenarioPackage, scenarioKey, phaseSupport, supportedPhaseIds } f
 import { projectScenarios, projectBuilderId } from './catalog/builtins';
 import { ResearchDossierPanel } from './catalog/DossierPanel';
 import { researchScenarioName, researchRoleName, researchTeamName } from './catalog/displayNames';
-import { ResearchQuestionsPanel, ResearchQuestionsOverview } from './catalog/QuestionsPanel';
+import { ResearchQuestionsPanel, ResearchQuestionsOverview } from './catalog/LazyResearchQuestions';
 import { ScenarioGlyph } from './catalog/ScenarioGlyph';
 import { WinPlayerSelectorSummary } from './catalog/WinPlayerSelectorEditor';
 import { DeferredEffectSummary } from './catalog/DeferredEffectEditor';
