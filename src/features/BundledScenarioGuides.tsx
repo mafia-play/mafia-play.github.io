@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { oneNightBaseGuideEntry } from '../data/guides/one-night-base-guide';
 import { rofaghaCapoReferenceEntry } from '../data/guides/rofagha-capo-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
@@ -6,6 +6,7 @@ import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
 import { projectScenarios } from './catalog/builtins';
 import { ScenarioGuideContent } from './ScenarioGuideContent';
+import './bundled-scenario-guides.css';
 
 const guides = [
   ...projectScenarios.flatMap((scenario) =>
@@ -40,6 +41,8 @@ const guides = [
 export function BundledScenarioGuides({ navigate }: { navigate: (path: string) => void }) {
   const { t, prefs } = usePrefs();
   const [selected, setSelected] = useState(guides[0].id);
+  const chooserRef = useRef<HTMLDetailsElement>(null);
+  const chooserSummaryRef = useRef<HTMLElement>(null);
   const current = guides.find((entry) => entry.id === selected) || guides[0];
   const label = (value: { fa: string; en: string }) => value[prefs.language] || value.fa || value.en;
   return (
@@ -51,18 +54,45 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
           'Choose an edition. The bundled guides work offline; source links need internet access.',
         )}
       </p>
-      <div className="actions">
-        {guides.map((entry) => (
-          <Button
-            key={entry.id}
-            variant={entry.id === current.id ? 'secondary' : 'ghost'}
-            aria-pressed={entry.id === current.id}
-            onClick={() => setSelected(entry.id)}
-          >
-            {label(entry.name)}
-          </Button>
-        ))}
-      </div>
+      <details className="guide-chooser" ref={chooserRef}>
+        <summary ref={chooserSummaryRef}>
+          <span>{t('راهنمای انتخابی', 'Selected guide')}</span>
+          <strong>{label(current.name)}</strong>
+          <small>{t('تغییر راهنما', 'Change guide')}</small>
+        </summary>
+        <div className="guide-choice-groups">
+          {(['manual', 'physical', 'reference'] as const).map((kind) => (
+            <section key={kind}>
+              <h3>
+                {kind === 'manual'
+                  ? t('سناریوهای بازی', 'Game scenarios')
+                  : kind === 'physical'
+                    ? t('راهنمای کارت‌های فیزیکی', 'Physical-card guides')
+                    : t('مرجع منابع', 'Source references')}
+              </h3>
+              <div className="guide-choice-options">
+                {guides
+                  .filter((entry) => entry.kind === kind)
+                  .map((entry) => (
+                    <Button
+                      key={entry.id}
+                      variant={entry.id === current.id ? 'secondary' : 'ghost'}
+                      aria-pressed={entry.id === current.id}
+                      type="button"
+                      onClick={() => {
+                        setSelected(entry.id);
+                        if (chooserRef.current) chooserRef.current.open = false;
+                        chooserSummaryRef.current?.focus({ preventScroll: true });
+                      }}
+                    >
+                      {label(entry.name)}
+                    </Button>
+                  ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </details>
       <p>
         <Badge>
           {current.kind === 'reference'

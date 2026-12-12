@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-guide';
 import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
@@ -48,6 +48,15 @@ function mount() {
   const content = () => elements(runner.value).find((node) => node.type === ScenarioGuideContent)!;
   return { runner, navigate, choose, content };
 }
+function renderGuide(props: Record<string, any>) {
+  const reader = new HookHarness(() =>
+    ScenarioGuideContent(props as Parameters<typeof ScenarioGuideContent>[0]),
+  );
+  reader.render();
+  const html = renderToStaticMarkup(reader.value);
+  reader.unmount();
+  return html;
+}
 
 beforeEach(() => {
   locale.language = 'en';
@@ -61,7 +70,7 @@ describe('bundled guide choices', () => {
     expect(view.content().props.sources).toBe(mafiaPlayDadestan10.provenance.sources);
     expect(view.content().props.guide.sections).toHaveLength(22);
     expect(text(view.runner.value)).toContain('Set up a game');
-    const markup = renderToStaticMarkup(createElement(ScenarioGuideContent, view.content().props as any));
+    const markup = renderGuide(view.content().props);
     expect(markup).toContain('one other living player or pass');
     locale.language = 'fa';
     view.runner.render();
@@ -164,7 +173,7 @@ describe('bundled guide choices', () => {
     expect(text(view.runner.value)).toContain('بازی با کارت فیزیکی');
     const selected = elements(view.runner.value).find((node) => node.props['aria-pressed'] === true)!;
     expect(text(selected)).toBe(oneNightBaseGuideEntry.guide.title.fa);
-    const html = renderToStaticMarkup(createElement(ScenarioGuideContent, view.content().props as any));
+    const html = renderGuide(view.content().props);
     expect(html).toContain(oneNightBaseGuideEntry.guide.sections[0].title.fa);
     expect(html).not.toContain(oneNightBaseGuideEntry.guide.sections[0].title.en);
   });

@@ -1,0 +1,48 @@
+.guide-chooser {
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  background: var(--surface-2, var(--surface));
+  margin-block: 1.25rem;
+}
+.guide-chooser > summary {
+  padding: 1rem 2.5rem 1rem 1rem;
+  padding-inline: 1rem 2.5rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.guide-chooser > summary > span,
+.guide-chooser > summary > small {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.guide-chooser > summary > strong {
+  color: var(--text);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.guide-choice-groups {
+  padding: 0 1rem 1rem;
+  max-block-size: 25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.guide-choice-groups h3 {
+  font-size: 0.9375rem;
+  margin-block: 1rem 0.5rem;
+}
+.guide-choice-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0.5rem;
+}
+.guide-choice-options .button {
+  text-align: start;
+  justify-content: start;
+  min-block-size: 3rem;
+  white-space: normal;
+}
+@media print {
+  .guide-chooser {
+    display: none;
+  }
+}
