@@ -1,8 +1,8 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed on December 3, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's early publication approval. Full-release acceptance remains incomplete.
+Reviewed on December 12, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [Final verification](../quality/welcome-return-live-2026-12-12.md) records the latest update; full-release acceptance remains incomplete. The owner is unavailable and requested no questions now, so pending rule decisions remain pending while independent work continues.
 
-## Problems found in the group flow
+## Problems found in earlier setup flows
 
 - Saved groups offered Edit/Delete but no direct game setup action.
 - Selecting a Standard composition disabled every saved group, even one with the right number of players.
@@ -14,9 +14,13 @@ The group-flow work adds bulk name entry, Save and choose scenario, a direct Set
 
 ## Current setup sequence
 
-From Groups, use Set up game. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its own defined abilities. In step 2, Edit roles and abilities opens those exact rules in Builder. Save and use in setup returns with the same players and card counts; Back to setup keeps edits for Resume. Review compatible earlier role choices explicitly in step 4. Create saves the deal; private reveal and starting remain separate. The [Builder local](../quality/builder-return-2026-12-02.md) and [live](../quality/builder-return-live-2026-12-02.md) receipts record that 1,681-test checkpoint, exact return, encrypted pending-edit restore and conflict handling. The latest seven-profile update has [local](../quality/scenario-launch-local-2026-12-03.md) and [live](../quality/scenario-launch-live-2026-12-03.md) evidence. Earlier manual allocation evidence retains its own build and scope.
+From Groups, use Set up game, or choose Set up a game on a definition in Scenarios. For a game separates usable definitions from Rule research. Setup shows Scenario, Roles and abilities, Players, then Assign and create. Choose I choose each player's role in the final step to assign the deck to named players. Each role includes its defined abilities. Edit roles and abilities in step 2 opens those exact rules in Builder; Save and use in setup returns to the same players/card counts, while Back/Resume keeps unfinished edits. A card or guide link carries its exact version; an earlier draft requires Use this scenario or Continue current setup. Names and counts stay until an explicit preset choice. Guide search and section navigation help find powers during play. [Current local](../quality/welcome-return-local-2026-12-12.md), [broader UX](../quality/ux-recovery-local-2026-12-12.md) and [live](../quality/welcome-return-live-2026-12-12.md) receipts retain actual checks. Earlier Builder and allocation receipts keep their own builds and scopes.
 
 ## Questions still open
+
+The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. All 376 historical reviews remain. Hannibal summary reconciliation adds a source and locators without promoting question states.
+
+Latest owner instruction, December 12, 2026: continue substantial UX/UI and TODO work independently, with no questions while the owner is unavailable. Defer pending scenario decisions until they return. Continue source review and routine technical work; silence does not approve a rule, edition commitment or acceptance result.
 
 The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Five review passes and 376 historical review records are preserved.
 
@@ -34,6 +38,15 @@ The main decisions and evidence needs are:
 Repository/owner, hosting destination, MIT for original code/art and the free manual Pages-only deployment policy are already decided. Device models can be recorded when friends actually use the site; another inventory question is not a prerequisite for useful work.
 
 ## Product and research TODOs
+
+- [x] Put Continue/New first and retain all seven other task paths in a compact disclosure.
+- [x] Separate game definitions from rule research, show actual preset sizes and open exact card/guide choices in setup with explicit draft preservation and query-only keyboard focus.
+- [x] Normalize Persian/Arabic keyboard spelling and search both translations of personal definitions.
+- [x] Add guide search, empty-result recovery, section navigation, compact selection and collapsible source references.
+- [x] Defer the question-history bundle and verify its first opening from a fresh cached tab with the host stopped.
+- [x] Restore Backup directly from welcome while locked, without an empty collection, overwrite or automatic unlock. Guard cancellation, stale ownership and metadata races; remember the last collection and return successful restore to Games.
+- [x] Independently compare all seven manual guide bodies and 13 presets, and register Hannibal complete-caption evidence with seven current summary corrections while preserving unknowns.
+- [x] Pass 1,923 local tests, verify final host-absent encrypted restore/replay and all 60 live hashes, then disable Actions again. Keep physical-device/human/full-release gates open.
 
 - [x] Make scenario, role deck, named players and assignment four visible setup steps. Keep manual role choice before game creation and preserve each role's defined abilities.
 - [x] Add an explicit role choice beside each player, bounded remaining-card filling, exact-deck validation and recoverable saved manual choices.

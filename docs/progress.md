@@ -1,6 +1,16 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `bb85c38` (runtime `6e61185`), artifact `e312d90`, deployed December 3, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f97660e`, artifact `f151a83`, build `cf48abce084f3913380a`, deployed December 12, 2026. Later documentation commits do not change that runtime.
+
+## Scenario choice, guides and welcome recovery, December 12, 2026
+
+The update prioritizes game actions, separates seven game definitions from 29 research dossiers, carries exact card/guide choices into setup with explicit draft review, restores focus after query-only navigation, normalizes Persian/Arabic search and searches both personal-definition translations. Guides have local search, section navigation and compact selection. Question history is deferred and remains precached. Welcome restores without an empty collection or unlocking existing data, isolates replay validation, guards stale operations/metadata, remembers the selected collection and returns successful restore to Games. Cancel and ordinary unlock keep a current game link.
+
+All 1,923 tests in 139 files passed on Node 24.23.0, with TypeScript/build, 57 essential hashes, 300 contrast checks and root/subdirectory paths. Final build `cf48abce084f3913380a` restored encrypted gzip v2 with the verified preview host absent, retained the previous collection, replayed two events, reopened its 22-section guide and loaded all 177 active questions. The browser process stayed running. A live cross-collection return issue found in the first deployment was fixed and independently tested before the second publication. [Final local](../quality/welcome-return-local-2026-12-12.md), [broader UX](../quality/ux-recovery-local-2026-12-12.md), [initial live](../quality/ux-recovery-live-2026-12-12.md) and [final live](../quality/welcome-return-live-2026-12-12.md) receipts preserve those distinct scopes.
+
+Manual Pages run `49018038095` succeeded. All 60 HTTPS file sizes and hashes match. Existing collection/game data, three-event Looney replay and its 17-section guide survived; all eleven original collection IDs remained through separate restore additions. Final confirmed-entry checks cleared the old route while keeping the restored collection locked, then replayed after explicit opening and refresh. Actions is disabled again, with no build/test CI.
+
+Independent guide review compared seven English bodies, critical Persian clauses and all 13 exact presets without a material mismatch. Hannibal complete-caption reconciliation registers one new source and seven current summary corrections, preserving all roles and question states. The registry has 206 sources. Active questions are 177 with 158 incomplete; raw history retains 178/159 and 376 reviews. Full-release checks still refuse 45 pre-publication and 46 post-publication conditions. Device/process/accessibility/print/human studies and pending rules remain open. The owner requested independent work without questions while unavailable.
 
 ## Seven manual profiles and optional passwords, December 3, 2026
 

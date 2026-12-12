@@ -1,5 +1,7 @@
 # Open research questions, 2026-12-02
 
+December 12, 2026 scope note: The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. All 376 historical reviews remain. Hannibal summary reconciliation adds a source and locators without promoting question states. The source registry now contains 206 records. The full-caption Hannibal source and current summary corrections do not close publisher-edition questions. The owner is unavailable and requested no questions now; accepted table choices remain recorded separately and unanswered proposals are not rules.
+
 This snapshot contains every current numbered research entry that is not `verified`: **159 entries**, comprising **109 `partial`**, **25 `unresolved`** and **25 `version-dependent`**. The other 19 current entries are documented within their selected profiles and are excluded. There are 178 current entries and 376 dated review records in total.
 
 The list comes from the actual [current review selection](../src/features/catalog/questionReviews.ts), with five registered passes across seven bundles. Later passes replace the current answer for the same original number; earlier evidence remains history. A local runtime check confirmed the counts and original identities before this document was generated. This document changes no answer, rule, status, support claim or source record.

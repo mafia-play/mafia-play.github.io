@@ -6,6 +6,6 @@ The old page remained on its earlier build until normal closure of every Pages c
 
 After closing that collection, direct welcome restore validated the local encrypted, compressed version-2 file. It restored a separate encrypted collection without unlocking the earlier collections. All eleven earlier collection IDs remained and the new twelfth ID was selected. Explicit opening retained the imported two-event game and its 22-section Dadsetan guide; replay verified.
 
-That cross-collection check exposed a return-flow issue: restoring while locked on an earlier game URL retained the earlier route after opening the new collection. Back to games recovered without data loss. The bounded correction has separate [local welcome return evidence](welcome-return-local-2026-12-12.md); this receipt preserves what this first deployment actually did.
+That cross-collection check exposed a return-flow issue: restoring while locked on an earlier game URL retained the earlier route after opening the new collection. Back to games recovered without data loss. The bounded correction has separate [local welcome return evidence](welcome-return-local-2026-12-12.md); the [final deployment](welcome-return-live-2026-12-12.md) verifies its live behavior. This receipt preserves what this first deployment actually did.
 
 This is an in-session Chromium observation on HTTPS. It does not prove physical-device, browser/device termination, interrupted update, accessibility, performance or moderator/novice acceptance. The full-release record remains incomplete.
