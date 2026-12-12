@@ -6,6 +6,7 @@ import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
 import { projectScenarios } from './catalog/builtins';
 import { ScenarioGuideContent } from './ScenarioGuideContent';
+import { scenarioSetupPath } from './setup/scenarioSetupIntent';
 import './bundled-scenario-guides.css';
 
 const guides = [
@@ -124,7 +125,7 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
               'In setup, select this scenario and a player preset. Keep the separate moderator outside the player list.',
             )}
           </p>
-          <Button icon="plus" onClick={() => navigate('/new')}>
+          <Button icon="plus" onClick={() => navigate(scenarioSetupPath(current.id))}>
             {t('آماده‌سازی بازی', 'Set up a game')}
           </Button>
         </>

@@ -35,6 +35,7 @@ import { sameJson } from '../domain/safety';
 import { createSetupBuilderRequest } from './setup/setupBuilderRequest';
 import { withSetupBuilderRequest } from './setup/setupBuilderTransfer';
 import { setupBuilderPath, setupOriginOf } from './setup/setupBuilderRoutes';
+import './setup-scenario-intent.css';
 const keyOf = (s: ScenarioDefinition) => `${s.id}@${s.version}`;
 const setupSteps = ['rules', 'roles', 'players', 'review'] as const;
 type SetupStep = (typeof setupSteps)[number];
@@ -46,6 +47,7 @@ export function SetupPage({
   groupId,
   task,
   initialStep,
+  initialScenarioKey,
 }: {
   navigate: (path: string) => void;
   copyId?: string;
@@ -53,6 +55,7 @@ export function SetupPage({
   groupId?: string;
   task?: 'distributor';
   initialStep?: 'roles';
+  initialScenarioKey?: string;
 }) {
   const app = useApp();
   const { t, n, prefs } = usePrefs();
@@ -64,6 +67,17 @@ export function SetupPage({
   const originKey = setupRouteKey(copyId, favoriteId, task, groupId);
   const draftId = setupDraftId(copyId, favoriteId, task, groupId);
   const legacyId = legacySetupDraftId(copyId, favoriteId, task, groupId);
+  const requestedCandidates =
+    !copyId && !favoriteId && !groupId && !task && initialScenarioKey
+      ? [manualScenario, ...projectScenarios, ...app.scenarios.map((entry) => entry.value)].filter(
+          (entry) => keyOf(entry) === initialScenarioKey,
+        )
+      : [];
+  const ambiguousScenarioIntent = requestedCandidates.length > 1;
+  const requestedScenario = ambiguousScenarioIntent ? undefined : requestedCandidates[0];
+  const initialPreset =
+    requestedScenario?.presets.find((preset) => preset.playerCount === 10) || requestedScenario?.presets[0];
+  const initialPlayerCount = initialPreset?.playerCount ?? 10;
   const draft = useDraft<SetupDraft>(
     draftId,
     () => ({
@@ -74,16 +88,20 @@ export function SetupPage({
         ? keyOf(source.scenario)
         : requestedFavorite
           ? `${requestedFavorite.value.scenarioId}@${requestedFavorite.value.scenarioVersion}`
-          : keyOf(manualScenario),
+          : keyOf(requestedScenario || manualScenario),
       mode:
         source?.mode ||
-        (task === 'distributor' && !copyId && !favoriteId && !groupId ? 'distributor' : 'custom'),
-      presetId: source?.presetId || null,
+        (task === 'distributor' && !copyId && !favoriteId && !groupId
+          ? 'distributor'
+          : initialPreset
+            ? 'standard'
+            : 'custom'),
+      presetId: source?.presetId || initialPreset?.id || null,
       players: source
         ? source.players.map(({ id, name }) => ({ id, name }))
         : requestedGroup
           ? requestedGroup.value.players.map((player) => ({ ...player }))
-          : Array.from({ length: requestedFavorite?.value.playerCount ?? 10 }, (_, i) => ({
+          : Array.from({ length: requestedFavorite?.value.playerCount ?? initialPlayerCount }, (_, i) => ({
               id: newId('player'),
               name: `${t('بازیکن', 'Player')} ${i + 1}`,
             })),
@@ -93,7 +111,11 @@ export function SetupPage({
           ? { ...requestedFavorite.value.roleCounts }
           : requestedGroup
             ? defaultCounts(manualScenario, requestedGroup.value.players.length)
-            : { citizen: 7, mafia: 3, independent: 0 },
+            : initialPreset
+              ? Object.fromEntries(initialPreset.roles.map((role) => [role.roleId, role.count]))
+              : requestedScenario
+                ? defaultCounts(requestedScenario, initialPlayerCount)
+                : { citizen: 7, mafia: 3, independent: 0 },
       method: 'random',
       favoriteId: requestedFavorite?.id ?? null,
       favoriteRevision: requestedFavorite?.revision ?? null,
@@ -104,6 +126,8 @@ export function SetupPage({
     validSetupDraft,
   );
   const [busy, setBusy] = useState(false);
+  const [savingScenarioIntent, setSavingScenarioIntent] = useState(false);
+  const [scenarioIntentDismissed, setScenarioIntentDismissed] = useState(false);
   const [recovering, setRecovering] = useState(false);
   const recoveringRef = useRef(false);
   const [quickStep, setQuickStep] = useState<SetupStep>(initialStep || 'rules');
@@ -146,6 +170,14 @@ export function SetupPage({
     setRecovering(false);
   }, [scope]);
   const d = draft.value;
+  const requestedScenarioPending =
+    !!initialScenarioKey &&
+    !copyId &&
+    !favoriteId &&
+    !groupId &&
+    !task &&
+    !scenarioIntentDismissed &&
+    (!requestedScenario || d.scenarioKey !== keyOf(requestedScenario));
   const available = useMemo(() => {
     // A recovered draft keeps its exact definition and deck. Retired exercises
     // are not offered when creating a fresh game and never replace user data.
@@ -266,6 +298,7 @@ export function SetupPage({
     draft.conflict ||
     requestedMissing ||
     requestedGroupMissing ||
+    requestedScenarioPending ||
     (!!d.groupId && d.groupScenarioChosen === false) ||
     scenarioMissing ||
     !d.name.trim() ||
@@ -317,6 +350,35 @@ export function SetupPage({
       favoriteRevision: null,
       groupScenarioChosen: true,
     });
+  };
+  const finishScenarioIntent = async (apply: boolean) => {
+    if (
+      !isCurrent() ||
+      inFlight.current ||
+      recoveringRef.current ||
+      !draft.ready ||
+      draft.conflict ||
+      app.saving
+    )
+      return;
+    if (apply) {
+      if (!requestedScenario) return;
+      selectScenario(keyOf(requestedScenario));
+    }
+    inFlight.current = true;
+    setSavingScenarioIntent(true);
+    setBusy(true);
+    try {
+      if (!(await draft.flush()) || !isCurrent()) return;
+      setScenarioIntentDismissed(true);
+      navigate('/new');
+    } finally {
+      inFlight.current = false;
+      if (isCurrent()) {
+        setBusy(false);
+        setSavingScenarioIntent(false);
+      }
+    }
   };
   const openBuilder = async (resume = false) => {
     if (
@@ -553,11 +615,62 @@ export function SetupPage({
               onClick={() => void create()}
               disabled={creationBlocked || (quick && quickStep !== 'review')}
             >
-              {busy ? t('در حال ساخت…', 'Creating…') : t('ساخت بازی', 'Create game')}
+              {busy
+                ? savingScenarioIntent
+                  ? t('در حال ذخیره…', 'Saving…')
+                  : t('در حال ساخت…', 'Creating…')
+                : t('ساخت بازی', 'Create game')}
             </Button>
           </>
         }
       />
+      {requestedScenarioPending && (
+        <section
+          className="notice notice-accent setup-scenario-intent"
+          aria-label={t('سناریوی انتخاب‌شده', 'Selected scenario')}
+        >
+          <h2>
+            {requestedScenario
+              ? requestedScenario.name[prefs.language]
+              : ambiguousScenarioIntent
+                ? t('دو مجموعه قواعد با یک نسخه', 'More than one ruleset uses this version')
+                : t('نسخه انتخاب‌شده پیدا نشد', 'The selected version was not found')}
+          </h2>
+          <p>
+            {requestedScenario
+              ? t(
+                  'پیش‌نویس قبلی‌ات حفظ شده است. این سناریو را با همین نام‌ها انتخاب کن یا آماده‌سازی فعلی را ادامه بده. تعداد بازیکنان بدون انتخاب ترکیب تازه تغییر نمی‌کند.',
+                  'Your earlier draft is preserved. Use this scenario with the same names, or continue your current setup. Player count changes only when you choose a different preset.',
+                )
+              : ambiguousScenarioIntent
+                ? t(
+                    'برای این نسخه، بیش از یک مجموعه قواعد ذخیره شده است. چیزی جایگزین نشده؛ آماده‌سازی فعلی را ادامه بده یا شماره نسخه شخصی را در سناریوساز تغییر بده.',
+                    'More than one ruleset uses this version. Nothing was replaced. Continue your current setup, or give the personal version a different version number in Builder.',
+                  )
+                : t(
+                    'این پیوند پیش‌نویس یا بازی قبلی را تغییر نداده است. می‌توانی نسخه را وارد کنی یا آماده‌سازی فعلی را ادامه بدهی.',
+                    'This link has not changed your draft or any game. Import the version or continue your current setup.',
+                  )}
+          </p>
+          <div className="actions">
+            {requestedScenario && (
+              <Button
+                disabled={!draft.ready || draft.conflict || busy || recovering || app.saving}
+                onClick={() => void finishScenarioIntent(true)}
+              >
+                {t('استفاده از این سناریو', 'Use this scenario')}
+              </Button>
+            )}
+            <Button
+              variant="secondary"
+              disabled={busy || recovering || app.saving || draft.conflict}
+              onClick={() => void finishScenarioIntent(false)}
+            >
+              {t('ادامه آماده‌سازی فعلی', 'Continue current setup')}
+            </Button>
+          </div>
+        </section>
+      )}
       <section className="setup-journey" aria-label={t('گام‌های آماده‌سازی', 'Setup steps')}>
         <p>
           {t(
@@ -1234,7 +1347,11 @@ export function SetupPage({
               onClick={() => void create()}
               disabled={creationBlocked || (quick && quickStep !== 'review')}
             >
-              {busy ? t('در حال ساخت…', 'Creating…') : t('ساخت بازی و ورود', 'Create and open game')}
+              {busy
+                ? savingScenarioIntent
+                  ? t('در حال ذخیره…', 'Saving…')
+                  : t('در حال ساخت…', 'Creating…')
+                : t('ساخت بازی و ورود', 'Create and open game')}
             </Button>
             <Button
               variant="ghost"

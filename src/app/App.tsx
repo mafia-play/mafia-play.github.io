@@ -19,6 +19,7 @@ import { getOfflineStatus, type OfflineStatus } from '../offline/client';
 import { Dashboard } from '../features/Dashboard';
 import { setupRouteKey } from './setup';
 import { parseSetupBuilderRoute, setupOriginRouteKey } from '../features/setup/setupBuilderRoutes';
+import { parseScenarioSetupIntent } from '../features/setup/scenarioSetupIntent';
 const SetupPage = lazy(() =>
   import('../features/SetupPage').then((module) => ({ default: module.SetupPage })),
 );
@@ -163,6 +164,7 @@ function Shell({
   const [compact, setCompact] = useState(() => matchMedia('(max-width: 900px)').matches);
   const [path, query = ''] = route.split('?');
   const parameters = new URLSearchParams(query);
+  const scenarioIntent = parseScenarioSetupIntent(parameters);
   const go = (next: string) => {
     if (menu && next === route) restoreFocusRef.current = 'main';
     setMenu(false);
@@ -240,21 +242,31 @@ function Shell({
             ?.label ?? t('مافیابازی', 'Mafia Play'));
   let content: ReactNode;
   if (path === '/') content = <Dashboard navigate={go} />;
+  else if (path === '/new' && scenarioIntent === null)
+    content = (
+      <Empty
+        title={t('نشانی سناریو معتبر نیست', 'This scenario link is invalid')}
+        action={<Button onClick={() => go('/new')}>{t('آماده‌سازی بازی', 'Game setup')}</Button>}
+      >
+        {t('سناریو را از فهرست برنامه انتخاب کن.', 'Choose a scenario from the app’s library.')}
+      </Empty>
+    );
   else if (path === '/new')
     content = (
       <SetupPage
-        key={setupRouteKey(
+        key={`${setupRouteKey(
           parameters.get('copy') || undefined,
           parameters.get('favorite') || undefined,
           parameters.get('task') === 'distributor' ? 'distributor' : undefined,
           parameters.get('group') || undefined,
-        )}
+        )}${scenarioIntent ? `:scenario:${encodeURIComponent(scenarioIntent)}` : ''}`}
         navigate={go}
         copyId={parameters.get('copy') || undefined}
         favoriteId={parameters.get('favorite') || undefined}
         groupId={parameters.get('group') || undefined}
         task={parameters.get('task') === 'distributor' ? 'distributor' : undefined}
         initialStep={parameters.get('step') === 'roles' ? 'roles' : undefined}
+        initialScenarioKey={scenarioIntent || undefined}
       />
     );
   else if (path.startsWith('/game/')) {
@@ -272,8 +284,8 @@ function Shell({
         )}
       </Empty>
     );
-  } else if (path === '/scenarios') content = <LibraryPage kind="scenarios" navigate={go} />;
-  else if (path === '/roles') content = <LibraryPage kind="roles" navigate={go} />;
+  } else if (path === '/scenarios') content = <LibraryPage key="scenarios" kind="scenarios" navigate={go} />;
+  else if (path === '/roles') content = <LibraryPage key="roles" kind="roles" navigate={go} />;
   else if (path === '/builder' || path.startsWith('/builder/')) {
     let scenarioId: string | undefined;
     try {

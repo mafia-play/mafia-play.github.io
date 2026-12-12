@@ -1,0 +1,26 @@
+.setup-scenario-intent {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.1rem;
+  border-inline-start: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+.setup-scenario-intent > h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.setup-scenario-intent > p {
+  margin: 0;
+  line-height: 1.8;
+}
+.setup-scenario-intent > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.6rem;
+}
+.setup-scenario-intent > .actions > .button {
+  flex: 1 1 12rem;
+  min-block-size: 2.75rem;
+}

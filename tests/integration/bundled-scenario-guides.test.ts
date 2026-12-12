@@ -143,7 +143,7 @@ describe('bundled guide choices', () => {
       (node) => node.type === Button && text(node) === 'Set up a game',
     )!;
     setup.props.onClick();
-    expect(view.navigate).toHaveBeenCalledExactlyOnceWith('/new');
+    expect(view.navigate).toHaveBeenCalledExactlyOnceWith('/new?scenario=mafia-persian-russian-base%401.0.0');
     locale.language = 'fa';
     view.runner.render();
     expect(view.content().props.guide).toBe(mafiaPersianRussianBase.guide);

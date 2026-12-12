@@ -55,7 +55,13 @@ function fieldControl(tree: ReactNode, label: string): ReactElement<Props> {
 }
 const mounted: HookHarness<ReactNode>[] = [];
 function mount(
-  options: { favoriteId?: string; copyId?: string; groupId?: string; task?: 'distributor' } = {},
+  options: {
+    favoriteId?: string;
+    copyId?: string;
+    groupId?: string;
+    task?: 'distributor';
+    initialScenarioKey?: string;
+  } = {},
 ) {
   const navigate = vi.fn();
   const runner = new HookHarness<ReactNode>(() => SetupPage({ navigate, ...options }));
@@ -82,6 +88,119 @@ beforeEach(() => {
   };
 });
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
+
+describe('scenario links into setup', () => {
+  const action = (runner: HookHarness<ReactNode>, label: string) =>
+    elements(runner.value).find((node) => node.props.children === label)!;
+
+  it('prepares the exact six-player variant on a fresh draft without creating a game', () => {
+    mount({ initialScenarioKey: 'mafia-play-jester6-any-vote@1.0.0' });
+    expect(bridge.draftKey).toBe('draft.setup-v2.new');
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-play-jester6-any-vote@1.0.0',
+      mode: 'standard',
+      presetId: 'jester6',
+      counts: { don: 1, doctor: 1, citizen: 3, jester: 1 },
+    });
+    expect(bridge.draft.value.players).toHaveLength(6);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+    expect(bridge.app.command).not.toHaveBeenCalled();
+  });
+
+  it('preserves an existing draft until the requested scenario is explicitly used', async () => {
+    const first = mount();
+    fieldControl(first.runner.value, 'Game name').props.onChange({
+      target: { value: 'TEST_ONLY retained names' },
+    });
+    const before = structuredClone(bridge.draft.value);
+    const { runner, navigate } = mount({ initialScenarioKey: 'mafia-play-classic10@1.0.0' });
+    expect(bridge.draft.value).toEqual(before);
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+    action(runner, 'Use this scenario').props.onClick();
+    await runner.settle();
+    expect(bridge.draft.value.players).toEqual(before.players);
+    expect(bridge.draft.value.name).toBe(before.name);
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'mafia-play-classic10@1.0.0',
+      mode: 'standard',
+      presetId: 'classic10',
+      counts: { don: 1, mafia: 2, doctor: 1, detective: 1, citizen: 5 },
+    });
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/new');
+  });
+
+  it('keeps the roster size when the requested preset has a different size', async () => {
+    mount();
+    const before = structuredClone(bridge.draft.value.players);
+    const { runner } = mount({ initialScenarioKey: 'mafia-play-jester6-night@1.0.0' });
+    action(runner, 'Use this scenario').props.onClick();
+    await runner.settle();
+    expect(bridge.draft.value.players).toEqual(before);
+    expect(bridge.draft.value.players).toHaveLength(10);
+    expect(bridge.draft.value.scenarioKey).toBe('mafia-play-jester6-night@1.0.0');
+    expect(bridge.draft.value.presetId).toBeNull();
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+  });
+
+  it('can keep the earlier setup and clear the declined link after saving', async () => {
+    mount();
+    const before = structuredClone(bridge.draft.value);
+    const { runner, navigate } = mount({ initialScenarioKey: 'mafia-play-dadestan10@1.0.0' });
+    action(runner, 'Continue current setup').props.onClick();
+    await runner.settle();
+    expect(bridge.draft.value).toEqual(before);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/new');
+    expect(elements(runner.value).some((node) => node.props.children === 'Use this scenario')).toBe(false);
+  });
+
+  it('keeps the requested review open if the earlier draft cannot finish saving', async () => {
+    mount();
+    const before = structuredClone(bridge.draft.value);
+    bridge.draft.flush = vi.fn(async () => false);
+    const { runner, navigate } = mount({ initialScenarioKey: 'mafia-play-dadestan10@1.0.0' });
+    action(runner, 'Continue current setup').props.onClick();
+    await runner.settle();
+    expect(navigate).not.toHaveBeenCalled();
+    expect(bridge.draft.value).toEqual(before);
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+  });
+
+  it('does not create an unavailable or retired linked definition', () => {
+    const { runner } = mount({ initialScenarioKey: 'moderator-workshop@1.0.0' });
+    expect(bridge.draft.value.scenarioKey).toBe('custom-manual@1.0.0');
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+    expect(elements(runner.value).some((node) => node.props.children === 'Use this scenario')).toBe(false);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+  });
+
+  it('does not silently choose between bundled and personal definitions sharing a version', () => {
+    bridge.app.scenarios = [
+      {
+        id: 'TEST_ONLY_alias',
+        revision: 1,
+        value: { ...mafiaPersianRussianBase, id: 'mafia-play-jester6-night', version: '1.0.0' },
+      },
+    ];
+    const { runner } = mount({ initialScenarioKey: 'mafia-play-jester6-night@1.0.0' });
+    expect(bridge.draft.value.scenarioKey).toBe('custom-manual@1.0.0');
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+    expect(elements(runner.value).some((node) => node.props.children === 'Use this scenario')).toBe(false);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+  });
+
+  it('refuses a late apply action while the saved draft is conflicted', () => {
+    mount();
+    const { runner } = mount({ initialScenarioKey: 'mafia-play-classic10@1.0.0' });
+    const before = structuredClone(bridge.draft.value);
+    bridge.draft.conflict = true;
+    runner.render();
+    expect(action(runner, 'Use this scenario').props.disabled).toBe(true);
+    action(runner, 'Use this scenario').props.onClick();
+    runner.render();
+    expect(bridge.draft.value).toEqual(before);
+    expect(action(runner, 'Create game').props.disabled).toBe(true);
+  });
+});
 
 describe('saved group setup flow', () => {
   const savedGroup = (id = 'TEST_ONLY_group', count = 9) => ({

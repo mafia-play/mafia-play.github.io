@@ -25,6 +25,7 @@ import { ScenarioGlyph } from './catalog/ScenarioGlyph';
 import { WinPlayerSelectorSummary } from './catalog/WinPlayerSelectorEditor';
 import { DeferredEffectSummary } from './catalog/DeferredEffectEditor';
 import { ScenarioGuideContent } from './ScenarioGuideContent';
+import { scenarioSetupPath } from './setup/scenarioSetupIntent';
 import './catalog/catalog.css';
 
 type Selection = {
@@ -93,6 +94,8 @@ function ResearchSources({ ids }: { ids: readonly string[] }) {
 }
 function DefinitionSupport({ scenario }: { scenario: ScenarioDefinition }) {
   const { t } = usePrefs();
+  if (scenario.execution === 'manual')
+    return <Badge tone="accent">{t('گردانندگی دستی', 'Manual moderation')}</Badge>;
   const count = supportedPhaseIds(scenario).length;
   return (
     <Badge tone={count ? 'accent' : 'warn'}>
@@ -219,7 +222,7 @@ export function LibraryPage({
   const { scenarios, session, deleteDocument, saving, report } = useApp();
   const { t, n, prefs } = usePrefs();
   const [query, setQuery] = useState(''),
-    [origin, setOrigin] = useState('all'),
+    [origin, setOrigin] = useState(kind === 'scenarios' ? 'game' : 'all'),
     [scenarioFilter, setScenarioFilter] = useState('all'),
     [teamFilter, setTeamFilter] = useState('all');
   const [pageWindow, setPageWindow] = useState({ key: '', limit: 24 });
@@ -238,58 +241,86 @@ export function LibraryPage({
     () => productResearchScenarios.filter((s) => matchesSearch(query, s.name, s.creator, s.id)),
     [query],
   );
-  const personalRoles = scenarios
-    .flatMap((s) => s.value.roles.map((role) => ({ doc: s, role, origin: roleOrigin(s.value, role.id) })))
-    .filter(
-      ({ doc, role, origin }) =>
-        (scenarioFilter === 'all' || doc.value.id === scenarioFilter) &&
-        (teamFilter === 'all' || role.teamId === teamFilter) &&
-        matchesSearch(
-          query,
-          role.name.fa,
-          role.name.en,
-          role.description.fa,
-          role.description.en,
-          doc.value.name.fa,
-          doc.value.name.en,
-          ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
-        ),
-    );
-  const researchRoles = research.roles.filter(
-    (r) =>
-      (scenarioFilter === 'all' || r.scenarioId === scenarioFilter) &&
-      (teamFilter === 'all' || r.team === teamFilter) &&
+  const personalRoleIndex = useMemo(
+    () =>
+      kind === 'roles'
+        ? scenarios.flatMap((s) =>
+            s.value.roles.map((role) => ({ doc: s, role, origin: roleOrigin(s.value, role.id) })),
+          )
+        : [],
+    [kind, scenarios],
+  );
+  const personalRoles = personalRoleIndex.filter(
+    ({ doc, role, origin }) =>
+      (scenarioFilter === 'all' || doc.value.id === scenarioFilter) &&
+      (teamFilter === 'all' || role.teamId === teamFilter) &&
       matchesSearch(
         query,
-        r.name,
-        r.english,
-        r.description,
-        research.scenarios.find((s) => s.id === r.scenarioId)?.name ?? '',
+        role.name.fa,
+        role.name.en,
+        role.description.fa,
+        role.description.en,
+        doc.value.name.fa,
+        doc.value.name.en,
+        ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
       ),
   );
+  const researchRoles =
+    kind === 'roles'
+      ? research.roles.filter(
+          (r) =>
+            (scenarioFilter === 'all' || r.scenarioId === scenarioFilter) &&
+            (teamFilter === 'all' || r.team === teamFilter) &&
+            matchesSearch(
+              query,
+              r.name,
+              r.english,
+              r.description,
+              research.scenarios.find((s) => s.id === r.scenarioId)?.name ?? '',
+            ),
+        )
+      : [];
   const matchingProjects = projectScenarios.filter((s) =>
     matchesSearch(query, s.name.fa, s.name.en, s.description.fa, s.description.en, s.id),
   );
-  const projectRoles = projectScenarios
-    .flatMap((s) => s.roles.map((role) => ({ scenario: s, role, origin: roleOrigin(s, role.id) })))
-    .filter(
-      ({ scenario: s, role, origin }) =>
-        (scenarioFilter === 'all' || s.id === scenarioFilter) &&
-        (teamFilter === 'all' || role.teamId === teamFilter) &&
-        matchesSearch(
-          query,
-          role.name.fa,
-          role.name.en,
-          role.description.fa,
-          role.description.en,
-          s.name.fa,
-          s.name.en,
-          ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
-        ),
-    );
+  const projectRoleIndex = useMemo(
+    () =>
+      kind === 'roles'
+        ? projectScenarios.flatMap((s) =>
+            s.roles.map((role) => ({ scenario: s, role, origin: roleOrigin(s, role.id) })),
+          )
+        : [],
+    [kind],
+  );
+  const projectRoles = projectRoleIndex.filter(
+    ({ scenario: s, role, origin }) =>
+      (scenarioFilter === 'all' || s.id === scenarioFilter) &&
+      (teamFilter === 'all' || role.teamId === teamFilter) &&
+      matchesSearch(
+        query,
+        role.name.fa,
+        role.name.en,
+        role.description.fa,
+        role.description.en,
+        s.name.fa,
+        s.name.en,
+        ...(origin ? [roleOriginText(origin, 'fa'), roleOriginText(origin, 'en')] : []),
+      ),
+  );
   const showResearch = origin === 'all' || origin === 'research',
-    showPersonal = origin === 'all' || origin === 'personal',
-    showProject = origin === 'all' || origin === 'project';
+    showPersonal = origin === 'all' || origin === 'personal' || origin === 'game',
+    showProject = origin === 'all' || origin === 'project' || origin === 'game';
+  const resetFilters = () => {
+    setQuery('');
+    setOrigin(kind === 'scenarios' ? 'game' : 'all');
+    setScenarioFilter('all');
+    setTeamFilter('all');
+  };
+  const filtered =
+    !!query ||
+    origin !== (kind === 'scenarios' ? 'game' : 'all') ||
+    scenarioFilter !== 'all' ||
+    teamFilter !== 'all';
   const count =
     kind === 'scenarios'
       ? (showResearch ? researchScenarios.length : 0) +
@@ -359,7 +390,10 @@ export function LibraryPage({
         title={kind === 'scenarios' ? t('سناریوها', 'Scenarios') : t('نقش‌ها', 'Roles')}
         description={
           kind === 'scenarios'
-            ? t('نقش‌ها و قوانین هر سناریو را ببین.', 'Explore each scenario’s roles and rules.')
+            ? t(
+                'سناریوی بازی را انتخاب کن، قواعدش را بخوان و بازیکنانت را آماده کن.',
+                'Choose a scenario, read its rules and prepare your players.',
+              )
             : t('توانایی و محدودیت هر نقش را ببین.', 'Explore each role’s abilities and limits.')
         }
         actions={
@@ -373,6 +407,29 @@ export function LibraryPage({
           </>
         }
       />
+      {kind === 'scenarios' && (
+        <nav className="catalog-scope" aria-label={t('نوع سناریوها', 'Scenario collection')}>
+          <button type="button" aria-pressed={origin === 'game'} onClick={() => setOrigin('game')}>
+            <Icon name="cards" size={22} />
+            <span>
+              <strong>{t('برای بازی', 'For a game')}</strong>
+              <small>
+                {n(projectScenarios.length + scenarios.length)}{' '}
+                {t('سناریوی قابل آماده‌سازی', 'scenario definitions')}
+              </small>
+            </span>
+          </button>
+          <button type="button" aria-pressed={origin === 'research'} onClick={() => setOrigin('research')}>
+            <Icon name="book" size={22} />
+            <span>
+              <strong>{t('پژوهش قواعد', 'Rule research')}</strong>
+              <small>
+                {n(productResearchScenarios.length)} {t('پرونده و منابع', 'dossiers and sources')}
+              </small>
+            </span>
+          </button>
+        </nav>
+      )}
       <details className="catalog-notice catalog-help">
         <summary>{t('درباره وضعیت سناریوها', 'About scenario support')}</summary>
         <p>
@@ -395,12 +452,18 @@ export function LibraryPage({
         />
         <Field label={t('دسته', 'Category')}>
           <select value={origin} onChange={(e) => setOrigin(e.target.value)}>
+            {kind === 'scenarios' && <option value="game">{t('برای بازی', 'For a game')}</option>}
             <option value="all">{t('همه', 'All')}</option>
             <option value="personal">{t('سناریوهای من', 'My scenarios')}</option>
             {projectScenarios.length > 0 && <option value="project">{t('برنامه', 'Bundled')}</option>}
             <option value="research">{t('پژوهشی', 'Research')}</option>
           </select>
         </Field>
+        {filtered && (
+          <Button type="button" variant="ghost" onClick={resetFilters}>
+            {t('پاک کردن فیلترها', 'Reset filters')}
+          </Button>
+        )}
         {kind === 'roles' && (
           <>
             <Field label={t('سناریو', 'Scenario')}>
@@ -454,9 +517,30 @@ export function LibraryPage({
         {n(count)} {kind === 'scenarios' ? t('سناریو', 'scenarios') : t('نقش', 'roles')}
       </p>
       {!count && (
-        <Empty icon="search" title={t('موردی پیدا نشد', 'No matching records')}>
+        <Empty
+          icon="search"
+          title={t('موردی پیدا نشد', 'No matching records')}
+          action={
+            <Button type="button" variant="secondary" onClick={resetFilters}>
+              {t('نمایش دوباره همه', 'Show all again')}
+            </Button>
+          }
+        >
           {t('فیلترها یا عبارت جست‌وجو را تغییر دهید.', 'Change your search or filters.')}
         </Empty>
+      )}
+      {kind === 'scenarios' && !count && origin === 'game' && researchScenarios.length > 0 && (
+        <div className="catalog-notice">
+          <p>
+            {t(
+              'برای این نام، منابع پژوهشی داریم؛ قواعد کامل بازی هنوز در فهرست آماده‌سازی نیست.',
+              'This name has research sources; a complete game definition is not yet available in setup.',
+            )}
+          </p>
+          <Button type="button" variant="secondary" onClick={() => setOrigin('research')}>
+            {t('دیدن منابع مرتبط', 'View matching research')}
+          </Button>
+        </div>
       )}
       {!session && origin === 'personal' && (
         <p>
@@ -473,7 +557,7 @@ export function LibraryPage({
             <article className="catalog-card" key={projectBuilderId(s)}>
               <div className="catalog-card-head">
                 <div className="catalog-emblem">
-                  <Icon name="book" size={29} />
+                  <ScenarioGlyph id={s.id} name={label(s.name)} />
                 </div>
                 <h2>{label(s.name)}</h2>
               </div>
@@ -483,9 +567,22 @@ export function LibraryPage({
               </div>
               <p>{label(s.description)}</p>
               <p className="catalog-meta">
-                <bdi>{s.version}</bdi> · {n(s.roles.length)} {t('نقش', 'roles')}
+                <bdi>{s.version}</bdi> · {n(s.roles.length)} {t('نوع نقش', 'role types')}
               </p>
+              {s.presets.length > 0 && (
+                <p className="catalog-preset-counts">
+                  <Icon name="users" size={17} />
+                  <span>
+                    {t('ترکیب آماده', 'Presets')}:{' '}
+                    {[...new Set(s.presets.map((preset) => preset.playerCount))].map(n).join(' · ')}{' '}
+                    {t('بازیکن', 'players')}
+                  </span>
+                </p>
+              )}
               <div className="actions">
+                <Button type="button" icon="play" onClick={() => navigate(scenarioSetupPath(scenarioKey(s)))}>
+                  {t('آماده‌سازی بازی', 'Set up a game')}
+                </Button>
                 <Button
                   variant="secondary"
                   onClick={() =>
@@ -570,6 +667,13 @@ export function LibraryPage({
                 <bdi>{s.value.version}</bdi> · {n(s.value.roles.length)} {t('نقش', 'roles')}
               </p>
               <div className="actions">
+                <Button
+                  type="button"
+                  icon="play"
+                  onClick={() => navigate(scenarioSetupPath(scenarioKey(s.value)))}
+                >
+                  {t('آماده‌سازی بازی', 'Set up a game')}
+                </Button>
                 <Button
                   variant="secondary"
                   onClick={() => setSelected({ type: 'scenario', personal: true, id: s.id })}

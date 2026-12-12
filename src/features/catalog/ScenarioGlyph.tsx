@@ -3,6 +3,13 @@ import { RoleGlyph, type RoleGlyphName } from '../../ui/RoleGlyph';
 
 // Editorial cover symbols only. They do not define roles, teams or rules.
 const artwork: Readonly<Record<string, RoleGlyphName>> = {
+  'plotkin-werewolf-base': 'werewolf',
+  'looney-werewolf-base': 'werewolf',
+  'mafia-persian-russian-base': 'mafia',
+  'mafia-play-classic10': 'mafia',
+  'mafia-play-jester6-night': 'jester',
+  'mafia-play-jester6-any-vote': 'jester',
+  'mafia-play-dadestan10': 'prosecutor',
   fa_classic_mp10: 'mafia',
   fa_advanced: 'don',
   fa_zodiac: 'zodiac',
