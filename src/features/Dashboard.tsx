@@ -5,7 +5,9 @@ import { Badge, Button, Confirm, Empty, Field, Modal, PageTitle, Search } from '
 import { Icon } from '../ui/Icons';
 import { RoleGlyph } from '../ui/RoleGlyph';
 import { usePrefs } from '../ui/preferences';
+import { matchesSearch } from '../ui/search';
 import { TaskLauncher } from './TaskLauncher';
+import './dashboard.css';
 
 export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
   const app = useApp();
@@ -25,12 +27,15 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
         (g) =>
           (filter === 'archived' ? g.lifecycle === 'archived' : g.lifecycle !== 'archived') &&
           (filter === 'all' || filter === 'archived' || g.lifecycle === filter) &&
-          `${g.name} ${g.category || ''} ${g.scenario.name.fa} ${g.scenario.name.en}`
-            .toLocaleLowerCase()
-            .includes(query.toLocaleLowerCase()),
+          matchesSearch(query, g.name, g.category || '', g.scenario.name.fa, g.scenario.name.en),
       ),
     [app.games, filter, query],
   );
+  const hasFilters = Boolean(query || filter !== 'all');
+  const clearFilters = () => {
+    setQuery('');
+    setFilter('all');
+  };
   const status = (game: GameState) =>
     ({
       setup: t('آماده‌سازی', 'Setup'),
@@ -55,7 +60,6 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
   };
   return (
     <>
-      <TaskLauncher navigate={navigate} />
       <section className="lobby-hero">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -70,14 +74,19 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
             )}
           </p>
           <div className="actions">
-            <Button icon="plus" onClick={() => navigate('/new')}>
-              {t('بازی جدید', 'New game')}
-            </Button>
-            {recentGame ? (
-              <Button variant="secondary" icon="play" onClick={() => navigate(`/game/${recentGame.id}`)}>
+            {recentGame && (
+              <Button icon="play" onClick={() => navigate(`/game/${recentGame.id}`)}>
                 {t('ادامه بازی اخیر', 'Continue last game')}
               </Button>
-            ) : (
+            )}
+            <Button
+              variant={recentGame ? 'secondary' : 'primary'}
+              icon="plus"
+              onClick={() => navigate('/new')}
+            >
+              {t('بازی جدید', 'New game')}
+            </Button>
+            {!recentGame && (
               <Button variant="secondary" icon="book" onClick={() => navigate('/learn')}>
                 {t('راهنمای شروع', 'Getting started')}
               </Button>
@@ -121,6 +130,19 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
           <div className="art-spark spark-two" />
         </div>
       </section>
+      <details className="panel dashboard-workflows">
+        <summary>
+          <Icon name="spark" size={21} />
+          <span>
+            <strong>{t('روش‌های دیگر شروع', 'Other ways to start')}</strong>
+            <span className="dashboard-workflow-hint">
+              {t('تقسیم نقش، سناریوسازی و آموزش', 'Role dealing, Builder and learning')}
+            </span>
+          </span>
+          <Icon name="plus" size={18} className="dashboard-workflow-toggle" />
+        </summary>
+        <TaskLauncher navigate={navigate} />
+      </details>
       <div className="stats-grid">
         <div className="stat">
           <span className="stat-icon">
@@ -192,7 +214,17 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
           onChange={setQuery}
           placeholder={t('نام بازی یا سناریو…', 'Search games or scenarios…')}
         />
+        {hasFilters && games.length > 0 && (
+          <Button variant="ghost" onClick={clearFilters}>
+            {t('پاک کردن جست‌وجو و فیلتر', 'Clear search and filters')}
+          </Button>
+        )}
       </div>
+      {hasFilters && (
+        <p className="dashboard-search-results" role="status">
+          {n(games.length)} {t('بازی در این فهرست', 'games in this list')}
+        </p>
+      )}
       {games.length ? (
         <div className="game-grid">
           {games.map((game) => (
@@ -293,9 +325,15 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
           }
           icon="cards"
           action={
-            <Button icon="plus" onClick={() => navigate('/new')}>
-              {t('بازی جدید', 'New game')}
-            </Button>
+            hasFilters ? (
+              <Button variant="secondary" onClick={clearFilters}>
+                {t('نمایش همه بازی‌ها', 'Show all games')}
+              </Button>
+            ) : (
+              <Button icon="plus" onClick={() => navigate('/new')}>
+                {t('بازی جدید', 'New game')}
+              </Button>
+            )
           }
         >
           {query || filter !== 'all'

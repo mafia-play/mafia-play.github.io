@@ -1,0 +1,48 @@
+.dashboard-workflows {
+  margin-block: 1rem;
+}
+.dashboard-workflows > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  cursor: pointer;
+  list-style: none;
+}
+.dashboard-workflows > summary::-webkit-details-marker {
+  display: none;
+}
+.dashboard-workflows > summary::after {
+  display: none;
+}
+.dashboard-workflows > summary > span {
+  flex: 1;
+  min-width: 0;
+}
+.dashboard-workflows > summary strong {
+  display: block;
+  font-size: 1rem;
+}
+.dashboard-workflow-hint {
+  display: block;
+  margin-block-start: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.dashboard-workflows[open] .dashboard-workflow-toggle {
+  transform: rotate(45deg);
+}
+.dashboard-workflows > .task-launcher {
+  margin: 1rem 0 0;
+  border: 0;
+  border-block-start: 1px solid var(--border);
+  border-radius: 0;
+  padding: 1rem 0 0;
+  background: transparent;
+  box-shadow: none;
+}
+.dashboard-search-results {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-block: 0.5rem 1rem;
+}

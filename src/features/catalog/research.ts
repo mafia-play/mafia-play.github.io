@@ -75,16 +75,7 @@ export const research = data as ResearchCatalog;
 export const productResearchScenarios = research.scenarios.filter((record) => record.id !== 'unknown_coolly');
 export const isMissingResearchValue = (value: string) =>
   !value.trim() || /^نامشخص[\s،,:;\u2014-]*استخراج نشده[.\s]*$/.test(value);
-export const normalizeSearch = (value: string) =>
-  value
-    .toLocaleLowerCase()
-    .replace(/[يى]/g, 'ی')
-    .replace(/ك/g, 'ک')
-    .replace(/[\u200c\u200f\u200e]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-export const matchesSearch = (query: string, ...values: string[]) =>
-  normalizeSearch(values.join(' ')).includes(normalizeSearch(query));
+export { normalizeSearch, matchesSearch } from '../../ui/search';
 export const scenarioFields: [string, string][] = [
   ['منابع و تاریخ‌ها', 'Sources and dates'],
   ['نسخه‌ها و اختلاف‌ها', 'Versions and differences'],
