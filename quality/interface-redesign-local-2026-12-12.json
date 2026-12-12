@@ -1,0 +1,489 @@
+{
+  "recordedAt": "2026-12-12T23:07:18.380145Z",
+  "sourceCommit": "7668144fa94f2d6a27fb08ae91151e84af2cc633",
+  "buildId": "b5d4ab537a99dbca0a1a",
+  "entry": "assets/index-D00ZM7Se.js",
+  "nodeVersion": "v24.23.0",
+  "testResult": {
+    "success": true,
+    "numTotalTests": 1923,
+    "numPassedTests": 1923,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "startTime": 1797116071282
+  },
+  "testFiles": 139,
+  "essentialFiles": 57,
+  "essentialBytes": 4817371,
+  "snapshotFiles": 60,
+  "snapshotBytes": 4838692,
+  "themeContrast": {
+    "passed": 300,
+    "total": 300,
+    "minimumTextRatio": 5.041
+  },
+  "independentSourceReview": {
+    "findings": 0,
+    "tokenPairsPassed": 560,
+    "resolvedThemeAccentStyleCombinations": 80,
+    "minimumTextRatio": 5.146,
+    "minimumBorderOnSurface2Ratio": 3.006,
+    "scope": "Read-only final cascade, semantics, privacy and static token calculations; no physical-device claim"
+  },
+  "renderedStyleThemeChoices": [
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(150, 60, 84)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "6px",
+      "color": "rgb(41, 41, 35)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "6px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "6px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "6px",
+      "color": "rgb(245, 245, 252)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "amoled"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(78, 27, 153)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "6px",
+      "color": "rgb(0, 0, 0)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "contrast-light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(222, 200, 255)",
+      "buttonColor": "rgb(0, 0, 0)",
+      "buttonRadius": "6px",
+      "color": "rgb(255, 255, 255)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "classic",
+      "theme": "contrast-dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(150, 60, 84)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "4px",
+      "color": "rgb(41, 41, 35)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "4px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "4px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "4px",
+      "color": "rgb(245, 245, 252)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "amoled"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(78, 27, 153)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "4px",
+      "color": "rgb(0, 0, 0)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "contrast-light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(222, 200, 255)",
+      "buttonColor": "rgb(0, 0, 0)",
+      "buttonRadius": "4px",
+      "color": "rgb(255, 255, 255)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "minimal",
+      "theme": "contrast-dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(150, 60, 84)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "2px",
+      "color": "rgb(41, 41, 35)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "2px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "2px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "2px",
+      "color": "rgb(245, 245, 252)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "amoled"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(78, 27, 153)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "2px",
+      "color": "rgb(0, 0, 0)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "contrast-light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(222, 200, 255)",
+      "buttonColor": "rgb(0, 0, 0)",
+      "buttonRadius": "2px",
+      "color": "rgb(255, 255, 255)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "noir",
+      "theme": "contrast-dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(150, 60, 84)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "9px",
+      "color": "rgb(41, 41, 35)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "9px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "9px",
+      "color": "rgb(243, 240, 232)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "dark"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(238, 165, 183)",
+      "buttonColor": "rgb(41, 21, 30)",
+      "buttonRadius": "9px",
+      "color": "rgb(245, 245, 252)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "amoled"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(78, 27, 153)",
+      "buttonColor": "rgb(255, 255, 255)",
+      "buttonRadius": "9px",
+      "color": "rgb(0, 0, 0)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "contrast-light"
+    },
+    {
+      "background": "rgba(0, 0, 0, 0)",
+      "buttonBackground": "rgb(222, 200, 255)",
+      "buttonColor": "rgb(0, 0, 0)",
+      "buttonRadius": "9px",
+      "color": "rgb(255, 255, 255)",
+      "pageBackground": "rgba(0, 0, 0, 0)",
+      "style": "cinematic",
+      "theme": "contrast-dark"
+    }
+  ],
+  "embeddedLayouts": {
+    "scope": "In-session embedded rendering only; no iframe click/keyboard or physical-device acceptance claim",
+    "cases": [
+      {
+        "direction": "rtl",
+        "document": 305,
+        "language": "fa",
+        "textSize": "16px",
+        "title": "سناریوها",
+        "viewport": 320
+      },
+      {
+        "direction": "rtl",
+        "document": 305,
+        "language": "fa",
+        "textSize": "16px",
+        "title": "بازی جدید",
+        "viewport": 320
+      },
+      {
+        "direction": "rtl",
+        "document": 360,
+        "language": "fa",
+        "textSize": "16px",
+        "title": "سناریوها",
+        "viewport": 375
+      },
+      {
+        "direction": "rtl",
+        "document": 360,
+        "language": "fa",
+        "textSize": "16px",
+        "title": "بازی جدید",
+        "viewport": 375
+      },
+      {
+        "direction": "ltr",
+        "document": 305,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "Scenarios",
+        "viewport": 320
+      },
+      {
+        "direction": "ltr",
+        "document": 305,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "New game",
+        "viewport": 320
+      },
+      {
+        "direction": "ltr",
+        "document": 360,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "Scenarios",
+        "viewport": 375
+      },
+      {
+        "direction": "ltr",
+        "document": 360,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "New game",
+        "viewport": 375
+      },
+      {
+        "direction": "rtl",
+        "document": 305,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "سناریوها",
+        "viewport": 320
+      },
+      {
+        "direction": "rtl",
+        "document": 305,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "بازی جدید",
+        "viewport": 320
+      },
+      {
+        "direction": "rtl",
+        "document": 360,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "سناریوها",
+        "viewport": 375
+      },
+      {
+        "direction": "rtl",
+        "document": 360,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "بازی جدید",
+        "viewport": 375
+      },
+      {
+        "direction": "rtl",
+        "document": 305,
+        "gameRows": 1,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "اتاق بازی",
+        "viewport": 320
+      },
+      {
+        "direction": "rtl",
+        "document": 360,
+        "gameRows": 1,
+        "language": "fa",
+        "textSize": "20.8px",
+        "title": "اتاق بازی",
+        "viewport": 375
+      },
+      {
+        "direction": "ltr",
+        "document": 305,
+        "gameRows": 1,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "The game room",
+        "viewport": 320
+      },
+      {
+        "direction": "ltr",
+        "document": 360,
+        "gameRows": 1,
+        "language": "en",
+        "textSize": "20.8px",
+        "title": "The game room",
+        "viewport": 375
+      }
+    ]
+  },
+  "browser": {
+    "buildId": "b5d4ab537a99dbca0a1a",
+    "entry": "./assets/index-D00ZM7Se.js",
+    "origin": "http://127.0.0.1:5201/",
+    "scope": "Actual IAB actions and rendered content; browser process stayed running",
+    "online": {
+      "passwordlessFirstRun": true,
+      "keyboardCatalogToExactClassicSetup": true,
+      "encryptedGzipV2Restore": true,
+      "restoreClearedPriorSetupRoute": true,
+      "restoreStayedLockedUntilExplicitOpen": true,
+      "previousCollectionRetained": true,
+      "replayEvents": 2,
+      "pinnedGuideSections": 22,
+      "publicProjectionOmittedRolesAndModeratorControls": true,
+      "essentialFilesReady": 57
+    },
+    "hostAbsent": {
+      "allPreviewClientsClosedBeforeStop": true,
+      "freshCachedTab": true,
+      "encryptedGzipV2Restore": true,
+      "collectionsRetainedBeforeAddition": 2,
+      "collectionsAfterAddition": 3,
+      "restoreStayedLockedUntilExplicitOpen": true,
+      "replayEvents": 2,
+      "pinnedGuideSections": 22,
+      "deferredQuestions": 177,
+      "entry": "./assets/index-D00ZM7Se.js"
+    }
+  },
+  "hostAbsent": {
+    "port": 5201,
+    "listeningSockets": 0,
+    "httpRefused": true,
+    "allEarlierOriginClientsClosed": true,
+    "browserProcessRestarted": false,
+    "physicalDeviceTest": false
+  },
+  "checkedConsoleWarningsErrors": [],
+  "bundleAudit": {
+    "baselineBuild": "cf48abce084f3913380a",
+    "initialStaticBytes": 955020,
+    "libraryBytes": 899224,
+    "deltas": {
+      "initialStaticBytes": -54141,
+      "libraryChunkBytes": 1186,
+      "libraryStaticClosureBytes": 1822,
+      "essentialFileCount": 0,
+      "essentialPackageBytes": 13613
+    },
+    "assertions": {
+      "allCurrentImportsAreLocalAndLiteral": true,
+      "allImportedChunksAreInOfflineManifest": true,
+      "allEssentialFilesMatchManifestHashes": true,
+      "essentialFilesVerified": 57,
+      "deferredQuestionChunkPrecachedAndEmbeddedInWorker": true,
+      "noReviewDataInInitialStaticClosure": true,
+      "noReviewDataInLibraryStaticClosure": true,
+      "libraryChunkHasExplicitDynamicQuestionImport": true
+    }
+  },
+  "artifactScan": {
+    "files": 63,
+    "credentialContactFindings": 0,
+    "unchangedInheritedLiteralContexts": 22,
+    "upstreamLicenseBytesVerified": true
+  },
+  "fullRelease": {
+    "passed": false,
+    "prePublishExitCode": 1,
+    "prePublishUnresolvedConditions": 45,
+    "postPublishExitCode": 1,
+    "postPublishUnresolvedConditions": 46
+  },
+  "buildTestCiRan": false,
+  "ownedProjectHelpersStopped": true,
+  "scope": "quality/interface-redesign-local-2026-12-12.md"
+}
