@@ -198,6 +198,8 @@ describe('dashboard game discovery and workflow priority', () => {
       expect(view.navigate).toHaveBeenLastCalledWith('/game/TEST_ONLY_current');
       view.click('New game');
       expect(view.navigate).toHaveBeenLastCalledWith('/new');
+      view.click('Explore scenarios');
+      expect(view.navigate).toHaveBeenLastCalledWith('/scenarios');
       expect(bridge.app.command).not.toHaveBeenCalled();
       expect(bridge.app.create).not.toHaveBeenCalled();
     },

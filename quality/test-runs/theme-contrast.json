@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-12T19:40:27.861Z",
+  "recordedAt": "2026-12-12T22:55:58.421Z",
   "scope": "Computed opaque design-token pairs only; not a WCAG conformance assessment.",
   "references": [
     "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
@@ -12,7 +12,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 13.70527068632028,
+      "ratio": 12.95000295457105,
       "passed": true
     },
     {
@@ -21,7 +21,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.02650622285667,
+      "ratio": 14.626721299800293,
       "passed": true
     },
     {
@@ -30,7 +30,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 12.613883679152071,
+      "ratio": 11.922514817296426,
       "passed": true
     },
     {
@@ -39,7 +39,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 12.643401605091263,
+      "ratio": 12.307019929743888,
       "passed": true
     },
     {
@@ -48,7 +48,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 5.933421442506792,
+      "ratio": 5.676880964105558,
       "passed": true
     },
     {
@@ -57,7 +57,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 6.505423808787074,
+      "ratio": 6.4119024532580875,
       "passed": true
     },
     {
@@ -66,7 +66,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 5.460927376638487,
+      "ratio": 5.22646192807903,
       "passed": true
     },
     {
@@ -129,7 +129,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 3.787860257030935,
+      "ratio": 3.687587720215432,
       "passed": true
     },
     {
@@ -138,7 +138,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 6.236562734199548,
+      "ratio": 6.053946441850415,
       "passed": true
     },
     {
@@ -147,7 +147,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 13.70527068632028,
+      "ratio": 12.95000295457105,
       "passed": true
     },
     {
@@ -156,7 +156,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.02650622285667,
+      "ratio": 14.626721299800293,
       "passed": true
     },
     {
@@ -165,7 +165,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 12.613883679152071,
+      "ratio": 11.922514817296426,
       "passed": true
     },
     {
@@ -174,7 +174,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 12.37901917909543,
+      "ratio": 12.049671481325188,
       "passed": true
     },
     {
@@ -183,7 +183,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 5.933421442506792,
+      "ratio": 5.676880964105558,
       "passed": true
     },
     {
@@ -192,7 +192,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 6.505423808787074,
+      "ratio": 6.4119024532580875,
       "passed": true
     },
     {
@@ -201,7 +201,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 5.460927376638487,
+      "ratio": 5.22646192807903,
       "passed": true
     },
     {
@@ -264,7 +264,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 3.787860257030935,
+      "ratio": 3.687587720215432,
       "passed": true
     },
     {
@@ -273,7 +273,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 6.021788987955719,
+      "ratio": 5.845461606165908,
       "passed": true
     },
     {
@@ -282,7 +282,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 13.70527068632028,
+      "ratio": 12.95000295457105,
       "passed": true
     },
     {
@@ -291,7 +291,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.02650622285667,
+      "ratio": 14.626721299800293,
       "passed": true
     },
     {
@@ -300,7 +300,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 12.613883679152071,
+      "ratio": 11.922514817296426,
       "passed": true
     },
     {
@@ -309,7 +309,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 13.03197399313629,
+      "ratio": 12.685254227220657,
       "passed": true
     },
     {
@@ -318,7 +318,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 5.933421442506792,
+      "ratio": 5.676880964105558,
       "passed": true
     },
     {
@@ -327,7 +327,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 6.505423808787074,
+      "ratio": 6.4119024532580875,
       "passed": true
     },
     {
@@ -336,7 +336,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 5.460927376638487,
+      "ratio": 5.22646192807903,
       "passed": true
     },
     {
@@ -399,7 +399,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 3.787860257030935,
+      "ratio": 3.687587720215432,
       "passed": true
     },
     {
@@ -408,7 +408,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 5.301128573596021,
+      "ratio": 5.145903253714684,
       "passed": true
     },
     {
@@ -417,7 +417,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 13.70527068632028,
+      "ratio": 12.95000295457105,
       "passed": true
     },
     {
@@ -426,7 +426,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.02650622285667,
+      "ratio": 14.626721299800293,
       "passed": true
     },
     {
@@ -435,7 +435,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 12.613883679152071,
+      "ratio": 11.922514817296426,
       "passed": true
     },
     {
@@ -444,7 +444,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 13.0391184040266,
+      "ratio": 12.69220855881271,
       "passed": true
     },
     {
@@ -453,7 +453,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 5.933421442506792,
+      "ratio": 5.676880964105558,
       "passed": true
     },
     {
@@ -462,7 +462,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 6.505423808787074,
+      "ratio": 6.4119024532580875,
       "passed": true
     },
     {
@@ -471,7 +471,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 5.460927376638487,
+      "ratio": 5.22646192807903,
       "passed": true
     },
     {
@@ -534,7 +534,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 3.787860257030935,
+      "ratio": 3.687587720215432,
       "passed": true
     },
     {
@@ -543,7 +543,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 6.052332308624326,
+      "ratio": 5.87511057072615,
       "passed": true
     },
     {
@@ -552,7 +552,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 16.976803668029,
+      "ratio": 15.824800137027989,
       "passed": true
     },
     {
@@ -561,7 +561,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.40099741727543,
+      "ratio": 14.278202178455038,
       "passed": true
     },
     {
@@ -570,7 +570,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 13.229400095318919,
+      "ratio": 11.81774832379449,
       "passed": true
     },
     {
@@ -579,7 +579,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 11.968879461209909,
+      "ratio": 11.668994600001914,
       "passed": true
     },
     {
@@ -588,7 +588,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 9.52722344345404,
+      "ratio": 9.789933447311057,
       "passed": true
     },
     {
@@ -597,7 +597,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 8.64289571321153,
+      "ratio": 8.833138356499886,
       "passed": true
     },
     {
@@ -606,7 +606,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 7.424215605927936,
+      "ratio": 7.310990886785898,
       "passed": true
     },
     {
@@ -615,7 +615,7 @@
       "foreground": "accent",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 8.713604981168304,
+      "ratio": 8.285955593806797,
       "passed": true
     },
     {
@@ -669,7 +669,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 4.451964949173477,
+      "ratio": 5.336016190162903,
       "passed": true
     },
     {
@@ -678,7 +678,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 9.605167574414397,
+      "ratio": 9.18348049547438,
       "passed": true
     },
     {
@@ -687,7 +687,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 16.976803668029,
+      "ratio": 15.824800137027989,
       "passed": true
     },
     {
@@ -696,7 +696,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.40099741727543,
+      "ratio": 14.278202178455038,
       "passed": true
     },
     {
@@ -705,7 +705,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 13.229400095318919,
+      "ratio": 11.81774832379449,
       "passed": true
     },
     {
@@ -714,7 +714,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 12.502884997956224,
+      "ratio": 12.18962042340159,
       "passed": true
     },
     {
@@ -723,7 +723,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 9.52722344345404,
+      "ratio": 9.789933447311057,
       "passed": true
     },
     {
@@ -732,7 +732,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 8.64289571321153,
+      "ratio": 8.833138356499886,
       "passed": true
     },
     {
@@ -741,7 +741,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 7.424215605927936,
+      "ratio": 7.310990886785898,
       "passed": true
     },
     {
@@ -750,7 +750,7 @@
       "foreground": "accent",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 7.1535806041272965,
+      "ratio": 6.802494644939596,
       "passed": true
     },
     {
@@ -804,7 +804,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 4.451964949173477,
+      "ratio": 5.336016190162903,
       "passed": true
     },
     {
@@ -813,7 +813,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 7.885523914409827,
+      "ratio": 7.539332812628674,
       "passed": true
     },
     {
@@ -822,7 +822,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 16.976803668029,
+      "ratio": 15.824800137027989,
       "passed": true
     },
     {
@@ -831,7 +831,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.40099741727543,
+      "ratio": 14.278202178455038,
       "passed": true
     },
     {
@@ -840,7 +840,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 13.229400095318919,
+      "ratio": 11.81774832379449,
       "passed": true
     },
     {
@@ -849,7 +849,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 11.49205926868673,
+      "ratio": 11.20412132011324,
       "passed": true
     },
     {
@@ -858,7 +858,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 9.52722344345404,
+      "ratio": 9.789933447311057,
       "passed": true
     },
     {
@@ -867,7 +867,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 8.64289571321153,
+      "ratio": 8.833138356499886,
       "passed": true
     },
     {
@@ -876,7 +876,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 7.424215605927936,
+      "ratio": 7.310990886785898,
       "passed": true
     },
     {
@@ -885,7 +885,7 @@
       "foreground": "accent",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 10.506058595310877,
+      "ratio": 9.990438535464373,
       "passed": true
     },
     {
@@ -939,7 +939,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 4.451964949173477,
+      "ratio": 5.336016190162903,
       "passed": true
     },
     {
@@ -948,7 +948,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 11.581022271800016,
+      "ratio": 11.0725910117413,
       "passed": true
     },
     {
@@ -957,7 +957,7 @@
       "foreground": "text",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 16.976803668029,
+      "ratio": 15.824800137027989,
       "passed": true
     },
     {
@@ -966,7 +966,7 @@
       "foreground": "text",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 15.40099741727543,
+      "ratio": 14.278202178455038,
       "passed": true
     },
     {
@@ -975,7 +975,7 @@
       "foreground": "text",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 13.229400095318919,
+      "ratio": 11.81774832379449,
       "passed": true
     },
     {
@@ -984,7 +984,7 @@
       "foreground": "text",
       "background": "accent-soft",
       "minimum": 4.5,
-      "ratio": 12.49797782662716,
+      "ratio": 12.184836203130535,
       "passed": true
     },
     {
@@ -993,7 +993,7 @@
       "foreground": "muted",
       "background": "bg",
       "minimum": 4.5,
-      "ratio": 9.52722344345404,
+      "ratio": 9.789933447311057,
       "passed": true
     },
     {
@@ -1002,7 +1002,7 @@
       "foreground": "muted",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 8.64289571321153,
+      "ratio": 8.833138356499886,
       "passed": true
     },
     {
@@ -1011,7 +1011,7 @@
       "foreground": "muted",
       "background": "surface-2",
       "minimum": 4.5,
-      "ratio": 7.424215605927936,
+      "ratio": 7.310990886785898,
       "passed": true
     },
     {
@@ -1020,7 +1020,7 @@
       "foreground": "accent",
       "background": "surface",
       "minimum": 4.5,
-      "ratio": 10.317439706794952,
+      "ratio": 9.81107675147556,
       "passed": true
     },
     {
@@ -1074,7 +1074,7 @@
       "foreground": "control-border",
       "background": "surface",
       "minimum": 3,
-      "ratio": 4.451964949173477,
+      "ratio": 5.336016190162903,
       "passed": true
     },
     {
@@ -1083,7 +1083,7 @@
       "foreground": "accent",
       "background": "bg",
       "minimum": 3,
-      "ratio": 11.373104190155198,
+      "ratio": 10.873800971624998,
       "passed": true
     },
     {

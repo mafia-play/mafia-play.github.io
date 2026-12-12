@@ -46,3 +46,259 @@
   font-size: 0.875rem;
   margin-block: 0.5rem 1rem;
 }
+@media screen {
+  .main-content .lobby-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    min-height: 310px;
+    padding: 1.4rem 0 2rem;
+    border-radius: 0;
+    border-block-end: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    overflow: visible;
+  }
+  .lobby-hero .hero-copy {
+    width: auto;
+    max-width: 34rem;
+  }
+  .main-content .lobby-hero .eyebrow {
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-block-end: 1.1rem;
+  }
+  .lobby-hero .tiny-diamond {
+    background: var(--accent);
+  }
+  .main-content .lobby-hero h1 {
+    font-size: clamp(2.4rem, 4.6vw, 4.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+    font-weight: 750;
+    margin-block: 0 1rem;
+  }
+  .main-content .lobby-hero p {
+    max-width: 42ch;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.95;
+    margin-block-end: 1.4rem;
+  }
+  .main-content .lobby-hero .button-primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .main-content .lobby-hero .button-secondary {
+    border-color: var(--control-border);
+    color: var(--text);
+  }
+  .main-content .lobby-hero .lobby-resume {
+    font-size: 0.75rem;
+    margin-block: 1rem 0;
+    overflow-wrap: anywhere;
+  }
+  .hero-table {
+    position: relative;
+    min-width: 0;
+    padding-block: 0.8rem;
+    max-width: 380px;
+    justify-self: center;
+  }
+  .hero-table-imprint,
+  .hero-table-caption {
+    display: block;
+    text-align: center;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .lobby-hero .actions > .button-ghost {
+    padding-inline: 0.2rem;
+  }
+  .hero-table-caption {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .dashboard-workflows.panel {
+    border: 0;
+    border-radius: 0;
+    border-block-end: 1px solid var(--border);
+    background: transparent;
+    padding: 0.65rem 0;
+    margin-block: 0;
+  }
+  .dashboard-workflows > summary strong {
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+  .dashboard-workflow-hint {
+    font-size: 0.75rem;
+    margin: 0;
+  }
+  .dashboard-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0 0 2rem;
+    padding-block: 1.4rem;
+    border-block-end: 1px solid var(--border);
+  }
+  .dashboard-ledger > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.35rem;
+    min-width: 0;
+    padding-inline: 1.4rem;
+    border-inline-start: 1px solid var(--border);
+  }
+  .dashboard-ledger > div:first-child {
+    border: 0;
+    padding-inline-start: 0;
+  }
+  .dashboard-ledger dt {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .dashboard-ledger dd {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.2;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .main-content .game-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block-start: 1px solid var(--border);
+  }
+  .game-grid .game-card {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+    gap: 0.2rem 1rem;
+    padding: 1.4rem 0;
+    border: 0;
+    border-block-end: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .game-card .game-card-top {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+  .game-card .game-emblem {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+  }
+  .game-card h2 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .game-card > p {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.8125rem;
+    margin: 0;
+  }
+  .game-card .game-meta {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 0.75rem;
+  }
+  .game-card .card-divider {
+    display: none;
+  }
+  .game-card .game-card-actions {
+    grid-column: 3;
+    grid-row: 1 / 4;
+    align-self: center;
+    min-width: 0;
+  }
+  .main-content .game-card .button {
+    min-height: 44px;
+    font-size: 0.8125rem;
+  }
+  .quick-links {
+    gap: 1.5rem;
+    margin-block-start: 2.5rem;
+  }
+  .quick-links > button {
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    padding-inline: 0;
+    padding-block: 1.25rem;
+    box-shadow: none;
+  }
+  html[lang='fa'] .main-content .lobby-hero h1 {
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  html[lang='fa'] :is(.hero-table-caption, .lobby-hero .eyebrow) {
+    letter-spacing: 0;
+  }
+  @media (max-width: 680px) {
+    .main-content .lobby-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      min-height: 0;
+      padding-block: 0.8rem 1.6rem;
+    }
+    .hero-table {
+      display: none;
+    }
+    .main-content .lobby-hero h1 {
+      font-size: clamp(2.4rem, 8vw, 3.3rem);
+    }
+    .dashboard-ledger {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 1.5rem;
+    }
+    .dashboard-ledger > div:nth-child(3) {
+      border: 0;
+      padding-inline-start: 0;
+    }
+    .game-grid .game-card {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.45rem 0.75rem;
+    }
+    .game-card .game-card-top {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      justify-content: flex-start;
+    }
+    .game-card h2,
+    .game-card > p,
+    .game-card .game-meta {
+      grid-column: 1;
+    }
+    .game-card .game-card-actions {
+      grid-column: 1 / -1;
+      grid-row: 4;
+      margin-block-start: 0.75rem;
+    }
+    .quick-links {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+}

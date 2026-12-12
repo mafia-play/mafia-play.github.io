@@ -3,7 +3,7 @@ import { useApp } from '../app/AppProvider';
 import type { GameState } from '../domain/types';
 import { Badge, Button, Confirm, Empty, Field, Modal, PageTitle, Search } from '../ui/components';
 import { Icon } from '../ui/Icons';
-import { RoleGlyph } from '../ui/RoleGlyph';
+import { TableScene } from '../ui/TableScene';
 import { usePrefs } from '../ui/preferences';
 import { matchesSearch } from '../ui/search';
 import { TaskLauncher } from './TaskLauncher';
@@ -66,11 +66,11 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
             <span className="tiny-diamond" />
             {t('همراه گرداننده', 'Your moderator companion')}
           </div>
-          <h1>{t('بازی مافیا', 'Mafia night')}</h1>
+          <h1>{t('اتاق بازی', 'The game room')}</h1>
           <p>
             {t(
-              'بازی جدید بساز یا بازی قبلی را ادامه بده. نقش‌ها و پیشرفت بازی روی همین دستگاه ذخیره می‌شوند.',
-              'Create a new game or pick up where you left off. Roles and progress stay on this device.',
+              'میز را آماده کن و هر دور را همین‌جا پیش ببر. بازی‌ها روی همین دستگاه می‌مانند.',
+              'Prepare the table, then keep every round in one place. Your games stay on this device.',
             )}
           </p>
           <div className="actions">
@@ -91,6 +91,9 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
                 {t('راهنمای شروع', 'Getting started')}
               </Button>
             )}
+            <Button variant="ghost" icon="cards" onClick={() => navigate('/scenarios')}>
+              {t('انتخاب سناریو', 'Explore scenarios')}
+            </Button>
           </div>
           {recentGame && (
             <p className="lobby-resume">
@@ -98,36 +101,12 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
             </p>
           )}
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <svg className="hero-city" viewBox="0 0 360 250" fill="none">
-            <path
-              d="M5 235V120h35V94h17v141m12 0V57h38v178m12 0V100h28V76h16v159m18 0V35h35v200m15 0V79h44v156m16 0V109h38v126m10 0V145h24v90"
-              fill="currentColor"
-            />
-            <path
-              d="M79 74h7m9 0h5m-21 17h7m9 0h5m93-37h7m-7 20h7m-7 20h7m42 7h7m10 0h7m-24 20h7m10 0h7"
-              stroke="#b79359"
-              strokeWidth="3"
-            />
-            <circle cx="135" cy="37" r="17" stroke="#b79359" />
-            <path d="M5 235h350" stroke="#b79359" />
-          </svg>
-          <div className="orbit orbit-one" />
-          <div className="orbit orbit-two" />
-          <div className="hero-card hero-card-back">
-            <RoleGlyph name="detective" size={92} />
-            <span className="hero-role-label">{t('کارآگاه', 'Detective')}</span>
-          </div>
-          <div className="hero-card hero-card-front">
-            <span className="card-corner">
-              <Icon name="mask" size={18} />
-            </span>
-            <RoleGlyph name="mafia boss" size={108} />
-            <span className="hero-role-label">{t('رئیس مافیا', 'Mafia boss')}</span>
-            <span className="card-ornament">◆</span>
-          </div>
-          <div className="art-spark spark-one" />
-          <div className="art-spark spark-two" />
+        <div className="hero-table" aria-hidden="true">
+          <span className="hero-table-imprint">MAFIA PLAY</span>
+          <TableScene />
+          <span className="hero-table-caption">
+            {t('هر بازی، یک روایت تازه', 'A new story at every table')}
+          </span>
         </div>
       </section>
       <details className="panel dashboard-workflows">
@@ -143,44 +122,24 @@ export function Dashboard({ navigate }: { navigate: (path: string) => void }) {
         </summary>
         <TaskLauncher navigate={navigate} />
       </details>
-      <div className="stats-grid">
-        <div className="stat">
-          <span className="stat-icon">
-            <Icon name="play" />
-          </span>
-          <div>
-            <strong>{n(live.length)}</strong>
-            <span>{t('بازی در جریان', 'Open games')}</span>
-          </div>
+      <dl className="dashboard-ledger" aria-label={t('خلاصه مجموعه', 'Collection summary')}>
+        <div>
+          <dt>{t('بازی در جریان', 'Open games')}</dt>
+          <dd>{n(live.length)}</dd>
         </div>
-        <div className="stat">
-          <span className="stat-icon">
-            <Icon name="check" />
-          </span>
-          <div>
-            <strong>{n(finished.length)}</strong>
-            <span>{t('بازی پایان‌یافته', 'Finished games')}</span>
-          </div>
+        <div>
+          <dt>{t('بازی پایان‌یافته', 'Finished games')}</dt>
+          <dd>{n(finished.length)}</dd>
         </div>
-        <div className="stat">
-          <span className="stat-icon">
-            <Icon name="users" />
-          </span>
-          <div>
-            <strong>{n(app.groups.length)}</strong>
-            <span>{t('گروه بازیکنان', 'Player groups')}</span>
-          </div>
+        <div>
+          <dt>{t('گروه بازیکنان', 'Player groups')}</dt>
+          <dd>{n(app.groups.length)}</dd>
         </div>
-        <div className="stat">
-          <span className="stat-icon">
-            <Icon name="cards" />
-          </span>
-          <div>
-            <strong>{n(app.scenarios.length)}</strong>
-            <span>{t('سناریوی شخصی', 'Personal scenarios')}</span>
-          </div>
+        <div>
+          <dt>{t('سناریوی شخصی', 'Personal scenarios')}</dt>
+          <dd>{n(app.scenarios.length)}</dd>
         </div>
-      </div>
+      </dl>
       <PageTitle
         level={2}
         title={t('بازی‌های من', 'My games')}

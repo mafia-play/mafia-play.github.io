@@ -1,0 +1,334 @@
+@media screen {
+  .app-shell {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+  .app-shell .sidebar {
+    padding: 1.8rem 1.15rem 1rem;
+    background: var(--bg);
+  }
+  .sidebar .brand {
+    gap: 0.85rem;
+  }
+  .sidebar .brand-icon {
+    border-radius: 5px;
+    box-shadow:
+      inset 0 0 0 4px #782b43,
+      inset 0 0 0 5px #d4b47a66;
+  }
+  .sidebar .brand strong {
+    font-size: 1.2rem;
+    letter-spacing: -0.035em;
+  }
+  .sidebar .brand small {
+    font-size: 0.75rem;
+    letter-spacing: 0;
+  }
+  .sidebar .sidebar-divider {
+    margin-block: 2rem 1.4rem;
+  }
+  .sidebar nav {
+    gap: 0.35rem;
+  }
+  .sidebar nav > button {
+    border-radius: 5px;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    border-inline-start: 2px solid transparent;
+  }
+  .sidebar nav > button[aria-current='page'] {
+    background: var(--surface);
+    color: var(--text);
+    border-inline-start-color: var(--accent);
+  }
+  .sidebar nav > button[aria-current='page'] > svg {
+    color: var(--accent);
+  }
+  .sidebar .local-note {
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--border);
+    border-radius: 0;
+    padding: 1.15rem 0.4rem 0;
+    box-shadow: none;
+  }
+  .sidebar .local-note > svg {
+    width: 18px;
+    height: 18px;
+  }
+  .sidebar .local-note strong {
+    font-size: 0.8125rem;
+  }
+  .sidebar .local-note p {
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .sidebar .workspace-chip {
+    border-radius: 5px;
+    background: var(--surface);
+  }
+  .app-main .topbar {
+    min-height: 72px;
+    padding-inline: clamp(1.25rem, 3vw, 3rem);
+    background: var(--bg);
+  }
+  .topbar-context {
+    font-size: 0.875rem;
+  }
+  .header-save-state,
+  .offline-pill {
+    font-size: 0.75rem;
+  }
+  .app-main .main-content {
+    padding: 1.3rem clamp(1.25rem, 3vw, 3rem) 3rem;
+    max-width: 1440px;
+  }
+  .page-mode-bar .usage-mode-picker-compact .field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .page-mode-bar .usage-mode-picker-compact select {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 7.5rem;
+    min-height: 40px;
+    padding-block: 0.35rem;
+    font-size: 0.8125rem;
+  }
+  .page-title {
+    gap: 1rem;
+  }
+  .page-title h1 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -0.045em;
+  }
+  .page-title p {
+    max-width: 58ch;
+    line-height: 1.9;
+  }
+  .button,
+  .icon-button,
+  .search,
+  .segmented,
+  input,
+  select,
+  textarea {
+    border-radius: calc(var(--radius) * 0.5);
+  }
+  .button {
+    min-height: 44px;
+    box-shadow: none;
+    font-weight: 650;
+    padding-inline: 1.15rem;
+    transition: none;
+  }
+  .button-secondary {
+    background: transparent;
+    border-color: var(--control-border);
+  }
+  .panel {
+    box-shadow: none;
+  }
+  .section-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-block: 0 0.9rem;
+  }
+  .section-kicker::before {
+    content: '';
+    inline-size: 1.6rem;
+    block-size: 1px;
+    background: var(--accent);
+  }
+  .table-scene {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    color: var(--accent);
+    overflow: visible;
+  }
+  .table-scene-guide,
+  .table-scene-orbit {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+  .table-scene-chair {
+    fill: var(--surface);
+    stroke: var(--control-border);
+    stroke-width: 1.2;
+  }
+  .table-scene-chair-line {
+    stroke: var(--border);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .table-scene-rail {
+    fill: var(--surface-2);
+    stroke: var(--control-border);
+    stroke-width: 1.3;
+  }
+  .table-scene-felt {
+    fill: var(--surface);
+    stroke: var(--border);
+  }
+  .table-scene-stitch {
+    stroke: var(--border);
+  }
+  .table-scene-card-back {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .table-scene-card-rule {
+    stroke: var(--control-border);
+    stroke-width: 0.8;
+  }
+  .table-scene-card-back + .table-scene-card-rule {
+    stroke: var(--accent-ink);
+    opacity: 0.6;
+  }
+  .table-scene-mark {
+    stroke: var(--accent-ink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .table-scene-card {
+    fill: var(--surface);
+    stroke: var(--control-border);
+    stroke-width: 1;
+  }
+  .table-scene-face {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+  .table-scene-eyes {
+    stroke: var(--accent-ink);
+    stroke-width: 2.5;
+  }
+  .table-scene-chips {
+    fill: var(--surface-2);
+    stroke: var(--control-border);
+  }
+  .table-scene-seal {
+    fill: var(--accent);
+  }
+  .welcome .welcome-art {
+    background: var(--bg);
+    color: var(--text);
+    border-inline-end: 1px solid var(--border);
+    padding: clamp(2rem, 5vw, 5rem);
+    align-items: flex-start;
+    text-align: start;
+  }
+  .welcome-art .welcome-wordmark {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    margin-block-end: 2rem;
+  }
+  .welcome-art .welcome-statement {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 750;
+    color: var(--text);
+    line-height: 1.3;
+    letter-spacing: -0.05em;
+    max-width: 12ch;
+    margin: 0;
+  }
+  .welcome-art .table-scene {
+    margin-block: 1rem;
+    max-inline-size: 34rem;
+  }
+  .welcome-art .welcome-pill {
+    border: 0;
+    border-radius: 0;
+    border-block-start: 1px solid var(--border);
+    padding: 1.1rem 0 0;
+    color: var(--muted);
+    margin: 0;
+    inline-size: 100%;
+  }
+  .welcome .welcome-panel {
+    max-width: 32rem;
+    width: 100%;
+    padding: clamp(1.5rem, 4vw, 4rem);
+    margin: auto;
+  }
+  .welcome-panel > h1 {
+    font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+    font-weight: 750;
+    line-height: 1.45;
+    letter-spacing: -0.045em;
+    margin-block-end: 0.75rem;
+  }
+  .welcome-panel > .button {
+    margin-block-start: 0.8rem;
+    width: 100%;
+  }
+  .welcome-panel .info-callout {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  .welcome-panel .info-callout > summary {
+    background: transparent;
+    padding-inline: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  html[lang='fa']
+    :is(.page-title h1, .welcome-panel > h1, .welcome-statement, .brand strong, .section-kicker) {
+    letter-spacing: 0;
+  }
+  html[lang='fa'] .welcome-statement {
+    max-width: 14ch;
+    line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .app-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .app-shell .sidebar {
+      background: var(--surface);
+    }
+    .app-main .topbar {
+      padding-inline: 1rem;
+    }
+    .app-main .main-content {
+      padding-inline: 1rem;
+    }
+    .welcome .welcome-art {
+      display: none;
+    }
+    .welcome .welcome-panel {
+      padding-block: 2.5rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .page-title h1 {
+      font-size: 1.9rem;
+    }
+    .page-mode-bar {
+      margin-block-end: 1.25rem;
+    }
+    .page-mode-bar .usage-mode-picker-compact .field {
+      gap: 0.4rem;
+    }
+    .page-mode-bar .usage-mode-picker-compact select {
+      min-width: 6rem;
+    }
+  }
+}

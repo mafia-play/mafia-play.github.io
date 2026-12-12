@@ -394,6 +394,9 @@ export function LibraryPage({
   };
   return (
     <div className="catalog-page">
+      <p className="section-kicker">
+        {kind === 'scenarios' ? t('کتابخانه بازی', 'The collection') : t('چهره‌های بازی', 'The cast')}
+      </p>
       <PageTitle
         title={kind === 'scenarios' ? t('سناریوها', 'Scenarios') : t('نقش‌ها', 'Roles')}
         description={
@@ -406,10 +409,10 @@ export function LibraryPage({
         }
         actions={
           <>
-            <Button icon="book" variant="secondary" onClick={() => setQuestionsOpen(true)}>
+            <Button icon="book" variant="ghost" onClick={() => setQuestionsOpen(true)}>
               {t('پرسش‌های قوانین', 'Rule questions')}
             </Button>
-            <Button icon="plus" onClick={() => navigate('/builder')}>
+            <Button icon="plus" variant="secondary" onClick={() => navigate('/builder')}>
               {t('ساخت سناریو', 'Create scenario')}
             </Button>
           </>
@@ -562,32 +565,37 @@ export function LibraryPage({
         {kind === 'scenarios' &&
           showProject &&
           matchingProjects.slice(0, projectLimit).map((s) => (
-            <article className="catalog-card" key={projectBuilderId(s)}>
-              <div className="catalog-card-head">
-                <div className="catalog-emblem">
-                  <ScenarioGlyph id={s.id} name={label(s.name)} />
+            <article className="catalog-card" data-edition="bundled" key={projectBuilderId(s)}>
+              <div className="scenario-jacket" aria-hidden="true">
+                <span className="scenario-jacket-series">MAFIA PLAY</span>
+                <ScenarioGlyph id={s.id} name={label(s.name)} />
+                <span className="scenario-jacket-number">{n(projectScenarios.indexOf(s) + 1)}</span>
+              </div>
+              <div className="scenario-edition-copy">
+                <div className="catalog-badges scenario-edition-kicker">
+                  <Badge>{t('قواعد همراه برنامه', 'Built-in rules')}</Badge>
+                  <DefinitionSupport scenario={s} />
                 </div>
                 <h2>{label(s.name)}</h2>
-              </div>
-              <div className="catalog-badges">
-                <Badge>{t('قواعد همراه برنامه', 'Built-in rules')}</Badge>
-                <DefinitionSupport scenario={s} />
-              </div>
-              <p>{label(s.description)}</p>
-              <p className="catalog-meta">
-                <bdi>{s.version}</bdi> · {n(s.roles.length)} {t('نوع نقش', 'role types')}
-              </p>
-              {s.presets.length > 0 && (
-                <p className="catalog-preset-counts">
-                  <Icon name="users" size={17} />
+                <p className="scenario-edition-description">{label(s.description)}</p>
+                <div className="scenario-edition-meta">
+                  {s.presets.length > 0 && (
+                    <span className="catalog-preset-counts">
+                      <Icon name="users" size={16} />
+                      <span>
+                        {t('ترکیب آماده', 'Presets')}:{' '}
+                        {[...new Set(s.presets.map((preset) => preset.playerCount))].map(n).join(' · ')}{' '}
+                        {t('بازیکن', 'players')}
+                      </span>
+                    </span>
+                  )}
                   <span>
-                    {t('ترکیب آماده', 'Presets')}:{' '}
-                    {[...new Set(s.presets.map((preset) => preset.playerCount))].map(n).join(' · ')}{' '}
-                    {t('بازیکن', 'players')}
+                    {n(s.roles.length)} {t('نوع نقش', 'role types')}
                   </span>
-                </p>
-              )}
-              <div className="actions">
+                  <bdi>{s.version}</bdi>
+                </div>
+              </div>
+              <div className="actions scenario-edition-actions">
                 <Button type="button" icon="play" onClick={() => navigate(scenarioSetupPath(scenarioKey(s)))}>
                   {t('آماده‌سازی بازی', 'Set up a game')}
                 </Button>
@@ -659,22 +667,37 @@ export function LibraryPage({
         {kind === 'scenarios' &&
           showPersonal &&
           personalScenarios.slice(0, personalLimit).map((s) => (
-            <article className="catalog-card" key={`p-${s.id}`}>
-              <div className="catalog-card-head">
-                <div className="catalog-emblem">
-                  <Icon name="cards" size={29} />
+            <article className="catalog-card" data-edition="personal" key={`p-${s.id}`}>
+              <div className="scenario-jacket" aria-hidden="true">
+                <span className="scenario-jacket-series">MAFIA PLAY</span>
+                <Icon name="cards" size={64} />
+                <span className="scenario-jacket-number">{t('شخصی', 'YOURS')}</span>
+              </div>
+              <div className="scenario-edition-copy">
+                <div className="catalog-badges scenario-edition-kicker">
+                  <Badge>{t('شخصی', 'Personal')}</Badge>
+                  <DefinitionSupport scenario={s.value} />
                 </div>
                 <h2>{label(s.value.name)}</h2>
+                <p className="scenario-edition-description">{label(s.value.description)}</p>
+                <div className="scenario-edition-meta">
+                  {s.value.presets.length > 0 && (
+                    <span className="catalog-preset-counts">
+                      <Icon name="users" size={16} />
+                      <span>
+                        {t('ترکیب آماده', 'Presets')}:{' '}
+                        {[...new Set(s.value.presets.map((preset) => preset.playerCount))].map(n).join(' · ')}{' '}
+                        {t('بازیکن', 'players')}
+                      </span>
+                    </span>
+                  )}
+                  <span>
+                    {n(s.value.roles.length)} {t('نوع نقش', 'role types')}
+                  </span>
+                  <bdi>{s.value.version}</bdi>
+                </div>
               </div>
-              <div className="catalog-badges">
-                <Badge>{t('شخصی', 'Personal')}</Badge>
-                <DefinitionSupport scenario={s.value} />
-              </div>
-              <p>{label(s.value.description)}</p>
-              <p className="catalog-meta">
-                <bdi>{s.value.version}</bdi> · {n(s.value.roles.length)} {t('نقش', 'roles')}
-              </p>
-              <div className="actions">
+              <div className="actions scenario-edition-actions">
                 <Button
                   type="button"
                   icon="play"

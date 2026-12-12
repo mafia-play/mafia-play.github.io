@@ -6,6 +6,7 @@ import { Button, Field, Modal } from './components';
 import { Icon } from './Icons';
 import { ThemePicker } from './ThemePicker';
 import { StorageLocationInfo } from './StorageLocationInfo';
+import { TableScene } from './TableScene';
 
 const RestoreBackupPanel = lazy(() =>
   import('../features/BackupPanel').then((module) => ({ default: module.BackupPanel })),
@@ -93,20 +94,18 @@ export function WorkspaceGate({ onRestored }: { onRestored?: () => void } = {}) 
         </div>
       </header>
       <div className="welcome-art" aria-hidden="true">
-        <div className="orb orb-one" />
-        <div className="orb orb-two" />
-        <img src="./icon.svg" width="112" height="112" />
-        <h1>{t('مافیابازی', 'Mafia Play')}</h1>
-        <p>{t('بازی‌ها، نقش‌ها و روایت هر جلسه', 'Your games, roles and every session’s story')}</p>
+        <p className="welcome-wordmark">MAFIA PLAY</p>
+        <p className="welcome-statement">{t('یک میز، هزار روایت.', 'One table. Many stories.')}</p>
+        <TableScene />
         <div className="welcome-pill">
           <Icon name="shield" />
           {t('اطلاعات بازی در دستگاه شما', 'Game data stays on your device')}
         </div>
       </div>
       <section className="welcome-panel">
-        <h2>
+        <h1>
           {creating ? t('برای یک بازی خوب آماده‌ای؟', 'Ready for a game?') : t('خوش برگشتی', 'Welcome back')}
-        </h2>
+        </h1>
         <p className="muted">
           {creating
             ? t(
