@@ -270,26 +270,219 @@ export function PrivateObservation({
 }
 
 export function PrintCards({ game, onClose }: { game: GameState; onClose: () => void }) {
+  const app = useApp();
   const { t, prefs, n } = usePrefs();
-  const [allowed, setAllowed] = useState(false),
-    [printing, setPrinting] = useState(false);
+  type Scope = { store: typeof app.store; session: typeof app.session; gameId: string; revision: number };
+  type Prepared = {
+    scope: Scope;
+    generation: number;
+    scenarioKey: string;
+    cards: readonly { seat: number; roleId: string; view: PrivateRoleView }[];
+  };
+  type Preparation = {
+    scope: Scope;
+    generation: number;
+    initial: GameState;
+    revisions: Set<number>;
+    awaitingRevision?: number;
+  };
+  const [approval, setApproval] = useState<Scope | null>(null),
+    [preparing, setPreparing] = useState(false),
+    [prepared, setPrepared] = useState<Prepared | null>(null),
+    [failed, setFailed] = useState(false);
+  const latest = useRef({ store: app.store, session: app.session, game, saving: app.saving }),
+    active = useRef<Preparation | null>(null),
+    generation = useRef(0),
+    mounted = useRef(true);
+  latest.current = { store: app.store, session: app.session, game, saving: app.saving };
+  const currentScope: Scope = {
+    store: app.store,
+    session: app.session,
+    gameId: game.id,
+    revision: game.revision,
+  };
+  const sameIdentity = (scope: Scope) =>
+    Boolean(scope.store && scope.session) &&
+    scope.store === latest.current.store &&
+    scope.session === latest.current.session &&
+    scope.gameId === latest.current.game.id;
+  const exactScope = (scope: Scope) => sameIdentity(scope) && scope.revision === latest.current.game.revision;
+  const sameDeal = (before: GameState, after: GameState) =>
+    before.scenario.id === after.scenario.id &&
+    before.scenario.version === after.scenario.version &&
+    before.players.length === after.players.length &&
+    before.seats.length === after.seats.length &&
+    before.players.every((player, index) => {
+      const other = after.players[index];
+      return (
+        player.id === other.id &&
+        player.name === other.name &&
+        player.roleId === other.roleId &&
+        player.initialRoleId === other.initialRoleId &&
+        player.teamId === other.teamId &&
+        player.initialTeamId === other.initialTeamId &&
+        player.status === other.status &&
+        player.rights.maySpeak === other.rights.maySpeak &&
+        player.rights.mayVote === other.rights.mayVote &&
+        player.rights.mayAct === other.rights.mayAct &&
+        player.rights.mayBeTargeted === other.rights.mayBeTargeted
+      );
+    }) &&
+    before.seats.every(
+      (seat, index) =>
+        seat.playerId === after.seats[index].playerId && seat.number === after.seats[index].number,
+    );
+  const eligible =
+    ['setup', 'active', 'paused'].includes(game.lifecycle) &&
+    game.allocationMethod !== 'unassigned' &&
+    game.players.every((player) => player.roleId !== null);
+  const visible =
+    prepared && exactScope(prepared.scope) && prepared.generation === generation.current ? prepared : null;
+  const allowed = Boolean(approval && exactScope(approval));
+  const renderGeneration = generation.current;
   useEffect(() => {
+    mounted.current = true;
     const after = () => {
-      setPrinting(false);
+      generation.current++;
+      active.current = null;
+      setPreparing(false);
+      setPrepared(null);
+      setApproval(null);
       delete document.body.dataset.print;
     };
     window.addEventListener('afterprint', after);
     return () => {
+      mounted.current = false;
+      generation.current++;
+      active.current = null;
       window.removeEventListener('afterprint', after);
       delete document.body.dataset.print;
     };
   }, []);
   useEffect(() => {
-    if (!printing) return;
+    if (approval && !exactScope(approval)) setApproval(null);
+    if (prepared && !exactScope(prepared.scope)) setPrepared(null);
+    const request = active.current;
+    if (
+      request &&
+      (!sameIdentity(request.scope) ||
+        !sameDeal(request.initial, game) ||
+        (!request.revisions.has(game.revision) && request.awaitingRevision !== game.revision))
+    ) {
+      generation.current++;
+      active.current = null;
+      setPreparing(false);
+      setFailed(false);
+    }
+  }, [app.store, app.session, game.id, game.revision]);
+  useEffect(() => {
+    if (!visible) return;
     document.body.dataset.print = 'roles';
-    const handle = setTimeout(() => window.print(), 100);
-    return () => clearTimeout(handle);
-  }, [printing]);
+    const handle = setTimeout(() => {
+      if (!mounted.current || visible.generation !== generation.current || !exactScope(visible.scope)) return;
+      try {
+        window.print();
+      } catch (error) {
+        if (mounted.current && exactScope(visible.scope)) {
+          app.report(error);
+          setFailed(true);
+          setPrepared(null);
+          setApproval(null);
+          delete document.body.dataset.print;
+        }
+      }
+    }, 100);
+    return () => {
+      clearTimeout(handle);
+      delete document.body.dataset.print;
+    };
+  }, [visible]);
+  const prepare = async () => {
+    if (
+      !eligible ||
+      !allowed ||
+      latest.current.saving ||
+      active.current ||
+      !mounted.current ||
+      renderGeneration !== generation.current ||
+      !exactScope(currentScope)
+    )
+      return;
+    const request: Preparation = {
+      scope: currentScope,
+      generation: ++generation.current,
+      initial: game,
+      revisions: new Set([game.revision]),
+    };
+    active.current = request;
+    setPreparing(true);
+    setPrepared(null);
+    setFailed(false);
+    const current = () =>
+      mounted.current &&
+      active.current === request &&
+      request.generation === generation.current &&
+      sameIdentity(request.scope);
+    let snapshot = game;
+    try {
+      for (const seat of game.seats) {
+        if (!current() || !request.revisions.has(latest.current.game.revision)) return;
+        request.awaitingRevision = snapshot.revision + 1;
+        const updated = await app.command(snapshot, {
+          type: 'record-role-disclosure',
+          playerId: seat.playerId,
+        });
+        if (!current()) return;
+        const fact = updated?.disclosures.at(-1);
+        if (
+          !updated ||
+          updated.id !== game.id ||
+          updated.revision !== snapshot.revision + 1 ||
+          updated.lastSequence !== snapshot.lastSequence + 1 ||
+          !sameDeal(game, updated) ||
+          updated.disclosures.length !== snapshot.disclosures.length + 1 ||
+          fact?.kind !== 'role' ||
+          fact.factId !== seat.playerId ||
+          fact.audience.audience !== 'player' ||
+          fact.audience.playerId !== seat.playerId ||
+          fact.sequence !== updated.lastSequence
+        ) {
+          setFailed(true);
+          return;
+        }
+        request.revisions.add(updated.revision);
+        delete request.awaitingRevision;
+        if (!request.revisions.has(latest.current.game.revision)) {
+          setFailed(true);
+          return;
+        }
+        snapshot = updated;
+      }
+      if (!current()) return;
+      const finalScope = { ...request.scope, revision: snapshot.revision };
+      setApproval(finalScope);
+      setPrepared({
+        scope: finalScope,
+        generation: request.generation,
+        scenarioKey: `${snapshot.scenario.id}@${snapshot.scenario.version}`,
+        cards: snapshot.seats.map((seat) => ({
+          seat: seat.number,
+          roleId: snapshot.players.find((player) => player.id === seat.playerId)!.roleId!,
+          view: projectPrivateRole(snapshot, seat.playerId)!,
+        })),
+      });
+    } catch (error) {
+      if (current()) {
+        app.report(error);
+        setFailed(true);
+      }
+    } finally {
+      if (active.current === request) {
+        active.current = null;
+        if (mounted.current && sameIdentity(request.scope)) setPreparing(false);
+      }
+    }
+  };
   return (
     <>
       <Modal title={t('چاپ محرمانه کارت‌ها', 'Print private role cards')} onClose={onClose}>
@@ -299,43 +492,78 @@ export function PrintCards({ game, onClose }: { game: GameState; onClose: () => 
             'The printout contains every player’s role. Keep it with the moderator. A saved PDF is outside this app’s protection.',
           )}
         </p>
+        <p className="help-text">
+          {t(
+            'پیش از باز شدن چاپ، نمایش هر کارت ثبت و بازگردانی تقسیم قفل می‌شود. لغو پنجره چاپ این سابقه را پاک نمی‌کند.',
+            'Preparing print records each card release and locks deal undo. Canceling the print dialog does not erase those records.',
+          )}
+        </p>
+        {!eligible && (
+          <p role="alert">
+            {t(
+              'برای چاپ، همه نقش‌ها باید مشخص و بازی در آماده‌سازی، اجرا یا توقف باشد.',
+              'Printing requires assigned roles and a game in setup, active play or pause.',
+            )}
+          </p>
+        )}
         <label className="check-field">
-          <input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={allowed}
+            disabled={preparing || !eligible || app.saving}
+            onChange={(event) => {
+              if (active.current || latest.current.saving || !mounted.current || !exactScope(currentScope))
+                return;
+              generation.current++;
+              setPrepared(null);
+              setFailed(false);
+              setApproval(event.target.checked ? currentScope : null);
+            }}
+          />
           {t('از محرمانه بودن تمام کارت‌ها آگاهم.', 'I understand that every card is confidential.')}
         </label>
-        <Button disabled={!allowed} icon="file" onClick={() => setPrinting(true)}>
-          {t('باز کردن چاپ', 'Open print dialog')}
+        {failed && (
+          <p role="alert">
+            {t(
+              'آماده‌سازی چاپ تایید نشد. پیش از تلاش دوباره، تقسیم فعلی و پیام خطا را بررسی کن.',
+              'Print preparation was not confirmed. Review the current deal and error before trying again.',
+            )}
+          </p>
+        )}
+        <Button
+          disabled={!eligible || !allowed || preparing || Boolean(visible) || app.saving}
+          icon="file"
+          onClick={() => void prepare()}
+        >
+          {preparing ? t('در حال آماده‌سازی…', 'Preparing cards…') : t('باز کردن چاپ', 'Open print dialog')}
         </Button>
       </Modal>
-      {printing && (
+      {visible && (
         <div className="print-deck">
-          {game.seats.map((seat) => {
-            const view = projectPrivateRole(game, seat.playerId)!;
-            return (
-              <article className="print-role" key={seat.playerId}>
-                <span>
-                  {t('صندلی', 'Seat')} {n(seat.number)}
-                </span>
-                <h3 dir="auto">{view.playerName}</h3>
-                <RoleGlyph
-                  name={`${view.role?.name.fa || ''} ${view.role?.name.en || ''}`}
-                  iconId={view.role?.iconId}
-                  team={view.team?.en}
-                  versionKey={`${game.scenario.id}@${game.scenario.version}:${game.players.find((player) => player.id === seat.playerId)?.roleId || ''}`}
-                  size={64}
-                />
-                <h2>{view.role?.name[prefs.language]}</h2>
-                {roleOriginCaption(view.role?.origin, prefs.language)}
-                <strong>{view.team?.[prefs.language]}</strong>
-                <p>{view.role?.description[prefs.language]}</p>
-                {view.abilities.map((a, i) => (
-                  <p key={i}>
-                    <b>{a.name[prefs.language]}</b> {a.description[prefs.language]}
-                  </p>
-                ))}
-              </article>
-            );
-          })}
+          {visible.cards.map(({ seat, roleId, view }) => (
+            <article className="print-role" key={view.playerId}>
+              <span>
+                {t('صندلی', 'Seat')} {n(seat)}
+              </span>
+              <h3 dir="auto">{view.playerName}</h3>
+              <RoleGlyph
+                name={`${view.role?.name.fa || ''} ${view.role?.name.en || ''}`}
+                iconId={view.role?.iconId}
+                team={view.team?.en}
+                versionKey={`${visible.scenarioKey}:${roleId}`}
+                size={64}
+              />
+              <h2>{view.role?.name[prefs.language]}</h2>
+              {roleOriginCaption(view.role?.origin, prefs.language)}
+              <strong>{view.team?.[prefs.language]}</strong>
+              <p>{view.role?.description[prefs.language]}</p>
+              {view.abilities.map((ability, index) => (
+                <p key={index}>
+                  <b>{ability.name[prefs.language]}</b> {ability.description[prefs.language]}
+                </p>
+              ))}
+            </article>
+          ))}
         </div>
       )}
     </>

@@ -5,12 +5,16 @@ import { HookHarness } from './hookHarness';
 import { originGame } from '../domain/composition-origin-fixtures';
 import { roleOrigin } from '../../src/domain';
 import { roleOriginCaption, roleOriginText } from '../../src/ui/role-origin';
+import { envelope, run } from '../domain/fixtures';
+import { executeCommand, type GameCommand, type GameState } from '../../src/domain';
+
+const bridge = vi.hoisted(() => ({ app: {} as Record<string, any> }));
 
 vi.mock('react', async () => ({
   ...(await vi.importActual<typeof import('react')>('react')),
   ...(await import('./hookHarness')).mockReactHooks,
 }));
-vi.mock('../../src/app/AppProvider', () => ({ useApp: () => ({}) }));
+vi.mock('../../src/app/AppProvider', () => ({ useApp: () => bridge.app }));
 vi.mock('../../src/ui/preferences', () => ({
   usePrefs: () => ({ prefs: { language: 'en' }, t: (_fa: string, en: string) => en, n: String }),
 }));
@@ -29,17 +33,29 @@ function text(value: ReactNode): string {
 }
 const mounted: HookHarness<ReactNode>[] = [];
 beforeEach(() => {
+  bridge.app = {
+    store: {},
+    session: { workspaceId: 'TEST_ONLY_print_origin' },
+    saving: false,
+    report: vi.fn(),
+  };
+  vi.useFakeTimers();
   vi.stubGlobal('document', { body: { dataset: {} } });
   vi.stubGlobal('window', Object.assign(new EventTarget(), { print: vi.fn() }));
 });
 afterEach(() => {
   mounted.splice(0).forEach((runner) => runner.unmount());
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe('private print origin captions', () => {
-  it('renders both role origins only inside an explicitly requested private print deck', () => {
-    const game = originGame();
+  it('renders both role origins only after the requested private print release is saved', async () => {
+    let game = originGame();
+    bridge.app.command = vi.fn(async (state: GameState, command: GameCommand) => {
+      game = run(state, command).state;
+      return game;
+    });
     const runner = new HookHarness(() => PrintCards({ game, onClose: vi.fn() }));
     mounted.push(runner);
     runner.render();
@@ -53,7 +69,26 @@ describe('private print origin captions', () => {
     expect(open().props.disabled).toBe(false);
     expect(text(runner.value)).not.toContain('TEST_ONLY_source_');
     open().props.onClick();
-    runner.render();
+    await runner.settle();
+    expect(bridge.app.command).toHaveBeenCalledTimes(2);
+    expect(game.disclosures.map((entry) => entry.factId)).toEqual(['p1', 'p2']);
+    expect(executeCommand(game, envelope(game, { type: 'undo-command' }))).toMatchObject({
+      status: 'rejected',
+      issues: [{ code: 'NOTHING_TO_UNDO' }],
+    });
+    expect(
+      executeCommand(
+        game,
+        envelope(game, {
+          type: 'set-allocation',
+          method: 'manual',
+          allocation: [
+            { playerId: 'p1', roleId: 'b-citizen' },
+            { playerId: 'p2', roleId: 'a-citizen' },
+          ],
+        }),
+      ),
+    ).toMatchObject({ status: 'rejected', issues: [{ code: 'SETUP_LOCKED' }] });
     const deck = elements(runner.value).find((node) => node.props.className === 'print-deck')!;
     expect(text(deck)).toContain('TEST_ONLY_source_a');
     expect(text(deck)).toContain('TEST_ONLY_source_b');
