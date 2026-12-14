@@ -230,6 +230,7 @@ class BrowserLocalStore implements LocalStore {
   }
 
   #newSession(workspace: WorkspaceRow, key?: CryptoKey): WorkspaceSession {
+    this.#assertOpen();
     const token = Object.freeze({
       workspaceId: workspace.id,
       encrypted: workspace.protection.mode === 'encrypted',
