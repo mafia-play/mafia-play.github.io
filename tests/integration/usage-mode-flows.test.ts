@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HookHarness } from './hookHarness';
 import { createGame, evaluateWin, executeCommand, replayGame } from '../../src/domain';
 import type { CommandEnvelope, GameCommand, GameEvent, GameState } from '../../src/domain';
-import { clone, started } from '../domain/fixtures';
+import { assigned, clone, run, started } from '../domain/fixtures';
 import { votingGame } from '../domain/voting-fixtures';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { UsageModePicker } from '../../src/ui/UsageModePicker';
@@ -22,6 +22,7 @@ import {
   VotingPanel,
 } from '../../src/features/ModeratorControls';
 import { PrivateCards } from '../../src/features/PrivateCards';
+import { AllocationCorrectionDialog } from '../../src/features/AllocationCorrectionDialog';
 import { App } from '../../src/app/App';
 
 const bridge = vi.hoisted(() => ({
@@ -634,6 +635,23 @@ describe('quick review, setup draft recovery and workspace isolation', () => {
 });
 
 describe('private guide integration and one command model', () => {
+  it.each(['quick', 'beginner', 'expert'])(
+    'opens the reasoned correction only for a revealed setup in %s mode',
+    async (mode) => {
+      bridge.mode = mode;
+      bridge.game = assigned();
+      const page = mount(() => GamePage({ game: bridge.game!, navigate: vi.fn() }));
+      await page.settle();
+      expect(text(page.value)).not.toContain('Correct dealt roles');
+      bridge.game = run(bridge.game!, { type: 'record-role-disclosure', playerId: 'p1' }).state;
+      page.render();
+      button(page.value, 'Correct dealt roles').props.onClick();
+      page.render();
+      expect(child(page.value, AllocationCorrectionDialog).props.game).toBe(bridge.game);
+      expect(elements(page.value).filter((node) => node.type === PrivateCards)).toHaveLength(0);
+      expect(bridge.app.command).not.toHaveBeenCalled();
+    },
+  );
   it('opens the existing action/vote controls and keeps cards covered until an explicit reveal', async () => {
     bridge.mode = 'beginner';
     bridge.game = started();

@@ -55,6 +55,10 @@ const lessons = [
         'پس از تغییر نسخه قواعد، انتخاب‌های قبلی نقش هر بازیکن را در گام ۴ بررسی و تایید کن. در سناریوهای دستی، متن نقش و راهنمای سناریو روش اجرای توانایی را مشخص می‌کند و گرداننده نتیجه را ثبت می‌کند. تغییر متن، اجرای خودکار ایجاد نمی‌کند.',
         'After changing the rules version, review and confirm earlier player-role choices in step 4. In manual scenarios, the role text and guide explain the ability and the moderator records its outcome. Editing text does not create automatic behavior.',
       ],
+      [
+        'اگر پس از نمایش کارت و پیش از شروع بازی، نقش به فرد اشتباه رسیده، در میز بازی «اصلاح نقش‌های تقسیم‌شده» را باز کن. دو نفر و دلیل را انتخاب کن، تعویض را مرور و ثبت کن و کارت جدید هر دو را خصوصی نشان بده. کارت‌ها و نمایش‌های قبلی در تاریخچه می‌مانند و این اصلاح برگشت عادی ندارد.',
+        'If a card reached the wrong player after reveal but before the game starts, open Correct dealt roles at the table. Choose two players, enter a reason, review and record the swap, then show both new cards privately. Earlier deals and reveals stay in history; ordinary Undo cannot remove this correction.',
+      ],
     ],
   },
   {
@@ -62,8 +66,8 @@ const lessons = [
     en: 'Moderator checklist',
     items: [
       [
-        'پیش از شروع، نام‌ها، صندلی‌ها، تعداد کارت‌ها و نسخه قواعد را بررسی کن. بعد از نمایش اولین کارت، تغییر قرعه همان بازی قفل می‌شود.',
-        'Before starting, check names, seats, card counts and the rule version. The deal locks after the first card is shown.',
+        'پیش از شروع، نام‌ها، صندلی‌ها، تعداد کارت‌ها و نسخه قواعد را بررسی کن. نمایش اولین کارت، تقسیم عادی را قفل می‌کند؛ خطای تخصیص را فقط با ثبت اصلاح و نمایش دوباره کارت جدید برطرف کن.',
+        'Before starting, check names, seats, card counts and the rule version. The first reveal locks ordinary dealing; an assignment error requires a recorded correction and another private card reveal.',
       ],
       [
         'ترتیب بیدار شدن نقش‌ها لزوما ترتیب اجرای اثر نیست. این دو ترتیب را از همان نسخه قواعد بخوان.',

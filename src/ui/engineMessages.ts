@@ -260,6 +260,34 @@ const messages: Record<string, [string, string]> = {
     'پیش از شروع، کارت تمام بازیکنان را تعیین کن.',
     'Assign every player a card before starting.',
   ],
+  ROLE_DISCLOSURE_REQUIRED: [
+    'اصلاح ثبت‌شده برای تقسیم نمایش‌داده‌شده است. پیش از نمایش کارت، از ویرایش عادی نقش‌ها استفاده کن.',
+    'This correction applies to a revealed deal. Before a card is shown, use the ordinary allocation editor.',
+  ],
+  ALLOCATION_UNCHANGED: [
+    'اصلاح باید نقش دست‌کم یک بازیکن را تغییر دهد.',
+    'A correction must change at least one player’s assignment.',
+  ],
+  ALLOCATION_DECK_MISMATCH: [
+    'اصلاح باید همان کارت‌ها و تعداد نقش‌های تقسیم فعلی را حفظ کند.',
+    'Keep the same role cards and counts as the current deal.',
+  ],
+  SETUP_RESOURCES_USED: [
+    'در این تقسیم، مصرف یا سابقه توانایی ثبت شده است. پیش از اصلاح، تاریخچه بازی را بررسی کن.',
+    'This deal already has ability usage or history. Review the game history before correcting it.',
+  ],
+  SETUP_OWNERSHIP_CHANGED: [
+    'مالکیت توانایی‌ها دیگر با تقسیم اولیه یکسان نیست. وضعیت بازی به بررسی نیاز دارد.',
+    'Ability ownership no longer matches the starting deal. Review the game state.',
+  ],
+  EVENT_ALLOCATION_CORRECTION: [
+    'رویداد اصلاح نقش‌ها با فرمان ثبت‌شده سازگار نیست.',
+    'The allocation correction event does not match its command.',
+  ],
+  EVENT_ALLOCATION_CORRECTION_PROOF: [
+    'سابقه تقسیم قبلی با اصلاح ثبت‌شده سازگار نیست.',
+    'The previous allocation does not match the recorded correction.',
+  ],
   SEAT_COUNT: [
     'تعداد صندلی‌ها با تعداد بازیکنان یکسان نیست.',
     'The seat count does not match the player count.',

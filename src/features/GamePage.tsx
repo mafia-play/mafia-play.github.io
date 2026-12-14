@@ -23,6 +23,7 @@ import { ItemInventoryPanel } from './ItemInventoryPanel';
 import { AbilityOwnershipPanel } from './AbilityOwnershipPanel';
 import { GameWorkflowGuide, type GameWorkflowTarget } from './GameWorkflowGuide';
 import { PinnedScenarioGuide } from './PinnedScenarioGuide';
+import { AllocationCorrectionDialog } from './AllocationCorrectionDialog';
 
 export function GamePage({ game, navigate }: { game: GameState; navigate: (path: string) => void }) {
   const app = useApp();
@@ -43,6 +44,7 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
     [backup, setBackup] = useState(false),
     [showRoles, setShowRoles] = useState(false),
     [guide, setGuide] = useState(false),
+    [allocationCorrection, setAllocationCorrection] = useState(false),
     [focusRequest, setFocusRequest] = useState<GameWorkflowTarget['kind'] | null>(null),
     [layout, setLayout] = useState<'circle' | 'list'>(() => {
       const narrow =
@@ -525,12 +527,22 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
               </details>
             )}
             {setup && game.disclosures.length > 0 && (
-              <p className="help-text">
-                {t(
-                  'کارت‌ها نمایش داده شده‌اند و نقش‌ها دیگر قابل جابه‌جایی نیستند. برای تقسیم دوباره، بازی جدید بساز.',
-                  'Roles have been revealed, so this allocation is locked. Create a separate game for a new deal.',
-                )}
-              </p>
+              <div className="setup-allocation-correction">
+                <p className="help-text">
+                  {t(
+                    'نمایش کارت، تقسیم عادی را قفل می‌کند. اگر تخصیص اشتباه شده، پیش از شروع بازی اصلاح آن را با دلیل ثبت کن.',
+                    'Card reveals lock ordinary dealing. If an assignment is wrong, record a reasoned correction before starting.',
+                  )}
+                </p>
+                <Button
+                  variant="secondary"
+                  icon="edit"
+                  disabled={app.saving}
+                  onClick={() => setAllocationCorrection(true)}
+                >
+                  {t('اصلاح نقش‌های تقسیم‌شده', 'Correct dealt roles')}
+                </Button>
+              </div>
             )}
           </section>
           <aside className="stack">
@@ -654,6 +666,9 @@ export function GamePage({ game, navigate }: { game: GameState; navigate: (path:
       {tab === 'notes' && <ModeratorNotes note={note} />}
       {tab === 'history' && <GameHistory game={game} />}
       {seating && <SeatingDialog game={game} onClose={() => setSeating(false)} />}
+      {allocationCorrection && (
+        <AllocationCorrectionDialog game={game} onClose={() => setAllocationCorrection(false)} />
+      )}
       {print && <PrintCards game={game} onClose={() => setPrint(false)} />}
       {ruling && <ManualRulingDialog game={game} {...ruling} onClose={() => setRuling(null)} />}
       {guide && <PinnedScenarioGuide game={game} onClose={() => setGuide(false)} />}
