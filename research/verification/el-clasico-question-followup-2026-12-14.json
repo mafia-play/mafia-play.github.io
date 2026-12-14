@@ -1,0 +1,296 @@
+{
+  "reviewDate": "2026-12-14",
+  "reviewedNumbers": [137, 138, 139, 140, 141, 142, 143],
+  "scope": "Additive question follow-up for only 137-143, using the observed El Clasico rebroadcast captions and a separate publisher announcement. Existing verification states and every prior review remain.",
+  "sourcePolicy": "Keep source identity, caption reading, full audio/card verification and complete rules separate. No publisher-copy identity, unknown rule or support promotion is inferred.",
+  "counts": {
+    "reviewed": 7,
+    "verified": 0,
+    "partial": 5,
+    "unresolved": 1,
+    "version-dependent": 1
+  },
+  "baselineChanged": false,
+  "scenarioSupportChanged": false,
+  "statusCountsChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "frozenInputSha256": "01d4d2ad11b02ccbe22c3f80764c7c784b7e3edd9b40880326d416831e9cd673",
+  "sourceMemo": "research/verification/el-clasico-primary-2026-12-14.md",
+  "sources": [
+    {
+      "id": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+      "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+      "title": "El Clasico rulebook, full available native Persian automatic captions from the Filmdidi rebroadcast",
+      "publisher": "Filmdidi (@Filmdidi), displayed verified channel",
+      "relationship": "rebroadcast-tutorial-attributed-to-Tesla",
+      "sourceDate": "Unknown; rebroadcast upload date not newly confirmed",
+      "accessedAt": "2026-12-14",
+      "access": "Coordinator exported native in-session browser captions; second-half reviewer read every local timestamp row",
+      "reviewedScope": "All 124 available automatic-caption rows from 00:05 through 11:54; observed video runtime 12:25. Role clauses, eleven-card count, exit cards and absence of complete ordinary-vote/end/wake procedures were compared with prior research.",
+      "limits": "Automatic captions are not full audio or visual-card verification. The publisher announcement does not link this YouTube ID or prove byte identity. A complete available caption export does not make the stated rules a complete executable profile.",
+      "artifactSha256": "bf0952dcb2a0ac9b1144352aa0432b1860de2bc40805df61c4ee4fd691b4d526",
+      "artifactBytes": 17203,
+      "artifactTimestampedRows": 124,
+      "fullAvailableCaptionTextRead": true,
+      "fullAudioVerified": false,
+      "allCardVisualsVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "new-native-caption-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+      "url": "https://t.me/s/namava_ir/9848",
+      "title": "Namava publisher announcement of a twelve-minute El Clasico teaching production",
+      "publisher": "Namava official public channel",
+      "relationship": "publisher-announcement",
+      "sourceDate": "2025-03-17, adjacent channel date heading",
+      "accessedAt": "2026-12-14",
+      "access": "Coordinator in-session browser reading of the actual post and outbound watch link; second-half reviewer read the saved visible text",
+      "reviewedScope": "Post 9848 announces a twelve-minute production using artificial intelligence, credits Milad Taban and links the Namava series page. Nearby promotion uses the as narrated by Tesla subtitle.",
+      "limits": "The announcement verifies publication context, not a full rule body, this YouTube rebroadcast ID, byte identity, an exact numbered edition or the automatic captions accuracy. The plain visible-text capture does not retain HTML anchors; the coordinator separately inspected the actual link.",
+      "watchLink": "https://www.namava.ir/series/253758-الکلاسیکو",
+      "artifactSha256": "e393edb755239ed27d6f1ebfdb8d8e9a57cefc9d0d6a99babdce3f4d73aaa6dc",
+      "artifactBytes": 10960,
+      "origin": "new-publisher-announcement-reading",
+      "reviewedInThisPass": true
+    }
+  ],
+  "questions": [
+    {
+      "number": 137,
+      "questionIds": ["EXT-Q-EL-01"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "کدام فصل و قاعده‌نامه الکلاسیکو در نماوا مبناست؟ با ترکیب یازده‌نفره ثبت‌شده یکسان است؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "همه ۱۲۴ ردیف کپشن خودکار فارسی بازنشر Filmdidi از 00:05 تا 11:54 خوانده شد. درس یازده کارت دارد: اسکوبار، ولاسکز و بلانکو در تیم سیاه؛ بریجت، مورنو، ژنرال، مارتینز، چاپلین و دو سفید ساده؛ چرچیل مستقل. عدد ۲۷ به جمع شرکت‌کنندگان اشاره دارد، نه ترکیب یک میز. نام بناپارت در این کپشن گفته نشده است. اعلان مستقل نماوا زیر تاریخ ۱۷ مارس ۲۰۲۵، رول‌بوک دوازده‌دقیقه‌ای ساخته‌شده با هوش مصنوعی و اعتبار تولید میلاد تابان را معرفی می‌کند و به صفحه سریال 253758 پیوند دارد. این شاهد، شکل انتشار را تایید می‌کند، ولی پیوند مستقیمی به شناسه این بازنشر یوتیوب ندارد.",
+      "remainingFa": "همسانی بایت یا همه قواعد این بازنشر با فایل ناشر، شماره ویرایش و تطبیق با برگه نامعلوم کاربر ثابت نیست. تاریخ بارگذاری همین نسخه یوتیوب تازه تایید نشده است. آغاز کامل، رای عادی، همه ترتیب‌های شب و پایان تیم‌ها هنوز از این درس به دست نمی‌آیند.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "01:37-02:01; 02:27-10:21; full available 124-row caption export",
+          "accessedAt": "2026-12-14"
+        },
+        {
+          "sourceId": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+          "locator": "Post 9848 under adjacent March 17,2025 heading; twelve-minute production notice, Milad Taban credit and inspected watch link",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q137",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "01:37-02:01; 02:27-10:21; full available 124-row caption export",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        },
+        {
+          "sourceId": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+          "locator": "Post 9848 under adjacent March 17,2025 heading; twelve-minute production notice, Milad Taban credit and inspected watch link",
+          "accessedAt": "2026-12-14",
+          "kind": "publisher-announcement-and-link-reading"
+        }
+      ]
+    },
+    {
+      "number": 138,
+      "questionIds": ["EXT-Q-EL-02"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "پنج کارت خروج دقیقا چه نام، هدف، مدت و استثنایی دارند و چه حذف‌هایی کارت می‌گیرند؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "در 10:32-11:40، فرصت کارت برای هر فرد خارج‌شده با رای بیان می‌شود، نه فقط سفید ساده. حدس درست، محکوم را در بازی نگه می‌دارد و فرد حدس‌زده‌شده را خارج می‌کند. سرگیجه، بیداری شب، گفتار روز و رای هدف را می‌بندد؛ دال از خروج با رای و قتل شب محافظت می‌کند؛ مانیسا توانایی هدف را در آن شب دو برابر می‌کند. کارت آخر هویت محکوم و یک فرد داخل بازی را جابه‌جا می‌کند، ولی بدن محکوم با هویت دریافتی خارج می‌شود. نام این کارت در کپشن قطع شده است؛ نام آینه در سابقه ثانویه می‌ماند و تصویر آن در این نوبت تایید نشده است. بند چاپلین در 09:33-09:54، خرید و تغییر هویت هدف محافظت‌شده را می‌بندد.",
+      "remainingFa": "مدت سرگیجه و دال، همه هدف‌ها و خودهدف‌گیری، حدس غلط یا هدف مصون، مانیسا روی قدرت منفعل یا مصرف‌شده، انتقال مصرف و اطلاعات با تعویض هویت، تعداد کارت‌ها و برگشت آن‌ها کامل نیست. کارت برای قتل شب یا قربانی تفنگ روز از این دعوت مربوط به رای ثابت نمی‌شود.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "09:33-09:54; 10:32-11:40",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q138",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "09:33-09:54; 10:32-11:40",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    },
+    {
+      "number": 139,
+      "questionIds": ["EXT-Q-EL-03"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "نامیرایی چرچیل رای را هم پوشش می‌دهد؟ در حذف همزمان پیش‌بینی و چرچیل کدام مقدم است؟",
+      "verificationState": "unresolved",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "درس در 04:23-05:17 می‌گوید چرچیل هنگام شب معرفی یک خروج را پیش‌بینی می‌کند؛ اعتبار پیش‌بینی از روز دوم است و درست‌شدن آن نامیرایی می‌آورد. چرچیل نمی‌تواند فرد پیش‌بینی‌شده را با شلیک بزند، ولی سلاخی یا تلاش برای رای‌گرفتن علیه او بیان شده است. انتخاب شلیک یا سلاخی در هر شب و جلیقه شب اول در برابر شلیک تیم سیاه هم در همین بند آمده‌اند. این کپشن، نامیرایی در برابر رای و تقدم آن بر مرگ هم‌زمان را جدا تعریف نمی‌کند.",
+      "remainingFa": "پوشش رای، تقدم مرگ هم‌زمان چرچیل و فرد پیش‌بینی‌شده و حالت خروج هدف پیش از روز دوم حل نشده‌اند. قاعده استراحت شب دوم یا زره شب دوم در شرح RoundGangs منبع جداست و با این درس ادغام نمی‌شود.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "04:23-05:17",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q139",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "04:23-05:17",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    },
+    {
+      "number": 140,
+      "questionIds": ["EXT-Q-EL-04"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "بلاک ولاسکز جلوی پیش‌بینی، خرید، حدس و توانایی منفعل را می‌گیرد؟ شکست به علت بلاک چه فرصتی مصرف می‌کند؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "در 03:19-03:29، ولاسکز توانایی یک نفر از گروه سفید را برای همان شب می‌بندد و هدف در دو شب پیاپی تکرار نمی‌شود. از این دامنه، بستن پیش‌بینی چرچیل مستقل یا خرید بلانکوی هم‌تیم ثابت نمی‌شود. مارتینز در 09:13-09:26 استثنای روشن دارد: حتی اگر خوان شلیک او را بسته باشد، امکان حدس نقش باقی است. پس تعمیم بلاک به همه توانایی‌های هر تیم با این بندها سازگار نیست.",
+      "remainingFa": "اثر بر توانایی منفعل، پوشش قبلی چاپلین، اقدام ازقبل‌ثبت‌شده و مصرف فرصت محدود در اثر بلاک کامل تعریف نشده است. استثنای شلیک مارتینز، مصونیت از سرگیجه یا همه انواع بستن را ثابت نمی‌کند.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "03:19-03:29; 09:13-09:26",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q140",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "03:19-03:29; 09:13-09:26",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    },
+    {
+      "number": 141,
+      "questionIds": ["EXT-Q-EL-05"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "خرید بلانکو با پوشش چاپلین یا تعویض نقش کارت در یک شب چگونه حل می‌شود؟ آیا خرید جای تیر است؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "بلانکو پس از خروج هم‌تیمی سیاه، امکان خرید سفید ساده یا چاپلین را دارد (03:44-04:07). اگر پیش از خرید خارج شود و اسکوبار بماند، یک شلیک و یک سلاخی برای اسکوبار بیان می‌شود، ولی مدت و هزینه کامل این امتیاز گفته نشده است. چاپلین در شب اول یک نفر را تا پایان بازی در برابر خرید بلانکو و تغییر هویت یا DNA محافظت می‌کند (09:33-09:54). کارت آخر هویت را جابه‌جا می‌کند و بدن محکوم همچنان خارج می‌شود (11:27-11:40). متن خرید در این درس نمی‌گوید خرید جای شات است یا با آن جمع می‌شود.",
+      "remainingFa": "سقف تلاش یا موفقیت خرید، هزینه شکست، جایگزینی شات، ترتیب کامل خرید و تعویض هویت، وابستگی پوشش به بدن یا نقش و انتقال مصرف‌ها و اطلاعات روشن نیست. صرف شباهت با مذاکره‌کننده یا ساول، این قواعد را برای الکلاسیکو تعیین نمی‌کند.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "03:44-04:07; 09:33-09:54; 11:27-11:40",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q141",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "03:44-04:07; 09:33-09:54; 11:27-11:40",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    },
+    {
+      "number": 142,
+      "questionIds": ["EXT-Q-EL-06"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "حدس موفق مارتینز دقیقا یک بار است؟ حدس غلط یا مسدودشده روی تیر و فرصت بعدی چه اثری دارد؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "درس در 08:44-09:26 یک شلیک و یک امکان حدس نقش برای مارتینز معرفی می‌کند. شلیک اشتباه به سفید، خود مارتینز را خارج می‌کند؛ ولی استفاده از حدس روی سفید چنین مرگ بازتابی ندارد. حدس نقش حتی با بسته‌شدن شلیک توسط خوان باقی است. عبارت یک بار حدس، به‌تنهایی مجوز تلاش نامحدود تا یک موفقیت نمی‌دهد. شرح RoundGangs درباره تکرار پس از حدس غلط، به‌عنوان شرح ثانویه جدا می‌ماند.",
+      "remainingFa": "پس از حدس غلط، بازگشت فرصت و اثر آن بر تیر ذخیره‌شده روشن نیست. استفاده از هر دو قدرت در یک شب، هزینه حدس بسته‌شده با سرگیجه یا اثرهای دیگر و همه برخوردهای نجات و مصونیت هم کامل تعیین نشده‌اند.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "08:44-09:26",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q142",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "08:44-09:26",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    },
+    {
+      "number": 143,
+      "questionIds": ["EXT-Q-EL-07"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "حدنصاب دفاع/خروج، تساوی، مهلت تفنگ مورنو و شلیک در دفاع چگونه‌اند؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "در متن کامل همین درس فقط از خروج با رای اکثریت گفته می‌شود (10:32-10:37)؛ این عبارت، جدول عددی ورود و خروج، حق رای مدافعان یا قاعده تساوی نیست. مورنو یک تفنگ جنگی و یک تفنگ مشقی دارد و فقط مشقی را می‌تواند برای خود نگه دارد. اگر گیرنده تفنگ جنگی همان شب خارج شود، تفنگ برمی‌گردد؛ استفاده‌نکردن گیرنده، به‌خودی‌خود آن را برنمی‌گرداند. قربانی تفنگ جنگی وصیت می‌کند و سیاه یا سفید بودنش اعلام می‌شود (06:23-07:09). شواهد قدیمی قسمت اول در سابقه حفظ شده‌اند؛ خود آن قسمت در این نوبت دوباره خوانده نشده است.",
+      "remainingFa": "فرمول همه تعدادهای زوج و فرد، نصاب خروج با تعدادهای گوناگون مدافع، مخرج رای‌دهندگان، تساوی، مهلت و انقضای تفنگ استفاده‌نشده و مجوز شلیک در دفاع از این درس کامل نمی‌شوند. نمونه‌های عددی یک اجرای قبلی را به همه حالت‌ها تعمیم نمی‌دهیم.",
+      "evidenceLimitsFa": "متن کامل کپشن خودکار خوانده شده است؛ تایید کامل صدا، تصویر همه کارت‌ها یا همسانی بازنشر با فایل ناشر انجام نشده است. اعلان نماوا شاهد انتشار و انتساب تولید است، نه تایید همه بندهای کپشن یا کامل‌بودن قوانین. قواعد میز کلاسیک یا یک نسخه ثانویه، خلأ این درس را پر نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "06:23-07:09; 10:32-10:37; complete available 124-row caption body",
+          "accessedAt": "2026-12-14"
+        }
+      ],
+      "priorReviewId": "verification-091-178-2026-12-01:q143",
+      "reviewBasis": {
+        "kind": "full-available-native-caption-reading-with-separate-publisher-announcement",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+          "locator": "06:23-07:09; 10:32-10:37; complete available 124-row caption body",
+          "accessedAt": "2026-12-14",
+          "kind": "native-auto-caption-reading"
+        }
+      ]
+    }
+  ]
+}

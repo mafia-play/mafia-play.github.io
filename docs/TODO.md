@@ -1,6 +1,8 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed on December 12, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [Final verification](../quality/interface-redesign-live-2026-12-12.md) records the latest update; full-release acceptance remains incomplete. The owner is unavailable and requested no questions now, so pending rule decisions remain pending while independent work continues.
+Reviewed on December 14, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [December 12 verification](../quality/interface-redesign-live-2026-12-12.md) records the currently published build; newer correction and scenario changes are being checked locally. Full-release acceptance remains incomplete. Pending rule decisions remain pending while independent work continues.
+
+The [complete scenario queue](scenario-completion-2026-12-14.md) covers every one of the 29 active entries with current playable/guide scope, finite missing essentials and the exact source or decision lane. It distinguishes seven bundled manual definitions from incomplete research dossiers, aliases and family labels. It is the detailed answer to what each remaining scenario needs.
 
 ## Problems found in earlier setup flows
 
@@ -18,11 +20,11 @@ From Groups, use Set up game, or choose Set up a game on a definition in Scenari
 
 ## Questions still open
 
-The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. All 376 historical reviews remain. Hannibal summary reconciliation adds a source and locators without promoting question states.
+The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. The 376 previous reviews remain, with seven new source-scoped El Clasico reviews making 383. Its newly read complete available automatic captions and separate publisher announcement bring the registry to 208 sources. Six role records and eight overview fields now distinguish the lesson from RoundGangs; no question state or support level was promoted.
 
 Latest owner instruction, December 12, 2026: continue substantial UX/UI and TODO work independently, with no questions while the owner is unavailable. Defer pending scenario decisions until they return. Continue source review and routine technical work; silence does not approve a rule, edition commitment or acceptance result.
 
-The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Five review passes and 376 historical review records are preserved.
+The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Six review passes and 383 review records are available in the offline question reader; older answers keep their dates and source namespaces.
 
 The main decisions and evidence needs are:
 
@@ -39,6 +41,10 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 
 ## Product and research TODOs
 
+- [x] Fix demonstrated session creation after database closure; pass the eight lifecycle cases and all 96 storage checks. The historical missing-workspace cause remains unproven.
+- [x] Add reasoned same-deck setup correction after disclosure, with explicit review, fresh private reveals, immutable old facts, statistics and encrypted Backup/replay coverage.
+- [x] Bind print approval, prepared private cards and delayed printing to the exact confirmed revision; save disclosures first and invalidate old approval on another tab's save.
+- [x] Review every active scenario's concrete gaps and register the complete El Clasico caption reading, two separate sources, six role comparisons and seven additive question answers without inventing missing rules.
 - [x] Give the game room and welcome an original table identity, clearer action hierarchy and a quieter sidebar; show saved games as rows with a summary ledger.
 - [x] Present scenario definitions as illustrated editions with complete summaries, preset sizes and distinct setup actions; reduce heading/filter height.
 - [x] Review all 24 style/theme-mode choices and enlarged 320/375-pixel Persian/English layouts. Pass production restore/replay and host-absent recovery; publish the checked snapshot and verify all 60 live hashes with Actions off again. Physical/human acceptance stays open.
@@ -66,8 +72,8 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 - [ ] Review and close each item in the 159-question list, preserving version-dependent answers where there is no universal rule.
 - [ ] Finalize `research/release-catalog.json`, including exact committed counts and support levels. Obtain independent expected outcomes for automatic profiles.
 - [ ] Extend engine/Builder contracts only for mechanics required by a committed automatic profile. Potential work includes simultaneous effects, reactive transfers, executable item powers and specialized weighted or multiple-target votes. These are conditional requirements, not all universally absent features.
-- [ ] Complete any required defense/day-power and post-disclosure correction workflows with replay/statistics consistency.
-- [ ] Investigate the historical workspace observation using recoverable synthetic data; fix a demonstrated cause without Reset or storage renaming.
+- [ ] Complete edition-specific defense/day-power workflows required by newly committed profiles. The generic post-disclosure correction is implemented; larger histories, target devices and human acceptance remain.
+- [ ] Explain the historical workspace observation using recoverable synthetic data. The demonstrated closed-database session race is fixed; it is not proof of the historical incident's cause. Keep Reset and storage renaming out of recovery.
 - [ ] Review the improved group flow with the owner and moderators, especially mismatching counts, unfinished drafts, favorite compositions and small screens.
 - [ ] Review the new fonts at larger text sizes, mixed-script names, long rules, printing and real phone sizes.
 
@@ -86,7 +92,7 @@ Implementation exists for all rows below. A pending acceptance row is not proof 
 | F07 | Independent source-backed night/action cases for committed editions, including death/use/conflict policies and explicit manual handling.            |
 | F08 | Required defense/day powers and exact voting conventions; specialized ballots only for profiles needing them.                                       |
 | F09 | Committed-profile triggers, interactions, timing and wins; retain the implemented nonmanual finish-checkpoint evidence.                             |
-| F10 | Explicit post-disclosure reallocation and large-history browser correction/replay, plus device/human acceptance.                                    |
+| F10 | Larger-history correction/replay and device/human acceptance; reasoned post-disclosure setup correction is locally verified.                        |
 | F11 | Complete source-backed role definitions and interactions, keeping same-name roles separate.                                                         |
 | F12 | Final exact-edition catalog commitments, guides and independent expectations; resolve remaining source identities.                                  |
 | F13 | Builder behavior examples and coverage of any newly supported operations; imported data cannot add executable code.                                 |

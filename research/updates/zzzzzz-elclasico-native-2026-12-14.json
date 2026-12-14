@@ -1,0 +1,236 @@
+{
+  "format": "mafia-research-update",
+  "version": 1,
+  "asOf": "2026-12-14",
+  "audit": {
+    "purpose": "Attribute six El Clasico role comparisons and eight current overview fields to actually read native captions, preserving the separate RoundGangs profile.",
+    "sourceMemo": "research/verification/el-clasico-primary-2026-12-14.md",
+    "scope": "One research dossier and six role records; no new playable definition, source equivalence, question-state promotion or release commitment.",
+    "freshInSessionBrowserAccess": true,
+    "nativeCapture": {
+      "path": ".local-work/sources/el-clasico-2026-12-14/7HFYGsqo5GQ-native.txt",
+      "originalExportPath": "C:/Users/imanm/AppData/Local/Temp/browser-use/exports/youtube-7HFYGsqo5GQ-084c75f3-4d93-44d9-9197-18446541c2da.txt",
+      "bytes": 17203,
+      "sha256": "bf0952dcb2a0ac9b1144352aa0432b1860de2bc40805df61c4ee4fd691b4d526",
+      "language": "fa",
+      "captions": "auto-generated",
+      "timestampRows": 124,
+      "firstTimestamp": "0:05",
+      "lastTimestamp": "11:54",
+      "exportMethod": "Coordinating root native in-session browser export, immediately moved into project",
+      "reviewMethod": "Second-half reviewer read all 124 local timestamp rows; no complete audio or on-screen card viewing claim"
+    },
+    "publisherAnnouncement": {
+      "id": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+      "url": "https://t.me/s/namava_ir/9848",
+      "observedBy": "Coordinating root in-session browser",
+      "adjacentDateHeading": "2025-03-17",
+      "watchLink": "https://www.namava.ir/series/253758-الکلاسیکو",
+      "claims": [
+        "A twelve-minute El Clasico rulebook is published",
+        "Teaching production uses artificial intelligence",
+        "Production credited to Milad Taban"
+      ],
+      "surroundingPromotion": "Nearby channel promotion uses the as narrated by Tesla subtitle.",
+      "artifactPath": ".local-work/sources/el-clasico-2026-12-14/namava-post-9848-visible.txt",
+      "artifactBytes": 10960,
+      "artifactSha256": "e393edb755239ed27d6f1ebfdb8d8e9a57cefc9d0d6a99babdce3f4d73aaa6dc",
+      "visibleTextPreservesHtmlAnchors": false,
+      "outboundLinkActuallyInspectedByRoot": true,
+      "identityLimits": [
+        "Does not link YouTube ID 7HFYGsqo5GQ",
+        "Does not prove byte identity of the observed rebroadcast",
+        "Does not make Filmdidi the publisher",
+        "Does not establish a complete rules edition from title or runtime"
+      ]
+    },
+    "preservedPriorScenarioSourceIds": [
+      "P20",
+      "S05b",
+      "EXT-ELCLASICO-PROFILE",
+      "EXT-ELCLASICO-NAMAVA",
+      "EXT-CHURCHILL"
+    ],
+    "roleComparisons": [
+      {
+        "id": "R148",
+        "locators": ["03:19-03:29", "09:13-09:26"],
+        "descriptionEn": null,
+        "fieldsEn": {
+          "2": "RoundGangs describes one target without a complete self/teammate restriction. The observed Tesla lesson says one White-team target at 03:19-03:29; do not expand that target set to all teams.",
+          "6": "RoundGangs limits the effect to that night but gives no complete ordering. In the observed lesson, Martinez retains the role guess despite Velazquez blocking the shot at 09:13-09:26. Passive powers, existing protection and limited-use charging remain open.",
+          "7": "Prior RoundGangs scope is retained. All 124 automatic-caption rows of the Filmdidi rebroadcast were read on 2026-12-14;03:19-03:29 and 09:13-09:26 support the White-target scope and Martinez exception. Full audio/cards, exact edition identity and all interactions are not verified."
+        }
+      },
+      {
+        "id": "R150",
+        "locators": ["05:27-05:54"],
+        "descriptionEn": "Night saving with two self-saves; Tesla lesson and RoundGangs differ on nights 2 and 3.",
+        "fieldsEn": {
+          "1": "RoundGangs grants two self-saves and forbids self on night 3 after self on night 2. The observed lesson gives two distinct sequences: self night 1, wait night 2, self possible night 3; or another target night 1, self night 2 and self night 3 allowed. Preserve this source difference.",
+          "3": "The observed lesson protects one target against all shots that night and states two opening sequences. It does not establish a universal future-night cooldown, protection against slaughter, self-use charging without a hit or role-death precedence. Keep RoundGangs opposite night 2/3 rule attributed.",
+          "7": "Existing EXT-BRIDGET secondary evidence remains. The new comparison uses the complete 124-row automatic-caption export, especially 05:27-05:54, without claiming full audio/cards or a universal edition rule."
+        }
+      },
+      {
+        "id": "R153",
+        "locators": ["07:24-08:20"],
+        "descriptionEn": null,
+        "fieldsEn": {
+          "0": "RoundGangs starts on night 2. The observed lesson describes nightly contact at 07:24-08:20 but does not fix the first active night or complete introduction procedure; it does not independently prove that secondary restriction.",
+          "1": "RoundGangs forbids consecutive same targets. This lesson does not fully specify quota, repeats, self or passing. Source silence neither proves nor disproves the secondary rule.",
+          "6": "RoundGangs says no message is delivered to Mafia/independent and General death/name is announced in the morning. The observed lesson has the moderator deliver General identity/code; contacting Black or Churchill leads to announced General death. Information seen by an unsuitable recipient and same-night death order remain incomplete. Bonaparte is not spoken in these captions and remains a secondary name.",
+          "7": "EXT-BONAPARTE and prior role provenance remain. Full 124-row automatic captions were read; the new clause is 07:24-08:20. Audio, printed name and all restrictions are not independently verified."
+        }
+      },
+      {
+        "id": "R154",
+        "locators": ["09:33-09:54"],
+        "descriptionEn": "Purchase protection in RoundGangs; the Tesla lesson also prevents the target identity change.",
+        "fieldsEn": {
+          "3": "RoundGangs prevents the target purchase and says nobody receives the result. The observed lesson has first-night protection through game end against both Blanco purchase and identity/DNA change. Self, actor death and movement of protection or resources remain incomplete.",
+          "6": "The observed lesson keeps purchase/identity-change protection through game end. It does not determine body-bound versus role-bound persistence or resource movement after a swap.",
+          "7": "EXT-CHAPLIN secondary scope remains.09:33-09:54 of the complete 124-row automatic-caption export also prevents identity change. Full audio/cards and all interactions were not verified."
+        }
+      },
+      {
+        "id": "R155",
+        "locators": ["10:05-10:21", "10:32-10:53"],
+        "descriptionEn": "Ordinary player without a night power; the two sources differ on exit-card eligibility.",
+        "fieldsEn": {
+          "3": "RoundGangs gives the exit-card wording to ordinary Town. The observed lesson addresses every vote-out player at 10:32-10:53, not only this role. It does not thereby grant cards for night or day-gun deaths; targets, failure, duration and charging remain incomplete.",
+          "7": "EXT-CITIZEN secondary scope remains. The full 124-row automatic-caption export gives two ordinary powerless White at 10:05-10:21 and wider vote-card scope at 10:32-10:53. Full card visuals/audio were not verified."
+        }
+      },
+      {
+        "id": "R156",
+        "locators": ["04:23-05:17"],
+        "descriptionEn": "Independent; action timing and armor differ between the Tesla lesson and RoundGangs.",
+        "fieldsEn": {
+          "0": "RoundGangs: prediction night 1, rest night 2, guesses from night 3. The observed lesson: prediction during introduction night effective from day 2, nightly shot-or-slaughter choice and a first-night vest against Black shots. Do not merge these into one timeline.",
+          "1": "RoundGangs retains one prediction and then a nightly guess. The observed lesson offers a nightly shot or slaughter; Churchill cannot shoot the prediction target but may slaughter or campaign against that person. Full targets, passes and failed-use charging remain open.",
+          "3": "RoundGangs describes prediction-triggered immortality and second-night immunity. The observed lesson starts prediction validity on day 2 and names a first-night vest. Vote immunity, early target death and simultaneous Churchill/target elimination order remain unspecified.",
+          "4": "With two others in the observed lesson: one White and one Black means Churchill wins; two Black means Churchill loses; two White requires persuading one to regard Churchill as teammate. Caption count is garbled, but two others gives three remaining. Formal persuasion, endings without Churchill and simultaneous priority remain incomplete; do not impose the secondary handshake procedure.",
+          "7": "EXT-CHURCHILL remains a separate secondary source. All 124 automatic-caption rows were read on 2026-12-14;04:23-05:17 establishes these differences. Full audio/cards, exact publisher-copy identity and complete endings remain unverified."
+        }
+      }
+    ],
+    "audioVerified": false,
+    "completeVideoWatched": false
+  },
+  "sources": [
+    {
+      "id": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+      "title": "الکلاسیکو به روایت تسلا، متن کامل زیرنویس خودکار بازنشر Filmdidi",
+      "publisher": "Filmdidi (@Filmdidi), بازنشر آموزش منتسب به تسلا",
+      "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+      "sourceDate": "تاریخ انتشار بازنشر در این دسترسی ثبت نشد",
+      "accessedAt": "2026-12-14",
+      "access": "ویدیو در مرورگر همین نشست باز شد؛ عنوان، کانال و مدت 12:25 دیده شد. تمام ۱۲۴ ردیف کپشن خودکار فارسی از 00:05 تا 11:54 دریافت و خوانده شد.",
+      "relationship": "متن آموزش بازنشرشده؛ Filmdidi با ناشر نماوا یکی فرض نمی‌شود. اعلان مستقل نماوا، شناسه یوتیوب یا یکسانی فایل را اثبات نمی‌کند.",
+      "limits": "خواندن کامل کپشن موجود، تایید صدا یا دیدن کامل ویدیو و کارت‌های تصویر نیست. آغاز، رای عادی، ترتیب کامل شب و پایان تیم‌ها کامل نشده‌اند. تفاوت‌های RoundGangs با انتساب جدا حفظ می‌شوند.",
+      "artifactSha256": "bf0952dcb2a0ac9b1144352aa0432b1860de2bc40805df61c4ee4fd691b4d526",
+      "artifactBytes": 17203,
+      "artifactTimestampedRows": 124
+    },
+    {
+      "id": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+      "title": "اعلان مستقل نماوا برای آموزش دوازده‌دقیقه‌ای الکلاسیکو",
+      "publisher": "نماوا (@namava_ir)",
+      "url": "https://t.me/s/namava_ir/9848",
+      "sourceDate": "2025-03-17, adjacent visible date heading",
+      "accessedAt": "2026-12-14",
+      "access": "متن اعلان و لینک قابل مشاهده در مرورگر همین نشست خوانده شد؛ آموزش دوازده‌دقیقه‌ای، تولید با هوش مصنوعی و نام میلاد تابان در متن آمده بود.",
+      "relationship": "اعلان ناشر و لینک سریال نماوا؛ شاهد معرفی تولید آموزشی، نه متن کامل قواعد",
+      "limits": "این اعلان به شناسه یوتیوب 7HFYGsqo5GQ لینک نمی‌دهد و یکسانی فایل بازنشر یا همه ویرایش‌های قواعد را ثابت نمی‌کند. متن ویدیو یا صفحه سریال نماوا از این اعلان خوانده نشده است.",
+      "artifactSha256": "e393edb755239ed27d6f1ebfdb8d8e9a57cefc9d0d6a99babdce3f4d73aaa6dc",
+      "artifactBytes": 10960
+    }
+  ],
+  "scenarioPatches": [
+    {
+      "id": "fa_elclasico",
+      "fields": {
+        "0": "شرح RoundGangs و فراداده تاریخی نماوا منابع جدا می‌مانند. در ۲۰۲۶-۱۲-۱۴ تمام ۱۲۴ ردیف کپشن خودکار آموزش بازنشرشده Filmdidi خوانده شد. اعلان مستقل نماوا تولید آموزشی دوازده‌دقیقه‌ای را معرفی می‌کند، ولی لینک یا یکسانی همین بازنشر را ثابت نمی‌کند. [ELCLASICO-FILMDIDI-NATIVE-20261214؛ ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214]",
+        "1": "شرح RoundGangs و درس بازنشرشده هر دو ترکیب یازده‌نفره با چرچیل دارند؛ این شباهت، برابری همه قواعد یا فصل‌ها را ثابت نمی‌کند. اختلاف خودنجات بریجت و زمان اقدام و زره چرچیل با انتساب نسخه حفظ شده است. [ELCLASICO-FILMDIDI-NATIVE-20261214، 04:23-05:54؛ EXT-ELCLASICO-PROFILE]",
+        "2": "درس بازنشرشده: ۳ سیاه، اسکوبار، ولاسکز و بلانکو؛ ۷ سفید، بریجت، مورنو، ژنرال، مارتینز، چاپلین و دو ساده؛ یک مستقل، چرچیل. نام بناپارت در کپشن گفته نمی‌شود و از منبع ثانویه است. عدد ۲۷ به شرکت‌کنندگان مربوط است، نه ۲۷ کارت همزمان. [ELCLASICO-FILMDIDI-NATIVE-20261214، 01:37-02:01؛ 02:27-10:21]",
+        "10": "بخشی از هدف‌ها و فرصت‌ها اکنون با زمان دقیق درس مشخص‌اند؛ جدول کامل مصرف، گذشتن، مرگ هم‌شب و برخورد قدرت‌ها هنوز کامل نیست. شش پرونده R148، R150، R153، R154، R155 و R156 اختلاف یا حد منبع را جدا نشان می‌دهند. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "12": "درس در پایان سه‌نفره چرچیل با یک سفید و یک سیاه را برنده و با دو سیاه را بازنده می‌داند؛ با دو سفید، قانع‌کردن یکی لازم است. تشریفات دقیق این قانع‌کردن، پایان‌های بدون چرچیل و تقدم مرگ یا پیش‌بینی روشن نیست؛ قرارداد دست‌دادن منبع ثانویه به این درس تحمیل نمی‌شود. [ELCLASICO-FILMDIDI-NATIVE-20261214، 05:03-05:17]",
+        "13": "دعوت کارت خروج در درس خطاب به هر فرد خارج‌شده با رای است، نه فقط شهروند ساده. حدس درست جایگزین خروج می‌شود؛ سرگیجه بیداری شب و حرف و رای روز را می‌بندد؛ دال از رای و کشتن شب حفاظت می‌کند؛ مانیسا توانایی همان شب را دو برابر می‌کند؛ کارت آخر هویت را عوض می‌کند ولی بدن محکوم بیرون می‌رود. مدت‌ها، مصرف و انتقال منابع کامل نیستند؛ نام کارت آخر از تصویر تایید نشده است. [ELCLASICO-FILMDIDI-NATIVE-20261214، 10:32-11:40]",
+        "14": "برای پروفایل کامل: آغاز و ترتیب کامل فراخوان، نصاب و حقوق رای و تساوی، پایان همه تیم‌ها و تقدم اثرها؛ هزینه و هدف و مرگ نقش‌ها؛ حد خرید و شات، انقضای تفنگ، مدت کارت‌ها و انتقال هویت و منابع؛ نام‌های تصویر و پیوند دقیق بازنشر به ناشر هنوز باید مشخص شوند. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "18": "متن کامل کپشن خودکار موجود خوانده و با شرح ثانویه مقایسه شده است؛ تایید مستقل صدا، همه تصویرها یا اجرای کامل نسخه نیست. وضعیت پژوهشی و سوال‌های باز حفظ می‌شوند. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": [
+        "P20",
+        "S05b",
+        "EXT-ELCLASICO-PROFILE",
+        "EXT-ELCLASICO-NAMAVA",
+        "EXT-CHURCHILL",
+        "ELCLASICO-FILMDIDI-NATIVE-20261214",
+        "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214"
+      ]
+    }
+  ],
+  "rolePatches": [
+    {
+      "id": "R148",
+      "fields": {
+        "2": "در شرح RoundGangs: یک نفر و محدودیت خود یا هم‌تیمی بیان نشده است. درس بازنشرشده تسلا در 03:19-03:29 از انتخاب یک نفر از تیم سفید می‌گوید؛ این دامنه به همه تیم‌ها تعمیم داده نمی‌شود. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "6": "در شرح RoundGangs، اثر برای همان شب است و ترتیب نسبت به حدس‌ها کامل نیست. در درس تسلا، مارتینز حتی با بسته‌شدن شلیک به دست ولاسکز، امکان حدس نقش دارد (09:13-09:26). اثر روی قدرت منفعل، پوشش قبلی و مصرف فرصت محدود هنوز روشن نیست. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "7": "شرح RoundGangs و حدهای قبلی آن حفظ شده‌اند. متن کامل ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi در ۲۰۲۶-۱۲-۱۴ خوانده شد؛ بندهای 03:19-03:29 و 09:13-09:26 شاهد دامنه تیم سفید و استثنای حدس مارتینز هستند. صدا و همه کارت‌های تصویر تایید نشده‌اند؛ انتساب نسخه و همه برخوردها کامل نیست. [EXT-VELAZQUEZ؛ ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-VELAZQUEZ", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"]
+    },
+    {
+      "id": "R150",
+      "fields": {
+        "1": "شرح RoundGangs دو خودنجات دارد و خودنجات شب دوم را مانع خودنجات شب سوم می‌داند. درس تسلا در 05:27-05:54 دو توالی جدا دارد: خودنجات شب اول، سپس فاصله در شب دوم و امکان خودنجات شب سوم؛ یا نجات دیگری در شب اول، خودنجات شب دوم و مجازبودن خودنجات شب سوم. این دو بیان یک قانون یکتا نیستند. [EXT-BRIDGET؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "3": "درس تسلا یک نجات برای همه شلیک‌های همان شب به هدف می‌گوید و دو مثال آغاز بازی را مشخص می‌کند (05:27-05:54). از این مثال‌ها محدودیت عمومی همه شب‌های بعد، نجات در برابر سلاخی، هزینه انتخاب خود بدون شلیک یا تقدم مرگ نقش استنتاج نمی‌شود. قاعده مخالف شب دوم/سوم در شرح RoundGangs با همان انتساب می‌ماند. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "7": "شرح ثانویه EXT-BRIDGET حفظ شده است. مقایسه تازه بر پایه خواندن همه ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi، به‌ویژه 05:27-05:54 است؛ ادعای تایید کامل صدا یا تصویر کارت‌ها و قانون همه نسخه‌ها نیست. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-BRIDGET", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"],
+      "description": "نجات شب با دو خودنجات؛ قاعده شب دوم و سوم در درس تسلا با شرح RoundGangs فرق دارد."
+    },
+    {
+      "id": "R153",
+      "fields": {
+        "0": "در شرح RoundGangs از شب دوم است. درس تسلا در 07:24-08:20 از تماس شبانه می‌گوید، ولی آغاز دقیق این قدرت و همه قواعد شب معارفه را تعیین نمی‌کند؛ محدودیت منبع ثانویه از این کپشن تایید نشده است. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "1": "شرح RoundGangs انتخاب هدف در دو شب پیاپی را ممنوع می‌داند. درس تسلا در این بند، سقف استفاده، تکرار هدف، انتخاب خود و گذشتن از عمل را کامل مشخص نمی‌کند. این خلأ، تایید یا رد قانون نسخه ثانویه نیست. [EXT-BONAPARTE؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "6": "در شرح RoundGangs، برای هدف مافیا یا مستقل پیام ارسال نمی‌شود و نام و خروج ژنرال صبح اعلام می‌شود. در درس تسلا، گرداننده هویت ژنرال و کد را به فرد انتخاب‌شده می‌رساند و انتخاب فرد سیاه یا چرچیل به اعلام مرگ ژنرال می‌انجامد (07:24-08:20). اطلاعاتی که هدف نامناسب می‌بیند و تقدم مرگ همان شب کامل نیست. نام بناپارت در این کپشن گفته نشده و نام ثبت‌شده از منبع ثانویه می‌آید. [EXT-BONAPARTE؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "7": "شرح EXT-BONAPARTE و منبع نقش حفظ شده‌اند. متن کامل ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi خوانده شد؛ شاهد تازه این قدرت 07:24-08:20 است. صدا، نام روی کارت و همه محدودیت‌ها تایید مستقل ندارند. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-BONAPARTE", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"]
+    },
+    {
+      "id": "R154",
+      "fields": {
+        "3": "شرح RoundGangs خرید را برای هدف بی‌اثر می‌داند و می‌گوید هیچ‌کس نتیجه را دریافت نمی‌کند. در درس تسلا، انتخاب شب اول تا پایان بازی هم خرید بلانکو و هم تغییر هویت یا DNA هدف را می‌بندد (09:33-09:54). انتخاب خود، بقای پوشش با مرگ نقش و جابه‌جایی پوشش یا مصرف‌ها کامل مشخص نشده‌اند. [EXT-CHAPLIN؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "6": "درس تسلا بقای پوشش در برابر خرید و تغییر هویت را تا پایان بازی می‌گوید. وابستگی آن به بدن یا نقش پس از جابه‌جایی و انتقال مصرف‌ها از این بند به دست نمی‌آید. [ELCLASICO-FILMDIDI-NATIVE-20261214، 09:33-09:54]",
+        "7": "شرح ثانویه EXT-CHAPLIN حفظ شده است. بند 09:33-09:54 از متن کامل ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi، مانع تغییر هویت را هم بیان می‌کند؛ تایید کامل صدا، کارت‌ها و همه برخوردها انجام نشده است. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-CHAPLIN", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"],
+      "description": "پوشش خرید در شرح RoundGangs؛ درس تسلا تغییر هویت را هم برای هدف می‌بندد."
+    },
+    {
+      "id": "R155",
+      "fields": {
+        "3": "شرح RoundGangs کارت خروج را برای شهروند ساده معرفی می‌کند. در درس تسلا، عبارت خطاب به همه بازیکنان خارج‌شده با رای است (10:32-10:53)، نه فقط این نقش. این دعوت، کارت برای حذف شب یا تفنگ روز را ثابت نمی‌کند؛ مصرف، هدف، شکست و مدت همه کارت‌ها هنوز کامل نیست. [EXT-ELCLASICO-PROFILE؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "7": "شرح ثانویه EXT-CITIZEN حفظ شده است. متن کامل ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi خوانده شد؛ 10:05-10:21 دو سفید ساده بی‌قدرت و 10:32-10:53 دامنه متفاوت کارت رای را نشان می‌دهد. تصویر همه کارت‌ها و صدا تایید کامل ندارند. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-CITIZEN", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"],
+      "description": "شهروند بدون قدرت شب؛ دامنه کارت خروج در دو شرح یکسان نیست."
+    },
+    {
+      "id": "R156",
+      "fields": {
+        "0": "شرح RoundGangs: پیش‌بینی شب اول، استراحت شب دوم و حدس از شب سوم. درس تسلا، پیش‌بینی هنگام شب معرفی با اعتبار از روز دوم، انتخاب شلیک یا سلاخی در هر شب و جلیقه شب اول در برابر تیر سیاه را می‌گوید (04:23-05:17). این توصیف‌ها به یک ترتیب یکتا ادغام نمی‌شوند. [EXT-CHURCHILL؛ ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "1": "در شرح RoundGangs پیش‌بینی تغییر نمی‌کند و سپس شبی یک حدس دارد. در درس تسلا، چرچیل هر شب شلیک یا سلاخی را انتخاب می‌کند؛ حق شلیک به فرد پیش‌بینی‌شده ندارد، ولی سلاخی یا جمع‌کردن رای علیه او مجاز است. حدهای هدف، گذشتن و مصرف شکست کامل نیست. [ELCLASICO-FILMDIDI-NATIVE-20261214، 04:23-05:17]",
+        "3": "شرح RoundGangs مرگ فرد پیش‌بینی‌شده را موجب نامیرایی می‌داند و از مصونیت شب دوم نام می‌برد. درس تسلا اعتبار پیش‌بینی را از روز دوم و جلیقه را برای شب اول می‌گوید. دامنه نامیرایی نسبت به رای، مرگ زودهنگام هدف و تقدم حذف هم‌زمان چرچیل و هدف در این کپشن تعیین نشده است. [EXT-CHURCHILL؛ ELCLASICO-FILMDIDI-NATIVE-20261214، 04:23-05:17]",
+        "4": "در درس تسلا با دو نفر دیگر: یک سفید و یک سیاه، برد چرچیل؛ دو سیاه، باخت او؛ با دو سفید باید یکی را قانع کند او را هم‌تیمی بداند (05:03-05:17). واژه عدد در کپشن خراب است، ولی دو نفر دیگر سه بازمانده می‌دهد. تشریفات دقیق این قانع‌کردن، همه پایان‌های بدون چرچیل و تقدم اثرهای هم‌زمان کامل نیست. قرارداد دست‌دادن شرح RoundGangs به این بند تحمیل نمی‌شود. [ELCLASICO-FILMDIDI-NATIVE-20261214]",
+        "7": "شرح EXT-CHURCHILL به‌عنوان منبع ثانویه جدا حفظ شده است. متن کامل ۱۲۴ ردیف کپشن خودکار بازنشر Filmdidi در ۲۰۲۶-۱۲-۱۴ خوانده شد؛ شاهد این تفاوت‌ها 04:23-05:17 است. صدا و همه کارت‌های تصویر تایید نشده‌اند؛ تطبیق کامل بازنشر با ناشر و قواعد پایان هنوز کامل نیست. [ELCLASICO-FILMDIDI-NATIVE-20261214]"
+      },
+      "sourceIds": ["S05b", "EXT-CHURCHILL", "EXT-ELCLASICO-PROFILE", "ELCLASICO-FILMDIDI-NATIVE-20261214"],
+      "description": "مستقل؛ زمان اقدام و زره در درس تسلا و شرح RoundGangs متفاوت است."
+    }
+  ]
+}

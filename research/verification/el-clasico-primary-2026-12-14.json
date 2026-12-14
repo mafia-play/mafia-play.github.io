@@ -1,0 +1,279 @@
+{
+  "format": "mafia-primary-caption-review/1",
+  "reviewDate": "2026-12-14",
+  "reviewerScope": "Second-half scenario review, questions 91 through 178; new evidence scoped to El Clasico",
+  "source": {
+    "id": "ELCLASICO-FILMDIDI-NATIVE-20261214",
+    "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+    "title": "مسابقه الکلاسیکو - رول بوک",
+    "channel": "Filmdidi",
+    "handle": "@Filmdidi",
+    "displayedVerifiedByCoordinator": true,
+    "runtime": "12:25",
+    "relationship": "rebroadcast-tutorial-attributed-to-Tesla",
+    "descriptionAttribution": "Coordinator observed that the description calls this an AI-made teaching installment for El Clasico as narrated by Tesla.",
+    "publisherLinkage": "Independent Namava announcement corroborates a twelve-minute El Clasico teaching production, but does not link the YouTube ID or prove rebroadcast byte identity.",
+    "uploadDateNewlyVerified": false
+  },
+  "artifact": {
+    "path": ".local-work/sources/el-clasico-2026-12-14/7HFYGsqo5GQ-native.txt",
+    "originalExportPath": "C:/Users/imanm/AppData/Local/Temp/browser-use/exports/youtube-7HFYGsqo5GQ-084c75f3-4d93-44d9-9197-18446541c2da.txt",
+    "bytes": 17203,
+    "sha256": "bf0952dcb2a0ac9b1144352aa0432b1860de2bc40805df61c4ee4fd691b4d526",
+    "language": "fa",
+    "captions": "auto-generated",
+    "timestampRows": 124,
+    "firstTimestamp": "0:05",
+    "lastTimestamp": "11:54",
+    "exportMethod": "Coordinating root native in-session browser export, immediately moved into project",
+    "reviewMethod": "Second-half reviewer read all 124 local timestamp rows; no complete audio or on-screen card viewing claim"
+  },
+  "clauses": [
+    {
+      "id": "ELC14-01",
+      "locator": "01:37-02:01; 02:27-10:21",
+      "affectedQuestionNumbers": [137],
+      "roleIds": ["R147", "R148", "R149", "R150", "R151", "R152", "R153", "R154", "R155", "R156"],
+      "findingEn": "Eleven players: three Black, seven White including two ordinary players, and independent Churchill.",
+      "limitsEn": "Twenty-seven describes the participant pool; General is not named Bonaparte in the captions."
+    },
+    {
+      "id": "ELC14-02",
+      "locator": "02:27-02:56",
+      "affectedQuestionNumbers": [137, 140, 141, 170, 174],
+      "roleIds": ["R147"],
+      "findingEn": "Escobar chooses the joint shot or a nightly exact-role slaughter; an identifying role can remove him despite immortality wording.",
+      "limitsEn": "Complete target set, immunity scope, failed-guess charging and succession remain unstated."
+    },
+    {
+      "id": "ELC14-03",
+      "locator": "03:19-03:29",
+      "affectedQuestionNumbers": [140, 174],
+      "roleIds": ["R148"],
+      "findingEn": "Velazquez blocks one White player for that night and cannot repeat the same target on consecutive nights.",
+      "limitsEn": "Passive effects, existing effects and limited-use charging remain unstated."
+    },
+    {
+      "id": "ELC14-04",
+      "locator": "03:44-04:07",
+      "affectedQuestionNumbers": [141, 174],
+      "roleIds": ["R149"],
+      "findingEn": "Blanco may purchase ordinary White or Chaplin after a Black teammate exits. If Blanco exits before purchasing while Escobar remains, Escobar gets a shot and slaughter.",
+      "limitsEn": "Purchase count, failed use, shot replacement and bonus timing/duration remain incomplete."
+    },
+    {
+      "id": "ELC14-05",
+      "locator": "04:23-05:17",
+      "affectedQuestionNumbers": [139, 143, 174, 175],
+      "roleIds": ["R156"],
+      "findingEn": "Churchill predicts during introduction night, effective from day two; correct prediction grants immortality. Cannot shoot prediction target but may slaughter or campaign against it. Nightly shot-or-slaughter choice; first-night vest against Black shots.",
+      "limitsEn": "No full death/activation precedence, immunity scope, early-target-death or target/use policy."
+    },
+    {
+      "id": "ELC14-06",
+      "locator": "05:03-05:17",
+      "affectedQuestionNumbers": [139, 175],
+      "roleIds": ["R156"],
+      "findingEn": "With two others left, Churchill wins alongside one White and one Black; loses alongside two Black; with two White must persuade one to regard Churchill as teammate.",
+      "limitsEn": "Count word is garbled but two others establishes three total; formal persuasion and other endings are unspecified."
+    },
+    {
+      "id": "ELC14-07",
+      "locator": "05:27-05:54",
+      "affectedQuestionNumbers": [137, 174],
+      "roleIds": ["R150"],
+      "findingEn": "Bridget saves one player against all shots, with two self-saves. Self night one requires skipping self night two; other night one then self night two permits self night three.",
+      "limitsEn": "Exact examples only; no general later-night cooldown, consumption or actor/target death policy."
+    },
+    {
+      "id": "ELC14-08",
+      "locator": "06:23-07:09",
+      "affectedQuestionNumbers": [143, 174],
+      "roleIds": ["R151"],
+      "findingEn": "Moreno has a real and practice gun, with only practice eligible for self. A real gun returns if recipient exits that night, but not merely if unused. Real-gun victim has will and team disclosure.",
+      "limitsEn": "Firing deadline, expiry, immunity exceptions and independent disclosure are not complete."
+    },
+    {
+      "id": "ELC14-09",
+      "locator": "07:24-08:20",
+      "affectedQuestionNumbers": [137, 174],
+      "roleIds": ["R153"],
+      "findingEn": "General sends a private code and identity to selected contact; choosing Black or Churchill causes announced General death.",
+      "limitsEn": "Start night, repeats, self/pass, unsuitable-recipient information and same-night deaths need definition."
+    },
+    {
+      "id": "ELC14-10",
+      "locator": "08:44-09:26",
+      "affectedQuestionNumbers": [140, 142, 174],
+      "roleIds": ["R152"],
+      "findingEn": "Martinez has one shot, with Black-subordinate death, no effect on Escobar/Churchill and self-death for White shot. A separate one-time exact-role guess remains despite Velazquez blocking the shot; a White guess causes no self-death.",
+      "limitsEn": "Failed-guess retry, both powers in one night, suppression and charging are not defined."
+    },
+    {
+      "id": "ELC14-11",
+      "locator": "09:33-09:54",
+      "affectedQuestionNumbers": [138, 140, 141, 174],
+      "roleIds": ["R154"],
+      "findingEn": "Chaplin selects on first night, preventing purchase and identity change for the rest of the game.",
+      "limitsEn": "Self permission, actor death, later identity/resource movement and suppression remain incomplete."
+    },
+    {
+      "id": "ELC14-12",
+      "locator": "10:32-10:53",
+      "affectedQuestionNumbers": [138, 143, 170, 174],
+      "roleIds": ["R155"],
+      "findingEn": "Vote-exit card opportunity addresses every player. Correct role guess keeps condemned instead of guessed target, who leaves.",
+      "limitsEn": "No full failed-guess, eligible/immune-target or numerical voting rule."
+    },
+    {
+      "id": "ELC14-13",
+      "locator": "10:53-11:05",
+      "affectedQuestionNumbers": [138, 140, 174],
+      "roleIds": [],
+      "findingEn": "Vertigo stops night wake, day speech and voting.",
+      "limitsEn": "Expiry, passive effects and resource charging are unstated."
+    },
+    {
+      "id": "ELC14-14",
+      "locator": "11:05-11:16",
+      "affectedQuestionNumbers": [138, 139, 174],
+      "roleIds": [],
+      "findingEn": "Dal protects against vote exit and night killing.",
+      "limitsEn": "Duration and special-cause precedence are unstated."
+    },
+    {
+      "id": "ELC14-15",
+      "locator": "11:16-11:27",
+      "affectedQuestionNumbers": [138, 174],
+      "roleIds": [],
+      "findingEn": "Manisa doubles selected powers for that night.",
+      "limitsEn": "Spent, passive, mutually exclusive and once-only powers need semantics."
+    },
+    {
+      "id": "ELC14-16",
+      "locator": "11:27-11:40",
+      "affectedQuestionNumbers": [138, 141, 174],
+      "roleIds": [],
+      "findingEn": "Last card swaps identities; condemned body exits with received identity and the other body retains condemned identity.",
+      "limitsEn": "Caption truncates card name; Mirror label is prior secondary attribution. Resource/history movement and immunity cases remain open."
+    }
+  ],
+  "correctionCandidates": [
+    {
+      "roleId": "R150",
+      "kind": "source-profile-difference",
+      "locator": "05:27-05:54",
+      "currentSecondaryClause": "Self night two forbids self night three.",
+      "observedTutorialClause": "Other night one, self night two permits self night three.",
+      "action": "Retain secondary provenance; add clearly scoped primary comparison rather than a universal replacement."
+    },
+    {
+      "roleId": "R156",
+      "kind": "source-profile-difference",
+      "locator": "04:23-05:17",
+      "currentSecondaryClause": "No act night two; guesses from night three; second-night protection.",
+      "observedTutorialClause": "Nightly shot-or-slaughter choice; specifically first-night vest.",
+      "action": "Keep editions separate; prediction and ending collisions remain open."
+    },
+    {
+      "roleId": "R154",
+      "kind": "incomplete-summary",
+      "locator": "09:33-09:54",
+      "observedTutorialClause": "Protection covers identity change as well as purchase.",
+      "action": "Do not import secondary self-target permission into this lesson without evidence."
+    },
+    {
+      "roleId": "R155",
+      "kind": "source-profile-difference",
+      "locator": "10:32-10:53",
+      "currentSecondaryClause": "Exit card wording applies to ordinary Town.",
+      "observedTutorialClause": "Vote-exit opportunity addresses every player.",
+      "action": "Do not extend to gun or night victims; card semantics remain incomplete."
+    },
+    {
+      "roleId": "R148",
+      "kind": "target-scope",
+      "locator": "03:19-03:29; 09:13-09:26",
+      "observedTutorialClause": "White-team target and Martinez guess exception.",
+      "action": "Avoid unrestricted all-team block when citing this lesson."
+    },
+    {
+      "roleId": "R153",
+      "kind": "not-established-by-this-source",
+      "locator": "07:24-08:20",
+      "currentSecondaryClause": "Start-night and repeat restrictions.",
+      "observedTutorialClause": "Nightly contact wording without those detailed restrictions.",
+      "action": "Preserve secondary attribution; do not claim the primary proved every timing restriction."
+    }
+  ],
+  "profileReady": false,
+  "remainingEssentials": [
+    "Exact publisher relationship and uncertain visual names/cards",
+    "Opening and full wake order",
+    "Complete voting formula, defender rights and ties",
+    "Team victory without Churchill and all terminal checkpoints",
+    "Target/pass and limited-use policies",
+    "Death/cancellation, purchase/shot, gun expiry and suppression",
+    "Exit-card durations, resources and identity/history transfer"
+  ],
+  "preserved": {
+    "originalQuestionIds": true,
+    "priorReviews": true,
+    "verificationStates": true,
+    "sharedRegistryUnchanged": true,
+    "generatedDataUnchanged": true,
+    "engineSchemaUnchanged": true,
+    "supportLabelsUnchanged": true,
+    "releaseCommitmentUnchanged": true
+  },
+  "checks": {
+    "artifactHashAndRows": true,
+    "jsonParsing": true,
+    "proseAndSecurityScan": true,
+    "rootIntegrationScanPending": true,
+    "publisherAnnouncementArtifactHash": true
+  },
+  "memo": "research/verification/el-clasico-primary-2026-12-14.md",
+  "publisherAnnouncement": {
+    "id": "ELCLASICO-NAMAVA-ANNOUNCEMENT-20261214",
+    "url": "https://t.me/s/namava_ir/9848",
+    "observedBy": "Coordinating root in-session browser",
+    "adjacentDateHeading": "2025-03-17",
+    "watchLink": "https://www.namava.ir/series/253758-الکلاسیکو",
+    "claims": [
+      "A twelve-minute El Clasico rulebook is published",
+      "Teaching production uses artificial intelligence",
+      "Production credited to Milad Taban"
+    ],
+    "surroundingPromotion": "Nearby channel promotion uses the as narrated by Tesla subtitle.",
+    "artifactPath": ".local-work/sources/el-clasico-2026-12-14/namava-post-9848-visible.txt",
+    "artifactBytes": 10960,
+    "artifactSha256": "e393edb755239ed27d6f1ebfdb8d8e9a57cefc9d0d6a99babdce3f4d73aaa6dc",
+    "visibleTextPreservesHtmlAnchors": false,
+    "outboundLinkActuallyInspectedByRoot": true,
+    "identityLimits": [
+      "Does not link YouTube ID 7HFYGsqo5GQ",
+      "Does not prove byte identity of the observed rebroadcast",
+      "Does not make Filmdidi the publisher",
+      "Does not establish a complete rules edition from title or runtime"
+    ]
+  },
+  "questionFollowup": {
+    "path": "research/verification/el-clasico-question-followup-2026-12-14.json",
+    "reviewedNumbers": [137, 138, 139, 140, 141, 142, 143],
+    "states": {
+      "137": "version-dependent",
+      "138": "partial",
+      "139": "unresolved",
+      "140": "partial",
+      "141": "partial",
+      "142": "partial",
+      "143": "partial"
+    },
+    "newReviewRecords": 7,
+    "statesPromoted": false,
+    "originalQuestionTextOrIdsChanged": false,
+    "priorReviewsOverwritten": false,
+    "registrationOwner": "Root integrator"
+  }
+}

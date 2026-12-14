@@ -9,6 +9,7 @@ import secondVerification from '../../research/verification/questions-091-178-20
 import oneNightPrimary from '../../research/verification/one-night-primary-followup-2026-12-01.json';
 import mythicCapoPrimary from '../../research/verification/mythic-capo-primary-followup-2026-12-01.json';
 import rofaghaCapoRulebook from '../../research/verification/rofagha-capo-rulebook-2026-12-02.json';
+import elClasicoFollowup from '../../research/verification/el-clasico-question-followup-2026-12-14.json';
 import {
   latestQuestionReview,
   questionReviewAsOf,
@@ -43,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(376);
+    expect(questionReviewHistory).toHaveLength(383);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 5)).toHaveLength(376);
     expect(
       questionReviews.filter((review) => review.reviewPass === 3).map((review) => review.number),
     ).toEqual([158, 159, 161]);
@@ -53,7 +55,7 @@ describe('numbered research findings', () => {
     expect(
       questionReviews.filter((review) => review.reviewPass === 5).map((review) => review.number),
     ).toEqual([42, 43, 44, 45, 46, 47, 48, 49]);
-    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(165);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(158);
     for (const [pass, originals] of [
       [1, [...firstReview.questions, ...secondReview.questions]],
       [2, [...firstVerification.questions, ...secondVerification.questions]],
@@ -287,7 +289,7 @@ describe('numbered research findings', () => {
     expect(mythicCapoPrimary.sources.find((source) => source.id === 'CAPO-PDF')?.access).toBe(
       'attachment-metadata-only',
     );
-    expect(questionReviewAsOf).toBe('2026-12-02');
+    expect(questionReviewAsOf).toBe('2026-12-14');
     expect(rofaghaCapoRulebook.scenarioSupportChanged).toBe(false);
   });
 
@@ -324,6 +326,91 @@ describe('numbered research findings', () => {
     }
   });
 
+  it('adds seven caption findings without promoting their verification states or changing question identities', () => {
+    expect(elClasicoFollowup.questions.map((review) => review.number)).toEqual([
+      137, 138, 139, 140, 141, 142, 143,
+    ]);
+    expect(elClasicoFollowup.counts).toEqual({
+      reviewed: 7,
+      verified: 0,
+      partial: 5,
+      unresolved: 1,
+      'version-dependent': 1,
+    });
+    for (const review of elClasicoFollowup.questions) {
+      const prior = secondVerification.questions.find((entry) => entry.number === review.number)!;
+      const current = latestQuestionReview(review.questionIds[0], 'fa_elclasico')!;
+      expect(review.questionIds).toEqual(prior.questionIds);
+      expect(review.questionFa).toBe(prior.questionFa);
+      expect(review.verificationState).toBe(prior.verificationState);
+      expect(current).toMatchObject({
+        reviewPass: 6,
+        reviewedAt: '2026-12-14',
+        answerFa: review.answerFa,
+        remainingFa: review.remainingFa,
+      });
+      expect(
+        questionReviewHistory.find((entry) => entry.number === review.number && entry.reviewPass === 2),
+      ).toMatchObject({ answerFa: prior.answerFa, remainingFa: prior.remainingFa });
+    }
+  });
+
+  it('keeps full-caption provenance separate from audio, card visuals and publisher-copy identity', () => {
+    const native = elClasicoFollowup.sources.find(
+      (source) => source.id === 'ELCLASICO-FILMDIDI-NATIVE-20261214',
+    )!;
+    expect(native).toMatchObject({
+      artifactBytes: 17203,
+      artifactTimestampedRows: 124,
+      fullAvailableCaptionTextRead: true,
+      fullAudioVerified: false,
+      allCardVisualsVerified: false,
+      publisherCopyIdentityVerified: false,
+    });
+    expect(elClasicoFollowup.sources.map((source) => source.url)).toEqual([
+      'https://www.youtube.com/watch?v=7HFYGsqo5GQ',
+      'https://t.me/s/namava_ir/9848',
+    ]);
+    for (const review of elClasicoFollowup.questions.filter((entry) => entry.number !== 137))
+      expect(review.evidence.map((entry) => entry.sourceId)).toEqual(['ELCLASICO-FILMDIDI-NATIVE-20261214']);
+    expect(elClasicoFollowup.questions.find((entry) => entry.number === 140)?.answerFa).toContain(
+      'از گروه سفید',
+    );
+    expect(elClasicoFollowup.questions.find((entry) => entry.number === 142)?.answerFa).toContain(
+      'مجوز تلاش نامحدود',
+    );
+    expect(elClasicoFollowup.questions.find((entry) => entry.number === 143)?.remainingFa).toContain(
+      'مهلت و انقضای',
+    );
+  });
+
+  it('exports El Clasico latest answers with all twenty-one historical reviews and only referenced sources', async () => {
+    const download = vi.spyOn(utilities, 'downloadBlob').mockImplementation(() => {});
+    downloadResearchReview('fa_elclasico');
+    const [blob, filename] = download.mock.calls[0]!;
+    const output = JSON.parse(await blob.text());
+    expect(filename).toBe('mafia-research-fa_elclasico-2026-12-14.json');
+    expect(output.latestReviews).toHaveLength(7);
+    expect(output.reviewHistory).toHaveLength(21);
+    expect(output.latestReviews.every((review: { reviewPass: number }) => review.reviewPass === 6)).toBe(
+      true,
+    );
+    expect(new Set(output.reviewHistory.map((review: { reviewPass: number }) => review.reviewPass))).toEqual(
+      new Set([1, 2, 6]),
+    );
+    expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
+      new Set(
+        output.reviewHistory.flatMap((review: { evidence: { sourceId: string }[] }) =>
+          review.evidence.map((entry) => entry.sourceId),
+        ),
+      ),
+    );
+    expect(output.scenarios.every((scenario: { support: string }) => scenario.support === 'research')).toBe(
+      true,
+    );
+    expect(output.roles.every((role: { support: string }) => role.support === 'research')).toBe(true);
+  });
+
   it('keeps all shared questions and the data diagnostic in the complete portable review', async () => {
     const download = vi.spyOn(utilities, 'downloadBlob').mockImplementation(() => {});
     downloadResearchReview();
@@ -332,7 +419,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(376);
+    expect(output.reviewHistory).toHaveLength(383);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -399,7 +486,7 @@ describe('numbered research findings', () => {
     downloadResearchReview('fa_capo');
     const [blob, filename] = download.mock.calls[0]!;
     const output = JSON.parse(await blob.text());
-    expect(filename).toBe('mafia-research-fa_capo-2026-12-02.json');
+    expect(filename).toBe(`mafia-research-fa_capo-${questionReviewAsOf}.json`);
     expect(output.latestReviews.map((review: { number: number }) => review.number)).toEqual([
       42, 43, 44, 45, 46, 47, 48, 49,
     ]);

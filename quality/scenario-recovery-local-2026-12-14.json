@@ -1,0 +1,75 @@
+{
+  "recordedOn": "2026-12-14",
+  "timezone": "America/Los_Angeles",
+  "buildId": "1d81abfa8ec6934f37e1",
+  "entry": "assets/index-jLmOkZwP.js",
+  "tests": {
+    "passed": 2029,
+    "failed": 0,
+    "pending": 0,
+    "files": 145,
+    "nodeVersion": "v24.23.0"
+  },
+  "essentialFiles": 58,
+  "essentialBytes": 4888910,
+  "contrast": {
+    "pairsPassed": 300,
+    "minimumTextRatio": 5.041,
+    "manualAccessibilityCertification": false
+  },
+  "offlineBrowser": {
+    "allLocalClientsClosedBeforeHostStop": true,
+    "hostListenerAbsent": true,
+    "freshCachedTab": true,
+    "browserProcessStayedRunning": true,
+    "offlineEncryptedBackupVersion": 1,
+    "restoredEvents": 8,
+    "freshEncryptedWorkspace": true,
+    "bothCollectionsStillListed": true,
+    "exactReplayRevision": 8,
+    "guideSections": 22,
+    "questionReaderFirstOpenedAfterHostStop": true,
+    "activeQuestionCount": 177,
+    "elClasico": {
+      "latestReviews": 7,
+      "historicalReviews": 21,
+      "passes": [1, 2, 6],
+      "newestPass": 6,
+      "reviewAsOf": "2026-12-14",
+      "support": "research"
+    },
+    "publicDisplay": {
+      "connectedWithTenPlayerStatuses": true,
+      "privateRoleNamesPresent": false,
+      "correctionReasonsPresent": false,
+      "printDecks": 0,
+      "afterCollectionClose": "Retained only last public state with an explicit stale-connection notice"
+    },
+    "consoleErrors": []
+  },
+  "registry": {
+    "rawScenarios": 30,
+    "activeDossiers": 29,
+    "roleVersions": 202,
+    "sources": 208,
+    "bundledManualDefinitions": 7,
+    "presets": 13,
+    "rawQuestions": 178,
+    "rawIncomplete": 159,
+    "activeQuestions": 177,
+    "activeIncomplete": 158,
+    "reviews": 383
+  },
+  "fullRelease": {
+    "prePublicationUnmet": 45,
+    "postPublicationUnmet": 46,
+    "accepted": false
+  },
+  "limits": [
+    "Browser process stayed running",
+    "No physical device or native printer run",
+    "No source audio/card-image certification",
+    "Full-release acceptance remains pending"
+  ],
+  "evidence": "quality/scenario-recovery-local-2026-12-14.md"
+}

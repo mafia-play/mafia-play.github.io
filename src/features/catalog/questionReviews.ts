@@ -5,6 +5,7 @@ import secondVerification from '../../../research/verification/questions-091-178
 import oneNightPrimary from '../../../research/verification/one-night-primary-followup-2026-12-01.json';
 import mythicCapoPrimary from '../../../research/verification/mythic-capo-primary-followup-2026-12-01.json';
 import rofaghaCapoRulebook from '../../../research/verification/rofagha-capo-rulebook-2026-12-02.json';
+import elClasicoFollowup from '../../../research/verification/el-clasico-question-followup-2026-12-14.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -77,6 +78,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-rofagha-capo-rulebook-2026-12-02',
     pass: 5,
     data: rofaghaCapoRulebook as ReviewBundleInput,
+  },
+  {
+    id: 'verification-el-clasico-caption-2026-12-14',
+    pass: 6,
+    data: elClasicoFollowup as ReviewBundleInput,
   },
 ];
 

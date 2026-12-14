@@ -107,7 +107,6 @@ const source = after.sources.find((item) => item.id === sourceId);
 
 describe('separate Hannibal ten-player native-caption evidence', () => {
   it('reconciles only the seven named summary fields without mutating the baseline input', () => {
-    expect(files.at(-1)).toBe(filename);
     expect(update).toMatchObject({ format: 'mafia-research-update', version: 1, asOf: '2026-12-12' });
     expect(update.scenarioPatches).toHaveLength(1);
     expect(patch.id).toBe(scenarioId);
