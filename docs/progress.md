@@ -1,6 +1,16 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `7668144`, artifact `2f518af`, build `b5d4ab537a99dbca0a1a`, deployed December 12, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `764754c`, artifact `7e20cea`, build `1d81abfa8ec6934f37e1`, deployed December 14, 2026. Later documentation commits do not change that runtime.
+
+## Correction, recovery and scenario findings, December 14, 2026
+
+Storage fix `6aa1b0c` rejects session creation after closure without changing saved commits. `511d993` adds complete, reasoned same-deck correction in unplayed setup after a role disclosure, with earlier facts retained in the journal, fresh resources, an undo barrier and private proof. `edac917` persists print releases before exposing detached cards and binds acknowledgment, DOM and timers to the final revision. `889fb02` adds the reviewed two-player swap and fresh-reveal UI. Statistics and encrypted gzip v2 restore/reopen/replay retain the corrected starting deal. The historical missing-workspace cause remains unproven.
+
+`764754c` adds the all-29-entry scenario queue and fresh El Clasico evidence: two separate source registrations, six role comparisons, eight overview fields and seven additive question reviews. All 124 available native automatic-caption rows were read and independently compared; audio, all card visuals and publisher-copy identity are not certified. All prior reviews remain, giving 383; active questions remain 177/158 incomplete and the registry 30/202/208. No additional playable profile or verification state was promoted.
+
+All 2,029 tests in 145 files, TypeScript/build, formatting, 58 essential hashes, 300 contrast checks and static paths pass. Actual adapter review includes two-tab concealment/stale-form/print-approval cases and keyboard/narrow Persian layout. The final cached build, with all clients closed before its host stopped, restored an encrypted eight-event corrected journal, replayed it, opened the saved 22-section guide and first loaded all 177 questions. Its El Clasico export retains 21 historical reviews. The browser process stayed running. [Local evidence](../quality/scenario-recovery-local-2026-12-14.md) records limits.
+
+Artifact `7e20cea` and manual Pages run `49278453114` published source `764754c`. All 61 HTTPS hashes match. The new entry activated through ordinary tab closing/reopening without Reset; all fifteen prior collection identities/labels remained. A separate encrypted restore then accepted another correction and fresh reveal, replaying ten events before/after reload, with its pinned guide and new question reader intact. Actions is disabled again; the sole job deployed prepared files on Ubuntu 24.04 with no build/test CI. [Live evidence](../quality/scenario-recovery-live-2026-12-14.md) records scope. Full-release checks still refuse 45/46 conditions; scenario commitments and physical/human acceptance remain open.
 
 ## Interface identity and scenario editions, December 12, 2026
 

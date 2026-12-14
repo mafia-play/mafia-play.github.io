@@ -1,0 +1,430 @@
+{
+  "recordedOn": "2026-12-14",
+  "timezone": "America/Los_Angeles",
+  "sourceCommit": "764754c008b197bbb270fe1ef87c3d8821a6e233",
+  "deploymentCommit": "7e20cea7b92d52039bd432fda4ad7a716e3a1248",
+  "buildId": "1d81abfa8ec6934f37e1",
+  "entry": "assets/index-jLmOkZwP.js",
+  "deployment": {
+    "runId": 49278453114,
+    "url": "https://github.com/mafia-play/mafia-play.github.io/actions/runs/49278453114",
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "jobs": 1,
+    "job": "deploy",
+    "runner": "ubuntu-24.04",
+    "actionsDisabledAfter": true,
+    "buildOrTestCiRan": false
+  },
+  "https": {
+    "origin": "https://mafia-play.github.io/",
+    "allHashesMatch": true,
+    "files": 61,
+    "bytes": 4910521,
+    "verifiedFiles": [
+      {
+        "path": ".nojekyll",
+        "status": 200,
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "assets/BackupPanel-BDjhUVqv.js",
+        "status": 200,
+        "size": 11362,
+        "sha256": "f0402c3f34317e91f77c2262c8bf485ae4e5d129cdbb48abe7db7e6e708b1186"
+      },
+      {
+        "path": "assets/BuilderPage-6rSBNPcR.css",
+        "status": 200,
+        "size": 1712,
+        "sha256": "d9b2b60c8d1fc35119dc1e542fd933ca3f2d7fcd7c8c3b49dd28a9133f169747"
+      },
+      {
+        "path": "assets/BuilderPage-p6lVtLl1.js",
+        "status": 200,
+        "size": 128934,
+        "sha256": "d81d2e688b7eea64510b3f5aee12b92adf66d64d5edc11dfc43acbe2b9158c8d"
+      },
+      {
+        "path": "assets/builtins-CNVBa5w_.js",
+        "status": 200,
+        "size": 260549,
+        "sha256": "ef4b93ecfee8d2cbd2fad0bb0cb43e4fbe988afc37cc726223be6c28bb9ae0c6"
+      },
+      {
+        "path": "assets/catalog-DNob4NAi.js",
+        "status": 200,
+        "size": 38090,
+        "sha256": "797952028cfb7f6e9a2ede8bedc2a1b883c57424359e51ab481970ff966d1f7c"
+      },
+      {
+        "path": "assets/catalog-DxYM2GPm.css",
+        "status": 200,
+        "size": 13719,
+        "sha256": "f3f1e4e76134f58734d59912aafc03c46cef54a0b54db5cdce3efd5ebd7b3199"
+      },
+      {
+        "path": "assets/domain-z-oAge3d.js",
+        "status": 200,
+        "size": 9092,
+        "sha256": "ff87e70fbc63a27acf086d3b03cd2a9127cfe77ccf53c7d5095eb4459cb81a80"
+      },
+      {
+        "path": "assets/engine.worker-Uk3w7_yI.js",
+        "status": 200,
+        "size": 645193,
+        "sha256": "c5747d620dea32073e879504bf568937b156c56c1dd290185d36553be5d7c7d6"
+      },
+      {
+        "path": "assets/GamePage-B-_EnTTm.css",
+        "status": 200,
+        "size": 668,
+        "sha256": "25ec5777753cb3de9471a8547617ce70a9df00e17ece1dd494d7caf099df9a62"
+      },
+      {
+        "path": "assets/GamePage-Cdw1yufu.js",
+        "status": 200,
+        "size": 138696,
+        "sha256": "b7ba5d7699127cf2e13b82ba64ac9452194f34e311a6877d80774e5591d4798d"
+      },
+      {
+        "path": "assets/GroupsPage-CNgqelwp.js",
+        "status": 200,
+        "size": 18075,
+        "sha256": "a939d2dd8aefa970a2a8e9d7b5d3d7cf3214c92caf0b1d8e9d1724acb86b9c94"
+      },
+      {
+        "path": "assets/Icons-CIsGV8XT.js",
+        "status": 200,
+        "size": 17388,
+        "sha256": "d3ca1b7c28f2c29af458dfe616e96d42366efdadc42bb27161c8e817fb952c16"
+      },
+      {
+        "path": "assets/index-jLmOkZwP.js",
+        "status": 200,
+        "size": 351085,
+        "sha256": "8c3b6357df2ddcad6395a21de79432b28dc3c36ea8a430d74db4c561007d7fa7"
+      },
+      {
+        "path": "assets/index-kjSUFfHo.css",
+        "status": 200,
+        "size": 70396,
+        "sha256": "fb4e13e50730de7615bf000bb84c67444ecd5189b28ce7f7a9ed690e4813182a"
+      },
+      {
+        "path": "assets/LearningPage-DerCBU3m.css",
+        "status": 200,
+        "size": 850,
+        "sha256": "41abe398b03f5d5a86e49657b27a46bdc8839c663b0507b310ae22002ff105c0"
+      },
+      {
+        "path": "assets/LearningPage-SoM6Rr4b.js",
+        "status": 200,
+        "size": 136298,
+        "sha256": "0508db37f2faec3c99cbc4ae217ee2c3e2ef57ac389e0f553c9bfc3e44f63be0"
+      },
+      {
+        "path": "assets/LibraryPage-CI5ZGUkj.js",
+        "status": 200,
+        "size": 913271,
+        "sha256": "68ce177999c8de2e9a421d4b81f9e9b69e8acf4a5b8c5df926f6b7dd42f202b8"
+      },
+      {
+        "path": "assets/manual-scenario-B4DOq8om.js",
+        "status": 200,
+        "size": 1899,
+        "sha256": "007cfe14bd895f536f42f56d4c62245dc06d78082112eb1dd74e3019f7e38a65"
+      },
+      {
+        "path": "assets/nunito-sans-latin-400-normal-AkRraKH2.woff2",
+        "status": 200,
+        "size": 13892,
+        "sha256": "d9976dd1dc9c0d65046b52810e7cc69cfc229ee9939628ffe637e17efe4ef1ed"
+      },
+      {
+        "path": "assets/nunito-sans-latin-600-normal-BtVRvDNj.woff2",
+        "status": 200,
+        "size": 14008,
+        "sha256": "e03e312b8b7abd8b69ecef4060ded626f80e45723becd13676ad8273cf568a6e"
+      },
+      {
+        "path": "assets/nunito-sans-latin-700-normal-CICRJDmU.woff2",
+        "status": 200,
+        "size": 13836,
+        "sha256": "cb84238e7b852f2d22b91a598289f13b31cbc7a2d618fd2c0628ecb69459fbeb"
+      },
+      {
+        "path": "assets/nunito-sans-latin-ext-400-normal-BoHsJHPR.woff2",
+        "status": 200,
+        "size": 13704,
+        "sha256": "0eb529364e9d9b7220cd296d80b2bae4df772d156e30f7c56c2975602c48fbe7"
+      },
+      {
+        "path": "assets/nunito-sans-latin-ext-600-normal-nHO2odcJ.woff2",
+        "status": 200,
+        "size": 13768,
+        "sha256": "dbdebff032a168f84b2deab4a6665d01f2622628e9fdf2086f0caa62dff8cfdd"
+      },
+      {
+        "path": "assets/nunito-sans-latin-ext-700-normal-DBq_Pukt.woff2",
+        "status": 200,
+        "size": 13720,
+        "sha256": "edc1a60bbc8687b7147d2053e02f8c1bb0f51f060626a5913f50c5b3f83aa60d"
+      },
+      {
+        "path": "assets/PublicDisplay-BdxlTE_c.js",
+        "status": 200,
+        "size": 13521,
+        "sha256": "1b44a131c0eec038fd90e490c6a0dc4c02f2b14c3b008b95eb292014c6d2ab68"
+      },
+      {
+        "path": "assets/QuestionsPanel-Dlt3acU4.js",
+        "status": 200,
+        "size": 933389,
+        "sha256": "a8dfcf8da8c815086ddf7de8afcdf2bc69c86023fa985be38ed4b5271e1d9156"
+      },
+      {
+        "path": "assets/role-origin-BK3ujTg3.js",
+        "status": 200,
+        "size": 55377,
+        "sha256": "fd2e195b3055a053634250b437019c7308cc18cddfdcfec46610c0ec52c26d34"
+      },
+      {
+        "path": "assets/ScenarioGuideContent-C2UIQuKQ.js",
+        "status": 200,
+        "size": 3929,
+        "sha256": "22c047e89e6cd51bcec4a832799ad36d28c1c677cd6827da8cf6698ca3d7bf04"
+      },
+      {
+        "path": "assets/ScenarioGuideContent-Dr1GRts2.css",
+        "status": 200,
+        "size": 1827,
+        "sha256": "d8661008bf09d2839b28851dc1018cb31e1a81f1781e02d714dcd36afa712fe2"
+      },
+      {
+        "path": "assets/SettingsPage-BQMhYg8g.js",
+        "status": 200,
+        "size": 17133,
+        "sha256": "32e932060ebfc4372f6fbc132577ff60e62157367b0e0444dc7fb06b24ff47ef"
+      },
+      {
+        "path": "assets/setupBuilderTransfer-uOFlgwuT.js",
+        "status": 200,
+        "size": 7401,
+        "sha256": "f731bb17115dffc75e43aad19439aafb50f25a11fae367cc72818780b13dba1e"
+      },
+      {
+        "path": "assets/SetupPage-CiAu9r3T.css",
+        "status": 200,
+        "size": 454,
+        "sha256": "d4cc61d3ad2856554d846f1cb43c98a665200bf82b6d3cca361607c399e772e0"
+      },
+      {
+        "path": "assets/SetupPage-nseZiXHM.js",
+        "status": 200,
+        "size": 64680,
+        "sha256": "030e01f1b6a4b0f3d76eb8d7de8caa750dd4ccc2c757d9c49a87ff7f23b8d53f"
+      },
+      {
+        "path": "assets/StatsPage-azZNgadH.js",
+        "status": 200,
+        "size": 26342,
+        "sha256": "fdd31aeaa0b4c414f9e9319eb616b62a188e0e277edd94c4e9db95f320a09c76"
+      },
+      {
+        "path": "assets/Timer-CEVQHXDu.js",
+        "status": 200,
+        "size": 1646,
+        "sha256": "31c9f2053f5405cb0090511487a501e359eebefa697ac5bef497eb0d1aa695ee"
+      },
+      {
+        "path": "assets/useDraft-DVZJRsik.js",
+        "status": 200,
+        "size": 4413,
+        "sha256": "50112e9cf2b0123fa34b1ad21ab0fee97f9acc830afe5d167afaaec11cd8ce34"
+      },
+      {
+        "path": "assets/validation-CbmYn03W.js",
+        "status": 200,
+        "size": 588974,
+        "sha256": "1a45555044f1e84c37724f97c797f66bbde42c4e5f2b116d5de9cac2e479115e"
+      },
+      {
+        "path": "assets/vazirmatn-arabic-400-normal-DMZFCm7K.woff2",
+        "status": 200,
+        "size": 21088,
+        "sha256": "e31830d3a52e0259b176326385d82bc469581a9898046300de46e5c00f6b7064"
+      },
+      {
+        "path": "assets/vazirmatn-arabic-600-normal-CPKvAnd1.woff2",
+        "status": 200,
+        "size": 21792,
+        "sha256": "98a9ca6ced63728b3b407877eda9896ccc9d88e3fc19a469e4e590cc40499605"
+      },
+      {
+        "path": "assets/vazirmatn-arabic-700-normal-Dge_DOjm.woff2",
+        "status": 200,
+        "size": 21728,
+        "sha256": "aa79f9419fa0f5efcf301158b7405d188c4d434c86c32efad1e8669752feb344"
+      },
+      {
+        "path": "icon-180.png",
+        "status": 200,
+        "size": 7309,
+        "sha256": "97c62c9ab7f77189745ff3e806b892aec1cf4bacd541d0accbf20086c180e0f2"
+      },
+      {
+        "path": "icon-192.png",
+        "status": 200,
+        "size": 7551,
+        "sha256": "53ba0f82b679d1f5a44a5900e313654716cdd9f27d15bbc08de2153957f0662a"
+      },
+      {
+        "path": "icon-512.png",
+        "status": 200,
+        "size": 17912,
+        "sha256": "dc61a1e698817a5ef768b0f1c04e8709998e12c3fcdb3568b323fd66ea091a94"
+      },
+      {
+        "path": "icon.svg",
+        "status": 200,
+        "size": 616,
+        "sha256": "c6818ebea4856d24502147583b467ed5dae66654df5c214c64194d23f2b37b56"
+      },
+      {
+        "path": "index.html",
+        "status": 200,
+        "size": 2294,
+        "sha256": "5468b62d3c603e570893b7b5d493743f96908a7135fd156d4cac15ca1961a8b8"
+      },
+      {
+        "path": "licenses/_fontsource_nunito-sans.txt",
+        "status": 200,
+        "size": 4526,
+        "sha256": "6632e6c45fcc18cc03909a0a53d84e9775185e06203ff80d6367cf93959b91a8"
+      },
+      {
+        "path": "licenses/_fontsource_vazirmatn.txt",
+        "status": 200,
+        "size": 4390,
+        "sha256": "e6f4ce7b6c830d5a25a4f8ac777c267cd7d3c180bc2a7150ca57cbb9b280c4b7"
+      },
+      {
+        "path": "licenses/ajv.txt",
+        "status": 200,
+        "size": 1090,
+        "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+      },
+      {
+        "path": "licenses/COPYRIGHT.md",
+        "status": 200,
+        "size": 950,
+        "sha256": "03d95b33f4261f29eb9c0d6b4ce0ca75062482337bf8018964cc0f03f53b5b63"
+      },
+      {
+        "path": "licenses/idb.txt",
+        "status": 200,
+        "size": 776,
+        "sha256": "873a2f333fda393ec3464f4579209b019d98e97c3bf498b10e85f630162fd708"
+      },
+      {
+        "path": "licenses/inventory.json",
+        "status": 200,
+        "size": 1789,
+        "sha256": "1ac40b44c17783f2e15df86b3ea192926b937eef449e348e8549fee66fce3e4a"
+      },
+      {
+        "path": "licenses/LICENSE",
+        "status": 200,
+        "size": 1064,
+        "sha256": "da444f6c3c1afa43fa88a68b2e4418d8a37ce4cd851cf0e958af40ee44e0bd66"
+      },
+      {
+        "path": "licenses/react-dom.txt",
+        "status": 200,
+        "size": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      },
+      {
+        "path": "licenses/react.txt",
+        "status": 200,
+        "size": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      },
+      {
+        "path": "licenses/scheduler.txt",
+        "status": 200,
+        "size": 1088,
+        "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+      },
+      {
+        "path": "licenses/THIRD-PARTY-NOTICES.txt",
+        "status": 200,
+        "size": 112666,
+        "sha256": "2df0c82dcfa2f307b43eac8f92cc5a4eddb407679315356b3656ea50276e5374"
+      },
+      {
+        "path": "licenses/vite.txt",
+        "status": 200,
+        "size": 98196,
+        "sha256": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13"
+      },
+      {
+        "path": "manifest.webmanifest",
+        "status": 200,
+        "size": 618,
+        "sha256": "7693f822ffbfdc41fa54d6d804ee88163920c01b241c9b5b6eb08c555bb54e54"
+      },
+      {
+        "path": "offline-manifest.json",
+        "status": 200,
+        "size": 9691,
+        "sha256": "cf6489cf59d846d0ee66cd68f8453c51cb7c9879b76181e21762950ff8c771ed"
+      },
+      {
+        "path": "sw.js",
+        "status": 200,
+        "size": 11920,
+        "sha256": "78f0312c2e3857bcfa8486a90614d309393c21c26575473aa87f0da93d9dbd8e"
+      }
+    ]
+  },
+  "browser": {
+    "date": "2026-12-14",
+    "origin": "https://mafia-play.github.io/",
+    "buildId": "1d81abfa8ec6934f37e1",
+    "entry": "assets/index-jLmOkZwP.js",
+    "priorCollections": 15,
+    "currentCollections": 16,
+    "allPriorIdsAndLabelsRetained": true,
+    "oneIsolatedEncryptedRestoreAdded": true,
+    "restoredEightEvents": true,
+    "liveCorrectionRevision": 9,
+    "newPrivateRevealRevision": 10,
+    "correctedCardCoveredUntilFreshReveal": true,
+    "freshCardWasDon": true,
+    "replayRevision10BeforeAndAfterReload": true,
+    "pinnedGuideSections": 22,
+    "activeQuestionReaderCount": 177,
+    "elClasicoPass": 6,
+    "elClasicoQuestionNumbers": [137, 138, 139, 140, 141, 142, 143],
+    "sourceLimitsVisible": true,
+    "originalLanguageRestored": "fa",
+    "cacheActivation": "Ordinary close and reopen; no Reset or data deletion",
+    "consoleErrors": [],
+    "physicalDeviceAcceptance": false,
+    "nativePrintPerformed": false,
+    "originalCollectionSelectedInCurrentView": true,
+    "selectionRestorationScope": "Current welcome view only"
+  },
+  "localEvidence": "quality/scenario-recovery-local-2026-12-14.md",
+  "fullReleaseAccepted": false,
+  "remaining": [
+    "Exact-edition rules and final catalog commitments",
+    "Negotiation pending owner interactions",
+    "Unread Representative and Cafe Mafia PDFs",
+    "Virtual One Night center-card identity model",
+    "Physical devices, interruption, printing, accessibility and moderator acceptance"
+  ]
+}

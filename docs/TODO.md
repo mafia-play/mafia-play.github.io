@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed on December 14, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [December 12 verification](../quality/interface-redesign-live-2026-12-12.md) records the currently published build; newer correction and scenario changes are being checked locally. Full-release acceptance remains incomplete. Pending rule decisions remain pending while independent work continues.
+Reviewed on December 14, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site is usable under the owner's publication approval. [Current live verification](../quality/scenario-recovery-live-2026-12-14.md) records the deployed correction/recovery and scenario update, with 2,029 passing local tests and all 61 HTTPS hashes matched. Full-release acceptance remains incomplete. Pending rule decisions remain pending while independent work continues.
 
 The [complete scenario queue](scenario-completion-2026-12-14.md) covers every one of the 29 active entries with current playable/guide scope, finite missing essentials and the exact source or decision lane. It distinguishes seven bundled manual definitions from incomplete research dossiers, aliases and family labels. It is the detailed answer to what each remaining scenario needs.
 
@@ -40,6 +40,8 @@ The main decisions and evidence needs are:
 Repository/owner, hosting destination, MIT for original code/art and the free manual Pages-only deployment policy are already decided. Device models can be recorded when friends actually use the site; another inventory question is not a prerequisite for useful work.
 
 ## Product and research TODOs
+
+- [x] Publish the verified December 14 update manually, match all 61 live hashes, preserve all fifteen prior collections and verify a new encrypted ten-event correction/reveal replay before/after reload. Disable Actions again.
 
 - [x] Fix demonstrated session creation after database closure; pass the eight lifecycle cases and all 96 storage checks. The historical missing-workspace cause remains unproven.
 - [x] Add reasoned same-deck setup correction after disclosure, with explicit review, fresh private reveals, immutable old facts, statistics and encrypted Backup/replay coverage.
@@ -126,5 +128,7 @@ Implementation exists for all rows below. A pending acceptance row is not proof 
 - [ ] Continue verified live updates through locally built, hashed artifacts and manual free Pages deployment only. Keep build/test CI off and Actions disabled between dispatches.
 - [ ] Finish real HTTPS installation, interrupted update and network-loss acceptance at `https://mafia-play.github.io/`. A cached page in a still-running browser is only partial offline evidence.
 - [ ] Keep recovery/user guidance current, including origin/path limits and independent Backup. Do not promise browser storage can never be cleared.
+
+Routine deployment maintenance: the successful December 14 Pages run reported that its pinned deploy-pages action targets Node 20 and was forced to Node 24. Review an officially supported pinned replacement before a future deployment; this is not a failed current run or a reason to enable CI.
 
 QR transfer, WebRTC and spoken offline guidance remain optional proposals. They are not hidden release blockers. Existing staged voting, guards, redirection, deferred effects, item inventory, ability grants/transfers, individual wins, compressed Backup, composition and use modes should not be reimplemented because an old checklist still says pending.
