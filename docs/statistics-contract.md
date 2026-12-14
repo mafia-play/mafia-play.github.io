@@ -28,6 +28,8 @@ Player records are keyed by player ID, never name. Two equal names stay separate
 
 The key is scenario ID + exact version + mode + sorted multiset of final journal players' `initialRoleId` values. Player names, seats, current roles and current teams do not determine the initial deck. Unassigned or invalid initial roles make the composition unknown; they are not replaced by current roles. Role/team labels are display metadata only.
 
+An explicit `correct-allocation` before game start updates the final starting assignments while preserving that exact card multiset. The original deal and every earlier reveal remain in their own journal positions; they are not reconstructed from the corrected `initialRoleId`. This correction therefore leaves the composition key unchanged and does not add a game, phase or played duration. Per-player starting affiliations use the corrected starting deal. No correction to a role during active play silently changes the initial-deck statistic.
+
 Result comparisons show sample count, manual results, active-time total/average, and explicit team-result counts. Games with rule overrides are counted separately as such. Same-key comparisons are descriptive local records; a sample size or win ratio does not establish balance or imply controlled experiments. No balance threshold, significance claim, causal ranking or recommendation is generated.
 
 ## Reading and cancellation

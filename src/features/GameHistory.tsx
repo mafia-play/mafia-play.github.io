@@ -11,6 +11,7 @@ const descriptions: Record<string, [string, string]> = {
   'game.renamed': ['تغییر نام', 'Game renamed'],
   'setup.players-set': ['تغییر بازیکنان', 'Players changed'],
   'setup.allocation-set': ['تقسیم نقش', 'Roles dealt'],
+  'setup.allocation-corrected': ['اصلاح نقش‌های تقسیم‌شده', 'Dealt roles corrected'],
   'game.started': ['شروع بازی', 'Game started'],
   'game.paused': ['توقف بازی', 'Game paused'],
   'game.resumed': ['ادامه بازی', 'Game resumed'],

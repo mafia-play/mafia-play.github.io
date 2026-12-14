@@ -21,6 +21,7 @@ import {
 } from './abilities';
 import type {
   AbilityDefinition,
+  AllocationEntry,
   CommandEnvelope,
   CreateGameInput,
   EffectDefinition,
@@ -1761,6 +1762,53 @@ export function validateEvent(input: unknown): ValidationResult {
     return { valid: false, issues: [issue('EVENT_ITEM_COMMAND', ['type'])] };
   if ((event.type === 'game.outcome-corrected') !== (command?.type === 'correct-outcome'))
     return { valid: false, issues: [issue('EVENT_OUTCOME_CORRECTION', ['type'])] };
+  if ((event.type === 'setup.allocation-corrected') !== (command?.type === 'correct-allocation'))
+    return { valid: false, issues: [issue('EVENT_ALLOCATION_CORRECTION', ['type'])] };
+  if (event.type === 'setup.allocation-corrected' && command?.type === 'correct-allocation') {
+    const previous = event.payload.previousAllocation as unknown as readonly AllocationEntry[];
+    const position = event.payload.position as unknown as GamePosition;
+    const before = new Map(previous.map((entry) => [entry.playerId, entry.roleId]));
+    const after = new Map(command.allocation.map((entry) => [entry.playerId, entry.roleId]));
+    const counts = (allocation: readonly AllocationEntry[]) => {
+      const result = new Map<string, number>();
+      for (const entry of allocation) result.set(entry.roleId, (result.get(entry.roleId) ?? 0) + 1);
+      return [...result].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
+    };
+    if (
+      !command.reason.trim() ||
+      position.lifecycle !== 'setup' ||
+      position.phase !== null ||
+      position.allocationMethod !== 'manual' ||
+      (event.payload.disclosures as readonly unknown[]).length !== 0 ||
+      previous.length !== position.players.length ||
+      before.size !== position.players.length ||
+      after.size !== position.players.length ||
+      command.allocation.length !== position.players.length ||
+      !sameJson(
+        previous.map((entry) => entry.playerId),
+        position.players.map((player) => player.id),
+      ) ||
+      position.players.some(
+        (player) =>
+          player.roleId !== after.get(player.id) ||
+          player.initialRoleId !== player.roleId ||
+          player.initialTeamId !== player.teamId,
+      ) ||
+      position.players.every((player) => before.get(player.id) === player.roleId) ||
+      !sameJson(counts(previous), counts(command.allocation)) ||
+      position.resources.some((resource) => resource.uses !== 0 || resource.targetHistory.length > 0) ||
+      position.abilityOwnership?.grants.some(
+        (grant) =>
+          grant.createdSequence !== event.sequence ||
+          grant.updatedSequence !== event.sequence ||
+          grant.createdAt !== event.at ||
+          grant.updatedAt !== event.at ||
+          grant.ownerPlayerId !== grant.initialOwnerPlayerId ||
+          grant.state !== 'active',
+      )
+    )
+      return { valid: false, issues: [issue('EVENT_ALLOCATION_CORRECTION_PROOF', ['payload'])] };
+  }
   return ok();
 }
 

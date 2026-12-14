@@ -2721,6 +2721,33 @@
           "additionalProperties": false,
           "properties": {
             "type": {
+              "const": "correct-allocation"
+            },
+            "allocation": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/allocation"
+              },
+              "minItems": 1,
+              "maxItems": 10000
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            }
+          },
+          "required": [
+            "type",
+            "allocation",
+            "reason"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
               "enum": [
                 "start-game",
                 "pause-game",
@@ -3553,6 +3580,7 @@
             "setup.players-set",
             "setup.seating-set",
             "setup.allocation-set",
+            "setup.allocation-corrected",
             "game.started",
             "game.paused",
             "game.resumed",
@@ -3715,6 +3743,21 @@
         },
         "previousOutcome": {
           "$ref": "#/$defs/outcome"
+        },
+        "previousAllocation": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allocation"
+          },
+          "minItems": 1,
+          "maxItems": 10000
+        },
+        "previousAllocationMethod": {
+          "enum": [
+            "random",
+            "ordered",
+            "manual"
+          ]
         }
       },
       "allOf": [
@@ -3755,6 +3798,71 @@
               "properties": {
                 "previousOutcome": {}
               }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "correct-allocation"
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              }
+            },
+            "required": [
+              "command"
+            ]
+          },
+          "then": {
+            "required": [
+              "previousAllocation",
+              "previousAllocationMethod"
+            ],
+            "properties": {
+              "previousAllocation": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/allocation"
+                },
+                "minItems": 1,
+                "maxItems": 10000
+              },
+              "previousAllocationMethod": {
+                "enum": [
+                  "random",
+                  "ordered",
+                  "manual"
+                ]
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "previousAllocation"
+                  ],
+                  "properties": {
+                    "previousAllocation": {}
+                  }
+                },
+                {
+                  "required": [
+                    "previousAllocationMethod"
+                  ],
+                  "properties": {
+                    "previousAllocationMethod": {}
+                  }
+                }
+              ]
             }
           }
         }

@@ -269,6 +269,15 @@ function accepted(
       position,
       disclosures,
       ...(envelope.command.type === 'correct-outcome' ? { previousOutcome: state.outcome } : {}),
+      ...(envelope.command.type === 'correct-allocation'
+        ? {
+            previousAllocation: state.players.map((player) => ({
+              playerId: player.id,
+              roleId: player.roleId,
+            })),
+            previousAllocationMethod: state.allocationMethod,
+          }
+        : {}),
     }),
   };
   const validEvent = validateEvent(event);
@@ -435,6 +444,80 @@ export function executeCommand(rawState: GameState, rawEnvelope: CommandEnvelope
       return accept(
         { ...position, players, allocationMethod: command.method, resources: resourcesFor(players, state) },
         'setup.allocation-set',
+      );
+    }
+    case 'correct-allocation': {
+      if (state.lifecycle !== 'setup') return rejected('GAME_NOT_IN_SETUP');
+      if (state.allocationMethod === 'unassigned' || state.players.some((player) => !player.roleId))
+        return rejected('ALLOCATION_REQUIRED');
+      if (!state.disclosures.some((entry) => entry.kind === 'role'))
+        return rejected('ROLE_DISCLOSURE_REQUIRED');
+      if (!command.reason.trim()) return rejected('REASON_REQUIRED');
+      const validation = validateSetup(state.scenario, {
+        mode: state.mode,
+        presetId: state.presetId,
+        players: state.players.map(({ id, name }) => ({ id, name })),
+        seats: state.seats,
+        allocation: command.allocation,
+      });
+      if (!validation.valid) return { status: 'rejected', issues: validation.issues };
+      const countRoles = (roleIds: readonly string[]) => {
+        const counts = new Map<string, number>();
+        for (const roleId of roleIds) counts.set(roleId, (counts.get(roleId) ?? 0) + 1);
+        return [...counts].sort(([left], [right]) => (left < right ? -1 : left > right ? 1 : 0));
+      };
+      if (
+        !sameJson(
+          countRoles(state.players.map((player) => player.roleId!)),
+          countRoles(command.allocation.map((entry) => entry.roleId)),
+        )
+      )
+        return rejected('ALLOCATION_DECK_MISMATCH');
+      const byPlayer = new Map(command.allocation.map((entry) => [entry.playerId, entry.roleId]));
+      if (state.players.every((player) => byPlayer.get(player.id) === player.roleId))
+        return rejected('ALLOCATION_UNCHANGED');
+      if (state.resources.some((resource) => resource.uses !== 0 || resource.targetHistory.length > 0))
+        return rejected('SETUP_RESOURCES_USED');
+      if (
+        state.abilityOwnership?.grants.some(
+          (grant) =>
+            grant.state !== 'active' ||
+            grant.ownerPlayerId !== grant.initialOwnerPlayerId ||
+            grant.updatedSequence !== grant.createdSequence ||
+            grant.updatedAt !== grant.createdAt,
+        )
+      )
+        return rejected('SETUP_OWNERSHIP_CHANGED');
+      const players = state.players.map((player) => {
+        const roleId = byPlayer.get(player.id)!;
+        const teamId = state.scenario.roles.find((role) => role.id === roleId)!.teamId;
+        return { ...player, initialRoleId: roleId, roleId, initialTeamId: teamId, teamId };
+      });
+      if (usesAbilityOwnership(state)) {
+        const ownership = initializeAbilityOwnership(state, players, envelope.at);
+        if (!ownership.valid)
+          return {
+            status: 'needs-ruling',
+            issues: ownership.issues.map((entry) => ({ ...entry, severity: 'needs-ruling' })),
+          };
+        return accept(
+          {
+            ...position,
+            players,
+            allocationMethod: 'manual',
+            resources: ownership.resources,
+            abilityOwnership: ownership.abilityOwnership,
+          },
+          'setup.allocation-corrected',
+          [],
+          'barrier',
+        );
+      }
+      return accept(
+        { ...position, players, allocationMethod: 'manual', resources: resourcesFor(players, state) },
+        'setup.allocation-corrected',
+        [],
+        'barrier',
       );
     }
     case 'start-game': {

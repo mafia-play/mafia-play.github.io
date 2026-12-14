@@ -680,6 +680,7 @@ export type GameEventType =
   | 'setup.players-set'
   | 'setup.seating-set'
   | 'setup.allocation-set'
+  | 'setup.allocation-corrected'
   | 'game.started'
   | 'game.paused'
   | 'game.resumed'
@@ -786,6 +787,11 @@ export type GameCommand =
       readonly type: 'set-allocation';
       readonly allocation: readonly AllocationEntry[];
       readonly method: 'random' | 'ordered' | 'manual';
+    }
+  | {
+      readonly type: 'correct-allocation';
+      readonly allocation: readonly AllocationEntry[];
+      readonly reason: string;
     }
   | { readonly type: 'start-game' | 'pause-game' | 'resume-game' | 'archive-game' | 'unarchive-game' }
   | { readonly type: 'start-timer'; readonly durationMs: number; readonly visibility: 'public' | 'moderator' }
