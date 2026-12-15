@@ -20,11 +20,11 @@ The owner allows the moderator to choose once-only or unlimited night armor befo
 
 ## Pending bounded follow-up
 
-Three questions were sent with concrete alternatives and proposed handling:
+The December 15 request asks for these three packages together with every other remaining question. The [consolidated response guide](owner-rule-questionnaire-2026-12-15.md) and [localized data](../research/owner-rule-questionnaire-2026-12-15.json) expand the packages into 33 precise subquestions, with short aliases N1.1 through N3.15. All are unanswered. The accepted choices above are unchanged.
 
-1. Day armor, night armor, public disclosure, no substitute daily exit, Doctor priority, recruitment eligibility and armor after conversion.
-2. Night-start Doctor count, distinct saves, all-hit protection, same-night action validity, Sniper fireback, Boss protection and the Mafia's own-team target rights.
-3. Recruitment unlock, opportunity/shot charging, Boss consent, failed attempts, refusal, same-night conversion, recognition, Reporter timing and private/public announcement scope.
+1. Eight armor questions: day trigger and announcement, substitute daily exit, night hits, Doctor priority, public versus private armor loss, recruitment eligibility and armor after conversion.
+2. Ten night questions: Doctor headcount checkpoint, distinct saves and damage coverage, same-night action validity, Sniper target/fireback, Boss protection, team-shot authority and targets, Detective limits/results and conversion collisions.
+3. Fifteen procedure questions: recruitment unlock, opportunity/shot charging, Boss consent, failed attempts, refusal, conversion, recognition, Reporter timing/results, private/public announcements, wake/effect order and ordinary speech/disclosure.
 
 These proposals are questions, not accepted rules. The previously source-verified Gorgine failed-attempt cost remains attributed to that source; applying it to this owner table is part of the follow-up. Do not import the rejected Gorgine recruited-player negative inquiry or recruitability of Armored after public day-armor loss into this adaptation.
 

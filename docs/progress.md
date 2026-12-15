@@ -2,6 +2,14 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `764754c`, artifact `7e20cea`, build `1d81abfa8ec6934f37e1`, deployed December 14, 2026. Later documentation commits do not change that runtime.
 
+## Consolidated owner questions, December 15, 2026
+
+The owner requested Negotiation's three pending packages and all other remaining questions together. The [response guide](owner-rule-questionnaire-2026-12-15.md) and [localized packet](../research/owner-rule-questionnaire-2026-12-15.json) preserve every active incomplete original and keep earlier accepted choices fixed. Coverage is 158 originals: 28 accepted owner-table rows without repeat asks, 102 remaining table-rule mappings, 27 source/edition rows and one technical incident. Negotiation has 33 precise unanswered subquestions in three packages. Conditional expansions and optional Plotkin/Looney house conventions remain separate from their existing smaller/base scopes.
+
+Three subagents checked the original-number ranges and Negotiation against the accepted record and actually read clauses. A private probe importing the real app selector passed all three checks for original identities/states, 383-review coverage, aliases/cross-references and shared addenda. No question state, definition, support claim or release commitment was promoted. Current handoff notes now supersede the temporary owner-unavailability deferral and distinguish the dated December 2 gap snapshot from current readings.
+
+Fresh in-session Cafe access read the visible PDF tile and adjacent full nineteen-card roster. The native download returned no path or bytes, and one focused filename search found no direct PDF mirror in that query. The actual full PDF remains unread. All captures, scratch scripts and probe outputs stay under ignored `.local-work/`. [The evidence](../quality/owner-questionnaire-2026-12-15.md) records hashes and access limits. Actions remains disabled and Pages manual-only. No runtime or live artifact is changed; previous runtime test/device/release evidence retains its original scope.
+
 ## Correction, recovery and scenario findings, December 14, 2026
 
 Storage fix `6aa1b0c` rejects session creation after closure without changing saved commits. `511d993` adds complete, reasoned same-deck correction in unplayed setup after a role disclosure, with earlier facts retained in the journal, fresh resources, an undo barrier and private proof. `edac917` persists print releases before exposing detached cards and binds acknowledgment, DOM and timers to the final revision. `889fb02` adds the reviewed two-player swap and fresh-reveal UI. Statistics and encrypted gzip v2 restore/reopen/replay retain the corrected starting deal. The historical missing-workspace cause remains unproven.
