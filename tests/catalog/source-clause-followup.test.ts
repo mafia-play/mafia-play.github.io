@@ -219,7 +219,7 @@ describe('December 29 source-clause follow-up', () => {
       39, 44, 45, 48, 69, 70, 71, 72, 73, 74, 76, 77, 78, 79, 80, 81, 82, 83, 107, 113, 142,
     ]);
     expect(questionReviewHistory.filter((row) => row.reviewId === reviewId)).toHaveLength(21);
-    expect(questionReviewHistory).toHaveLength(404);
+    expect(questionReviewHistory.filter((row) => row.reviewPass <= 7)).toHaveLength(404);
     expect(questionReviews).toHaveLength(178);
     for (const row of followup.questions) {
       const canonical = originalMap.mapping.find((item) => item.number === row.number)!;
@@ -227,7 +227,9 @@ describe('December 29 source-clause follow-up', () => {
       expect(row.questionFa).toBe(canonical.questionFa);
       if ('scenarioId' in canonical) expect(row.scenarioId).toBe(canonical.scenarioId);
       expect(row.verificationState).toBe(oldCurrent.get(row.number)!.verificationState);
-      expect(questionReviews.find((item) => item.number === row.number)).toMatchObject({
+      expect(
+        questionReviewHistory.find((item) => item.number === row.number && item.reviewId === reviewId),
+      ).toMatchObject({
         questionIds: canonical.questionIds,
         questionFa: canonical.questionFa,
         verificationState: oldCurrent.get(row.number)!.verificationState,

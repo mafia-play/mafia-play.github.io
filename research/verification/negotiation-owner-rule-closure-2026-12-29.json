@@ -1,0 +1,652 @@
+{
+  "format": "mafia-play-negotiation-owner-rule-closure/1",
+  "createdAt": "2026-12-29",
+  "scope": "New additive owner-table rule coverage record for the fixed ten-card profile, not a rewrite of the dated source matrix or original compound-question states.",
+  "ownerDecisionFile": "research/decisions/negotiation10-table-2026-12-29.json",
+  "ownerDecisionSha256": "dc0230dfbe3bf377be1cfd56deac059a90aef11559244b55c16324dbb653bef5",
+  "ownerDecisionGroups": ["NEG10-20261229-ARMOR", "NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+  "priorChoicesFile": "docs/negotiation10-table-decisions.md",
+  "sourceMatrixFile": "research/verification/negotiation-clause-matrix-2026-12-29.json",
+  "sourceMatrixSha256": "ed311cb0798a79e6ca38b80c37348ab1a9daa64639d7f2bd090595f628fc8dbb",
+  "originalQuestionnaireFile": "research/owner-rule-questionnaire-2026-12-15.json",
+  "originalQuestionnaireSha256": "3c775bd8ab5c6d9462aa8b2d4248bac7cad37c4feec824b8593d1f1476841f28",
+  "counts": {
+    "mappedAliases": 33,
+    "coveredAliasesForThisOwnerTable": 32,
+    "aliasesWithOnePendingAuthorityClause": 1
+  },
+  "finiteScope": "Ten cards, nine role types, three initial Mafia and seven Town, nonplaying moderator. Exactly once-only or unlimited night armor, pinned before dealing. No larger deck or scaling formula.",
+  "rows": [
+    {
+      "questionId": "NEG10-P1-01",
+      "replyAlias": "N1.1",
+      "originalAnswerNeeds": [
+        "Day armor trigger",
+        "Day armor capacity",
+        "First protected exit result",
+        "Later exit behavior",
+        "Defense-entry distinction"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": ["DAY-ARMOR-ONE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "One day-vote armor prevents the first selected exit, not mere defense entry. Later qualifying exits remove the unprotected player. First-trigger wording uses the named armor source and prior table context, not just the new card.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-02",
+      "replyAlias": "N1.2",
+      "originalAnswerNeeds": [
+        "No substitute exit versus substitute candidate",
+        "Any repeat ballot procedure",
+        "End of day after a protected vote exit"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "A prevented selected day exit ends that day without an exit. No new ballot and no substitute lower candidate.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-03",
+      "replyAlias": "N1.3",
+      "originalAnswerNeeds": [
+        "Day armor announcement content and timing",
+        "Night armor public/private disclosure",
+        "Recipient knowledge"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Publicly announce Armored role at the day break. Night hit and charge consumption remain only in the private moderator ledger, without an added public or recipient notice.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-04",
+      "replyAlias": "N1.4",
+      "originalAnswerNeeds": [
+        "One hit versus one night consumption",
+        "Mafia-shot coverage",
+        "Sniper-shot coverage",
+        "Multiple-hit result in both modes"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": ["NEG-FU-GORG-SNIPER"],
+      "answerEn": "Once mode consumes a shield on an unsaved Mafia shot; unlimited mode continues while day armor remains. Sniper Town targeting does not hit the unrecruited Town Armored, so the imagined two harmful hits cannot occur in this fixed deck. Conversion removes armor before later Mafia-classified Sniper impact.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-05",
+      "replyAlias": "N1.5",
+      "originalAnswerNeeds": [
+        "Doctor versus armor priority",
+        "Armor charging when protected",
+        "Consistency with all-hit protection choice"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR", "NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": ["NEG-FU-GORG-SNIPER"],
+      "answerEn": "Doctor applies first and prevents all ordinary shots to the saved target. A saved Mafia shot does not consume the once-only armor. The fixed deck does not supply two harmful night attacks to an unrecruited Town Armored.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-06",
+      "replyAlias": "N1.6",
+      "originalAnswerNeeds": [
+        "Day-to-night protection dependency",
+        "Role transition after day armor loss",
+        "Persistent recruitment disqualification"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": ["TG-DAY-LOSS-SIMPLE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Public day loss removes night protection in both modes and permanently blocks recruitment. TG supplies ordinary-Town current-role transition after armor loss; do not attribute that extra role label directly to the new card.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-07",
+      "replyAlias": "N1.7",
+      "originalAnswerNeeds": [
+        "Private night-charge exhaustion versus public day-armor gate",
+        "Whether night loss ever consumes or discloses day armor",
+        "Role and future day protection after private night-charge exhaustion"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR"],
+      "priorSourceClauseRefs": ["GORG-PRIVATE-NIGHT-RECRUIT"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Private once-only night exhaustion neither consumes day armor nor removes recruitment eligibility. Retain the current Armored identity/day resource until public day break; no night disclosure.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P1-08",
+      "replyAlias": "N1.8",
+      "originalAnswerNeeds": [
+        "Converted role",
+        "Retained day armor",
+        "Retained night armor and charge",
+        "Armor at the conversion/shot checkpoint"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["CONVERTS-IMMEDIATELY-ORDINARY", "SAME-NIGHT-SNIPER-CONVERTED"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Successful conversion immediately makes ordinary Mafia with no retained day/night armor. Same-night Sniper uses that current Mafia state; both inquiry positives stay fixed.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-01",
+      "replyAlias": "N2.1",
+      "originalAnswerNeeds": ["Living-count checkpoint", "Whether quota stays fixed for the night"],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Freeze Doctor quota at night-start living count for that night: at least eight gives two, seven or fewer gives one.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-02",
+      "replyAlias": "N2.2",
+      "originalAnswerNeeds": [
+        "Distinct targets",
+        "Underfilling and passing",
+        "Living target/team restrictions"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["DOCTOR-TWO-PEOPLE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Choose up to quota distinct living any-team targets, including self within the previously accepted two self-choices, or pass. Different-night repeats remain allowed.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-03",
+      "replyAlias": "N2.3",
+      "originalAnswerNeeds": [
+        "Protection coverage by cause",
+        "All-hit versus single-hit protection",
+        "Damage priority if finite",
+        "Protection expiry"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["DOCTOR-SAVES-SNIPER-MAFIA", "DOCTOR-NOT-SNIPER-FIREBACK"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Doctor prevents all ordinary same-night shots against each selected target and expires that night. It does not prevent the Sniper Town-targeting penalty.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-04",
+      "replyAlias": "N2.4",
+      "originalAnswerNeeds": [
+        "Town target damage",
+        "Fireback despite target protection",
+        "Doctor protection against fireback"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["SNIPER-TOWN-SELF-EXIT", "DOCTOR-NOT-SNIPER-FIREBACK"],
+      "additionalReviewSourceRefs": ["NEG-FU-GORG-SNIPER"],
+      "answerEn": "The Town target is unharmed and Sniper exits. Protection or armor on the Town target does not cancel this team-classification penalty; Doctor on Sniper does not stop it. The target-survival premise is the newly read linked Gorgine source.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-05",
+      "replyAlias": "N2.5",
+      "originalAnswerNeeds": [
+        "Boss protection by shot cause",
+        "Passive versus finite Boss protection",
+        "Boss own-team shot interaction"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": [],
+      "priorSourceClauseRefs": ["SNIPER-BOSS-SPENT", "GORG-BOSS-NIGHT-SAFE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Source-defined Boss passive night protection prevents Sniper and other night-shot removal, not a finite charge. A fired Sniper shot is spent. The accepted self/team shot permission does not erase Boss protection.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": true,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-06",
+      "replyAlias": "N2.6",
+      "originalAnswerNeeds": [
+        "Ordinary Mafia-shot limit and pass",
+        "Self and own-team targets",
+        "Shot authority and succession",
+        "No-agreement result"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["BOSS-SHOT-AUTHORITY", "LAST-ORDINARY-MAFIA-SHOOTS"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Ordinary Mafia have at most one living target or pass. Self/team targets are allowed. Boss decides while alive; otherwise survivors agree and without agreement record no shot.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-07",
+      "replyAlias": "N2.7",
+      "originalAnswerNeeds": [
+        "Detective uses, pass, self and repeat",
+        "Unrecruited target result table",
+        "Boss inquiry exception"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["DETECTIVE-SINGLE-BOSS-NEGATIVE", "SAME-NIGHT-DETECTIVE-POSITIVE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "At most one living nonself inquiry each active night, pass and repeated targets permitted, no extra lifetime cap. Original non-Boss Mafia and recruited Mafia positive; Boss and Town negative. Never import Classic first-only Boss negativity.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-08",
+      "replyAlias": "N2.8",
+      "originalAnswerNeeds": [
+        "Night-start actor eligibility",
+        "Same-night source-death policy by action",
+        "Selection versus final death application"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Actors living at night start keep their recorded actions even if they die that night. Record choices before final deaths. The same checkpoint applies to all listed role actors.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-09",
+      "replyAlias": "N2.9",
+      "originalAnswerNeeds": [
+        "Sniper team-classification checkpoint",
+        "Conversion/shot collision",
+        "Duplicate damage and consumption",
+        "Source/target death consistency"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "REQUEST-REPLACES-SHOT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Classify Sniper target after successful same-night conversion. A recruit is Mafia and creates no Town fireback. There is no ordinary team shot that request night, so the proposed simultaneous team shot on the recruit is unreachable. Fired Sniper use is spent.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P2-10",
+      "replyAlias": "N2.10",
+      "originalAnswerNeeds": [
+        "Detective result delivery and audience",
+        "Dead source or dead subject delivery",
+        "Inquiry and conversion checkpoint"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["SAME-NIGHT-DETECTIVE-POSITIVE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Give Detective its own private same-night result after conversion and before final death announcements, even when actor or subject dies that night.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-01",
+      "replyAlias": "N3.1",
+      "originalAnswerNeeds": [
+        "Recruitment unlock checkpoint",
+        "Initial versus current Mafia count",
+        "Two- and three-Mafia eligibility",
+        "Any re-lock after conversion"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": [],
+      "priorSourceClauseRefs": [
+        "RECRUIT-UNLOCK-INITIAL-LOSS",
+        "FRESH-UNLOCK-ONE-OR-TWO",
+        "RECRUIT-ONE-ATTEMPT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "With three original Mafia, one or two original exits unlock a living Negotiator; all three still alive do not. Owner lone permission remains fixed. After the sole attempt, no later re-lock/re-unlock can enable another conversion.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": true,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-02",
+      "replyAlias": "N3.2",
+      "originalAnswerNeeds": [
+        "Per-night attempt limit",
+        "Whole-game attempt/success limits",
+        "Retry and repeated target",
+        "Passing"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "RECRUIT-ONE-ATTEMPT",
+        "INELIGIBLE-POWERED-TOWN-FAILS",
+        "REQUEST-REPLACES-SHOT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "One committed attempt for the entire game, at most one success, no retry or repeated target after failure/success. Deferring a request leaves that chance unspent and ordinary shot available. Passing is deferral, not a secretly spent failed request.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-03",
+      "replyAlias": "N3.3",
+      "originalAnswerNeeds": [
+        "Boss consent",
+        "Recruitment target authority and succession",
+        "No-agreement/proposal cost"
+      ],
+      "ownerTableCoverage": "pending-one-clause",
+      "ownerDecisionRefs": [],
+      "priorSourceClauseRefs": ["RECRUIT-BOSS-APPROVAL", "REQUEST-REPLACES-SHOT", "FRESH-UNLOCK-ONE-OR-TWO"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "TG requires a present Boss to approve recruitment. A mere opposed proposal does not commit a request. Activation after one or two original Mafia exits and the accepted lone Negotiator permission are fixed. Recruitment target authority and no-agreement behavior after Boss death await only the fourth short owner card; ordinary-shot succession is not substituted.",
+      "pendingAnswerNeeds": ["Recruitment target authority and succession", "No-agreement/proposal cost"],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-04",
+      "replyAlias": "N3.4",
+      "originalAnswerNeeds": [
+        "Team-shot replacement",
+        "Shot charge checkpoint",
+        "Same-night fallback after failure/refusal",
+        "Pass versus attempt"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["REQUEST-REPLACES-SHOT", "RECRUIT-ONE-ATTEMPT"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Committing the public request, rather than success, removes the ordinary team shot. No same-night fallback after failure. Automatic conversion has no refusal branch. Deferring negotiation is not a request and does not independently remove shot.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-05",
+      "replyAlias": "N3.5",
+      "originalAnswerNeeds": [
+        "Selection legality versus successful recruitability",
+        "Self, teammate and living restrictions",
+        "Ineligible target resolution and knowledge"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["INELIGIBLE-POWERED-TOWN-FAILS", "ATTEMPT-AND-FAILURE-PUBLIC"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Choose a living opposing player; self/dead/known teammate are pre-commit domain-invalid. Secret powered-Town selection is a real failed attempt, consuming chance and shot, publicly failing but without private failed-target notification. Mafia hear the public result.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-06",
+      "replyAlias": "N3.6",
+      "originalAnswerNeeds": [
+        "Consent/refusal",
+        "Attempt/success charging matrix",
+        "Shot charging matrix",
+        "Retry after ineligibility/refusal/source death/target death"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "RECRUIT-ONE-ATTEMPT",
+        "INELIGIBLE-POWERED-TOWN-FAILS",
+        "REQUEST-REPLACES-SHOT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "No recipient veto. A committed attempt is spent and removes shot whether the hidden target is ineligible or later dies. A dying start-night Negotiator retains its recorded action. No retry exists. Source-death refund cannot create future ability in this no-revival deck.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-07",
+      "replyAlias": "N3.7",
+      "originalAnswerNeeds": [
+        "Conversion activation",
+        "Converted ordinary-Town role",
+        "Converted Armored role consistency",
+        "Inquiry snapshot"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-DETECTIVE-POSITIVE",
+        "REPORTER-RECRUITMENT-PREDICATE"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Same-night successful ordinary-Mafia conversion precedes both inquiry predicates and Sniper classification. Both plain Town and eligible Armored lose their Town role/powers; converted Armored retains no armor.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": true,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-08",
+      "replyAlias": "N3.8",
+      "originalAnswerNeeds": [
+        "Source-death, target-death and both-death conversion outcome",
+        "Final affiliation for deceased target",
+        "Protection against conversion versus damage",
+        "Failure charging consistency"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR", "NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "DOCTOR-SAVES-SNIPER-MAFIA",
+        "REQUEST-REPLACES-SHOT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Start-night actor validity preserves successful conversion despite later recruiter death. Recipient shot is classified as converted Mafia and may be saved by Doctor. Doctor/armor prevent appropriate damage, not conversion. No team shot exists that night; only one Sniper shot means simultaneous independent deaths of recruiter and successful recipient are unreachable.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-09",
+      "replyAlias": "N3.9",
+      "originalAnswerNeeds": [
+        "Recognition timing",
+        "Recognition survival after recruiter/Boss death",
+        "Same-night team action rights",
+        "Private information scope"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["RECOGNITION-NEXT-NIGHT", "REQUEST-REPLACES-SHOT"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Success privately informs the recruit now; team recognition occurs the following night among surviving Mafia even if recruiter or Boss has died. No ordinary team shot is available for same-night recruit participation. Do not add extra role-name disclosure.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-10",
+      "replyAlias": "N3.10",
+      "originalAnswerNeeds": [
+        "Reporter unlock",
+        "Same-night availability",
+        "Availability after failure or recruiter death",
+        "Per-night and whole-game use limits"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "REPORTER-STARTS-ATTEMPT",
+        "REPORTER-NO-ATTEMPT-NO-POWER",
+        "FRESH-REPORTER-EVERY-NIGHT"
+      ],
+      "additionalReviewSourceRefs": ["NEG-FU-AMYTIS"],
+      "answerEn": "Reporter unlocks from the request night, successful or failed, and has one query each subsequent active night with no added whole-game cap. Recurring activity has no recruiter-survival condition. Exclude the contradictory Tracker sentence.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-11",
+      "replyAlias": "N3.11",
+      "originalAnswerNeeds": [
+        "Reporter pass/self/repeat/living restrictions",
+        "Unrecruited target result table",
+        "Historical recruitment versus current-team predicate",
+        "Result checkpoint"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT"],
+      "priorSourceClauseRefs": ["REPORTER-RECRUITMENT-PREDICATE"],
+      "additionalReviewSourceRefs": ["NEG-FU-AMYTIS"],
+      "answerEn": "Reporter may pass, repeat across nights and select one living nonself target. Original Mafia/Boss and unrecruited Town negative, converted Town positive. This deck has no reversal conversion so historical recruitment/current converted affiliation cannot diverge.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-12",
+      "replyAlias": "N3.12",
+      "originalAnswerNeeds": [
+        "Reporter result timing and recipients",
+        "Dead source/subject delivery",
+        "Canceled conversion result semantics"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": ["REPORTER-RECRUITMENT-PREDICATE"],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Reporter gets its own private same-night result after valid conversion, even if actor or subject dies. Ineligible failed conversion remains negative; no later source-death rollback invalidates an accepted start-night conversion.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-13",
+      "replyAlias": "N3.13",
+      "originalAnswerNeeds": [
+        "Public attempt/success/refusal/failure announcements",
+        "Names and role disclosure",
+        "Private failed-attempt knowledge"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "ATTEMPT-AND-FAILURE-PUBLIC",
+        "FRESH-SUCCESS-PUBLIC",
+        "RECOGNITION-NEXT-NIGHT"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Public request and success/failure events only, no recipient/recruiter names. Private notification only on successful recipient; failed target receives no private notification. Inquiry results remain private to their actors.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-14",
+      "replyAlias": "N3.14",
+      "originalAnswerNeeds": [
+        "Wake/collection order",
+        "Conversion/protection/damage/result order",
+        "Consistency with accepted completed-phase win checkpoint"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-ARMOR", "NEG10-20261229-NIGHT", "NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [
+        "FULL-WAKE-ORDER",
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "DOCTOR-SAVES-SNIPER-MAFIA"
+      ],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Use the stated TG/Gorgine wake order as a selected source convention. Apply conversion before current-team inquiries/Sniper classification, Doctor before night armor and final ordinary damage, then all final deaths and the accepted ending. Results of start-night actors persist. Amytis different wake order is not silently imported.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    },
+    {
+      "questionId": "NEG10-P3-15",
+      "replyAlias": "N3.15",
+      "originalAnswerNeeds": [
+        "Ordinary exit/death disclosure",
+        "Night-victim speech",
+        "Predeclared timing/challenge policy"
+      ],
+      "ownerTableCoverage": "covered-by-received-owner-and-named-source-rules",
+      "ownerDecisionRefs": ["NEG10-20261229-PROCEDURE"],
+      "priorSourceClauseRefs": [],
+      "additionalReviewSourceRefs": [],
+      "answerEn": "Use newly accepted Classic team-only ordinary exit/death disclosure, night-victim will and predeclared speaking/defense/will/challenge settings. Day Armored role announcement is the explicit special exception. These new choices supersede TG delayed status-inquiry disclosure for this adaptation.",
+      "pendingAnswerNeeds": [],
+      "historicalWholeSubquestionSourceResolved": false,
+      "historicalQuestionStateChanged": false
+    }
+  ],
+  "additionalSourceRegistry": [
+    {
+      "id": "NEG-FU-AMYTIS",
+      "url": "https://amytisgames.com/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88-%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D9%87/",
+      "locator": "Amytis article line 50: one query each night after the request; original Mafia negative. Wake order and ballots remain separate."
+    },
+    {
+      "id": "NEG-FU-GORG-SNIPER",
+      "url": "https://gorgine.com/roles/sniper/",
+      "locator": "Actual linked role article/FAQ lines 103 and 154: Town target is not hit. Negotiation association at 100 and 187-188."
+    }
+  ],
+  "pendingOwnerClause": {
+    "alias": "NEG10-P3-03",
+    "scopeEn": "Recruitment target authority and no-agreement after Boss death only",
+    "state": "awaiting-actual-fourth-card-answer"
+  },
+  "historicalQuestionStatesChanged": false,
+  "sourceMatrixRewritten": false,
+  "publisherEditionEquivalenceClaimed": false,
+  "runtimeSupportOrReleasePromoted": false,
+  "verificationLimits": "Rule coverage only. This record supplies no local runtime test, human moderator, physical device, offline acceptance or live deployment result."
+}

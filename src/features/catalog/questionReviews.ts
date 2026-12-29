@@ -7,6 +7,7 @@ import mythicCapoPrimary from '../../../research/verification/mythic-capo-primar
 import rofaghaCapoRulebook from '../../../research/verification/rofagha-capo-rulebook-2026-12-02.json';
 import elClasicoFollowup from '../../../research/verification/el-clasico-question-followup-2026-12-14.json';
 import sourceClauseFollowup from '../../../research/verification/source-clause-followup-2026-12-29.json';
+import negotiationNightFollowup from '../../../research/verification/negotiation-night-followup-2026-12-29.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -89,6 +90,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-source-clauses-2026-12-29',
     pass: 7,
     data: sourceClauseFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-negotiation-night-2026-12-29',
+    pass: 8,
+    data: negotiationNightFollowup as ReviewBundleInput,
   },
 ];
 

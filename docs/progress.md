@@ -2,6 +2,12 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Negotiation accepted follow-up and source reference, December 29, 2026
+
+Three received owner cards now settle armor transitions, night/death/protection and disclosure. Eleven bounded capture receipts and independent review supply further source clauses without rewriting the 213-record registry. The additive 33-alias owner-table record covers 32; recruitment-target authority after Boss death remains one pending precision clause. Two manual-profile candidates stay private until it is answered. No playable support is promoted.
+
+Six additive reviews for originals 36-41 raise history to 410 records over eight passes, retaining all prior answers, identities and verification states. The source reference remains 24 sections with nine examples, now with 17 references and a second reference version. Four focused suites pass 44 tests and TypeScript passes. The [receipt](../quality/negotiation-followup-2026-12-29.md) records exact scope, source conflicts, unread-media limits and remaining work. No live artifact changed at this checkpoint.
+
 ## Combined role and team ruling, December 29, 2026
 
 The moderator can now choose a role and its default team together, preview the destination team and save both existing effects in one atomic ruling. Identity-only changes remain separate. Five new integration tests cover durable ordering, private projections, replay, encrypted Backup, stale-writer refusal, corrections and owned powers. The focused 29-test run and TypeScript check pass. The [receipt](../quality/combined-role-team-2026-12-29.md) records scope. Final production browser verification and the Negotiation profiles remain separate work; no live artifact changed at this checkpoint.

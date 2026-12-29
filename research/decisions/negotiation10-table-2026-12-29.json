@@ -1,0 +1,81 @@
+{
+  "format": "mafia-play-owner-table-decisions",
+  "version": 1,
+  "receivedDate": "2026-12-29",
+  "timeZone": "America/Los_Angeles",
+  "scope": "The owner's fixed ten-card Mafia Play Negotiation table, with separate once-only and unlimited night-armor choices. These are owner rules, not certification of a publisher edition.",
+  "priorChoices": "docs/negotiation10-table-decisions.md; accepted deck, opening, ballots, endings, Doctor quotas/self-choices, Sniper shot count, positive recruited-player inquiries and lone Negotiator permission remain unchanged.",
+  "questionLanguageContext": "The exact Persian question cards and selected answers are retained as decision evidence. The English clauses describe their implementation meaning.",
+  "decisions": [
+    {
+      "id": "NEG10-20261229-ARMOR",
+      "questionFa": "برای بستن حالت زرهٔ مذاکره، این صورت‌بندی پیشنهادی میز ما را انتخاب کنیم؟\n• در حالت «زره شب یک‌بار»، ابتدا نجات پزشک اعمال شود؛ فقط تیر مافیای نجات‌نیافته، سهم زرهٔ شب را مصرف کند. تمام‌شدن این سهم، زرهٔ روز یا قابلیت جذب را از بین نبرد؛ همان افتادنِ علنی زرهٔ روز ملاک جذب بماند.\n• وقتی زره جلوی خروج روز را گرفت، همان روز بدون خروج تمام شود؛ رأی تازه یا خروج نفر بعدی نداشته باشیم. پس از آن، حفاظت شب هم از بین برود.\n• شات به زره‌پوش و مصرف سهم شب فقط در دفتر محرمانهٔ گرداننده بماند؛ هنگام شکستن زرهٔ روز، نقش زره‌پوش علنی اعلام شود. با جذب موفق هم فرد مافیای ساده شود و زره‌ای نگه ندارد.\nمنابع بعضی از این بندها را دارند، ولی حالت یک‌بارِ انتخابی تو و تقدم نجات را کامل تعیین نمی‌کنند.",
+      "answerFa": "همین صورت‌بندی را برای میز ما ثبت کن",
+      "accepted": true,
+      "clauses": {
+        "nightArmorModes": ["once", "unlimited"],
+        "doctorBeforeNightArmor": true,
+        "onceNightChargeTrigger": "unsaved-mafia-shot",
+        "privateNightExhaustionKeepsDayArmor": true,
+        "privateNightExhaustionKeepsRecruitability": true,
+        "recruitmentGate": "no-public-day-armor-loss",
+        "preventedDayExit": "end-day-without-exit",
+        "substituteCandidateOrNewBallot": false,
+        "publicDayLossEndsNightProtection": true,
+        "nightHitAndChargeDisclosure": "moderator-private-only",
+        "dayArmorBreakDisclosure": "public-armored-role-announcement",
+        "successfulRecruitRetainsArmor": false
+      },
+      "sourceContext": {
+        "dayArmorTrigger": "The first selected vote-caused day exit comes from the actually read RoundGangs Armored role article, not a separately worded clause in this owner card. The owner card specifies what happens when day armor prevents that exit."
+      }
+    },
+    {
+      "id": "NEG10-20261229-NIGHT",
+      "questionFa": "برای مرگ، حفاظت و هدف‌های شب مذاکره، این قواعد میز ما مناسب‌اند؟\n• همهٔ زنده‌های ابتدای شب انتخاب کنند؛ عمل و جواب خصوصی استعلامشان حتی با مرگ خودشان یا هدف در همان شب معتبر بماند. تعداد ابتدای شب، سهم پزشک را برای همان شب تعیین کند.\n• پزشک تا سقف سهمش، زنده‌های متفاوت از هر تیم، از جمله خودش با همان دو خودنجات پذیرفته‌شده، را انتخاب کند یا بگذرد. نجات، همهٔ تیرهای عادی همان شب به هدف را بگیرد؛ جریمهٔ شهروندزدنِ اسنایپر را نگیرد.\n• شات مافیا مانند میز کلاسیک به هر زنده، حتی خود یا هم‌تیمی، یا گذشتن مجاز باشد. رئیس تصمیم نهایی بگیرد؛ پس از او، بازمانده‌ها توافق کنند و بدون توافق شات ثبت نشود.\n• کارآگاه و خبرنگار در هر شبِ فعال حداکثر یک زندهٔ غیر از خودشان را استعلام کنند یا بگذرند؛ تکرار هدف در شب‌های بعد مجاز باشد.\nاین انتخاب، برخوردهای مرگ و هدف را یک‌بار برای همهٔ نقش‌ها روشن می‌کند.",
+      "answerFa": "همین قواعد شب را برای میز ما ثبت کن",
+      "accepted": true,
+      "clauses": {
+        "eligibleActors": "living-at-night-start",
+        "sameNightActorDeathCancelsAction": false,
+        "sameNightActorOrTargetDeathCancelsPrivateInquiryResult": false,
+        "doctorQuotaCheckpoint": "night-start-living-count",
+        "doctorTargets": "up-to-quota-distinct-living-any-team-including-self",
+        "doctorMayPass": true,
+        "doctorProtection": "all-ordinary-same-night-shots-to-each-selected-target",
+        "doctorStopsSniperTownPenalty": false,
+        "mafiaShotTargets": "any-living-player-including-self-and-teammates",
+        "mafiaMayPass": true,
+        "mafiaShotAuthority": "boss-otherwise-survivor-agreement",
+        "noSurvivorAgreement": "no-shot",
+        "detectiveAndActiveReporterTargets": "at-most-one-living-nonself-player",
+        "detectiveAndActiveReporterMayPass": true,
+        "detectiveAndActiveReporterMayRepeatAcrossNights": true
+      }
+    },
+    {
+      "id": "NEG10-20261229-PROCEDURE",
+      "questionFa": "برای تکمیل روال عمومی مذاکره، این دو انتخاب را می‌خواهی؟\n۱. جذبِ موفق مانند روند نوشتاری منابع، تبدیل قطعی همان شب به مافیای ساده باشد، نه پیشنهادی که گیرنده بتواند رد کند. فقط گیرندهٔ موفق خصوصی باخبر شود؛ نام هدف و مذاکره‌کننده عمومی نشود، و به هدفِ درخواست ناموفق خبر خصوصی ندهیم. درخواست و موفقیت یا شکست آن عمومی اعلام شود؛ شناسایی تیم از شب بعد باشد.\n۲. صحبت و افشا مثل میز کلاسیک تو باشد: پس از خروج فقط تیم اعلام شود، کشتهٔ شب وصیت داشته باشد، و زمان صحبت/دفاع/وصیت و تعداد چالش‌ها پیش از تقسیم تعیین شوند.\nسقف یک تلاش جذب، فعال‌شدن خبرنگار حتی با درخواست ناموفق و قواعد رأی و بردِ قبلی تو حفظ می‌شوند؛ دربارهٔ آن‌ها دوباره سؤال نمی‌کنم.",
+      "answerFa": "هر دو انتخاب را برای میز ما ثبت کن",
+      "accepted": true,
+      "clauses": {
+        "successfulConversion": "same-night-ordinary-mafia",
+        "recipientMayRefuse": false,
+        "recipientNotification": "successful-recipient-private-only",
+        "failedTargetNotification": false,
+        "publicRecruitmentAnnouncements": ["request", "success-or-failure"],
+        "publicTargetOrRecruiterNames": false,
+        "teamRecognition": "following-night",
+        "ordinaryExitDisclosure": "team-only",
+        "nightVictimWill": true,
+        "speakingDefenseWillTimesAndChallengeCount": "moderator-declares-before-dealing",
+        "previousOneRecruitmentAttemptRuleChanged": false,
+        "previousFailedRequestActivatesReporterRuleChanged": false,
+        "previousBallotsAndEndingsChanged": false
+      }
+    }
+  ],
+  "historicalQuestionStatesChanged": false,
+  "publisherEquivalenceClaimed": false,
+  "automaticExecutionClaimed": false
+}

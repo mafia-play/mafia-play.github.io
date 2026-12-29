@@ -6,7 +6,7 @@ export const negotiationSourceReferenceSources: readonly RuleSource[] = [
     title: 'Mafia Play: accepted ten-player Negotiation choices',
     url: null,
     locator:
-      'docs/negotiation10-table-decisions.md, Accepted choices; owner answers received2026-12-03; fixed deck, Doctor, Sniper, inquiry, lone Negotiator and optional night armor. Pending interactions are not accepted rules.',
+      'docs/negotiation10-table-decisions.md; research/decisions/negotiation10-table-2026-12-29.json. December 3 fixed deck and powers, plus three exact December 29 owner answers for armor, shared night policy and disclosure. Post-Boss recruitment target authority remains pending, separate from accepted shot consensus.',
     accessedAt: '2026-12-03',
   },
   {
@@ -70,7 +70,7 @@ export const negotiationSourceReferenceSources: readonly RuleSource[] = [
     title: 'Gorgine: scenario article and inquiry reply',
     url: 'https://gorgine.com/scenarios/negotiator/',
     locator:
-      'Role paragraphs, night order and supplementary notes; Doctor protection does not prevent Sniper own exit for shooting Town. Actual site-authored reply dated2024-04-04 gives a recruited player negative for Detective, unlike Mafia Persian and the accepted owner table.',
+      'Role paragraphs, night order and supplementary notes; Doctor protection does not prevent Sniper own exit for shooting Town. Boss paragraph states general night immunity and vote-only removal. Actual site-authored reply dated2024-04-04 gives a recruited player negative for Detective, unlike Mafia Persian and the accepted owner table.',
     accessedAt: '2026-12-29',
   },
   {
@@ -112,6 +112,30 @@ export const negotiationSourceReferenceSources: readonly RuleSource[] = [
     locator:
       'Nine bounded examples and private recording advice authored for this reference. They rehearse cited clauses only and are neither publisher presets nor a complete round or game.',
     accessedAt: '2026-12-29',
+  },
+  {
+    id: 'NREF-15',
+    title: 'Gorgine: mistaken Sniper target is not hit',
+    url: 'https://gorgine.com/roles/sniper/',
+    locator:
+      'Actual role body and inline FAQ read in-session December 29, 2026. The article explicitly lists Negotiation and says a small-game Town target is not hit; Sniper exits instead. Generic larger-game conventions are not a ten-card scaling formula.',
+    accessedAt: null,
+  },
+  {
+    id: 'NREF-16',
+    title: 'Amytis: recurring Reporter and different call order',
+    url: 'https://amytisgames.com/آموزش-سناریو-مذاکره/',
+    locator:
+      'Whole visible scenario article read in-session December 29, 2026. Reporter receives one recruitment inquiry each night from the request night. Mafia, Detective, Sniper, Doctor, Reporter is its call order. The embedded 1:44 Namasha video was not watched; unrelated comments are not rule evidence.',
+    accessedAt: null,
+  },
+  {
+    id: 'NREF-17',
+    title: 'RoundGangs: public day-armor break',
+    url: 'https://roundgangs.com/fa/games/mafia/roles/armored-one/',
+    locator:
+      'Whole role body and visible FAQ read in-session December 29, 2026. First vote-caused exit breaks armor without removal and reveals Armored; ordinary Town then has no night armor or recruitment. The linked scenario introduction instead describes two hits and last-life recruitment; the conflict is retained.',
+    accessedAt: null,
   },
 ];
 
@@ -165,8 +189,8 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Mafia Play: accepted resources and exceptions',
       },
       body: {
-        fa: 'سهم پزشک با هشت زنده یا بیشتر دو نجات و با هفت یا کمتر یک نجات است. دو خودنجات دارد، تکرار نجات مجاز است و انتخاب خود حتی بدون شات سهم را مصرف می‌کند. تک‌تیرانداز در دک ده‌نفره یک تیر دارد؛ هدف زنده غیرخودی یا گذشتن مجاز است و تیر شلیک‌شده حتی با نجات هدف مصرف می‌شود. شهروندزدن باعث خروج خود تک‌تیرانداز می‌شود. استعلام فرد جذب‌شده برای کارآگاه و خبرنگار مثبت است و مذاکره‌کننده تنها هم حق جذب دارد. گرداننده پیش از بازی، زره شب یک‌بار یا نامحدود را انتخاب می‌کند؛ افتادن علنی زره روز مانع جذب است. لحظه سنجش سهم پزشک و جزئیات حالت زره یک‌بار را از این فهرست به‌تنهایی نتیجه نگیر.',
-        en: 'Doctor has two saves at eight or more living players and one at seven or fewer. Two self-choices are available, repeat saves are allowed, and choosing self spends a self-choice even without a shot. The ten-player Sniper has one shot, may choose a living nonself target or pass, and spends a fired shot even if the target is saved. Shooting Town causes Sniper own exit. Recruited players are positive for Detective and Reporter; a lone Negotiator may recruit. The moderator chooses once-only or unlimited night armor before play, and public day-armor loss bars recruitment. This list alone does not fix the Doctor count checkpoint or once-only armor details.',
+        fa: 'پاسخ‌های مالک در ۲۹ دسامبر، شمار ابتدای شب را ملاک سهم پزشک کرده‌اند: با دست‌کم هشت زنده دو هدف متفاوت و با هفت یا کمتر یک هدف از هر تیم، یا گذشتن. دو انتخاب خود، مصرف با انتخاب و تکرار در شب بعد حفظ شده‌اند. نجات همه تیرهای عادی همان شب به هدف را می‌گیرد، نه جریمه شهروندزدن تک‌تیرانداز؛ عمل زنده‌های ابتدای شب و جواب خصوصی استعلام با مرگ همان‌شب عامل یا هدف لغو نمی‌شود. کارآگاه و خبرنگار فعال هر شب یک زنده غیرخودی را استعلام می‌کنند یا می‌گذرند؛ تکرار در شب بعد مجاز است.\nمافیا می‌تواند هر زنده، حتی خود یا هم‌تیمی را هدف تیر مشترک بگیرد یا بگذرد. رئیس تصمیم نهایی شات را می‌گیرد؛ پس از او توافق بازمانده‌ها لازم است. این حکمِ شات، اختیار انتخاب هدف جذب را تعیین نمی‌کند. یک تیر تک‌تیرانداز، مثبت‌بودن جذب‌شده برای هر دو استعلام‌گیر و جذب در تنهایی حفظ شده‌اند.',
+        en: 'The December 29 owner answers fix the Doctor checkpoint at night start: at least eight living permits two distinct targets, seven or fewer permits one, of either team, or pass. Two self-choices, spending on choice and later repeats remain. Rescue stops every ordinary shot at each target that night, not Sniper Town penalty. Starting-night actors keep their actions and private inquiry results despite actor or target death that night. Detective and active Reporter may query one living nonself target or pass, with later repeats.\nMafia may target any living player with the joint shot, including self or teammates, or pass. Boss decides that shot; after Boss, survivors must agree. Shot authority does not define recruitment-target authority. One Sniper shot, positive recruits for both inquiry roles and lone recruitment remain accepted.',
       },
       ruleRefs: ['NREF-01'],
     },
@@ -213,10 +237,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Doctor, Sniper and Boss',
       },
       body: {
-        fa: 'مافیا پرشین می‌گوید نجات پزشک می‌تواند شلیک تک‌تیرانداز به مافیا را خنثی کند. اگر تک‌تیرانداز رئیس را بزند، رئیس از این تیر خارج نمی‌شود و تیر مصرف می‌شود. استعلام رئیس برای کارآگاه در این منبع همیشه منفی است؛ این حکم با قانون اولین استعلام منفیِ دان کلاسیک فرق دارد. یادداشت گرگینه می‌گوید اگر تک‌تیرانداز شهروند بزند، نجات پزشک جلوی خروج خود تک‌تیرانداز را نمی‌گیرد. این جمله به‌تنهایی سرنوشت هدف شهروند یا برخورد زره هدف را مشخص نمی‌کند.',
-        en: 'Mafia Persian allows Doctor to stop a Sniper shot against Mafia. A Sniper shot does not remove Boss and is spent. Boss is always Detective-negative in that source, unlike the separate Classic Don first-negative rule. Gorgine says Doctor cannot prevent Sniper own exit after mistakenly shooting Town. That sentence alone does not settle the Town target fate or the target armor interaction.',
+        fa: 'مافیا پرشین نجات مافیا از تیر تک‌تیرانداز، مصونیت رئیس از آن تیر و منفی‌بودن همیشگی رئیس را می‌گوید؛ این با دان کلاسیکِ اولین استعلام منفی فرق دارد. شرح رئیس در مقاله گرگینه، مصونیت عمومی شب و خروج فقط با رأی را می‌نویسد؛ اجازه هدف‌گرفتن، به‌تنهایی این مصونیت را حذف نمی‌کند.\nنقش‌نامه تازه‌خوانده‌شده تک‌تیرانداز گرگینه صریح است: در حالت برگشت تیر برای جمع کم، هدف شهروند از این تیر آسیب نمی‌بیند و خود تک‌تیرانداز خارج می‌شود. پس تیر اشتباه به زره‌پوش شهروند، زره را مصرف نمی‌کند. نجات خود تک‌تیرانداز مانع جریمه نیست. هدف شهروند هنوز ممکن است با شات جداگانه مافیا کشته شود؛ متن نگفته او در برابر همه خطرها نجات یافته است.',
+        en: 'Mafia Persian permits rescue of Mafia from Sniper, makes Boss immune to that shot and always Detective-negative, unlike Classic Don first-negative. Gorgine scenario Boss paragraph states general night immunity and vote-only removal; target permission alone does not remove immunity.\nThe freshly read Gorgine Sniper article is explicit: under small-game fireback the Town target is not hit and Sniper exits instead. A mistaken shot at Town Armored therefore spends no armor. Protecting Sniper cannot stop that penalty. A separate Mafia shot may still kill the Town target; the source does not grant protection from every threat.',
       },
-      ruleRefs: ['NREF-05', 'NREF-06', 'NREF-09'],
+      ruleRefs: ['NREF-05', 'NREF-06', 'NREF-09', 'NREF-15'],
     },
     {
       id: 'reporter',
@@ -225,10 +249,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'What does Reporter inquire about?',
       },
       body: {
-        fa: 'در مافیا پرشین، خبرنگار جذب‌شدن را می‌سنجد؛ مافیای اولیه، حتی رئیس، جواب منفی دارد. پرسش‌های متداول گرگینه هدف درخواست ناموفق را هم منفی می‌داند و صریحا می‌گوید درخواست ناموفق خبرنگار را فعال می‌کند. متن اصلی و نقش‌نامه خبرنگار، فعالیت هر شب بعد از مذاکره را می‌گویند، در حالی که آموزش کوتاه MDS از یک شب صحبت می‌کند. جمله ردگیری پیش از مذاکره در نقش‌نامه با بخش شهروند ساده همان متن ناسازگار است؛ از آن قدرت ردگیری وارد این مرجع نمی‌شود. سهم دقیق استعلام و شرایط هدف را به نسخه انتخابی وابسته نگه دار.',
-        en: 'In Mafia Persian, Reporter tests recruitment; original Mafia, including Boss, is negative. Gorgine FAQ also makes a failed request recipient negative and explicitly activates Reporter after a failed request. Its main and linked role articles describe recurring nights, while the short MDS captions describe one night. A pre-recruitment Tracker sentence conflicts with the same role article ordinary-Town paragraph, so no tracking ability is imported here. Keep inquiry quotas and target conditions tied to the chosen edition.',
+        fa: 'در مافیا پرشین، خبرنگار جذب‌شدن را می‌سنجد؛ مافیای اولیه، حتی رئیس، منفی دارد. FAQ گرگینه هدف ناموفق را هم منفی می‌داند و درخواست ناموفق را برای فعال‌شدن خبرنگار کافی می‌گوید. آمیتیس صریحاً یک استعلام در هر شب، از شب درخواست به بعد، دارد؛ متن اصلی و نقش‌نامه گرگینه هم فعالیت تکرارشونده را شرح می‌دهند، در حالی که زیرنویس کوتاه MDS از یک شب صحبت می‌کند. جمله ردگیری پیش از مذاکره در نقش‌نامه گرگینه با شهروند ساده همان متن ناسازگار است؛ قدرت ردگیری اضافه نمی‌شود. در میز مالک، سهم یک زنده غیرخودی در هر شب فعال، حق گذشتن و تکرار در شب بعد پذیرفته شده است.',
+        en: 'Mafia Persian Reporter tests recruitment; original Mafia including Boss is negative. Gorgine FAQ also makes failed recipients negative and activates Reporter after a failed request. Amytis explicitly permits one inquiry each night from the request night. Gorgine main and linked role text also describe recurring activity, while short MDS captions describe one night. A pre-request Tracker sentence conflicts with the Gorgine ordinary-Town paragraph, so no tracking power is added. The owner table accepts one living nonself inquiry per active night, passing and later repeats.',
       },
-      ruleRefs: ['NREF-07', 'NREF-10', 'NREF-12', 'NREF-13'],
+      ruleRefs: ['NREF-01', 'NREF-07', 'NREF-10', 'NREF-12', 'NREF-13', 'NREF-16'],
     },
     {
       id: 'public-announcements',
@@ -237,10 +261,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Separate public announcements from private information',
       },
       body: {
-        fa: 'درخواست مذاکره در متن مافیا پرشین و گرگینه عمومی اعلام می‌شود. نقش‌نامه مذاکره‌کننده گرگینه، برای نتیجه موفق و ناموفق هم اعلان عمومی دارد تا جمع بداند تبدیل انجام شده یا نشده است. این بندها دستور اعلام نام هدف یا مذاکره‌کننده نمی‌دهند. جواب خصوصی استعلام را به اعلان عمومی تبدیل نکن؛ نام‌ها و جزییات محرمانه فقط طبق قواعد کامل همان میز گفته شوند.',
-        en: 'Mafia Persian and Gorgine announce the recruitment request publicly. Gorgine linked Negotiator article also announces success or failure so the group knows whether conversion occurred. Those clauses do not instruct the moderator to name the recipient or Negotiator. Keep private inquiry results separate; names and other private details need the complete disclosure rule for the table.',
+        fa: 'مافیا پرشین و گرگینه درخواست و نقش‌نامه مذاکره‌کننده گرگینه موفقیت یا شکست را عمومی می‌گویند. مالک نیز این روش را برای میز خود پذیرفته است: درخواست و نتیجه بدون نام هدف یا مذاکره‌کننده؛ تبدیل موفق قطعی، اطلاع خصوصی فقط به گیرنده موفق، بدون خبر خصوصی به هدف ناموفق، و شناسایی تیم از شب بعد. پس از خروج عادی فقط تیم اعلام می‌شود و کشته شب وصیت دارد. شکستن زره روز، استثنای اعلام علنی نقش زره‌پوش است. این انتخاب‌ها را به همه نسخه‌های ناشران تعمیم نده.',
+        en: 'Mafia Persian and Gorgine announce the request; Gorgine Negotiator text also announces success or failure. The owner accepts this procedure: request and result without recipient/recruiter names, compulsory successful conversion, private notice only to a successful recipient, no private failed-target notice, and following-night recognition. Ordinary exits disclose team only; night victims have a will. Public Armored-role revelation on a day break is the specific exception. These choices do not certify every publisher edition.',
       },
-      ruleRefs: ['NREF-04', 'NREF-10', 'NREF-11', 'NREF-14'],
+      ruleRefs: ['NREF-01', 'NREF-04', 'NREF-10', 'NREF-11', 'NREF-14', 'NREF-17'],
     },
     {
       id: 'armor-editions',
@@ -249,10 +273,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Read armor by edition',
       },
       body: {
-        fa: 'مافیا پرشین، تا وقتی زره باقی است، در برابر همه تیرهای شب مصونیت می‌دهد؛ زره روز یک خروج رأیی را می‌گیرد و با افتادن زره، فرد شهروند ساده و غیرقابل جذب می‌شود. آموزش MDS یک زره مشترک شرح می‌دهد که با یک استفاده روز یا شب تمام می‌شود. گرگینه در مقابل، جذب بعد از افتادن زره شب را مجاز و بعد از افتادن زره روز را ممنوع می‌داند. انتخاب ثبت‌شده مالک درباره افتادن علنی زره روز حفظ می‌شود؛ از این سه توصیف یک زره ترکیبی نساز.',
-        en: 'Mafia Persian grants immunity to all night shots while armor remains; one day-vote armor prevents an exit, and armor loss makes the player ordinary Town and no longer recruitable. MDS describes one shared shield spent by either a day or night use. Gorgine instead permits recruitment after night armor loss but not day loss. Retain the owner public-day-loss gate and keep these source modes distinct.',
+        fa: 'مافیا پرشین حفاظت نامحدود شب تا باقی‌بودن زره، MDS یک زره مشترک روز یا شب، و گرگینه جذب پس از افتادن خصوصی زره شب ولی نه افتادن زره روز را شرح می‌دهند. نقش‌نامه راندگنگز اولین خروج رأیی را با شکستن زره و اعلام نقش جایگزین می‌کند؛ مقدمه سناریوی همان سایت به‌جای آن از دو ضربه و جذب در جان آخر می‌گوید. این اختلاف را پنهان نکن.\nانتخاب تازه مالک برای دو حالت میز روشن است: نجات پیش از زره؛ فقط شات مافیای نجات‌نیافته سهم یک‌بار شب را خرج می‌کند، بدون ازبین‌بردن زره روز یا قابلیت جذب. با شکستن علنی زره روز، همان روز بی‌خروج و بدون رأی تازه پایان می‌یابد و حفاظت شب تمام می‌شود. نقش فعلی شهروند ساده شود، اما سابقه دائمیِ غیرقابل‌جذب در دفتر بماند. جذب موفق هیچ زرهی نگه نمی‌دارد؛ مصرف شب فقط نزد گرداننده است.',
+        en: 'Mafia Persian describes unlimited protection while armor remains, MDS one shared day/night shield, and Gorgine recruitment after private night loss but not day loss. RoundGangs role replaces the first vote exit with a public armor break; its scenario introduction instead describes two hits and last-life recruitment. Preserve that conflict.\nThe owner now fixes both table modes: rescue before armor; only an unsaved Mafia shot spends once-only night armor, without removing day armor or recruitability. Public day break ends that day without an exit or new vote and ends night protection. Set current role to ordinary Town while permanently retaining a nonrecruitable marker in the private ledger. Successful recruitment retains no armor; night consumption stays moderator-private.',
       },
-      ruleRefs: ['NREF-01', 'NREF-08', 'NREF-10', 'NREF-13'],
+      ruleRefs: ['NREF-01', 'NREF-08', 'NREF-10', 'NREF-13', 'NREF-17'],
     },
     {
       id: 'source-differences',
@@ -381,10 +405,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Example 9: Doctor does not stop Sniper own exit',
       },
       body: {
-        fa: 'مثال یادداشت گرگینه: تک‌تیرانداز به شهروند شلیک کرده و پزشک خود تک‌تیرانداز را نجات داده است. متن می‌گوید با وجود این نجات، تک‌تیرانداز از بازی خارج می‌شود. تمرین فقط همین جریمه را بررسی می‌کند؛ زنده‌ماندن هدف شهروند یا اثر زره او در این بند مشخص نشده است.',
-        en: 'Gorgine supplementary-note example: Sniper shoots Town while Doctor protects Sniper. The source still removes Sniper. This checks only that penalty; the clause does not establish whether the Town target survives or how that target armor works.',
+        fa: 'مثال دو بند گرگینه: تک‌تیرانداز به یک شهروند شلیک کرده و پزشک خود تک‌تیرانداز را نجات داده است. تک‌تیرانداز با وجود نجات از جریمه خارج می‌شود. طبق نقش‌نامه تک‌تیرانداز، هدف شهروند از این تیر آسیب نمی‌بیند؛ اگر زره‌پوش شهر باشد سهم زره‌اش هم مصرف نمی‌شود. در مثال شات جداگانه‌ای نداریم؛ از این نتیجه، مصونیت هدف در برابر شات مستقل مافیا نساز.',
+        en: 'Example combining two explicit Gorgine clauses: Sniper shoots Town while Doctor protects Sniper. The penalty still removes Sniper. The Sniper role article says the Town target is not hit; Town Armored therefore spends no armor on that mistaken shot. This example has no separate shot and does not grant immunity against an independent Mafia attack.',
       },
-      ruleRefs: ['NREF-09', 'NREF-14'],
+      ruleRefs: ['NREF-09', 'NREF-14', 'NREF-15'],
     },
     {
       id: 'before-full-play',
@@ -393,8 +417,8 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Using the reference in a full session',
       },
       body: {
-        fa: 'برای بازی کامل، برگه قواعد همان میز باید تکلیف زره یک‌بار، تقدم نجات و زره، لحظه شمارش سهم پزشک، مرگ عامل، تحویل جواب خصوصی، هدف‌های مجاز، رد پیشنهاد و افشای اطلاعات را روشن کند. این مرجع فقط بندهای مستند و مثال‌های محدود بالا را پوشش می‌دهد. در موقعیتی خارج از این محدوده، حکم از قواعد کامل همان نسخه می‌آید؛ ترتیب بیداری یا نام نقش جای آن را نمی‌گیرد.',
-        en: 'A full table rules card must settle once-only armor, rescue/armor priority, Doctor count timing, actor death, private-result delivery, legal targets, refusal and disclosure. This reference covers the cited clauses and bounded examples above. For a position outside that scope, use the complete rules of the chosen edition; wake order or a role name cannot supply the missing ruling.',
+        fa: 'پاسخ تازه مالک، زره یک‌بار، تقدم نجات، لحظه شمارش سهم پزشک، مرگ عامل، جواب خصوصی، هدف‌های شب، ردنشدن جذب و افشا را برای میز ده‌نفره روشن کرده است. اختیار انتخاب هدف جذب پس از خروج رئیس هنوز یک سؤال اجرایی باز است؛ قانون توافقِ شات جواب آن نیست. این مرجع برای مقایسه بندهاست و دک بزرگ‌تر یا اجرای کامل همه نسخه‌ها را تأیید نمی‌کند. در بازی ذخیره‌شده، راهنمای همان تعریف و انتخاب زره ملاک است.',
+        en: 'The new owner answers settle once-only armor, rescue priority, Doctor count timing, actor death, private results, night targets, compulsory recruitment and disclosure for the ten-player table. Recruitment-target authority after Boss exits remains one open procedure question; shot consensus does not answer it. This reference compares clauses and certifies neither larger decks nor every full publisher edition. A saved game uses its own pinned definition, guide and armor choice.',
       },
       ruleRefs: ['NREF-01', 'NREF-04', 'NREF-09', 'NREF-14'],
     },
@@ -405,10 +429,22 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Sources and original paraphrase',
       },
       body: {
-        fa: 'متن، بازنویسی مستقل مافیابازی است. مقاله مافیا پرشین، متن و ده پاسخ بازشده گرگینه و دو نقش‌نامه مرتبط در ۲۹ دسامبر ۲۰۲۶ خوانده شدند. مقاله و پرسش‌های متداول گرگینه دو نمای یک منبع‌اند. آموزش کوتاه MDS بر پایه زیرنویس خودکارِ قبلا دریافت‌شده است؛ بررسی تازه صدا و تصویر همه کارت‌ها انجام نشده است. تفاوت زره و استعلام و تعدادهای نامشخص به قانون مشترک تبدیل نشده‌اند.',
-        en: 'This is Mafia Play original paraphrase. The Mafia Persian article, Gorgine article with all ten expanded FAQ answers, and two linked role articles were read on December29,2026. Gorgine article and FAQ are two views of one source. The short MDS teaching uses previously captured automatic captions, without a fresh audio or all-card visual check. Different armor, inquiry and unspecified-count clauses have not been blended into a common rule.',
+        fa: 'متن، بازنویسی مستقل مافیابازی است. پس از خواندن مقاله مافیا پرشین، متن و ده FAQ گرگینه و نقش‌نامه‌های مرتبط، نقش‌نامه تک‌تیرانداز گرگینه، درس آمیتیس و نقش زره‌پوش راندگنگز هم در مرورگر همین نشست خوانده شدند. مقاله و FAQ یک سایت دو شاهد مستقل نیستند. ویدیوی جاسازی‌شده آمیتیس دیده نشد و زیرنویس MDS فقط بازخوانی محلی بود؛ بررسی تازه صدا یا همه کارت‌ها نداریم. انتخاب مالک، نقل ناشر و استنتاج محدود جدا مانده‌اند.',
+        en: 'This is Mafia Play original paraphrase. After the Mafia Persian article, Gorgine article with ten FAQ answers and linked roles, the Gorgine Sniper role, Amytis lesson and RoundGangs Armored role were actually read in the in-session browser. An article and FAQ are not independent witnesses. The embedded Amytis video was not watched; MDS captions were a local reread without new audio or all-card verification. Owner choices, publisher statements and bounded deductions remain separate.',
       },
-      ruleRefs: ['NREF-04', 'NREF-09', 'NREF-10', 'NREF-11', 'NREF-12', 'NREF-13', 'NREF-14'],
+      ruleRefs: [
+        'NREF-01',
+        'NREF-04',
+        'NREF-09',
+        'NREF-10',
+        'NREF-11',
+        'NREF-12',
+        'NREF-13',
+        'NREF-14',
+        'NREF-15',
+        'NREF-16',
+        'NREF-17',
+      ],
     },
   ],
 };
@@ -416,7 +452,7 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
 export const negotiationSourceReferenceEntry = {
   id: 'negotiation-source-reference',
   scenarioId: 'fa_negotiation',
-  version: 'sources-2026-12-29-reference-1',
+  version: 'sources-2026-12-29-reference-2',
   support: 'source-reference',
   scope: {
     fa: 'مرجع جذب، ترتیب شب و استعلام‌ها با مثال‌های محدود و نام نسخه.',
@@ -568,11 +604,28 @@ export const negotiationSourceReferenceEntry = {
         sniperTargetsTown: true,
         doctorProtectsSniper: true,
         sniperOwnExit: true,
+        townTargetHitBySniper: false,
+        townArmoredChargeSpentBySniper: false,
       },
       scope: 'Only the stated source-defined position; no complete-night or game outcome is inferred',
     },
   ],
   sourcePins: [
+    {
+      sourceId: 'NREF-15',
+      sha256: 'ddcbd226948f6dfd8c754405bde103546eb1103a59c141e7703bd5a050aa3ec2',
+      bytes: 29828,
+    },
+    {
+      sourceId: 'NREF-16',
+      sha256: 'bcc1e44aeda85b3ea6774cd8b446e1f58c249c3e1b94abdf8ba32fbb0604371d',
+      bytes: 13103,
+    },
+    {
+      sourceId: 'NREF-17',
+      sha256: '6d5770fac2c00d7855f954b35e8ac0973a751f1705b368af560e75c582ebd019',
+      bytes: 10561,
+    },
     {
       sourceId: 'NREF-04',
       sha256: '40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b',

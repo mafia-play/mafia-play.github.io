@@ -1,0 +1,220 @@
+{
+  "format": "mafia-play-source-reading-manifest/1",
+  "createdAt": "2026-12-29",
+  "scope": "Additive metadata for actually captured and independently read sources in this follow-up. No raw article, transcript, contact data or hidden media content is reproduced.",
+  "accessMethod": "Root in-session browser captures and independent captured-text review. No desktop-browser or raw-HTTP research fallback.",
+  "existingRegistryBaseline": {
+    "recordCountBeforeThisFollowup": 213,
+    "newCatalogRecordsCreatedByThisManifest": 0
+  },
+  "newReadingRecords": [
+    {
+      "id": "NF-AMYTIS",
+      "url": "https://amytisgames.com/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88-%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D9%87/",
+      "captureSha256": "bcc1e44aeda85b3ea6774cd8b446e1f58c249c3e1b94abdf8ba32fbb0604371d",
+      "captureBytes": 13103,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Article lines 34-54 and comment boundary.",
+      "boundedFindingEn": "Reporter one inquiry each night from request; converted positive/original Mafia negative; recognition next night. Wake order and ballots differ from owner/TG.",
+      "limitsEn": "Embedded Namasha UJ3WRLzl, 1:44, not watched. No video/audio proof.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-MAFIASTAGE",
+      "url": "https://www.instagram.com/reel/DgK71DDqKmw/",
+      "captureSha256": "e80b40a4d3fc5682fae34c4976c8938139cb37175fd9e684c22d7d63ecf67155",
+      "captureBytes": 8648,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Actual visible reel caption and creator comment, lines 31-63. No player audiovisual observation.",
+      "boundedFindingEn": "Creator written claim says Town Armored is not hit by Sniper and Doctor does not prevent Sniper fireback. This is secondary teaching, not official edition evidence.",
+      "limitsEn": "Page labels the post AI content. Video was not played or listened to; no claim that synthetic media independently proves a rule.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-GORG-SNIPER",
+      "url": "https://gorgine.com/roles/sniper/",
+      "captureSha256": "ddcbd226948f6dfd8c754405bde103546eb1103a59c141e7703bd5a050aa3ec2",
+      "captureBytes": 29828,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Substantive article, tables and inline three-question FAQ, lines 31-190.",
+      "boundedFindingEn": "Town target explicitly not hit at 103/154; Sniper fireback, optional shot and Negotiation association at 100/187-188. Generic shot-count variations do not replace owner stock.",
+      "limitsEn": "No video/audio or every-scenario equivalence claim; fixed ten-player small-game scope only.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-GORG-DOCTOR",
+      "url": "https://gorgine.com/roles/doctor-2/",
+      "captureSha256": "199a57b04cb157a71512d06bda460ee2aa69748306dbe1b2112a0d2a22670403",
+      "captureBytes": 23511,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Complete substantive article lines 33-131 and associated-scenarios boundary through 174; Negotiation subsection 87-96 distinguished from Commando/Inquisitor.",
+      "boundedFindingEn": "Negotiation Doctor two saves with at least eight players and two self-saves, matching the accepted owner count policy.",
+      "limitsEn": "Generic disabling and adjacent-scenario text add no blocker, extra role or power to the fixed deck. No media tab inspected.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-WHITESHO",
+      "url": "https://whitesho.com/MozakerehScenario/%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88-%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%A7%D9%81%DB%8C%D8%A7",
+      "captureSha256": "8d198b67c34aae929ba5fd3b1f14c9ef22ce8edba826e2740fb50a25af1e7046",
+      "captureBytes": 20669,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Numbered procedure lines 77-135 and linked role previews 137-198.",
+      "boundedFindingEn": "Main procedure uses one departed Mafia but Negotiator preview says two; main Doctor threshold eight differs from first-three-nights preview. Reporter once wording differs from recurring source versions.",
+      "limitsEn": "Linked previews are visibly truncated, not full linked-role reads. No precedence is invented between same-page contradictions.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-RG-ARMOR",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/armored-one/",
+      "captureSha256": "6d5770fac2c00d7855f954b35e8ac0973a751f1705b368af560e75c582ebd019",
+      "captureBytes": 10561,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Complete substantive Armored paragraph at 40, scenario association 55-63/95-99 and repeated FAQ 100-106.",
+      "boundedFindingEn": "First selected vote exit breaks armor, keeps player, publicly reveals Armored, then ordinary Town with no night protection or recruitment. Unlimited night Mafia protection before public break.",
+      "limitsEn": "Linked scenario introduction instead says two hits/last-life recruitment. Owner armor card selects its own complete transitions; no publisher correction inferred.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-RG-SCENARIO",
+      "url": "https://roundgangs.com/fa/games/mafia/scenarios/negotiator/",
+      "captureSha256": "84fc1faa7c4862c7dc109eb8bce1a02a8dcaa2755c21474fa6a94f50795822d1",
+      "captureBytes": 11168,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Substantive introduction and role list 38-94, approximate wake order and ending/FAQ 95-131.",
+      "boundedFindingEn": "Nine distinct role types for ten players, wider range mentioned without full decks; introduction two-hit armor conflicts with linked role. Role previews and approximate order are not complete semantics.",
+      "limitsEn": "No edition identity, full larger deck or full linked Reporter/Negotiator role-body read is inferred from previews.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-WS-ARMOR",
+      "url": "https://whitesho.com/mafiarole/S4Zerehpoosh/%D9%86%D9%82%D8%B4-%D8%B2%D8%B1%D9%87-%D9%BE%D9%88%D8%B4-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%A7%D9%81%DB%8C%D8%A7",
+      "captureSha256": "9338ab2488c4e35b98d9068a5d400b1b5c912d5e76f4dac2c2d1e46746a6c7da",
+      "captureBytes": 18659,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Complete role heading/paragraph lines 73-77; commerce boundary followed separately.",
+      "boundedFindingEn": "Unlimited Mafia-shot immunity before one day-vote shield; public day loss ends protection and recruitment eligibility.",
+      "limitsEn": "One role paragraph, not a whole TV rulebook. Store/catalog/footer content does not prove rules.",
+      "additionalRuleEvidence": true
+    },
+    {
+      "id": "NF-GORG-NEG-FAQ",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "captureSha256": "6d4c55846982cfa6c885628ff90abe6a537660aedd75f0c6426edf36e73b65c8",
+      "captureBytes": 31677,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Root clicked FAQ tab once; visible overview and question button inspected, including lines 34-114.",
+      "boundedFindingEn": "No additional FAQ answer appeared. Use earlier registered role article/expanded scenario FAQ for actual rule evidence.",
+      "limitsEn": "No hidden FAQ, video, PDF, slides or audio claimed read.",
+      "additionalRuleEvidence": false
+    },
+    {
+      "id": "NF-GORG-REP-FAQ",
+      "url": "https://gorgine.com/roles/journalist/",
+      "captureSha256": "10c020d1d851f93b52be0597b1954fa776c9d9a6b14b7f3b37b0733528aa2238",
+      "captureBytes": 31323,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "Root clicked FAQ tab once; visible overview and question button inspected, including lines 34-114.",
+      "boundedFindingEn": "No additional FAQ answer appeared. No new rule follows from this attempt.",
+      "limitsEn": "No hidden FAQ, video, PDF, slides or audio claimed read.",
+      "additionalRuleEvidence": false
+    },
+    {
+      "id": "NF-LEAGUE-ROLES",
+      "url": "https://leagueofmafia.ir/tutorials/roles/",
+      "captureSha256": "dd3ff720c1432abd19218756dcaac7269cf7892c1a7bf2db65fe281fa970de70",
+      "captureBytes": 2987,
+      "capturedOn": "2026-12-29",
+      "capturedBy": "Root using the ChatGPT in-session browser",
+      "independentReadDate": "2026-12-29",
+      "actualReadScopeEn": "All nine visible role headings and complete role paragraphs, through the final ordinary-Town paragraph. No omitted player/video content claimed.",
+      "boundedFindingEn": "Ordinary Mafia receives final SHOT authority after Boss death. Negotiator may recruit after teammate exit, but no explicit post-Boss recruitment-target succession is given. This does not close the pending card.",
+      "limitsEn": "Written role guide, not a complete identified Salamat rulebook. Its ordinary-Mafia shot succession conflicts with the owner survivor-agreement choice and is not imported. Search snippets were not treated as rule evidence. No new video transcript.",
+      "additionalRuleEvidence": true
+    }
+  ],
+  "proposedNewReferenceRuleSources": [
+    {
+      "id": "NREF-15",
+      "captureId": "NF-GORG-SNIPER",
+      "url": "https://gorgine.com/roles/sniper/",
+      "scope": "Explicit unharmed Town target and Sniper penalty, in its small-game/Negotiation scope."
+    },
+    {
+      "id": "NREF-16",
+      "captureId": "NF-AMYTIS",
+      "url": "https://amytisgames.com/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88-%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D9%87/",
+      "scope": "One recurring Reporter query each night; recognition and source-order/ballot differences remain bounded."
+    },
+    {
+      "id": "NREF-17",
+      "captureId": "NF-RG-ARMOR",
+      "url": "https://roundgangs.com/fa/games/mafia/roles/armored-one/",
+      "scope": "First vote-exit shield, public role break and ordinary-Town transition; contradictory scenario intro remains recorded."
+    }
+  ],
+  "inheritedRegisteredSources": [
+    {
+      "id": "P-TG",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "captureSha256": "40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b",
+      "captureBytes": 11079,
+      "scope": "Complete substantive article reread, lines 22-110: introduction, procedure, roles and supplementary clauses.",
+      "readingTreatment": "Inherited registered reading, not another new source count or fresh reread claim in the new ReviewBundleInput."
+    },
+    {
+      "id": "P-GORG-FAQ",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "captureSha256": "4e4fab72f2d4d8c0cf5f7c07bc427662d01f0b78978b9d04078526fb0375d4a0",
+      "captureBytes": 15670,
+      "scope": "All ten expanded FAQ questions and answers, lines 19-57.",
+      "readingTreatment": "Inherited registered reading, not another new source count or fresh reread claim in the new ReviewBundleInput."
+    },
+    {
+      "id": "P-GORG-NEG",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "captureSha256": "f80e4d1ad077fedbb97a8ccadba44ac1a87063f3e5c34fffae8802ba1548a0e4",
+      "captureBytes": 11854,
+      "scope": "Complete substantive article, lines 27-92: limits, announcements, single attempt and attribution.",
+      "readingTreatment": "Inherited registered reading, not another new source count or fresh reread claim in the new ReviewBundleInput."
+    },
+    {
+      "id": "P-GORG-REP",
+      "url": "https://gorgine.com/roles/journalist/",
+      "captureSha256": "430e00a8dbc1610fb52a5e98608e20a50ff61fa793ce7224e2a76fb38036ae55",
+      "captureBytes": 10599,
+      "scope": "Complete substantive article, lines 27-72. Contradictory Tracker sentence at line 39 is excluded.",
+      "readingTreatment": "Inherited registered reading, not another new source count or fresh reread claim in the new ReviewBundleInput."
+    }
+  ],
+  "ownerDecisionFile": "research/decisions/negotiation10-table-2026-12-29.json",
+  "ownerDecisionSha256": "dc0230dfbe3bf377be1cfd56deac059a90aef11559244b55c16324dbb653bef5",
+  "limits": [
+    "Amytis embedded Namasha UJ3WRLzl video, 1:44, not watched.",
+    "MafiaStage reel video/audio not played; only visible written caption and creator comment read.",
+    "Gorgine role media tabs, hidden FAQ answers, PDF slides and voice lessons were not read by a tab click.",
+    "MDS video/audio not newly accessed; old registered captions remain inherited."
+  ],
+  "publisherEditionEquivalenceClaimed": false,
+  "historicalQuestionStatesChanged": false,
+  "supportOrReleasePromoted": false
+}

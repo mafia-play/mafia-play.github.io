@@ -44,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(404);
+    expect(questionReviewHistory).toHaveLength(410);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 7)).toHaveLength(404);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 6)).toHaveLength(383);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 5)).toHaveLength(376);
     expect(
@@ -56,7 +57,7 @@ describe('numbered research findings', () => {
     expect(
       questionReviews.filter((review) => review.reviewPass === 5).map((review) => review.number),
     ).toEqual([42, 43, 46, 47, 49]);
-    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(141);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(136);
     for (const [pass, originals] of [
       [1, [...firstReview.questions, ...secondReview.questions]],
       [2, [...firstVerification.questions, ...secondVerification.questions]],
@@ -89,7 +90,8 @@ describe('numbered research findings', () => {
     expect(questionReviews.find((review) => review.number === 38)).toMatchObject({
       questionIds: ['CORE-Q020'],
       verificationState: 'verified',
-      reviewId: 'verification-001-090-2026-12-01',
+      reviewId: 'verification-negotiation-night-2026-12-29',
+      reviewPass: 8,
     });
   });
 
@@ -426,7 +428,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(404);
+    expect(output.reviewHistory).toHaveLength(410);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),

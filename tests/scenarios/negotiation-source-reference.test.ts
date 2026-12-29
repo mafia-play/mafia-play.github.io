@@ -17,7 +17,8 @@ describe('Negotiation source reference', () => {
     expect(projectScenarios).toHaveLength(7);
     expect(projectScenarios.some((value) => value.id.includes('negotiation'))).toBe(false);
     expect(guide.sections).toHaveLength(24);
-    expect(sources).toHaveLength(14);
+    expect(sources).toHaveLength(17);
+    expect(entry.version).toBe('sources-2026-12-29-reference-2');
     const ids = new Set(sources.map((source) => source.id));
     for (const value of guide.sections) {
       expect(value.title.fa.trim()).not.toBe('');
@@ -39,8 +40,8 @@ describe('Negotiation source reference', () => {
       entry.referenceRoster.filter((row) => row.side === 'mafia').reduce((sum, row) => sum + row.count, 0),
     ).toBe(3);
     expect(section('owner-night-choices').body.en).toContain('Two self-choices');
-    expect(section('owner-night-choices').body.en).toContain('positive for Detective and Reporter');
-    expect(section('owner-night-choices').body.en).toContain('once-only or unlimited night armor');
+    expect(section('owner-night-choices').body.en).toContain('positive recruits for both inquiry roles');
+    expect(section('armor-editions').body.en).toContain('both table modes');
     expect(section('owner-ballots-and-endings').body.en).toContain('After all phase effects');
     expect(section('owner-ballots-and-endings').body.en).toContain('simultaneous zero teams is a draw');
     expect(section('source-differences').body.en).toContain('does not supply a complete larger deck');
@@ -52,9 +53,9 @@ describe('Negotiation source reference', () => {
     expect(section('source-differences').body.en).toContain('same Gorgine article');
     expect(section('source-differences').body.en).toContain('three opening nights');
     expect(section('source-differences').body.en).toContain('at least eight living players');
-    expect(section('reporter').body.en).toContain('no tracking ability');
-    expect(section('armor-editions').body.en).toContain('one shared shield');
-    expect(section('armor-editions').body.en).toContain('owner public-day-loss gate');
+    expect(section('reporter').body.en).toContain('no tracking power');
+    expect(section('armor-editions').body.en).toContain('one shared day/night shield');
+    expect(section('armor-editions').body.en).toContain('permanently retaining a nonrecruitable marker');
   });
 
   it('keeps source-defined recruitment, recognition and penalty examples bounded', () => {
@@ -76,7 +77,11 @@ describe('Negotiation source reference', () => {
       shotSpent: true,
       targetExitsFromThisShot: false,
     });
-    expect(example('example-sniper-own-exit').outcomes).toMatchObject({ sniperOwnExit: true });
+    expect(example('example-sniper-own-exit').outcomes).toMatchObject({
+      sniperOwnExit: true,
+      townTargetHitBySniper: false,
+      townArmoredChargeSpentBySniper: false,
+    });
     expect(section('before-full-play').body.en).toContain('actor death');
     expect(section('before-full-play').body.en).toContain('once-only armor');
     for (const value of entry.examples) expect(value.scope).toContain('no complete-night or game outcome');

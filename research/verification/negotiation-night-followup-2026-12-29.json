@@ -1,0 +1,473 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Additive follow-up for original questions 36-41. Exact original questions, stable identities and historical states are retained. Owner table answers and named publisher sources remain separate.",
+  "sources": [
+    {
+      "id": "NEG29-TG-ARTICLE",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "title": "Mafia Persian Negotiation scenario article",
+      "relationship": "implementation-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited registered review, no new remote access or source reread claimed by this candidate",
+      "reviewedScope": "Inherited registered reading only. All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "limits": "This is Mafia Persian own implementation guide. It does not prove every Salamat season or settle actor-death cancellation, recipient refusal, target limits or complete effect semantics.",
+      "artifactSha256": "40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b",
+      "artifactBytes": 11079,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "originalLimits": "This is Mafia Persian own implementation guide. It does not prove every Salamat season or settle actor-death cancellation, recipient refusal, target limits or complete effect semantics.",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG29-GORG-SCENARIO",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "title": "Gorgine Negotiation scenario article and site-authored inquiry reply",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited registered review, no new remote access or source reread claimed by this candidate",
+      "reviewedScope": "Inherited registered reading only. Scenario rule body lines18-98 and actual publisher inquiry comment lines181-191; navigation/footer are not rule evidence",
+      "limits": "The same article differs internally on Doctor quota and Reporter uses, and its April4,2024 reply disagrees with Mafia Persian on recruited-player Detective results. Owner overrides stay separate.",
+      "artifactSha256": "545222027bcdc79a81fefee0742930cc7b482f99773e0df7a8e7fbfbe32b8977",
+      "artifactBytes": 19523,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "Scenario rule body lines18-98 and actual publisher inquiry comment lines181-191; navigation/footer are not rule evidence",
+      "originalLimits": "The same article differs internally on Doctor quota and Reporter uses, and its April4,2024 reply disagrees with Mafia Persian on recruited-player Detective results. Owner overrides stay separate.",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG29-GORG-FAQ",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "title": "Gorgine Negotiation, all ten expanded FAQ answers",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited registered review, no new remote access or source reread claimed by this candidate",
+      "reviewedScope": "Inherited registered reading only. All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "limits": "This is another observed view of the same Gorgine scenario URL, not an independent authority. Explicit failed-ineligible-target cost does not prove a source/target-death cancellation policy.",
+      "artifactSha256": "4e4fab72f2d4d8c0cf5f7c07bc427662d01f0b78978b9d04078526fb0375d4a0",
+      "artifactBytes": 15670,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "originalLimits": "This is another observed view of the same Gorgine scenario URL, not an independent authority. Explicit failed-ineligible-target cost does not prove a source/target-death cancellation policy.",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG29-GORG-NEGOTIATOR",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "title": "Gorgine linked Negotiator role article",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited registered review, no new remote access or source reread claimed by this candidate",
+      "reviewedScope": "Inherited registered reading only. All role article paragraphs, including limitations, success/failure announcements and scenario attribution, lines27-97; footer is not rule evidence",
+      "limits": "Linked article is a Gorgine role guide, not the owner table. Gorgine permits private night-loss recruitment and forbids public day-loss recruitment. The owner selected separate day/night resources. Recipient veto and death-cancellation outcomes come from owner decisions, not this source.",
+      "artifactSha256": "f80e4d1ad077fedbb97a8ccadba44ac1a87063f3e5c34fffae8802ba1548a0e4",
+      "artifactBytes": 11854,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "All role article paragraphs, including limitations, success/failure announcements and scenario attribution, lines27-97; footer is not rule evidence",
+      "originalLimits": "The linked role article supports public success/failure and one-or-two Mafia exits, but its Armored eligibility differs from Mafia Persian and the accepted owner gate. No recipient-refusal or actor-death rule is supplied.",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG29-GORG-REPORTER",
+      "url": "https://gorgine.com/roles/journalist/",
+      "title": "Gorgine linked Reporter role article",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited registered review, no new remote access or source reread claimed by this candidate",
+      "reviewedScope": "Inherited registered reading only. Complete role article body through conclusion, including the contradictory pre-negotiation Tracker sentence and ordinary-Town paragraph; root-captured body independently read by child",
+      "limits": "A pre-negotiation Tracker sentence conflicts with the ordinary-Town statement in the same article and the scenario FAQ. No tracking ability is imported. Every-night activity does not settle all target/death limits.",
+      "artifactSha256": "430e00a8dbc1610fb52a5e98608e20a50ff61fa793ce7224e2a76fb38036ae55",
+      "artifactBytes": 10599,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "Complete role article body through conclusion, including the contradictory pre-negotiation Tracker sentence and ordinary-Town paragraph; root-captured body independently read by child",
+      "originalLimits": "A pre-negotiation Tracker sentence conflicts with the ordinary-Town statement in the same article and the scenario FAQ. No tracking ability is imported. Every-night activity does not settle all target/death limits.",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG-VIDEO",
+      "url": "https://www.youtube.com/watch?v=Tfkc9G1FdoQ",
+      "title": "آموزش مذاکره مافیا در شهر",
+      "relationship": "independent-teaching",
+      "accessedAt": "2026-12-01",
+      "access": "Inherited registered caption review, no new video, audio or transcript access in this candidate",
+      "reviewedScope": "Inherited December 1 caption reading only: تمام متن زیرنویس موجود، 00:00 تا 01:45",
+      "limits": "MDS GAMES ناشر خود این آموزش است؛ حکم تلویزیونی همه فصل‌ها فرض نشده است.",
+      "officialEditionNumber": null,
+      "verifiedChannel": "MDS GAMES",
+      "retrievedArtifactSha256": "a13f93b1557faffd88095a19670a3b9e9e629adefaf9e2beefd43a0a49dbca71",
+      "inheritedFrom": "research/reviews/questions-001-090-2026-12-01.json",
+      "evidencePass": "inherited-first-pass",
+      "freshContentRead": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "inheritedFromReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "originalReviewedScope": "تمام متن زیرنویس موجود، 00:00 تا 01:45"
+    },
+    {
+      "id": "NEG-FU-OWNER-CARDS",
+      "url": "https://github.com/mafia-play/mafia-play.github.io/blob/main/research/decisions/negotiation10-table-2026-12-29.json",
+      "title": "Mafia Play owner decisions for ten-player Negotiation, December 29",
+      "accessedAt": "2026-12-29",
+      "access": "Owner evidence inspected in the local repository; GitHub URL identifies its intended exact main-path location, not a claimed remote fetch",
+      "reviewedScope": "All three exact Persian cards and selected answers; normalized ARMOR/NIGHT/PROCEDURE clauses, received date/timezone, and explicit ARMOR.sourceContext separating the source-backed first day-vote exit trigger.",
+      "limits": "Owner-selected ten-player adaptation only. Not proof of a publisher edition. Recruitment target authority after Boss death remains the single pending fourth card and is not silently inferred from ordinary-shot succession.",
+      "relationship": "owner-table-evidence",
+      "artifactSha256": "dc0230dfbe3bf377be1cfd56deac059a90aef11559244b55c16324dbb653bef5",
+      "origin": "received-owner-decisions-local-record",
+      "reviewedInThisPass": true,
+      "publisherEditionCertification": false
+    },
+    {
+      "id": "NEG-FU-OWNER-PRIOR",
+      "url": "https://github.com/mafia-play/mafia-play.github.io/blob/main/docs/negotiation10-table-decisions.md",
+      "title": "Mafia Play accepted Negotiation deck and prior table choices",
+      "accessedAt": "2026-12-29",
+      "access": "Owner evidence inspected in the local repository; GitHub URL identifies its intended exact main-path location, not a claimed remote fetch",
+      "reviewedScope": "Accepted choices: fixed ten cards, Classic opening/ballots, Dadsetan completed-phase endings, Doctor quota/self-use, one Sniper shot, lone Negotiator and both positive inquiry results. Also the twelve-player example and corrected Gorgine armor attribution.",
+      "limits": "Dated owner-table record. Its still-pending prose predates the new December 29 card answers and does not override those exact answers. Twelve-player example supplies neither a full deck nor a general rounding formula.",
+      "relationship": "owner-table-evidence",
+      "artifactSha256": "9b088d783e4e24819d179a7f91d95879344bf30017a4b0c80338f41e534c0511",
+      "origin": "received-owner-decisions-local-record",
+      "reviewedInThisPass": true,
+      "publisherEditionCertification": false
+    },
+    {
+      "id": "NEG-FU-CLASSIC-BALLOTS",
+      "url": "https://github.com/mafia-play/mafia-play.github.io/blob/main/docs/classic10-table-rules.md",
+      "title": "Owner Classic opening, ballots and disclosure selected for Negotiation",
+      "accessedAt": "2026-12-29",
+      "access": "Owner evidence inspected in the local repository; GitHub URL identifies its intended exact main-path location, not a claimed remote fetch",
+      "reviewedScope": "Defense-entry threshold, endorsement rights, defender eligibility, exit threshold, cumulative defense-history tie rule and mandatory second ballot. Disclosure/speech is newly selected by the December 29 PROCEDURE card.",
+      "limits": "Only clauses explicitly selected for Negotiation apply. Classic one-save Doctor, first-only-negative Don and exact-parity-only wording are not imported into Negotiation.",
+      "relationship": "owner-table-evidence",
+      "artifactSha256": "625c4b442a2d15f47d45403c675328f996b9c534ed5fe259fe8bb6b75252dc46",
+      "origin": "received-owner-decisions-local-record",
+      "reviewedInThisPass": true,
+      "publisherEditionCertification": false
+    },
+    {
+      "id": "NEG-FU-AMYTIS",
+      "url": "https://amytisgames.com/%D8%A2%D9%85%D9%88%D8%B2%D8%B4-%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88-%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D9%87/",
+      "title": "Amytis Games Negotiation article, January 28, 2025",
+      "accessedAt": "2026-12-29",
+      "access": "Root in-session browser-visible body capture independently read locally by child",
+      "reviewedScope": "Actual root in-session capture article lines 34-54 independently read: wake order, Sniper, Doctor, recruitment/recognition, Reporter and ballot table.",
+      "limits": "Embedded Namasha UJ3WRLzl video was not watched. Amytis calls Reporter after Doctor and has different ballots from the owner. These differences remain separate; footer contacts and unrelated comments are excluded.",
+      "relationship": "publisher-own-guide",
+      "origin": "fresh-root-in-session-capture-independent-text-review",
+      "reviewedInThisPass": true,
+      "artifactBytes": 13103,
+      "artifactSha256": "bcc1e44aeda85b3ea6774cd8b446e1f58c249c3e1b94abdf8ba32fbb0604371d",
+      "fullAudioVerified": false,
+      "publisherEditionCertification": false
+    },
+    {
+      "id": "NEG-FU-GORG-SNIPER",
+      "url": "https://gorgine.com/roles/sniper/",
+      "title": "Gorgine linked Sniper role and inline FAQ",
+      "accessedAt": "2026-12-29",
+      "access": "Root in-session browser-visible body capture independently read locally by child",
+      "reviewedScope": "Actual root in-session capture substantive role body and FAQ, lines 31-190, independently read. Explicit unharmed Town target at lines 103 and 154; Negotiation association at lines 100 and 187-188.",
+      "limits": "Generic page discusses variable shot limits and other scenarios. The owner fixed ten-player one-shot stock takes precedence. No video/audio or universal TV-edition certification is claimed.",
+      "relationship": "publisher-own-guide",
+      "origin": "fresh-root-in-session-capture-independent-text-review",
+      "reviewedInThisPass": true,
+      "artifactBytes": 29828,
+      "artifactSha256": "ddcbd226948f6dfd8c754405bde103546eb1103a59c141e7703bd5a050aa3ec2",
+      "fullAudioVerified": false,
+      "publisherEditionCertification": false
+    }
+  ],
+  "questions": [
+    {
+      "number": 36,
+      "questionIds": ["CORE-Q018"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "ترکیب تک‌تک نقش‌ها در ۹، ۱۰، ۱۲ و ۱۳ نفر و تعداد مافیا در هر اندازه چیست؟",
+      "verificationState": "partial",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "برای میز پذیرفته‌شده مافیابازی فقط ترکیب ده‌نفره تعریف شده است: رئیس، مذاکره‌کننده و مافیای ساده؛ پزشک، کارآگاه، تک‌تیرانداز، زره‌پوش، خبرنگار و دو شهروند ساده. سه مافیا و هفت شهروند داریم و گرداننده جدا از این ده نفر است. هر دو انتخاب زره شب همین ده کارت را دارند. مافیا پرشین تعدادهای ۹، ۱۰، ۱۲ و ۱۳ را مجاز می‌نویسد، اما این فهرست به‌تنهایی ترکیب تک‌تک کارت‌ها در همه اندازه‌ها نیست. مثال پذیرفته‌شده مالک برای دوازده نفر، چهار مافیا و دو تیر تک‌تیرانداز است؛ از آن دک کامل دوازده‌نفره یا فرمول اندازه‌های دیگر ساخته نمی‌شود.",
+      "remainingFa": "دک دقیق ناشر برای ۹، ۱۲ و ۱۳ نفر و تعداد مافیای هر کدام هنوز از این شواهد کامل به دست نمی‌آید. فقط میز ثابت ده‌نفره در محدوده انتخاب مالک بسته می‌شود؛ مثال دوازده‌نفره به تعهد اندازه تازه تبدیل نشده است.",
+      "evidence": [
+        {
+          "sourceId": "NEG-FU-OWNER-PRIOR",
+          "locator": "Accepted choices: exact ten-card deck, separate moderator and twelve-player example without a larger-deck formula",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-OWNER-CARDS",
+          "locator": "scope, priorChoices and decisions[id=NEG10-20261229-ARMOR].clauses.nightArmorModes",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered article lines 70-74: role list and allowed counts 9,10,12,13",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    },
+    {
+      "number": 37,
+      "questionIds": ["CORE-Q019"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "عبارت نصف تعداد مافیا برای تیر تک‌تیرانداز چگونه گرد می‌شود و تعداد اولیه ملاک است یا مافیای زنده؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "در میز ده‌نفره مالک با سه مافیای آغاز بازی، تک‌تیرانداز دقیقاً یک تیر در کل بازی دارد؛ انتخاب یا حذف مافیا در طول بازی این موجودی را دوباره محاسبه نمی‌کند. شلیک به رئیس یا هدف نجات‌یافته هم تیر را مصرف می‌کند. مثال جداگانه مالک برای دوازده نفر و چهار مافیا، دو تیر است. گرگینه و آموزش MDS یک تیر را برای ترکیب پایه شرح می‌دهند؛ متن مافیا پرشین عبارت نصف تعداد مافیا را دارد، ولی شیوه گردکردن و اولیه یا زنده‌بودن شمار مافیا را مشخص نمی‌کند. این عبارت به فرمول خودکار تبدیل نشده است.",
+      "remainingFa": "گردکردن و مبنای شمار در فرمول مافیا پرشین، و فرمول کامل اندازه‌های دیگر مالک هنوز تعریف نشده‌اند. این ابهام‌ها موجودی ثابت یک تیرِ میز ده‌نفره را مبهم نمی‌کنند.",
+      "evidence": [
+        {
+          "sourceId": "NEG-FU-OWNER-PRIOR",
+          "locator": "Sniper one-shot ten-player choice, fired-shot charging and separate twelve-player/four-Mafia/two-shot example",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered article supplementary note 1, line 58: half the Mafia count, with no stated rounding/checkpoint",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-GORG-SNIPER",
+          "locator": "Captured lines 81-100: one shot for the game; lines 103 and 154: Town fireback; generic alternatives do not override owner stock",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-VIDEO",
+          "locator": "Inherited caption scope 01:02-01:15; no new video or audio access",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "version-dependent",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    },
+    {
+      "number": 38,
+      "questionIds": ["CORE-Q020"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "اگر مذاکره هدف نامجاز انتخاب کند، فرصت مذاکره مصرف می‌شود؟ شات از دست می‌رود؟ امکان تلاش شب بعد و اعلام عمومی شکست چیست؟",
+      "verificationState": "verified",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "در FAQ گرگینه، انتخاب شهروند نقش‌دارِ غیرقابل‌جذب یک تلاش واقعی و ناموفق است: تنها فرصت مذاکره مصرف می‌شود، شات همان شب وجود ندارد، شب بعد تلاشی باقی نیست و شکست عمومی اعلام می‌شود. میز مالک نیز سقف یک تلاش و فعال‌شدن خبرنگار حتی با شکست را حفظ کرده و اعلان عمومی درخواست و نتیجه را پذیرفته است؛ نام هدف یا مذاکره‌کننده گفته نمی‌شود و هدف ناموفق خصوصی باخبر نمی‌شود. هدف واجد شرایط حق ردکردن ندارد. انتخاب آشکارا مرده، خود یا هم‌تیمی را با شکست پنهانِ شهروند نقش‌دار یکی نگیرید؛ این‌ها باید پیش از ثبت یک درخواست معتبر رد شوند، نه اینکه از آن‌ها قانون بازپرداخت یا مصرف تازه ساخته شود.",
+      "remainingFa": "حکم انتخاب شهروند نقش‌دار در محدوده راهنمای گرگینه پاسخ دارد و سیاست اطلاع‌رسانی میز مالک نیز انتخاب شده است. قواعد همه اجراهای سلامت و هزینه پذیرش یک فرمان آشکارا نامعتبر در ناشرهای دیگر از این شواهد ثابت نمی‌شوند. تنها بندِ باقی‌مانده برای تکمیل روال میز ده‌نفره، اختیار انتخاب هدف مذاکره پس از مرگ رئیس است که کارت کوتاه چهارم آن هنوز در انتظار پاسخ است؛ آن را از قانون جانشینی شات حدس نمی‌زنیم.",
+      "evidence": [
+        {
+          "sourceId": "NEG29-GORG-FAQ",
+          "locator": "Previously registered expanded FAQ lines 19-29: failed powered-Town target spends sole attempt, no retry and public failure",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered article lines 42-46: committed request publicly announced and replaces ordinary team shot",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-OWNER-CARDS",
+          "locator": "decisions[id=NEG10-20261229-PROCEDURE]: no veto, success-only private notification, event-only announcements and preserved sole-attempt/failed-request-Reporter rules",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "verified",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    },
+    {
+      "number": 39,
+      "questionIds": ["CORE-Q021"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "اگر مذاکره‌کننده یا هدف همان شب تیر بخورد، تغییر تیم و نتیجه استعلام با چه ترتیبی معتبر می‌شوند؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "در میز ده‌نفره مالک، جذب موفق همان شب فرد را مافیای ساده می‌کند و زره یا توانایی شهروندی نگه نمی‌دارد. این تبدیل پیش از سنجش استعلام و تیم هدف تک‌تیرانداز معتبر است؛ پس هر دو استعلام‌گیر برای جذب‌شده مثبت می‌گیرند و تیر تک‌تیرانداز به او تیر به مافیاست. زنده‌های ابتدای شب انتخاب می‌کنند؛ مرگ همان شبِ عامل یا هدف، عمل ثبت‌شده یا جواب خصوصی استعلام را لغو نمی‌کند. پزشک پیش از زره، همه تیرهای عادی همان شب به هدف نجات‌یافته را می‌گیرد. مصونیت شبانه رئیس در راهنمای گرگینه محفوظ است؛ اجازه هدف‌گرفتن هم‌تیمی، این مصونیت را حذف نمی‌کند. نتیجه برد فقط پس از تکمیل همه اثرها بررسی می‌شود. مافیا پرشین تبدیل و استعلام مثبت همان شب را صریح می‌گوید؛ پاسخ نویسنده گرگینه درباره منفی‌بودن جذب‌شده برای کارآگاه نسخه دیگری است. جزئیات مرگ عامل و تحویل جواب در میز ما، تصمیم صریح مالک‌اند و ادعای نقل همان حکم از همه ناشران نیستند.",
+      "remainingFa": "اختلاف نتیجه کارآگاه در گرگینه و مافیا پرشین باقی است. منابع ناشر در این خواندن، همه حالت‌های مرگ عامل و تحویل نتیجه را مستقل از انتخاب مالک تصریح نمی‌کنند. قواعد مرگ و نتیجه برای میز مالک با پاسخ تازه بسته شده‌اند؛ ترتیب فراخوان متفاوت Amytis نباید بی‌صدا جای ترتیب مافیا پرشین و گرگینه بنشیند.",
+      "evidence": [
+        {
+          "sourceId": "NEG-FU-OWNER-CARDS",
+          "locator": "NIGHT eligibleActors and sameNightActorDeathCancelsAction/result clauses; ARMOR doctorBeforeNightArmor and successfulRecruitRetainsArmor; PROCEDURE successfulConversion",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered article lines 32,36,46,50,64: Doctor, call order, next-night recognition, same-night ordinary-Mafia conversion/positive inquiry/Sniper classification",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-SCENARIO",
+          "locator": "Previously registered site-authored April 4,2024 reply, captured lines 181-191: recruited target negative for Detective",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-AMYTIS",
+          "locator": "Captured line 44: Reporter called after Doctor, different from TG/Gorgine; lines 49-50: recognition and recurring Reporter",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-SCENARIO",
+          "locator": "Previously registered Boss paragraph, captured line 48: Boss faces no night danger and leaves by day vote; this source protection is not erased by owner self/team target permission.",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "priorVerificationState": "version-dependent",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    },
+    {
+      "number": 40,
+      "questionIds": ["CORE-Q022"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "نصاب ورود/خروج، تساوی، حق رای سه مدافع، و محدودیت خودرای در نسخه سلامت چیست؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "برای میز مالک، قواعد رای کلاسیکِ تأییدشده انتخاب شده‌اند: ورود با ده زنده چهار رای و در بقیه تعدادها نصف زنده‌ها گرد پایین؛ خودرای ممنوع و رای به چند نفر یا ممتنع مجاز. یک یا دو مدافع رای نمی‌دهند و بیش از دو مدافع حق رای دارند. خروج به نصف رای‌دهندگان مجاز گرد بالا نیاز دارد و ممتنع، مخرج را کم نمی‌کند. در بالاترین رایِ واجد نصاب، سابقه بیشتر دفاع با احتساب امروز تعیین‌کننده است؛ تساویِ باقی‌مانده بدون خروج تمام می‌شود. هر روز دارای مدافع، دور دوم رای دارد. این جدول با گرگینه و Amytis یکسان نیست: آن‌ها برای ده تا هشت زنده چهار رای، هفت تا شش سه رای و پنج تا چهار دو رای می‌نویسند. مثلاً با هشت زنده و دو مدافع، میز مالک سه رای خروج می‌خواهد، ولی جدول Amytis چهار رای می‌گوید.",
+      "remainingFa": "خودرای و تساوی در همه فصل‌های سلامت، انطباق با PDF رویداد و یکسان‌بودن جدول‌های ناشرها همچنان ثابت نشده است. میز مالک این موارد را با انتخاب صریح کلاسیک حل کرده و ادعای تصحیح قوانین ناشرها ندارد.",
+      "evidence": [
+        {
+          "sourceId": "NEG-FU-OWNER-PRIOR",
+          "locator": "Accepted Classic opening and ballots; explicitly a local table rather than agreement of publisher formulas",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-CLASSIC-BALLOTS",
+          "locator": "Defense entry, endorsement rights, defenders voting, exit threshold, equal exit totals and second ballot rows; manual per-candidate totals and defense history",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-SCENARIO",
+          "locator": "Previously registered ballot table: 10-8 living four, 7-6 three, 5-4 two; more than two defenders may vote",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-AMYTIS",
+          "locator": "Captured lines 51-54: source ballot table and three-or-more-defender vote rights",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "version-dependent",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    },
+    {
+      "number": 41,
+      "questionIds": ["CORE-Q023"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "برد در صورت برابری پس از جذب همان شب چه زمانی اعلام می‌شود و مرگ همزمان آخرین مافیا و آخرین شهر چه نتیجه‌ای دارد؟",
+      "verificationState": "unresolved",
+      "ruleProfile": "negotiation-owner-ten-card-decisions-and-source-editions-2026-12-29",
+      "answerFa": "این مورد برای میز ده‌نفره مالک پاسخ مشخص دارد: پس از پایان همه اثرهای روز یا شب، اگر هر دو تیم صفر شده‌اند نتیجه مساوی است؛ وگرنه نبودن مافیا برد شهر، و برابر یا بیشتر بودن مافیا از شهر برد مافیاست. تعداد تیم‌های فعلی پس از جذب و مرگ‌ها ملاک است. رسیدن موقت به برابری پس از تبدیل، پیش از حل تیرها و حفاظت، بازی را تمام نمی‌کند. این قاعده از انتخاب قبلی مالک برای پایانِ میز دادستان آمده و در کارت‌های تازه حفظ شده است؛ از سکوت متن مافیا پرشین یا آموزش MDS درباره همه حالت‌های پایان استخراج نشده است.",
+      "remainingFa": "تقدم برد در همه نسخه‌های ناشر، از جمله حالت بدون بازمانده، همچنان از متن‌های ناشرِ خوانده‌شده به‌تنهایی ثابت نیست. برای میز مالک، زمان سنجش و نتیجه صفرشدن هم‌زمان هر دو تیم روشن است؛ طبقه‌بندی تاریخی سؤال ناشر به‌خاطر این انتخاب محلی تغییر نمی‌کند.",
+      "evidence": [
+        {
+          "sourceId": "NEG-FU-OWNER-PRIOR",
+          "locator": "Accepted completed-phase endings: simultaneous zero teams draw, otherwise zero Mafia Town win, Mafia equality-or-greater Mafia win",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-OWNER-CARDS",
+          "locator": "priorChoices and PROCEDURE.previousBallotsAndEndingsChanged=false",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered recruitment/same-night conversion clauses; no complete simultaneous-zero ending rule claimed",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-VIDEO",
+          "locator": "Inherited full short-teaching caption scope only; no complete owner ending inferred from its silence",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ مالک فقط قواعد میز ده‌نفره مافیابازی است، نه تأیید همه اجراهای سلامت یا تغییر قانون ناشر. منابع مرور ثبت‌شده با همان تاریخ و دامنه به ارث رسیده‌اند؛ در این بسته خواندن دوباره یا دسترسی تازه برای آن‌ها ادعا نشده است. متن تازه Amytis و نقش تک‌تیرانداز گرگینه از مرورگر داخل جلسه ثبت و خوانده شده، ولی ویدیو، صدا، PDF یا تصویر کارت تازه‌ای تأیید نشده است. وضعیت تاریخی سؤال و سطح پشتیبانی سناریو با این پاسخ عوض نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "unresolved",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    }
+  ],
+  "pendingOwnerClause": {
+    "id": "NEG10-PENDING-RECRUITMENT-AUTHORITY",
+    "aliases": ["NEG10-P3-03"],
+    "status": "awaiting-fourth-small-owner-card",
+    "clauseEn": "Recruitment target authority and no-agreement behavior after Boss death; ordinary-shot succession is not an answer to this separate ability.",
+    "replaceOnlyAfterActualAnswer": true
+  },
+  "historyPreserved": true,
+  "supportPromotion": false,
+  "trackedEdits": false,
+  "gitMutations": false,
+  "sourceChoiceNotesEn": [
+    "Boss general night immunity is the Gorgine article source clause, preserved alongside owner any-living-player Mafia-shot targeting. Selecting Boss does not negate immunity; no ordinary-shot vulnerability is inferred."
+  ]
+}
