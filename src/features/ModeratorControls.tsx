@@ -113,7 +113,7 @@ export function TimerControls({ game }: { game: GameState }) {
 interface RulingRow {
   id: string;
   playerId: string;
-  kind: ManualStateChange['kind'];
+  kind: ManualStateChange['kind'] | 'set-role-and-team';
   value: string;
   maySpeak: boolean;
   mayVote: boolean;
@@ -137,33 +137,48 @@ function createRow(game: GameState, playerId?: string): RulingRow {
     uses: 0,
   };
 }
-function effectOf(row: RulingRow): ManualStateChange {
+function effectsOf(row: RulingRow, game: GameState): ManualStateChange[] {
   switch (row.kind) {
     case 'set-status':
-      return { kind: row.kind, playerId: row.playerId, status: row.value as PlayerStatus };
+      return [{ kind: row.kind, playerId: row.playerId, status: row.value as PlayerStatus }];
     case 'set-team':
-      return { kind: row.kind, playerId: row.playerId, teamId: row.value };
+      return [{ kind: row.kind, playerId: row.playerId, teamId: row.value }];
     case 'set-role':
-      return { kind: row.kind, playerId: row.playerId, roleId: row.value };
+      return [{ kind: row.kind, playerId: row.playerId, roleId: row.value }];
+    case 'set-role-and-team': {
+      const role = game.scenario.roles.find((entry) => entry.id === row.value);
+      const roleChange: ManualStateChange = {
+        kind: 'set-role',
+        playerId: row.playerId,
+        roleId: row.value,
+      };
+      return role
+        ? [roleChange, { kind: 'set-team', playerId: row.playerId, teamId: role.teamId }]
+        : [roleChange];
+    }
     case 'set-rights':
-      return {
-        kind: row.kind,
-        playerId: row.playerId,
-        rights: {
-          maySpeak: row.maySpeak,
-          mayVote: row.mayVote,
-          mayAct: row.mayAct,
-          mayBeTargeted: row.mayBeTargeted,
+      return [
+        {
+          kind: row.kind,
+          playerId: row.playerId,
+          rights: {
+            maySpeak: row.maySpeak,
+            mayVote: row.mayVote,
+            mayAct: row.mayAct,
+            mayBeTargeted: row.mayBeTargeted,
+          },
         },
-      };
+      ];
     case 'set-uses':
-      return {
-        kind: row.kind,
-        playerId: row.playerId,
-        abilityId: row.abilityId,
-        uses: row.uses,
-        ...(row.abilityGrantId ? { abilityGrantId: row.abilityGrantId } : {}),
-      };
+      return [
+        {
+          kind: row.kind,
+          playerId: row.playerId,
+          abilityId: row.abilityId,
+          uses: row.uses,
+          ...(row.abilityGrantId ? { abilityGrantId: row.abilityGrantId } : {}),
+        },
+      ];
   }
 }
 
@@ -192,7 +207,7 @@ export function ManualRulingDialog({
       rulingId: newId('ruling'),
       issueCodes: [correction ? 'CORRECT_PRIOR_ANNOUNCEMENT' : 'MODERATOR_DECISION'],
       reason,
-      effects: rows.map(effectOf),
+      effects: rows.flatMap((row) => effectsOf(row, game)),
     };
     const updated = await app.command(
       game,
@@ -216,8 +231,8 @@ export function ManualRulingDialog({
         <Icon name="shield" />
         <p>
           {t(
-            'اثرها به ترتیب فهرست ثبت می‌شوند. دلیل تصمیم در تاریخچه محرمانه می‌ماند؛ اعلان عمومی در مرحله جدا انجام می‌شود. تغییر نقش به‌تنهایی تیم را عوض نمی‌کند.',
-            'Effects are recorded in the listed order. Your reason stays in private history; public announcement is a separate step. Changing a role does not automatically change the player’s team.',
+            'اثرها به ترتیب فهرست ثبت می‌شوند. دلیل تصمیم در تاریخچه محرمانه می‌ماند؛ اعلان عمومی در مرحله جدا انجام می‌شود. تغییر نقش به‌تنهایی تیم را عوض نمی‌کند. برای تغییر هر دو، «نقش و تیم با هم» را انتخاب کن.',
+            'Effects are recorded in the listed order. Your reason stays in private history; public announcement is a separate step. Changing a role does not automatically change the player’s team. Choose role and team together to change both in one ruling.',
           )}
         </p>
       </div>
@@ -277,7 +292,7 @@ export function ManualRulingDialog({
                           ? 'eliminated'
                           : kind === 'set-team'
                             ? game.scenario.teams[0].id
-                            : kind === 'set-role'
+                            : kind === 'set-role' || kind === 'set-role-and-team'
                               ? game.scenario.roles[0].id
                               : '',
                       abilityId: '',
@@ -290,6 +305,9 @@ export function ManualRulingDialog({
                   </option>
                   <option value="set-team">{t('تغییر تیم', 'Change team')}</option>
                   <option value="set-role">{t('تغییر نقش', 'Change role')}</option>
+                  <option value="set-role-and-team">
+                    {t('نقش و تیم با هم', 'Change role and team together')}
+                  </option>
                   <option value="set-rights">
                     {t('اجازه صحبت، رای و استفاده از توانایی', 'Speaking, voting & ability permissions')}
                   </option>
@@ -317,7 +335,7 @@ export function ManualRulingDialog({
                 </select>
               </Field>
             )}
-            {row.kind === 'set-role' && (
+            {(row.kind === 'set-role' || row.kind === 'set-role-and-team') && (
               <Field label={t('نقش جدید', 'New role')}>
                 <select value={row.value} onChange={(e) => edit(row.id, { value: e.target.value })}>
                   {game.scenario.roles.map((role) => (
@@ -327,6 +345,14 @@ export function ManualRulingDialog({
                   ))}
                 </select>
               </Field>
+            )}
+            {row.kind === 'set-role-and-team' && (
+              <p className="help-text">
+                {t('تیم جدید با این نقش:', 'Team assigned with this role:')}{' '}
+                {game.scenario.teams.find(
+                  (team) => team.id === game.scenario.roles.find((role) => role.id === row.value)?.teamId,
+                )?.name[prefs.language] ?? t('نقش را انتخاب کن', 'Choose a role')}
+              </p>
             )}
             {row.kind === 'set-rights' && (
               <div className="checks-grid">
@@ -463,6 +489,11 @@ export function ManualRulingDialog({
           disabled={
             app.saving ||
             !reason.trim() ||
+            rows.some(
+              (row) =>
+                row.kind === 'set-role-and-team' &&
+                !game.scenario.roles.some((role) => role.id === row.value),
+            ) ||
             rows.some((row) => row.kind === 'set-uses' && (!row.abilityId || !findAbilityResource(game, row)))
           }
           icon="check"

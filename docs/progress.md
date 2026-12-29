@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Combined role and team ruling, December 29, 2026
+
+The moderator can now choose a role and its default team together, preview the destination team and save both existing effects in one atomic ruling. Identity-only changes remain separate. Five new integration tests cover durable ordering, private projections, replay, encrypted Backup, stale-writer refusal, corrections and owned powers. The focused 29-test run and TypeScript check pass. The [receipt](../quality/combined-role-team-2026-12-29.md) records scope. Final production browser verification and the Negotiation profiles remain separate work; no live artifact changed at this checkpoint.
+
 ## Negotiation source attribution, December 29, 2026
 
 Independent follow-up caught one incorrect attribution in the owner decision record. Gorgine forbids recruitment after public day-armor loss and permits it after private night-armor loss; the old sentence incorrectly described the public-loss clause. The [correction receipt](../quality/negotiation-attribution-2026-12-29.md) records the actual source scope and four passing reference tests. The app reference and 33-row matrix were already correct. No rule, source count, support level or published artifact changed. Further armor, protection and death research continues separately toward the requested complete ten-player profile.
