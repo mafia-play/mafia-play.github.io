@@ -1,0 +1,1293 @@
+{
+  "format": "mafia-play-negotiation-source-reduction/1",
+  "createdAt": "2026-12-29",
+  "scope": "Source-specific reduction of the existing33 prompts; no new owner questionnaire, adopted default, runtime profile or verification promotion.",
+  "captureScope": "Root retrieved five fresh in-session browser bodies; child independently read them. Four distinct URLs, one scenario article viewed in article and expandedFAQ states.",
+  "counts": {
+    "questionsMapped": 33,
+    "sourceFacts": 35,
+    "questionsWithAtLeastOneSourcedClause": 29,
+    "wholeSubquestionsSourceResolved": 3,
+    "questionsWithUnreachableOrDuplicateBranches": 4
+  },
+  "majorBilingualSummaries": [
+    {
+      "id": "night-order",
+      "title": {
+        "fa": "ترتیب بیداری",
+        "en": "Wake order"
+      },
+      "summary": {
+        "fa": "در متن مافیا پرشین و گرگینه، ترتیب فراخوان مافیا، کارآگاه، خبرنگار، تک‌تیرانداز و پزشک است. خبرنگار از شب درخواست مذاکره فعال می‌شود. این فهرست، همه برخوردهای مرگ و حفاظت را به‌تنهایی حل نمی‌کند.",
+        "en": "Both scenario articles call Mafia, Detective, Reporter, Sniper and Doctor in that order. Reporter becomes active from the request night. Wake order alone does not resolve every death or protection collision."
+      },
+      "factRefs": ["FULL-WAKE-ORDER", "REPORTER-STARTS-ATTEMPT"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "one-attempt",
+      "title": {
+        "fa": "یک تلاش در کل بازی",
+        "en": "One attempt for the game"
+      },
+      "summary": {
+        "fa": "در آموزش گرگینه و MDS، مذاکره یک تلاش در کل بازی دارد. انتخاب ناموفقِ شهروند نقش‌دار فرصت تازه نمی‌دهد. درخواست مذاکره جای شات همان شب را می‌گیرد.",
+        "en": "Gorgine and MDS grant one attempt for the whole game. Selecting a nonrecruitable powered Town does not refund it. A committed request replaces that night team shot."
+      },
+      "factRefs": ["RECRUIT-ONE-ATTEMPT", "INELIGIBLE-POWERED-TOWN-FAILS", "REQUEST-REPLACES-SHOT"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "fixed-deck-unlock",
+      "title": {
+        "fa": "بازشدن قابلیت در دک ده‌نفره",
+        "en": "Unlock in the ten-player deck"
+      },
+      "summary": {
+        "fa": "نقش‌نامه مذاکره‌کننده گرگینه، خروج یک یا دو مافیا را شرط بازشدن قابلیت می‌داند. در ترکیب سه‌مافیاییِ آغاز بازی، این شامل مذاکره‌کننده تنها هم می‌شود و با انتخاب قبلی مالک سازگار است.",
+        "en": "Gorgine linked role article allows activation after one or two Mafia exits. For the fixed initial three-Mafia deck this includes a lone Negotiator, matching the accepted owner choice."
+      },
+      "factRefs": ["FRESH-UNLOCK-ONE-OR-TWO"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "immediate-conversion",
+      "title": {
+        "fa": "تغییر تیم همان شب",
+        "en": "Same-night conversion"
+      },
+      "summary": {
+        "fa": "در نسخه مافیا پرشین، جذب موفق همان شب فرد را به مافیای ساده تبدیل می‌کند. استعلام کارآگاه مثبت است و تک‌تیرانداز می‌تواند او را به‌عنوان مافیا بزند. گرگینه درباره استعلام کارآگاه حکم متفاوتی دارد.",
+        "en": "In Mafia Persian, successful recruitment changes the player to ordinary Mafia that night. Detective sees positive and Sniper can kill that recipient as Mafia. Gorgine gives a different Detective result."
+      },
+      "factRefs": [
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-DETECTIVE-POSITIVE",
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "RECRUITED-DETECTIVE-CONFLICT"
+      ],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "recognition",
+      "title": {
+        "fa": "شناسایی شب بعد",
+        "en": "Recognition the following night"
+      },
+      "summary": {
+        "fa": "در مافیا پرشین، فرد جذب‌شده همان شب از جذب خودش باخبر می‌شود، ولی هم‌تیمی‌ها را نمی‌شناسد؛ از شب بعد با تیم بیدار می‌شود. متن گرگینه نیز شناسایی شب بعد را می‌گوید.",
+        "en": "Mafia Persian wakes the recipient privately on success, without identifying teammates that night. Team recognition starts the following night, as also stated by Gorgine."
+      },
+      "factRefs": ["RECOGNITION-NEXT-NIGHT"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "doctor-sniper",
+      "title": {
+        "fa": "نجات در شب مذاکره",
+        "en": "Doctor on the recruitment night"
+      },
+      "summary": {
+        "fa": "پزشک حتی در شب مذاکره بیدار می‌شود، چون می‌تواند تیر تک‌تیرانداز به مافیا را نجات دهد. یادداشت گرگینه می‌گوید نجات پزشک جلوی خروج خود تک‌تیرانداز به‌علت شهروندزدن را نمی‌گیرد.",
+        "en": "Doctor still wakes on a recruitment night and can save Mafia from Sniper. Gorgine supplementary note says Doctor cannot prevent Sniper own exit for mistakenly shooting Town."
+      },
+      "factRefs": ["DOCTOR-SAVES-SNIPER-MAFIA", "DOCTOR-NOT-SNIPER-FIREBACK"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "boss",
+      "title": {
+        "fa": "مصونیت رئیس و استعلام",
+        "en": "Boss protection and inquiry"
+      },
+      "summary": {
+        "fa": "تیر تک‌تیرانداز رئیس را خارج نمی‌کند و در مافیا پرشین همان تیر مصرف می‌شود. استعلام رئیس برای کارآگاه همیشه منفی است. گرگینه رئیس را مصون از خطر شب و قابل خروج با رأی توصیف می‌کند.",
+        "en": "Sniper does not remove Boss and Mafia Persian spends the fired shot. Boss is always Detective-negative. Gorgine describes Boss as safe at night and removable by a day vote."
+      },
+      "factRefs": ["SNIPER-BOSS-SPENT", "DETECTIVE-SINGLE-BOSS-NEGATIVE", "GORG-BOSS-NIGHT-SAFE"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "reporter-predicate",
+      "title": {
+        "fa": "استعلام خبرنگار",
+        "en": "Reporter result"
+      },
+      "summary": {
+        "fa": "خبرنگار جذب‌شدن را می‌سنجد، نه عضویت اولیه در مافیا را. برای مافیای اولیه منفی است؛ هدفِ درخواست ناموفق هم منفی می‌ماند. مثبتِ فرد جذب‌شده، انتخاب قبلی مالک نیز هست.",
+        "en": "Reporter tests recruitment, not original Mafia affiliation. Original Mafia is negative, as is a failed recruitment recipient. Positive on a recruited player is also an accepted owner choice."
+      },
+      "factRefs": ["REPORTER-RECRUITMENT-PREDICATE"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "reporter-trigger",
+      "title": {
+        "fa": "فعال‌شدن خبرنگار",
+        "en": "Reporter activation"
+      },
+      "summary": {
+        "fa": "FAQ گرگینه صریحاً می‌گوید درخواست ناموفق هم خبرنگار را فعال می‌کند. مقاله نقش خبرنگار، فعالیت هر شب بعد از مذاکره را تأیید می‌کند؛ اما جمله ردگیری پیش از مذاکره با بخش شهروند ساده همان مقاله ناسازگار است و قدرت تازه‌ای از آن ساخته نمی‌شود.",
+        "en": "Gorgine FAQ explicitly activates Reporter even after a failed request. Its linked role article supports subsequent-night activity, but its pre-negotiation Tracker sentence contradicts the ordinary-Town paragraph and creates no adopted ability."
+      },
+      "factRefs": [
+        "REPORTER-STARTS-ATTEMPT",
+        "FRESH-REPORTER-EVERY-NIGHT",
+        "FRESH-REPORTER-TRACKER-CONTRADICTION"
+      ],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "announcements",
+      "title": {
+        "fa": "اعلان درخواست و نتیجه",
+        "en": "Request and result announcements"
+      },
+      "summary": {
+        "fa": "درخواست مذاکره عمومی اعلام می‌شود. نقش‌نامه مذاکره‌کننده گرگینه، اعلان موفقیت یا شکست را هم برای جمع مشخص می‌کند. این بندها افشای نام هدف یا مذاکره‌کننده را تعریف نمی‌کنند.",
+        "en": "The request is announced publicly. Gorgine linked Negotiator article also specifies public success or failure. Those clauses do not define disclosure of target or recruiter names."
+      },
+      "factRefs": ["ATTEMPT-AND-FAILURE-PUBLIC", "FRESH-SUCCESS-PUBLIC"],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "armor-versions",
+      "title": {
+        "fa": "زره در نسخه‌های متفاوت",
+        "en": "Armor differs by edition"
+      },
+      "summary": {
+        "fa": "مافیا پرشین زره شب نامحدود تا افتادن زره روز دارد. MDS یک زره مشترک برای یک برخورد روز یا شب شرح می‌دهد. گرگینه جذب پس از افتادن زره شب را مجاز و پس از افتادن زره روز را ممنوع می‌داند. این سه توصیف نباید یک قانون واحد فرض شوند.",
+        "en": "Mafia Persian has unlimited night armor until day loss; MDS describes one shared day-or-night shield. Gorgine permits recruitment after night loss but not day loss. These are separate edition clauses."
+      },
+      "factRefs": [
+        "TG-NIGHT-ARMOR-ALL",
+        "TG-DAY-LOSS-SIMPLE",
+        "MDS-SHARED-ARMOR",
+        "GORG-PRIVATE-NIGHT-RECRUIT"
+      ],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    },
+    {
+      "id": "owner-choices",
+      "title": {
+        "fa": "انتخاب‌های مافیابازی",
+        "en": "Accepted Mafia Play choices"
+      },
+      "summary": {
+        "fa": "ترکیب ده‌نفره، قواعد آغاز و رأی کلاسیک، پایان پس از همه اثرها، سهم پزشک، تیر تک‌تیرانداز، مثبت‌بودن جذب‌شده برای دو استعلام‌گیر و اجازه مذاکره‌کننده تنها قبلاً ثبت شده‌اند. اختلاف منبع این انتخاب‌ها را عوض نمی‌کند.",
+        "en": "The accepted ten-player deck, Classic opening and ballots, completed-phase endings, Doctor quota, Sniper shot, both positive recruited-player inquiries and lone-Negotiator permission stay fixed. Source differences do not rewrite them."
+      },
+      "factRefs": [],
+      "scope": "Named source clauses only; owner choices are retained separately"
+    }
+  ],
+  "directFactRegistry": [
+    {
+      "id": "DAY-ARMOR-ONE",
+      "claimEn": "The TG edition grants one day-vote armor; MDS says one highest-vote exit can be prevented.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines80-81, Armored"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "86.560-105.880s"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "TG-NIGHT-ARMOR-ALL",
+      "claimEn": "While armored in TG, the player survives any number of night shots. This is the unlimited source mode, not proof of the owner-selectable one-charge mode.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines53 and80-81"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Supplementary notes item2 and Armored role"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "TG-DAY-LOSS-SIMPLE",
+      "claimEn": "TG turns Armored into ordinary Town when armor is lost and explicitly disallows recruitment after day loss.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines47-48,53,80-81"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Recruitable-role paragraph and Armored role"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "MDS-SHARED-ARMOR",
+      "claimEn": "MDS describes a shared once-only shield used either at night or by day; after either use the shield is gone and recruitment is barred. That conflicts with importing separate day/night charges without a table choice.",
+      "evidence": [
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "86.560-105.880s"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "GORG-PRIVATE-NIGHT-RECRUIT",
+      "claimEn": "Gorgine FAQ permits recruitment after private night armor loss but not after day armor loss.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines169-173, Armored recruitment FAQ"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "DOCTOR-TWO-PEOPLE",
+      "claimEn": "The Doctor quota is described as saving two people, not stacking two identical selections on one person. Owner count policy stays authoritative.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines75-82 and127-132"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "46.399-59.559s"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "DOCTOR-SAVES-SNIPER-MAFIA",
+      "claimEn": "Doctor can prevent a Sniper-killed Mafia from leaving, and still wakes on the recruitment night for this reason.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines35 and55-57"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "line116"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Night procedure and supplementary note4"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "DOCTOR-NOT-SNIPER-FIREBACK",
+      "claimEn": "Gorgine expressly says a Sniper who mistakenly shoots Town leaves even if Doctor saved Sniper.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "line126, supplementary notes"
+        },
+        {
+          "sourceId": "GORG-ARTICLE-FRESH",
+          "locator": "line84"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "SNIPER-TOWN-SELF-EXIT",
+      "claimEn": "Shooting Town removes Sniper in all three sources. These clauses do not separately state that the Town target survives.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines78-79"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines84,125-126"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "62.079-78.560s"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Sniper role"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "SNIPER-BOSS-SPENT",
+      "claimEn": "Sniper does not remove Boss; TG explicitly spends the fired shot with no elimination.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "line54"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines84,94,125"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "73.240-80.720s"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Supplementary note3"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "GORG-BOSS-NIGHT-SAFE",
+      "claimEn": "Gorgine describes Boss as facing no night danger and leaving only through a day vote, with no finite shot-proof charge stated.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines93-94, Boss role"
+        },
+        {
+          "sourceId": "GORG-ARTICLE-FRESH",
+          "locator": "line48"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "BOSS-SHOT-AUTHORITY",
+      "claimEn": "Boss chooses one night-shot target and has final authority over Mafia suggestions.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines68-73"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines90-94"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "9.920-23.480s"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Boss and ordinary Mafia roles"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "LAST-ORDINARY-MAFIA-SHOOTS",
+      "claimEn": "Gorgine expressly permits ordinary Mafia to shoot when all other Mafia have left.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines184-185, FAQ"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines55-57"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "DETECTIVE-SINGLE-BOSS-NEGATIVE",
+      "claimEn": "Detective has one inquiry at night; Town and Boss return negative. TG explicitly calls Boss always negative, so the Classic first-negative rule is not the source rule here.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines69,74-75"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines85-86"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "15.120-23.480s and57.480-64.519s"
+        },
+        {
+          "sourceId": "GORG-ARTICLE-FRESH",
+          "locator": "line40"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "RECRUIT-UNLOCK-INITIAL-LOSS",
+      "claimEn": "For the accepted three-Mafia initial deck, sources unlock recruitment after at least one original teammate has left; merely reaching a later night does not unlock it.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "line39"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines97,133,174-175"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "20.960-33.320s"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines39-41"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "RECRUIT-ONE-ATTEMPT",
+      "claimEn": "Gorgine and MDS allow exactly one recruitment proposal in the whole game, and at most one recruited player. Gorgine FAQ confirms a powered-Town failure does not replenish the attempt.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines97,162-168"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "20.960-40.679s"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines19-25"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "RECRUIT-BOSS-APPROVAL",
+      "claimEn": "TG requires Boss approval; with Boss opposing, no recruitment takes place.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "line40"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "How negotiation takes place, Boss approval"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "REQUEST-REPLACES-SHOT",
+      "claimEn": "A requested recruitment replaces the team shot that night, with the request publicly announced before choosing/waking the recipient. This is not a success-only shot charge.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines40-42"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "line137"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "33.320-46.399s"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "How negotiation takes place, announcement and no shot"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "INELIGIBLE-POWERED-TOWN-FAILS",
+      "claimEn": "TG/Gorgine explicitly treat selecting a nonrecruitable powered Town as a failed recruitment. This is distinct from an otherwise illegal dead/self/team target.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines47-48"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines162-168"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines19-29"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "CONVERTS-IMMEDIATELY-ORDINARY",
+      "claimEn": "TG states successful recruitment changes the recipient to ordinary Mafia starting that same night.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines43-46"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Shot and inquiry during recruitment night"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "SAME-NIGHT-DETECTIVE-POSITIVE",
+      "claimEn": "TG explicitly gives positive Detective inquiry on the same night of successful conversion. The owner independently accepted positive results for both inquiry roles.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines43-46"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Shot and inquiry during recruitment night"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "SAME-NIGHT-SNIPER-CONVERTED",
+      "claimEn": "TG explicitly states Sniper removes the successfully converted recipient in that same night, confirming conversion classification before this shot.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines43-46"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Shot and inquiry during recruitment night"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "RECOGNITION-NEXT-NIGHT",
+      "claimEn": "TG wakes successful recipient privately, with no teammate recognition that night; recipient joins Mafia waking from the following night. Gorgine agrees next-night recognition.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "line42"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "line135"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "How negotiation takes place, recipient sleeps separately"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "REPORTER-STARTS-ATTEMPT",
+      "claimEn": "TG and Gorgine main procedure wake Reporter from the recruitment night onward; Gorgine FAQ explicitly says failed recruitment also unlocks Reporter.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines35,82-83"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines88,116,182-183"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines51-53"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "REPORTER-NO-ATTEMPT-NO-POWER",
+      "claimEn": "If recruitment never occurs, Reporter remains unknowing ordinary Town for the whole game in Gorgine FAQ.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines176-179"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines43-45"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "REPORTER-RECRUITMENT-PREDICATE",
+      "claimEn": "TG Reporter asks whether a person was recruited, not whether a person belongs to original Mafia; original Mafia gives negative. A failed recipient also gives negative in Gorgine FAQ.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines58-60,82-83"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines180-181"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "78.560-89.200s"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "Supplementary note5"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "REPORTER-LIMIT-CONFLICT",
+      "claimEn": "TG/Gorgine procedure says every night from recruitment; a Gorgine bullet says Reporter can inquire once, and MDS captions describe one night. These are not safely equivalent total-use policies.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "line35"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines116,136"
+        },
+        {
+          "sourceId": "MDS-ARCHIVED",
+          "locator": "78.560-89.200s"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "ATTEMPT-AND-FAILURE-PUBLIC",
+      "claimEn": "TG/Gorgine announce that recruitment is requested; Gorgine FAQ additionally announces failed recruitment during that night. No target name or role is specified in those announcement clauses.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines40-42"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines137,166-168"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines27-29"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "FULL-WAKE-ORDER",
+      "claimEn": "The common full wake order is Mafia, Detective, Reporter, Sniper, Doctor. Reporter is conditional on the attempt having happened.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines35-37"
+        },
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines116-122"
+        },
+        {
+          "sourceId": "GORG-ARTICLE-FRESH",
+          "locator": "lines74-80"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "TG-EXIT-DISCLOSURE",
+      "claimEn": "TG gives a day-vote victim a will and withholds side disclosure until a later status inquiry, while allowing unlimited ordinary challenges. These are source-specific speech/disclosure choices, not silently inherited Classic choices.",
+      "evidence": [
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines32-33"
+        },
+        {
+          "sourceId": "TG-FRESH",
+          "locator": "First ordinary day and defense procedure"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "RECRUITED-DETECTIVE-CONFLICT",
+      "claimEn": "Gorgine site-authored reply on April4,2024 says a recruited person is negative for Detective and positive only for Reporter. This conflicts with TG and the accepted owner choice, so it cannot replace them.",
+      "evidence": [
+        {
+          "sourceId": "GORG-ARCHIVED",
+          "locator": "lines327-334"
+        },
+        {
+          "sourceId": "TG-ARCHIVED",
+          "locator": "lines43-46"
+        },
+        {
+          "sourceId": "GORG-ARTICLE-FRESH",
+          "locator": "lines181-191, actual site-authored reply"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "FRESH-UNLOCK-ONE-OR-TWO",
+      "claimEn": "The linked Gorgine Negotiator role article explicitly allows activation after one or two Mafia have left. Within the selected initial three-Mafia deck, this supports the already accepted lone-Negotiator state as well as the two-survivor state.",
+      "evidence": [
+        {
+          "sourceId": "GORG-NEGOTIATOR-FRESH",
+          "locator": "line45, opening and limitations"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "FRESH-SUCCESS-PUBLIC",
+      "claimEn": "The linked Gorgine Negotiator role article explicitly says moderator announces successful recruitment at night so all players know that a Town player joined Mafia. The same paragraph separately describes public failure.",
+      "evidence": [
+        {
+          "sourceId": "GORG-NEGOTIATOR-FRESH",
+          "locator": "lines62-66, limitations"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "FRESH-REPORTER-EVERY-NIGHT",
+      "claimEn": "The linked Gorgine Reporter role article says Reporter may inquire every night after recruitment, also after a failed request; it denies original-Mafia positives. This corroborates TG recurring activation but does not remove a different source edition or define all target/death limits.",
+      "evidence": [
+        {
+          "sourceId": "GORG-REPORTER-FRESH",
+          "locator": "Sections abilities, strategy and difference from Detective"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    },
+    {
+      "id": "FRESH-REPORTER-TRACKER-CONTRADICTION",
+      "claimEn": "The linked Reporter article contains a sentence assigning Tracker before recruitment or without Negotiator, then states an untriggered Reporter stays ordinary uninformed Town. The scenario FAQ also says ordinary Town. The isolated Tracker sentence must not create an unapproved tracking ability.",
+      "evidence": [
+        {
+          "sourceId": "GORG-REPORTER-FRESH",
+          "locator": "Role identity paragraph versus abilities paragraph"
+        },
+        {
+          "sourceId": "GORG-FAQ-FRESH",
+          "locator": "lines43-45"
+        }
+      ],
+      "authority": "Direct source clause, not an adopted owner-table amendment"
+    }
+  ],
+  "derivedOrUnreachable": [
+    {
+      "id": "D1",
+      "ruleEn": "One attempt for the whole game implies at most one attempt in a night, no failed retry, no repeated-attempt target and no second success.",
+      "factRefs": ["RECRUIT-ONE-ATTEMPT"]
+    },
+    {
+      "id": "D2",
+      "ruleEn": "After that only successful attempt, no subsequent recruitment re-lock needs a rule; a second request is already outside the cap.",
+      "factRefs": ["RECRUIT-ONE-ATTEMPT"]
+    },
+    {
+      "id": "D3",
+      "ruleEn": "Ordinary team shot plus the same team recruitment is unreachable when the request replaces that shot. Do not ask about this collision as a normal profile event.",
+      "factRefs": ["REQUEST-REPLACES-SHOT"]
+    },
+    {
+      "id": "D4",
+      "ruleEn": "The fresh recipient does not join the already completed ordinary team-shot selection that night: the request replaced it and recognition is next night.",
+      "factRefs": ["REQUEST-REPLACES-SHOT", "RECOGNITION-NEXT-NIGHT"]
+    }
+  ],
+  "stillUnderResearch": [
+    {
+      "id": "R1",
+      "topicEn": "Armor exit procedure",
+      "gapEn": "After a day-armor prevented exit, substitute candidate/revote/end-day behavior is not stated.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R2",
+      "topicEn": "Armor notification",
+      "gapEn": "Exact public day message, night-hit public/private notification and timing are not stated.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R3",
+      "topicEn": "Owner once-night mode",
+      "gapEn": "One hit versus one attacked night, Sniper coverage and finite charge handling are not defined by unlimited TG or shared MDS modes.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R4",
+      "topicEn": "Armor transitions",
+      "gapEn": "Day/night dependency and retained resource bookkeeping after conversion must preserve the owner gate while resolving private night exhaustion.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R5",
+      "topicEn": "Doctor quota checkpoint",
+      "gapEn": "The >=8 count checkpoint and fixed-night quota are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R6",
+      "topicEn": "Protection budget and priority",
+      "gapEn": "All-hit versus finite Doctor save, armor priority, saved-target charge and exact expiry are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R7",
+      "topicEn": "Mistaken Sniper target",
+      "gapEn": "The incorrectly selected Town target fate and whether its protection changes Sniper fireback are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R8",
+      "topicEn": "Target and pass restrictions",
+      "gapEn": "Self/team/dead/repeat/pass restrictions and underfilled Doctor choices remain role-specific gaps, apart from two distinct people wording.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R9",
+      "topicEn": "Post-Boss authority",
+      "gapEn": "A last ordinary Mafia can shoot, but authority among multiple non-Boss survivors and no-agreement procedure are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R10",
+      "topicEn": "Source death and result delivery",
+      "gapEn": "Recruiter/source/target death cancellation, private result delivery to a dying actor and refund semantics are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R11",
+      "topicEn": "Recipient consent and canceled cost",
+      "gapEn": "Refusal, dead/self/team invalid selections, cancellation by death and associated attempt/shot costs are not explicit. This does not reopen the known failed-powered-Town cost.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R12",
+      "topicEn": "Reporter policy boundaries",
+      "gapEn": "The exact per-night cap, total-use edition and post-recruiter-death continuation remain separate; the contradictory Tracker sentence cannot be imported.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R13",
+      "topicEn": "Private information and naming",
+      "gapEn": "Public target/recruiter naming, failed recipient knowledge and recognition after intervening deaths are not explicit.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    },
+    {
+      "id": "R14",
+      "topicEn": "Speech and ordinary disclosure",
+      "gapEn": "Night-victim will, durations and adoption of TG status-inquiry disclosure or Classic disclosure are not selected; source-specific clauses can still be described.",
+      "nextActionEn": "Continue exact-edition source research; seek a table choice only if actual sources remain silent or incompatible."
+    }
+  ],
+  "matrix": [
+    {
+      "questionId": "NEG10-P1-01",
+      "directFactRefs": ["DAY-ARMOR-ONE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R1"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-02",
+      "directFactRefs": [],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R1"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-03",
+      "directFactRefs": [],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R2"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-04",
+      "directFactRefs": ["TG-NIGHT-ARMOR-ALL", "MDS-SHARED-ARMOR"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R3"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-05",
+      "directFactRefs": [],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R6"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-06",
+      "directFactRefs": ["TG-DAY-LOSS-SIMPLE", "TG-NIGHT-ARMOR-ALL"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R4"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-07",
+      "directFactRefs": ["GORG-PRIVATE-NIGHT-RECRUIT", "MDS-SHARED-ARMOR", "TG-DAY-LOSS-SIMPLE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R4"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P1-08",
+      "directFactRefs": ["CONVERTS-IMMEDIATELY-ORDINARY", "SAME-NIGHT-SNIPER-CONVERTED"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R4", "R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-01",
+      "directFactRefs": [],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R5"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-02",
+      "directFactRefs": ["DOCTOR-TWO-PEOPLE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R8"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-03",
+      "directFactRefs": ["DOCTOR-SAVES-SNIPER-MAFIA", "DOCTOR-NOT-SNIPER-FIREBACK"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R6"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-04",
+      "directFactRefs": ["SNIPER-TOWN-SELF-EXIT", "DOCTOR-NOT-SNIPER-FIREBACK"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R7"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-05",
+      "directFactRefs": ["SNIPER-BOSS-SPENT", "GORG-BOSS-NIGHT-SAFE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": [],
+      "wholeSubquestionSourceResolved": true
+    },
+    {
+      "questionId": "NEG10-P2-06",
+      "directFactRefs": ["BOSS-SHOT-AUTHORITY", "LAST-ORDINARY-MAFIA-SHOOTS"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R8", "R9"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-07",
+      "directFactRefs": ["DETECTIVE-SINGLE-BOSS-NEGATIVE", "SAME-NIGHT-DETECTIVE-POSITIVE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R8"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-08",
+      "directFactRefs": ["FULL-WAKE-ORDER"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-09",
+      "directFactRefs": [
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "REQUEST-REPLACES-SHOT"
+      ],
+      "derivedOrUnreachableRefs": ["D3"],
+      "stillUnderResearchRefs": ["R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P2-10",
+      "directFactRefs": ["SAME-NIGHT-DETECTIVE-POSITIVE", "FULL-WAKE-ORDER"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-01",
+      "directFactRefs": ["RECRUIT-UNLOCK-INITIAL-LOSS", "RECRUIT-ONE-ATTEMPT", "FRESH-UNLOCK-ONE-OR-TWO"],
+      "derivedOrUnreachableRefs": ["D2"],
+      "stillUnderResearchRefs": [],
+      "wholeSubquestionSourceResolved": true
+    },
+    {
+      "questionId": "NEG10-P3-02",
+      "directFactRefs": ["RECRUIT-ONE-ATTEMPT"],
+      "derivedOrUnreachableRefs": ["D1", "D2"],
+      "stillUnderResearchRefs": ["R8"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-03",
+      "directFactRefs": ["RECRUIT-BOSS-APPROVAL", "REQUEST-REPLACES-SHOT"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R9", "R11"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-04",
+      "directFactRefs": ["REQUEST-REPLACES-SHOT", "RECRUIT-ONE-ATTEMPT"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R11"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-05",
+      "directFactRefs": ["INELIGIBLE-POWERED-TOWN-FAILS", "ATTEMPT-AND-FAILURE-PUBLIC"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R8", "R11", "R13"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-06",
+      "directFactRefs": ["INELIGIBLE-POWERED-TOWN-FAILS", "RECRUIT-ONE-ATTEMPT", "REQUEST-REPLACES-SHOT"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R10", "R11"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-07",
+      "directFactRefs": [
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-DETECTIVE-POSITIVE",
+        "REPORTER-STARTS-ATTEMPT",
+        "REPORTER-RECRUITMENT-PREDICATE"
+      ],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": [],
+      "wholeSubquestionSourceResolved": true
+    },
+    {
+      "questionId": "NEG10-P3-08",
+      "directFactRefs": [
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "DOCTOR-SAVES-SNIPER-MAFIA",
+        "CONVERTS-IMMEDIATELY-ORDINARY"
+      ],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R6", "R10", "R11"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-09",
+      "directFactRefs": ["RECOGNITION-NEXT-NIGHT", "REQUEST-REPLACES-SHOT"],
+      "derivedOrUnreachableRefs": ["D4"],
+      "stillUnderResearchRefs": ["R13"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-10",
+      "directFactRefs": [
+        "REPORTER-STARTS-ATTEMPT",
+        "REPORTER-NO-ATTEMPT-NO-POWER",
+        "REPORTER-LIMIT-CONFLICT",
+        "FRESH-REPORTER-EVERY-NIGHT",
+        "FRESH-REPORTER-TRACKER-CONTRADICTION"
+      ],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R12"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-11",
+      "directFactRefs": ["REPORTER-RECRUITMENT-PREDICATE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R8"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-12",
+      "directFactRefs": ["REPORTER-RECRUITMENT-PREDICATE", "FULL-WAKE-ORDER"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-13",
+      "directFactRefs": ["ATTEMPT-AND-FAILURE-PUBLIC", "RECOGNITION-NEXT-NIGHT", "FRESH-SUCCESS-PUBLIC"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R13"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-14",
+      "directFactRefs": [
+        "FULL-WAKE-ORDER",
+        "CONVERTS-IMMEDIATELY-ORDINARY",
+        "SAME-NIGHT-DETECTIVE-POSITIVE",
+        "SAME-NIGHT-SNIPER-CONVERTED",
+        "DOCTOR-SAVES-SNIPER-MAFIA"
+      ],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R6", "R10"],
+      "wholeSubquestionSourceResolved": false
+    },
+    {
+      "questionId": "NEG10-P3-15",
+      "directFactRefs": ["TG-EXIT-DISCLOSURE"],
+      "derivedOrUnreachableRefs": [],
+      "stillUnderResearchRefs": ["R14"],
+      "wholeSubquestionSourceResolved": false
+    }
+  ],
+  "boundedReferenceGuide": {
+    "canProceedWithoutOwnerAnswer": true,
+    "purposeEn": "Explain the known source clauses and exact version differences for lookup while research continues.",
+    "proposedTitle": {
+      "fa": "مذاکره: قواعد مستند و تفاوت نسخه‌ها",
+      "en": "Negotiation: sourced rules and edition differences"
+    },
+    "proposedSummary": {
+      "fa": "مرور ترتیب شب، جذب و استعلام‌ها با ارجاع به منبع و حفظ تفاوت نسخه‌ها.",
+      "en": "Look up night order, recruitment and inquiry clauses with their sources and edition differences."
+    },
+    "precedent": "src/data/guides/rofagha-capo-reference.ts and its source-reference entry without app setup",
+    "safeContents": [
+      "night-order",
+      "one-attempt",
+      "fixed-deck-unlock",
+      "immediate-conversion",
+      "recognition",
+      "doctor-sniper",
+      "boss",
+      "reporter-predicate",
+      "reporter-trigger",
+      "announcements",
+      "armor-versions",
+      "owner-choices"
+    ],
+    "boundedExamplePlansEn": [
+      "Three initial Mafia all alive versus one or two exits: only the latter opens recruitment in the fixed deck.",
+      "TG successful recruitment: ordinary-Mafia conversion and positive Detective that night, with team recognition the next night.",
+      "TG Sniper targets a converted Mafia and Doctor protects that Mafia: the save prevents that source-defined shot.",
+      "Gorgine ineligible powered-Town request: one attempt spent, no team shot, public failure and Reporter unlock with a negative failed-target inquiry.",
+      "Original Boss versus recruited player: Reporter negative for the original Boss and positive for recruited player; Detective Boss exception kept distinct."
+    ],
+    "exclusionsEn": [
+      "No Set up game action, bundled ScenarioDefinition, preset/dealing, automatic effects or complete-playable support label.",
+      "No blended Armored mode, Tracker ability or invented refusal/death/target/consumption rules.",
+      "No same-night actor-death example requiring an unverified outcome; no invented full-round or full-game example.",
+      "No new release/catalog commitment or physical/human acceptance claim."
+    ],
+    "acceptanceBeforePublishingEn": [
+      "Original bilingual summaries with each rule reference resolving to the exact source.",
+      "Independent review checks source boundaries, owner overrides and examples against the source registry.",
+      "Verify English/Persian guide navigation and offline loading on the locally built artifact.",
+      "Preserve reference-only presentation and existing data/guide pinning contracts."
+    ],
+    "engineeringUIEditsByChild": false
+  },
+  "sources": [
+    {
+      "id": "TG-ARCHIVED",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "capturePath": ".local-work/research-first-private/tg-negotiation.json",
+      "originalAccessDate": "2026-12-01",
+      "rereadDate": "2026-12-29",
+      "readScope": "All 96 lines of captured article text, including opening, procedures, all role clauses and the commentary boundary",
+      "numberedRereadPath": ".local-work/research-2026-12-29/negotiation/tg-archived-numbered.txt",
+      "limits": "Publisher of its own implementation; not proof of every TV season or the owner adaptation. No new remote read by this child.",
+      "captureSha256": "341347ded973abaa6598e409917f192edfd5140ffab9fbee09e14c16b6ce37d6"
+    },
+    {
+      "id": "GORG-ARCHIVED",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "capturePath": ".local-work/research-first-verification-private/doc-GORG-NEGOTIATOR.txt",
+      "originalAccessDate": "2026-12-01",
+      "rereadDate": "2026-12-29",
+      "readScope": "All 473 lines of captured page; rules/FAQ at lines45-185 and actual site-authored inquiry reply at lines327-334 distinguished from unrelated footer/comments",
+      "numberedRereadPath": ".local-work/research-2026-12-29/negotiation/gorg-archived-numbered.txt",
+      "limits": "Platform-specific guide with internal Doctor/Reporter differences; not a universal TV rule. No new remote read by this child.",
+      "captureSha256": "56fdb23b442cd3c8dc98b3ab5eb078e2641da7e6bbaba490b89db2f9d65128d7"
+    },
+    {
+      "id": "MDS-ARCHIVED",
+      "url": "https://www.youtube.com/watch?v=Tfkc9G1FdoQ",
+      "capturePath": ".local-work/research-first-private/video-Tfkc9G1FdoQ.json",
+      "originalAccessDate": "2026-12-01",
+      "rereadDate": "2026-12-29",
+      "readScope": "All 39 captured caption segments from3.919 to105.880seconds",
+      "numberedRereadPath": ".local-work/research-2026-12-29/negotiation/mds-archived-numbered.txt",
+      "limits": "Independent MDS GAMES teaching captions; audio and card visuals not checked. No new remote read by this child.",
+      "captureSha256": "a13f93b1557faffd88095a19670a3b9e9e629adefaf9e2beefd43a0a49dbca71"
+    },
+    {
+      "id": "TG-FRESH",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "capturePath": ".local-work/research-2026-12-29/negotiation/tgmafia-article-visible.txt",
+      "retrievedBy": "Root agent through the live in-session browser",
+      "capturedOn": "2026-12-29",
+      "independentlyReadBy": "negotiation_sources child agent",
+      "readScope": "All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "captureBytes": 11079,
+      "captureSha256": "40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b",
+      "limits": "Actual root browser-visible body capture, not a child remote navigation. Generic cross-scenario commentary is not silently applied to the chosen owner table."
+    },
+    {
+      "id": "GORG-ARTICLE-FRESH",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "capturePath": ".local-work/research-2026-12-29/negotiation/gorgine-role-article-visible.txt",
+      "retrievedBy": "Root agent through the live in-session browser",
+      "capturedOn": "2026-12-29",
+      "independentlyReadBy": "negotiation_sources child agent",
+      "readScope": "Scenario rule body lines18-98 and actual publisher inquiry comment lines181-191; navigation/footer are not rule evidence",
+      "captureBytes": 19523,
+      "captureSha256": "545222027bcdc79a81fefee0742930cc7b482f99773e0df7a8e7fbfbe32b8977",
+      "limits": "Actual root browser-visible body capture, not a child remote navigation. Generic cross-scenario commentary is not silently applied to the chosen owner table."
+    },
+    {
+      "id": "GORG-FAQ-FRESH",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "capturePath": ".local-work/research-2026-12-29/negotiation/gorgine-all-faq-visible.txt",
+      "retrievedBy": "Root agent through the live in-session browser",
+      "capturedOn": "2026-12-29",
+      "independentlyReadBy": "negotiation_sources child agent",
+      "readScope": "All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "captureBytes": 15670,
+      "captureSha256": "4e4fab72f2d4d8c0cf5f7c07bc427662d01f0b78978b9d04078526fb0375d4a0",
+      "limits": "Actual root browser-visible body capture, not a child remote navigation. Generic cross-scenario commentary is not silently applied to the chosen owner table."
+    },
+    {
+      "id": "GORG-NEGOTIATOR-FRESH",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "capturePath": ".local-work/research-2026-12-29/negotiation/gorgine-negotiator-role-visible.txt",
+      "retrievedBy": "Root agent through the live in-session browser",
+      "capturedOn": "2026-12-29",
+      "independentlyReadBy": "negotiation_sources child agent",
+      "readScope": "All role article paragraphs, including limitations, success/failure announcements and scenario attribution, lines27-97; footer is not rule evidence",
+      "captureBytes": 11854,
+      "captureSha256": "f80e4d1ad077fedbb97a8ccadba44ac1a87063f3e5c34fffae8802ba1548a0e4",
+      "limits": "Actual root browser-visible body capture, not a child remote navigation. Generic cross-scenario commentary is not silently applied to the chosen owner table."
+    },
+    {
+      "id": "GORG-REPORTER-FRESH",
+      "url": "https://gorgine.com/roles/journalist/",
+      "capturePath": ".local-work/research-2026-12-29/negotiation/gorgine-reporter-role-visible.txt",
+      "retrievedBy": "Root agent through the live in-session browser",
+      "capturedOn": "2026-12-29",
+      "independentlyReadBy": "negotiation_sources child agent",
+      "readScope": "Complete role article body through conclusion, including the contradictory pre-negotiation Tracker sentence and ordinary-Town paragraph; root-captured body independently read by child",
+      "captureBytes": 10599,
+      "captureSha256": "430e00a8dbc1610fb52a5e98608e20a50ff61fa793ce7224e2a76fb38036ae55",
+      "limits": "Actual root browser-visible body capture, not a child remote navigation. Generic cross-scenario commentary is not silently applied to the chosen owner table."
+    }
+  ],
+  "authority": "Source-specific findings, not accepted owner-table amendments. The historical questionnaire stays frozen; research continues on its genuinely remaining clauses."
+}

@@ -28,6 +28,8 @@ Later on 2026-12-01, after the internal packet was prepared, the user explicitly
 
 On 2026-12-02, the user requested practical language for real use instead of a test appearance, and asked to continue source verification, guides and definitions with subagents. The general test banner is removed. Scenario-specific manual/physical-card support and actual data limits remain clear. Updates to the same live site remain authorized after verification, through the existing free manual Pages path with build/test CI off. Historical test evidence and unperformed full-release acceptance are preserved.
 
+On December 29, 2026, the owner replaced the large response-batch approach with source-first work using agents. Research transcripts, rulebooks, creator clarifications and relevant played examples before asking the owner another question. This changes execution order, not product scope, cost, accepted rules or release commitments. A genuine unresolved table/edition choice still needs an answer; a source gap is not permission to invent one.
+
 ## Recovered baseline
 
 The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.

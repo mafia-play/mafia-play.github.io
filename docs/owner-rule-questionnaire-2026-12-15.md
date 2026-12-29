@@ -1,5 +1,7 @@
 # Remaining owner-rule questionnaire
 
+Current instruction, December 29, 2026: research the answers with agents before asking another large batch. This document remains the December 15 coverage snapshot. It is not a current request to answer every item. Read [the source-first findings and remaining research](source-first-rule-review-2026-12-29.md); already sourced clauses and accepted choices must not be asked again.
+
 Prepared December 15, 2026, America/Los_Angeles, against source `21cbb6b`. The owner requested Negotiation's three pending packages and every other remaining question in one reply batch. This supersedes the temporary instruction to defer questions while the owner was unavailable.
 
 The [localized questionnaire data](../research/owner-rule-questionnaire-2026-12-15.json) is the complete batch. Its Persian question strings are response material, not engineering prose. The original [number-to-ID map](../research/user-questionnaire-map-2026-11-23.json), eight registered review bundles and [current selector](../src/features/catalog/questionReviews.ts) remain unchanged. Preparation IDs and short response aliases do not replace original question IDs.

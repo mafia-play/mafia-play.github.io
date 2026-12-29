@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { oneNightBaseGuideEntry } from '../data/guides/one-night-base-guide';
 import { rofaghaCapoReferenceEntry } from '../data/guides/rofagha-capo-reference';
+import { negotiationSourceReferenceEntry } from '../data/guides/negotiation-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -30,13 +31,32 @@ const guides = [
     sources: entry.sources,
     kind: 'physical' as const,
   })),
-  {
-    id: rofaghaCapoReferenceEntry.id,
-    name: rofaghaCapoReferenceEntry.guide.title,
-    guide: rofaghaCapoReferenceEntry.guide,
-    sources: rofaghaCapoReferenceEntry.sources,
+  ...[
+    {
+      entry: rofaghaCapoReferenceEntry,
+      label: { fa: 'مرجع نقش‌ها و روز اول', en: 'Role and day-one reference' },
+      summary: {
+        fa: 'نقش‌ها و روال روز اول را از همین منبع بخوان. پیش از اجرای یک بازی کامل، قواعد نامشخص رای‌گیری، شب و پایان بازی را روشن کن.',
+        en: 'Read this source’s roles and day-one procedure. Before running a full game, settle its missing voting, night and ending rules.',
+      },
+    },
+    {
+      entry: negotiationSourceReferenceEntry,
+      label: { fa: 'مرجع مذاکره', en: 'Negotiation source reference' },
+      summary: {
+        fa: 'جذب، استعلام و ترتیب شب را با مثال و نام نسخه بخوان. انتخاب‌های ثبت‌شده مافیابازی از تفاوت منابع جدا هستند؛ برای اجرای کامل، برخوردهای نامشخص همان میز باید روشن شوند.',
+        en: 'Read recruitment, inquiries and night order through examples and named editions. Accepted Mafia Play choices stay separate from source differences; a full session also needs its remaining interaction rules.',
+      },
+    },
+  ].map(({ entry, label, summary }) => ({
+    id: entry.id,
+    name: entry.guide.title,
+    guide: entry.guide,
+    sources: entry.sources,
     kind: 'reference' as const,
-  },
+    referenceLabel: label,
+    referenceSummary: summary,
+  })),
 ];
 
 export function BundledScenarioGuides({ navigate }: { navigate: (path: string) => void }) {
@@ -97,19 +117,14 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
       <p>
         <Badge>
           {current.kind === 'reference'
-            ? t('مرجع نقش‌ها و روز اول', 'Role and day-one reference')
+            ? t(current.referenceLabel.fa, current.referenceLabel.en)
             : current.kind === 'physical'
               ? t('بازی با کارت فیزیکی', 'Physical-card play')
               : t('گردانندگی دستی', 'Manual moderation')}
         </Badge>
       </p>
       {current.kind === 'reference' ? (
-        <p>
-          {t(
-            'نقش‌ها و روال روز اول را از همین منبع بخوان. پیش از اجرای یک بازی کامل، قواعد نامشخص رای‌گیری، شب و پایان بازی را روشن کن.',
-            'Read this source’s roles and day-one procedure. Before running a full game, settle its missing voting, night and ending rules.',
-          )}
-        </p>
+        <p>{t(current.referenceSummary.fa, current.referenceSummary.en)}</p>
       ) : current.kind === 'physical' ? (
         <p>
           {t(

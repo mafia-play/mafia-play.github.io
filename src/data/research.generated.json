@@ -124,20 +124,22 @@
         "تغییر تیم در شب مذاکره پیش از استعلام و شلیک تک‌تیرانداز معتبر است؛ آشنایی با تیم در شب بعد انجام می‌شود. [CORE-MP-NEGOTIATION، نحوه اجرای مذاکره]",
         "چالش محدودیت تعداد ندارد. یک مدافع حق تارگت/کاور دارد؛ دو مدافع با هم گفت‌وگو می‌کنند؛ برای سه نفر فقط دفاع مقرر است. دو مدافع حق رای به هم ندارند. [CORE-MP-NEGOTIATION، روند روز]",
         "نامشخص، استخراج نشده",
-        "مذاکره وقتی قابل استفاده است که مذاکره‌کننده و فقط یک هم‌تیمی باقی باشند؛ با تایید رئیس جایگزین شات می‌شود. [CORE-MP-NEGOTIATION، قابلیت مذاکره]",
+        "در مافیا پرشین، مذاکره‌کننده و یک هم‌تیمی باید زنده باشند؛ با تایید رئیس، درخواست جای شات همان شب است. نقش‌نامه گرگینه از خروج یک یا دو مافیا و یک تلاش در کل بازی می‌گوید؛ FAQ همان سایت شکست روی شهروند نقش‌دار را بدون بازگشت فرصت می‌داند. این تفاوت با اجازه تنهاییِ میز پذیرفته‌شده مافیابازی، جدا ثبت می‌شود. [CORE-MP-NEGOTIATION؛ NEG29-GORG-NEGOTIATOR]",
         "بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست",
         "نامشخص، استخراج نشده",
         "در شب مذاکره، نقش‌های دیگر از جمله پزشک همچنان بیدار می‌شوند. سمت حذف روز بلافاصله خوانده نمی‌شود. [CORE-MP-NEGOTIATION، نکات اجرایی]",
-        "گردکردن تعداد تیر، بهای مذاکره ناموفق، ترکیب دقیق تعدادهای مختلف، نصاب و تساوی همچنان نیازمند سند نسخه‌اند.",
+        "بهای تلاش ناموفق در راهنمای گرگینه روشن است: فرصت یگانه برنمی‌گردد و آن شب شات معمول ندارند. این پاسخ، لغو ناشی از مرگ عامل یا هدف، رضایت هدف یا قواعد حالت زره یک‌بارِ میز مالک را تعیین نمی‌کند. نتیجه منفی جذب‌شده برای کارآگاه در پاسخ گرگینه با مثبت مافیا پرشین و انتخاب مالک تفاوت دارد. [NEG29-GORG-NEGOTIATOR؛ NEG29-GORG-REPORTER؛ CORE-MP-NEGOTIATION]",
         "برآورد تحریری متوسط تا بالا: تغییر تیم و تعامل نجات/شلیک",
         "پژوهشی؛ دستی پیشنهادی؛ خودکار تایید نشده",
         "استخراج نشده",
-        "شرح نسخه منبع؛ هنوز اعتبارسنجی کامل نشده",
+        "مقاله مافیا پرشین، متن اصلی گرگینه و هر ده FAQ بازشده و دو نقش‌نامه مرتبط دوباره خوانده شدند. نقش‌نامه خبرنگار هم فعالیت پس از درخواست ناموفق را می‌گوید؛ جمله ردگیریِ پیش از مذاکره با بخش شهروند ساده همان متن ناسازگار است و قدرت تازه‌ای از آن ساخته نمی‌شود. مرجع همراه برنامه، بندهای منبع‌دار و انتخاب‌های ثبت‌شده مالک را جدا توضیح می‌دهد؛ سناریوی کامل قابل شروع یا اجرای خودکار تازه‌ای اعلام نشده است. [NEG29-GORG-NEGOTIATOR؛ NEG29-GORG-REPORTER]",
         "اجرا نشده"
       ],
       "sourceIds": [
         "P04",
-        "CORE-MP-NEGOTIATION"
+        "CORE-MP-NEGOTIATION",
+        "NEG29-GORG-NEGOTIATOR",
+        "NEG29-GORG-REPORTER"
       ],
       "url": "https://tgmafia.com/mafia-scenario/salamat-mozakere/",
       "support": "research"
@@ -301,24 +303,25 @@
         "نقش‌ها در Roles",
         "نامشخص، استخراج نشده",
         "نامشخص، استخراج نشده",
-        "نامشخص، استخراج نشده",
-        "نامشخص، استخراج نشده",
-        "دو متهم هرکدام دو نوبت یک‌دقیقه‌ای دارند؛ سپس بازپرس حق لغو دارد. اگر ادامه دهد، دیگران اجباری و فردبه‌فرد رای می‌دهند؛ متهمان بی‌رای‌اند. [CORE-MP-BAZPORS، روند بازپرسی]",
+        "ترتیب فراخوان در مقاله ویجیاتو: محقق، تیم مافیا، شیاد، کارآگاه، اسنایپر، پزشک و بازپرس. این فهرست، ترتیب کامل حل اثرها نیست. [F29-VIGIATO-BAZPORS، ترتیب بیدارشدن]",
+        "در ویجیاتو، آشنایی جذب‌شده با تیم همان شب است و سوداگری ناموفق هم قربانی مافیا را برنمی‌گرداند. تقدم همه تبدیل‌ها، استعلام‌ها، نجات و مرگ‌ها از ترتیب فراخوان ساخته نمی‌شود. تعارض زمان ملاقات در دو بند مافیا پرشین با این منبع حذف نشده است. [F29-VIGIATO-BAZPORS؛ CORE-MP-BAZPORS]",
+        "دو شرح جدا حفظ می‌شوند: مافیا پرشین دو نوبت یک‌دقیقه‌ای و متهمان بی‌رای را شرح می‌دهد؛ ویجیاتو دو نوبت سی‌ثانیه‌ای، منع لایک/دیس‌لایک هنگام دفاع و رای اجباری به یکی از دو نام را می‌گوید. این دو متن یک قرارداد واحد نیستند؛ تساوی بازپرسی در هر شرح با همان منبع خوانده می‌شود. [CORE-MP-BAZPORS؛ F29-VIGIATO-BAZPORS]",
         "بیشترین رای بازپرسی موجب خروج و اعلام سمت است؛ تساوی بدون حذف است. این قاعده به رای عادی تعمیم داده نمی‌شود. [CORE-MP-BAZPORS، روند بازپرسی]",
         "بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست",
         "بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست",
-        "نامشخص، استخراج نشده",
-        "مرگ شبانه بازپرس، جلسه و فرصت تصمیم او برای ادامه/لغو را حذف نمی‌کند، مشروط به زنده‌بودن هر دو متهم. [CORE-MP-BAZPORS، روند بازپرسی]",
-        "زمان ملاقات عضو خریده‌شده در بخش سوداگری همان شب، ولی در شرح رئیس شب بعد است؛ تعارض پابرجاست. هزینه خرید ناموفق، تقدم مرگ‌ها و رای عادی تصریح نشده‌اند.",
+        "ویجیاتو برابری تعداد مافیا و شهر را برد مافیا می‌داند. این یک بند پایان است، نه جدول کامل برد شهر، صفرشدن هم‌زمان یا زمان بررسی پس از همه اثرها. [F29-VIGIATO-BAZPORS، نکات نقش‌ها]",
+        "ویجیاتو صریح است: مرگ شبانه بازپرس، عملیات ثبت‌شده را لغو نمی‌کند؛ با تیرخوردن یکی از دو نامزد، فرصت برمی‌گردد؛ اما لغو داوطلبانه در نیم‌روز سهم را برنمی‌گرداند. این سه شاخه جدا از انتخاب مرده یا همه علت‌های مرگ‌اند. [F29-VIGIATO-BAZPORS، نکات نقش‌ها]",
+        "ویجیاتو هزینه سوداگری ناموفق را از دست‌رفتن قربانی بدون جایگزین می‌گوید و رئیس تنها را مجاز به فداکردن خود می‌داند. خود مقاله در بخش محقق بین خروج روزانه و خروج روز یا شب ناسازگار است؛ این تعارض و اختلاف زمان ملاقات در مافیا پرشین باقی‌اند. قواعد رای عادی، همه حقوق متهمان، لغو مرگ‌ها و اثرهای زنجیره‌ای هنوز کامل نیستند. [F29-VIGIATO-BAZPORS؛ CORE-MP-BAZPORS]",
         "برآورد تحریری بالا: بازپرسی و رای ویژه، سوداگری و اتصال محقق",
         "پژوهشی؛ دستی پیشنهادی؛ خودکار تایید نشده",
         "استخراج نشده",
-        "منبع تفصیلی بازخوانی شد؛ تعارض درون‌متنی سوداگری حفظ شد. قواعد بازپرسی از قواعد رای عمومی تفکیک شده‌اند.",
+        "متن کامل مقاله، جدول نقش‌ها و هر سه FAQ قابل مشاهده ویجیاتو خوانده شدند. ده بند مشخص به پرونده اضافه می‌شوند؛ منابع ثانویه، دفترچه طراح و نسخه‌های دیگر یکی فرض نمی‌شوند. این بررسی، سناریوی کامل اجرایی یا قبولی خودکار اعلام نمی‌کند. [F29-VIGIATO-BAZPORS]",
         "اجرا نشده"
       ],
       "sourceIds": [
         "P08",
-        "CORE-MP-BAZPORS"
+        "CORE-MP-BAZPORS",
+        "F29-VIGIATO-BAZPORS"
       ],
       "url": "https://tgmafia.com/mafia-game/mafia-scenario/bazpors/",
       "support": "research"
@@ -335,19 +338,19 @@
         "نقش‌ها در Roles",
         "نامشخص، استخراج نشده",
         "درس رفقا روز اول را شرح می‌دهد: انتخاب دو نماینده، خواب نیمروزی برای رای خیانت، سپس معرفی هدف‌ها و دفاع. مین‌گذار در شب اول بازی بیدار می‌شود، اما روند کامل شروع، معارفه و همه اکشن‌های آن از این متن تعیین نمی‌شود. [REP-ROFAGHA-NATIVE-20261202، 06:45-07:37 و 12:24-14:19]",
+        "در نمونه شب فعال درس دن، مین‌گذار، مافیا و هکر، محافظ، وکیل، پزشک و راهنما/گیرنده فراخوانده می‌شوند؛ سپس مین و انتخاب فدایی بررسی می‌شوند. این نمونه مشاهده‌شده، به‌تنهایی جدول کامل تقدم همه اثرها و شب‌های بعد نیست. [F29-REP-DON-PRIMARY، 39:16-43:26]",
         "نامشخص، استخراج نشده",
+        "رفقا انتخاب اول در جهت صحبت و انتخاب دوم در جهت برگشت را شرح می‌دهد. توضیح پایانی دن می‌گوید تساوی دقیق دو نفر در صدر دور اول، هر دو را نماینده می‌کند؛ با بیش از دو هم‌رای، میان همان افراد دوباره رای می‌گیرند. رئیس اگر خودش نماینده باشد، خیانت را روی نمایندگی خودش نمی‌گذارد. این حکم، منع عمومی خودرای یا حکم همه تساوی‌های خروج نیست. [REP-ROFAGHA-NATIVE-20261202؛ F29-REP-DON-PRIMARY، 1:13:14-1:13:23 و 1:17:52-1:18:21]",
+        "دن در روز اول ده‌نفره چهار رای خروج اعلام می‌کند؛ در نمونه 38:23-38:45، سه رای یک نامزد و دو رای به‌علاوه خیانت نامزد دیگر هر دو سه می‌شوند و کسی خارج نمی‌شود. در پنج زنده، دو رای دفاع و سپس دو رای خروج تک‌مدافع گفته می‌شود. پاسخ رفقا برای روز دوم به بعد تا هشت زنده، چهار رای دفاع و امکان رای به هر دو نامزد را می‌گوید. این نقاط، فرمول کامل همه تعدادها و حقوق مدافعان نیستند. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
+        "دن ناتوی یک‌بارمصرف کل تیم را جای شات و خنثی‌سازی یک‌بار را همراه شات می‌گوید. پزشک دن دو خودنجات دارد؛ پزشک رفقا یکی دارد. پاسخ رفقا، مصرف وکیل را به رسیدن هدف به دفاع پیوند می‌دهد. در توضیح دن، مرگ شبانه هدف اجازه انتخاب تازه وکیل در شب بعد را می‌دهد. تمام هزینه‌های خطا و هدف نامعتبر از این بندها نتیجه نمی‌شوند. [F29-REP-DON-PRIMARY، 1:12:38-1:13:09 و 1:14:48-1:15:06 و 1:16:32-1:17:16؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
+        "در پاسخ رفقا، مین با خروج مین‌گذار باقی می‌ماند؛ فقط شب اول گذاشته می‌شود و جابه‌جایی ندارد. نجات دکتر، فعال‌شدن همان شب را متوقف می‌کند ولی مین برای شب دیگر می‌ماند. در توضیح دن، با وجود نجات هم انفجار و فدایی مافیا برقرارند؛ سرنوشت خود هدف نجات‌یافته در همان جمله کامل نیست. هک راهنما در پاسخ رفقا لغو بی‌خبر عمل است، نه وارونه‌شدن استعلام؛ راوی همچنان انتخاب همه را می‌گیرد. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
         "نامشخص، استخراج نشده",
-        "رفقا: انتخاب نماینده اول با معرفی یک نام از ابتدای صحبت به انتها و انتخاب دوم با همان روش در جهت برگشت؛ هر بار بیشترین رای ملاک است. رای خیانت در خواب نیمروزی، پیش از اعلان هدف‌ها و بدون دانستن آن‌ها، یک رای به هدف نماینده منتخب اضافه یا از آن کم می‌کند. بعد، هدف‌ها می‌توانند کاور بدهند و سپس خود دفاع کنند. جمله پایانی زیرنویس درباره اجبار رای آسیب‌دیده است و مجوز رد کردن کل رای‌گیری تلقی نمی‌شود. [REP-ROFAGHA-NATIVE-20261202، 12:24-14:19]",
-        "رفقا حداقل رای لازم برای خروج را نام می‌برد ولی عدد یا مخرج آن را نمی‌دهد؛ تساوی، خودرای، هدف مشترک، کف رای خیانت و حقوق نماینده اول در انتخاب دوم کامل نیستند. قاعده قبلی انتخاب دو نفرِ مساوی یا تکرار میان بیش از دو نفر، متعلق به شرح مافیا پرشین است و از درس رفقا نتیجه نمی‌شود. [REP-ROFAGHA-NATIVE-20261202، 12:24-14:19؛ CORE-MP-REPRESENTATIVE]",
-        "رفقا: ناتویی یک فرصت مشترک کل تیم است و با خروج دن از بین نمی‌رود؛ یاغی یا هکر هم می‌توانند آن را به کار ببرند. شات خنثیِ دن یک فرصت شخصی است. پزشک هر شب یک نجات و در کل بازی فقط یک خودنجات دارد؛ وکیل یک فرصت دارد. این یک خودنجات با دو خودنجاتِ رکورد پزشک در شرح مافیا پرشین متفاوت است؛ رکورد نقش آن نسخه جایگزین نشده است. شرط حدس غلط، همه مصرف‌های ناموفق و محدودیت‌های کامل هدف تعیین نشده‌اند. [REP-ROFAGHA-NATIVE-20261202، 02:04-03:01 و 05:57-06:24 و 08:18-08:36؛ CORE-MP-REPRESENTATIVE]",
-        "رفقا: هکر مسیر جهت‌دار اکشن شهروند X روی شهروند Y را می‌سوزاند، نه همه اکشن‌های هر دو نفر؛ مثال‌ها نجات و زره‌اند. مینِ نصب‌شده شب اول با حمله مافیا و نجات‌ندادن پزشک فعال می‌شود؛ پایان همان شب دن، یا در نبود او یاغی، فدایی را تعیین می‌کند و هدف مین و فدایی روز بعد با هم خارج می‌شوند. شات خنثی دن مین را فعال نمی‌کند، اما مصرف و ادامه مین پس از آن روشن نیست. راهنما به گیرنده شهروند امکان استعلام می‌دهد: دن منفی و یاغی/هکر مثبت؛ با انتخاب اشتباه مافیا، هویت راهنما به همان فرد گفته می‌شود و در همان حالت ناتویی راهنما منع شده است. یاغی پس از خروج دن یا هکر ترور می‌شود؛ محافظ و گیرنده زره او از این ترور در امان‌اند. شات تیم، چندهدفه، جانشین در نبود دن و یاغی، زمان دقیق زره و ترتیب کامل برخوردها حل نشده‌اند. [REP-ROFAGHA-NATIVE-20261202، 03:25-05:06 و 06:45-07:37 و 08:59-10:59]",
-        "نامشخص، استخراج نشده",
-        "نامشخص، استخراج نشده",
-        "اختلاف نسخه‌ها حفظ می‌شود: رفقا یک خودنجات پزشک و جلوگیری از فعال‌شدن مین با نجات پزشک را می‌گوید؛ شرح مافیا پرشین دو خودنجات و باقی‌ماندن تلفات مین با نجات را دارد. ناتویی مشترک ده‌نفره رفقا به معنای همان نقش مستقل دک دوازده‌نفره نیست. روایت‌های ناتو، سرباز و سوداگری در پرونده قبلی باید با منبع خود بمانند. اعلان فایل به‌روزرسانی پست 228 سند خواندن PDF یا حل این اختلاف‌ها نیست. [REP-ROFAGHA-NATIVE-20261202؛ CORE-MP-REPRESENTATIVE؛ CORE-ROFAGHA-REP-PDF]",
+        "هر دو آموزش مهلت ترور یاغی را پیش از رای اول می‌دانند و ترور بلافاصله شب می‌آورد. دن برای خروج خود وکیل، اعتبار وکالت ثبت‌شده را فقط روز بعد نگه می‌دارد. انتخاب تکراری محافظ و خروج تنهای یاغی مقابل فرد محافظت‌شده در همان شرح می‌آیند. همه شرط‌های مرگ محافظ یا افشای عمومی از این چند بند ساخته نمی‌شوند. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
+        "اختلاف‌ها صریح‌اند: پزشک دن دو خودنجات و رفقا یکی؛ نجات پزشک در رفقا جلوی فعال‌شدن همان شب مین را می‌گیرد ولی در دن انفجار و فدایی را نمی‌گیرد. دو پاسخ خود رفقا درباره مین جلوی مافیا هم ناسازگارند: خنثی‌شدن خودکار در برابر فعال‌شدن با شات عادی به هم‌تیمی. تقدم اصلاح آن‌ها معلوم نیست. عبارت یک شب در میان راهنما در کپشن دن نیز میان تقویم استفاده و منع تکرار هدف مبهم می‌ماند. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
         "برآورد تحریری بالا: رای چندمرحله‌ای، بلاک زوجی و مین",
         "پژوهشی؛ دستی پیشنهادی؛ خودکار تایید نشده",
         "استخراج نشده",
-        "متن کامل زیرنویس خودکار درس رفقا خوانده شده و پروفایل ده‌نفره آن جدا ثبت است؛ این شاهد صوت تاییدشده، قاعده‌نامه PDF خوانده‌شده، سناریوی کامل قابل شروع یا اجرای خودکار نیست. نصاب خروج، تساوی‌ها، قواعد روزهای بعد، ترتیب کامل شب، برخورد مرگ و برد هنوز به منبع یا انتخاب صریح همان میز نیاز دارند. سوابق قدیمی، نقش‌ها و وضعیت پرسش‌های اصلی ۷۶ تا ۸۳ حفظ شده‌اند. [REP-ROFAGHA-NATIVE-20261202]",
+        "تمام ۸۳۴ ردیف زیرنویس خودکار ایونت آموزشی دن و هجده پاسخ نمایان حساب رفقا در رشته‌های انتخابی خوانده و جدا بررسی شدند. PDF به‌روزرسانی پست 228 همچنان دریافت و خوانده نشده است. صدا و همه تصاویر تایید مستقل ندارند. بندهای دقیق رای و نقش‌ها روشن‌ترند، ولی فرمول همه تعدادها، بعضی حق‌رای‌ها، هزینه خطا، تقدم مرگ و جدول پایان هنوز کامل نیستند؛ سناریوی قابل شروع یا خودکار تازه‌ای اعلام نشده است. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]",
         "اجرا نشده"
       ],
       "sourceIds": [
@@ -357,7 +360,9 @@
         "CORE-MP-REPRESENTATIVE",
         "CORE-ROFAGHA-REP-VIDEO",
         "CORE-ROFAGHA-REP-PDF",
-        "REP-ROFAGHA-NATIVE-20261202"
+        "REP-ROFAGHA-NATIVE-20261202",
+        "F29-REP-DON-PRIMARY",
+        "F29-REP-ROFAGHA-CREATOR-REPLIES"
       ],
       "url": "https://tgmafia.com/mafia-game/mafia-scenario/namayande/",
       "support": "research"
@@ -8961,6 +8966,122 @@
       "artifactBytes": 10960
     },
     {
+      "id": "NEG29-GORG-NEGOTIATOR",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "title": "Gorgine linked Negotiator role article",
+      "relationship": "Source platform role article, linked from its Negotiation guide",
+      "accessedAt": "2026-12-29",
+      "access": "Visible source text read in the in-session browser, with independently checked captures",
+      "reviewedScope": "Complete visible role article, including unlock after one or two Mafia departures, one attempt and public success/failure announcements.",
+      "limits": "The linked role article supports public success/failure and one-or-two Mafia exits, but its Armored eligibility differs from Mafia Persian and the accepted owner gate. No recipient-refusal or actor-death rule is supplied.",
+      "artifactSha256": "f80e4d1ad077fedbb97a8ccadba44ac1a87063f3e5c34fffae8802ba1548a0e4",
+      "artifactBytes": 11854,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true,
+      "publisher": "Gorgine",
+      "sourceDate": "2023-12-28"
+    },
+    {
+      "id": "NEG29-GORG-REPORTER",
+      "url": "https://gorgine.com/roles/journalist/",
+      "title": "Gorgine linked Reporter role article",
+      "relationship": "Source platform Reporter article, with its internal Tracker inconsistency retained",
+      "accessedAt": "2026-12-29",
+      "access": "Visible source text read in the in-session browser, with independently checked captures",
+      "reviewedScope": "Complete visible role article, recurring Reporter use after requests and failed requests, recruitment predicate, and the contradictory pre-request Tracker sentence.",
+      "limits": "A pre-negotiation Tracker sentence conflicts with the ordinary-Town statement in the same article and the scenario FAQ. No tracking ability is imported. Every-night activity does not settle all target/death limits.",
+      "artifactSha256": "430e00a8dbc1610fb52a5e98608e20a50ff61fa793ce7224e2a76fb38036ae55",
+      "artifactBytes": 10599,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true,
+      "publisher": "Gorgine",
+      "sourceDate": "2024-01-13"
+    },
+    {
+      "id": "F29-VIGIATO-BAZPORS",
+      "url": "https://vigiato.net/p/453561",
+      "title": "Vigiato Bazpors tutorial, current body and expanded FAQ observed December29",
+      "relationship": "Secondary tutorial, distinct from designer instruction and other web versions",
+      "accessedAt": "2026-12-29",
+      "access": "Visible source text read in the in-session browser, with independently checked captures",
+      "reviewedScope": "Full visible article, role tables and all three expanded FAQ answers. Includes source-death continuation, target-shot refund, voluntary-cancel consumption and failed-trade sacrifice.",
+      "limits": "Not a designer rulebook or a formal numbered edition. The article contains conflicting Researcher day-only and day/night trigger wording. No complete ordinary ballot, collision or victory checkpoint follows.",
+      "officialEditionNumber": null,
+      "retrievedArtifactSha256": "311cafca729d0732bfd905d8076fd9a85657641a7493fb020653d4f9b7a34fca",
+      "freshContentRead": true,
+      "publisher": "Vigiato",
+      "sourceDate": "Displayed 5 Esfand 1402; no numbered rule edition"
+    },
+    {
+      "id": "F29-REP-DON-PRIMARY",
+      "url": "https://www.youtube.com/watch?v=Sxw8r0VFv_M",
+      "title": "Don Complex Representative introductory teaching event, full available native captions",
+      "relationship": "Scenario teaching event on the publisher channel; formal directions distinguished from player claims",
+      "accessedAt": "2026-12-29",
+      "access": "Visible source text read in the in-session browser, with independently checked captures",
+      "reviewedScope": "All 834 available Persian automatic-caption rows through 1:19:30 of the 1:19:54 teaching event were read. Formal moderator instructions are separated from gameplay and player assertions.",
+      "limits": "No continuous audio or visual verification. Last caption is at1:19:30 of the observed1:19:54 video. A complete caption reading does not create missing ordinary voting formulas, full effect precedence, all failure charging or a formal victory table. Guide calendar wording is ambiguous. Do not merge Don and Rofagha rules.",
+      "observedChannelName": "Don Complex",
+      "observedChannelHandle": "@donclub_complex",
+      "observedPublishedDate": "2024-05-14",
+      "observedDuration": "1:19:54",
+      "observedModeratorCredit": "Ali Akbar Mohammadi",
+      "officialEditionNumber": null,
+      "retrievedArtifactSha256": "f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76",
+      "retrievedArtifactBytes": 113684,
+      "nativeCaptionRows": 834,
+      "freshContentRead": true,
+      "publisher": "Don Complex",
+      "sourceDate": "2024-05-14"
+    },
+    {
+      "id": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+      "url": "https://www.youtube.com/watch?v=g8Y5AaqvAIc",
+      "title": "Rofagha Representative teaching, expanded channel-account rule replies",
+      "relationship": "Replies by the same public account that owns the teaching video; not a separate designer-identity claim",
+      "accessedAt": "2026-12-29",
+      "access": "Visible source text read in the in-session browser, with independently checked captures",
+      "reviewedScope": "Eighteen visible channel-account replies from selected expanded threads, excluding one strategy-only reply from rule findings. Actual rendered timestamp links identify each quoted thread.",
+      "limits": "Not all92 comments or all hidden Read more text were read. Dates are displayed only as two years ago, with some edited labels. Two channel replies conflict on a mine planted before Mafia. No full PDF, full match, audio verification or universal designer rulebook is claimed.",
+      "observedReplyChannel": "https://www.youtube.com/@Mafia.Rofagha",
+      "channelIdentityEvidence": "Video owner AX links87/89 and reply author links point to the identical public handle; this is not a separate designer-identity or verified-badge claim.",
+      "retrievedArtifactSha256": "c21ca8ddecc89c908dfa77d287c51a4c6e8fbc4fd05dc28edec2dca077c3e252",
+      "axArtifactSha256": "6f7fcd7bf6310c02c0e14f6e9a8cda1e788ecee176d34a61c22c5b2a24a87738",
+      "freshContentRead": true,
+      "commentPermalinksCaptured": true,
+      "commentPermalinkProvenance": "Actual rendered timestamp hrefs captured by root; tracking parameters removed while preserving exact video and lc values",
+      "priorNativeCaptionArtifactSha256": "4d9f9089afa871d97b144310239c1fa0e767bfebf72f3fc37999c248fda57cad",
+      "priorNativeCaptionScope": "The ten-player Rofagha role lesson states one Doctor self-save at06:11-06:24, unlike the Don lesson two-self-save instruction.",
+      "publisher": "Rofagha",
+      "sourceDate": "Replies display only two years ago, some edited; exact publication dates unknown",
+      "commentPermalinks": [
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxCZiWHiPnuyZwxtuR4AaABAg.A6MkZF8YBP5A6VM6rjlmIK",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxP-9lBfEVZiJ3IhvR4AaABAg.A3SITzT0-NVA3X3TD17WA4",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxLE0OGlMfQUixMKfR4AaABAg.A5Q9NmWKcsCA5QcIU3IPlL",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw_KTo2Tfhk5LBUQnN4AaABAg.A3SHpXi25EUA3X2v4gDEtG",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwZolJtXyGDeJF_q1B4AaABAg.A3ND8PnDVJqA3OeQe4AymR",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugyl8_7DWozCDAthuVR4AaABAg.A3MKJDnSxw_A3ObETwV8ND",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzDn-q4P1vwfc_zU1V4AaABAg.A3RTExlfHzhA3Rvs24c6FH",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzOW1wm98cSi-WVb594AaABAg.A3NBZdYG_5cA3NXbmMPr8D",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwtHqN9KSqecI41VrJ4AaABAg.A3LYOOl7IQkA3OcPpYh88C",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugwc1HHiUShgRSBcJ6Z4AaABAg.A3kp35HWVJpA3peHbWI5h3",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxxJCzgE5kH2UoDDd54AaABAg.A3MOO8aO39lA3OhaYG9hyE",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw77_fzZixHJ89nFit4AaABAg.A3gwtX8Z7wJA3ilS4JkKhX",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwhMGJuejy2DUBFhI54AaABAg.A3XX7wvMqDgA3XY8CaaS9e",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzySeH2dnaUbDyelp94AaABAg.A3OUTKKRaWAA3Ob0cZ0ARR",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzUfkQztR8aiKx3V_14AaABAg.A3YGH6325RCA3cAVeI6Udi",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwcWpRWZ-_InFDy7oV4AaABAg.A3RSuvJ46HdA3Rv6Vsj-N_",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw7vvzE5Jg2pL-jY4l4AaABAg.A3LYXFPmc3dA3LZaaJJi0z",
+        "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgytnEgYOkNeuky00xJ4AaABAg.A3Nu_fvL_qpA3O1MtP1UOs"
+      ]
+    },
+    {
       "id": "PROJECT-ART-20261123",
       "title": "آیکون‌های اختصاصی نقش‌ها در این پروژه",
       "publisher": "پروژه پلتفرم مافیا",
@@ -12981,15 +13102,6 @@
         "status": "missing"
       },
       {
-        "id": "fa_negotiation:14",
-        "scenarioId": "fa_negotiation",
-        "recordId": "fa_negotiation",
-        "kind": "scenario",
-        "field": 14,
-        "category": "rule",
-        "status": "partial"
-      },
-      {
         "id": "fa_negotiation:17",
         "scenarioId": "fa_negotiation",
         "recordId": "fa_negotiation",
@@ -12997,6 +13109,15 @@
         "field": 17,
         "category": "documentation",
         "status": "missing"
+      },
+      {
+        "id": "fa_negotiation:18",
+        "scenarioId": "fa_negotiation",
+        "recordId": "fa_negotiation",
+        "kind": "scenario",
+        "field": 18,
+        "category": "provenance",
+        "status": "partial"
       },
       {
         "id": "fa_capo:4",
@@ -13395,24 +13516,6 @@
         "status": "missing"
       },
       {
-        "id": "fa_bazpors:6",
-        "scenarioId": "fa_bazpors",
-        "recordId": "fa_bazpors",
-        "kind": "scenario",
-        "field": 6,
-        "category": "rule",
-        "status": "missing"
-      },
-      {
-        "id": "fa_bazpors:7",
-        "scenarioId": "fa_bazpors",
-        "recordId": "fa_bazpors",
-        "kind": "scenario",
-        "field": 7,
-        "category": "rule",
-        "status": "missing"
-      },
-      {
         "id": "fa_bazpors:10",
         "scenarioId": "fa_bazpors",
         "recordId": "fa_bazpors",
@@ -13429,15 +13532,6 @@
         "field": 11,
         "category": "rule",
         "status": "partial"
-      },
-      {
-        "id": "fa_bazpors:12",
-        "scenarioId": "fa_bazpors",
-        "recordId": "fa_bazpors",
-        "kind": "scenario",
-        "field": 12,
-        "category": "rule",
-        "status": "missing"
       },
       {
         "id": "fa_bazpors:14",
@@ -13476,15 +13570,6 @@
         "status": "missing"
       },
       {
-        "id": "fa_representative:6",
-        "scenarioId": "fa_representative",
-        "recordId": "fa_representative",
-        "kind": "scenario",
-        "field": 6,
-        "category": "rule",
-        "status": "missing"
-      },
-      {
         "id": "fa_representative:7",
         "scenarioId": "fa_representative",
         "recordId": "fa_representative",
@@ -13492,24 +13577,6 @@
         "field": 7,
         "category": "rule",
         "status": "missing"
-      },
-      {
-        "id": "fa_representative:9",
-        "scenarioId": "fa_representative",
-        "recordId": "fa_representative",
-        "kind": "scenario",
-        "field": 9,
-        "category": "rule",
-        "status": "partial"
-      },
-      {
-        "id": "fa_representative:10",
-        "scenarioId": "fa_representative",
-        "recordId": "fa_representative",
-        "kind": "scenario",
-        "field": 10,
-        "category": "rule",
-        "status": "partial"
       },
       {
         "id": "fa_representative:11",
@@ -13530,15 +13597,6 @@
         "status": "missing"
       },
       {
-        "id": "fa_representative:13",
-        "scenarioId": "fa_representative",
-        "recordId": "fa_representative",
-        "kind": "scenario",
-        "field": 13,
-        "category": "rule",
-        "status": "missing"
-      },
-      {
         "id": "fa_representative:14",
         "scenarioId": "fa_representative",
         "recordId": "fa_representative",
@@ -13555,6 +13613,15 @@
         "field": 17,
         "category": "documentation",
         "status": "missing"
+      },
+      {
+        "id": "fa_representative:18",
+        "scenarioId": "fa_representative",
+        "recordId": "fa_representative",
+        "kind": "scenario",
+        "field": 18,
+        "category": "provenance",
+        "status": "partial"
       },
       {
         "id": "fa_commando:0",

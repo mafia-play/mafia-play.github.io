@@ -1,5 +1,7 @@
 # Scenario completion work index
 
+December 29 follow-up: the [source-first review](source-first-rule-review-2026-12-29.md) adds answers for 21 originals, a Negotiation reference and six worked examples. The per-edition queue below retains its December 14 date; source clauses solved since then must be reconciled before repeating a gap or asking the owner. No new playable definition is claimed.
+
 Reviewed December 14, 2026 (Los Angeles). This is a finite implementation/research work list for every active catalog entry. It reconciles current definitions, accepted owner tables and dated evidence. It is not a new source reading, a support promotion or a final release commitment. A linked source lane may still be an unread lead; a title, date, roster or file tile does not verify an entire rulebook.
 
 ## What the counts mean
@@ -65,11 +67,11 @@ Evidence/decision lane: Compare the [recorded teaching](https://www.youtube.com/
 
 Original questions 36 through 41.
 
-Current: An exact ten-card owner deck and common opening/ballot/ending choices are accepted. [The decision record](negotiation10-table-decisions.md) is still incomplete, so no Negotiation definition is bundled.
+Current: An exact ten-card owner deck and common opening/ballot/ending choices are accepted. The new [24-section bilingual source reference](../src/data/guides/negotiation-source-reference.ts) and nine examples are available separately. The [33-row source matrix](../research/verification/negotiation-clause-matrix-2026-12-29.json) distinguishes sourced clauses from unresolved interactions; no complete Negotiation definition is bundled.
 
-Finish: Close the three pending packages only: armor/day disclosure/recruitability and post-conversion armor; night-start Doctor count, distinct saves and Sniper target/fireback/protection/Boss collisions; recruitment unlock/shot/opportunity charge, failure/refusal/death/recognition and Reporter timing. Do not re-ask accepted deck, Doctor quota or positive recruited-player inquiry choices.
+Finish: Research the remaining armor/day disclosure and post-conversion resource transitions; Doctor count checkpoint and protection priority; mistaken Sniper target fate, legal targets and actor/target death; recipient consent, canceled costs, Reporter scope and private recognition; and speech/disclosure. Do not re-ask the accepted deck, Doctor quota or positive recruited-player inquiry choices, or source clauses already captured in the matrix.
 
-Evidence/decision lane: Ask only the three bounded follow-ups already recorded; source differences rejected by the owner do not become defaults. Gorgine's failed-attempt cost is already source-verified, but applying it to the owner adaptation remains a separate pending choice. [Dated evidence and limits](negotiation10-table-decisions.md).
+Evidence/decision lane: Continue source-first research instead of requiring all 33 owner answers. The known one-attempt cost makes retry/re-unlock branches unreachable within that source. Mafia Persian supplies same-night conversion and following-night recognition; Gorgine's linked role supports the lone Negotiator in the fixed deck. Source differences rejected by the owner do not become defaults. [Accepted choices and current research](negotiation10-table-decisions.md).
 
 ### fa_capo: Capo
 
@@ -77,7 +79,7 @@ Original questions 42 through 49.
 
 Current: The [twenty-section Rofagha role/day-one reference](../src/data/guides/rofagha-capo-reference.ts) is readable offline. It deliberately has no setup action and is not a complete game procedure. The actual twelve-page PDF was read; metadata is not being substituted for it.
 
-Finish: A full profile needs later-day ordinary ballots, complete wake/effect order, Yakuza cost/failure/recognition and formal wins. Close tied trust, holder death and the unused second gun; Apothecary negative-vote/odd-rounding/protection branches; Heir self/changed-anchor/death/inheritance cases; Executioner failed guesses and team-shot combination.
+Finish: A full profile needs later-day ordinary ballots, complete wake/effect order, Yakuza cost/failure/recognition and formal wins. Rofagha still needs tied trust, holder death and the unused second gun; Apothecary negative-vote/odd-rounding/protection branches; Heir self/changed-anchor/death/inheritance cases; Executioner failed guesses and team-shot combination. Gorgine's newly read signed replies settle its own trust-tie revote, poison day-exit cost and Heir-before-inheritance clauses; those are no longer universally unknown.
 
 Evidence/decision lane: Keep the actually read Rofagha PDF and original Don teaching as separate profiles. Seek missing clauses in the chosen source first; any remaining owner convention must become an explicitly named table adaptation. [Dated evidence and limits](../research/verification/rofagha-capo-rulebook-2026-12-02.md).
 
@@ -115,9 +117,9 @@ Evidence/decision lane: Follow the [Filmnet season-three teaching announcement](
 
 Original questions 69 through 75.
 
-Current: Research dossier only. The named source establishes important special-investigation, source-death and tied-special-vote cases. It does not supply a total game procedure.
+Current: Research dossier only. Vigiato's article and three expanded FAQ answers establish same-night recruit recognition, failed invalid-role sacrifice cost, lone-Boss self-sacrifice, target-shot refund, no refund after voluntary midday cancellation, continued investigation after source night death and no exit on a special-vote tie. These do not supply a total game procedure.
 
-Finish: Freeze exact deck and ordinary ballots. Resolve recruitment cost, failure, lone/dead Boss and recognition timing; link eligibility/dead or converted targets, repeated candidates and failed-use refunds; whether ordinary exit follows special investigation; complete night effect and linked-exit victory ordering.
+Finish: Freeze the exact source deck and ordinary ballots. Keep the conflicting day-only versus day/night Researcher trigger explicit. Complete dead-Boss recruitment cancellation, link eligibility/dead or converted targets, repeated candidates and uncited failed-use cases; whether ordinary exit follows special investigation; and complete night-effect/linked-exit victory ordering. Do not repeat Vigiato's already answered cost, recognition and special-vote cases as missing in every edition.
 
 Evidence/decision lane: Continue the [recorded teaching](https://www.youtube.com/watch?v=ULYfn4dod0c) and chosen corrections. [Mafia Persian post 919](https://t.me/mafia_persian_ch/919) and Gorgine have different recruitment/recognition procedures. Select one exact profile or record a distinct owner adaptation instead of combining their sentences. [Dated evidence and limits](../research/verification/scenario-launch-first-half-2026-12-02.md).
 
@@ -125,11 +127,11 @@ Evidence/decision lane: Continue the [recorded teaching](https://www.youtube.com
 
 Original questions 76 through 83.
 
-Current: Research dossier only. The complete available Rofagha teaching captions establish a ten-card role/day-one scope. They explicitly describe a design still being developed. The later updated PDF remains unread.
+Current: Research dossier only. The complete available Rofagha teaching captions establish a ten-card role/day-one scope. The December 29 review adds all 834 available native Don teaching rows and 18 visible Rofagha creator replies, with exact source locators. The lessons are separate editions and the updated PDF remains unread.
 
-Finish: Obtain/read the updated PDF, then freeze the exact ten-card or separate larger deck. Complete numeric exit threshold, adjusted-vote floor, ties, common targets and first-representative rights; mine neutral-shot/death/multiple-hit cases; Hacker, Lawyer, Guardian expiry and Rebel windows; later ballots, complete night order and wins.
+Finish: Obtain/read the updated PDF, then freeze the exact ten-card or separate larger deck. Complete the general vote-threshold formula, adjusted-vote floor, second-election/exit ties, common targets and first-representative rights. Preserve Don/Rofagha Doctor and mine differences, contradictory Rofagha Mafia-target mine replies, Don's unclear saved-victim fate and Guide wording ambiguity. Complete remaining neutral-shot/multiple-hit, Guardian, later-ballot, effect-order and win cases. Don's first-election ties, Lawyer death cases, Rebel-before-first-ballot window and observed vote examples are now sourced within their bounds.
 
-Evidence/decision lane: Root revisited [updated post 228](https://t.me/Rofagha_Kanal/228) and the creator lesson description on December 14. A visible 3.2 MB tile and a timed-out download returned no PDF bytes. Continue with an actual publisher-provided file/mirror; do not attribute rules to its unseen pages. [Dated evidence and limits](../research/verification/scenario-launch-first-half-2026-12-02.md).
+Evidence/decision lane: Root revisited [updated post 228](https://t.me/Rofagha_Kanal/228) on December 29; the visible 3.2 MB tile again yielded no PDF bytes. The [Don teaching](https://www.youtube.com/watch?v=Sxw8r0VFv_M) and individually linked creator replies are actually read evidence, not a substitute for that file. Continue with an actual publisher-provided copy and preserve internal contradictions. [Current evidence and limits](source-first-rule-review-2026-12-29.md).
 
 ### fa_commando: Ranger (Commando, Salamat)
 
@@ -185,7 +187,7 @@ Evidence/decision lane: Start from the [original Don teaching](https://www.youtu
 
 Original questions 107 through 114.
 
-Current: Research dossier only. [Complete ten-player native-caption evidence](../research/verification/hannibal-native-2026-12-03.md) and corrected current summaries exist. Champion's active protection, Godfather's NATO option, Doctor carry and Avenger exceptions are not absent just because no full profile ships.
+Current: Research dossier only. [Complete ten-player native-caption evidence](../research/verification/hannibal-native-2026-12-03.md) and corrected current summaries exist. Four new source-reader examples cover the positive-Mafia Avenger predicate, shot-or-NATO reachability, Doctor before Champion armor and Architect delivery after NATO death. Champion's active protection, Godfather's NATO option, Doctor carry and Avenger exceptions are not absent just because no full profile ships.
 
 Finish: Freeze the ten-player lesson separately from larger decks. Complete ordinary ballots, endings/disclosure and all Town wake order; Architect quota/recipients/death/duel electorate-threshold-tie; Fan leadership targets and transferred resources/history; remaining Shadow, Champion, Doctor carry, Avenger, Hannibal-link and NATO target/use/death collisions.
 
@@ -245,7 +247,7 @@ Evidence/decision lane: Compare [RoundGangs' scenario](https://roundgangs.com/fa
 
 Original questions 137 through 143.
 
-Current: Research dossier only. [The December 14 caption review](../research/verification/el-clasico-primary-2026-12-14.md) supplies scoped eleven-player roles, card clauses and six summary corrections. A rebroadcast tutorial does not by itself prove identity with every Namava edition. No new playable profile is claimed.
+Current: Research dossier only. [The December 14 caption review](../research/verification/el-clasico-primary-2026-12-14.md) supplies scoped eleven-player roles, card clauses and six summary corrections. Two new source-reader cases explain the Martinez shot/guess distinction and Chaplin purchase/DNA protection scope. A rebroadcast tutorial does not by itself prove identity with every Namava edition. No new playable profile is claimed.
 
 Finish: Complete opening and wake procedure; ordinary entry/exit denominators, defender rights and ties; Black/White/Churchill endings and prediction-versus-death timing; purchase quota/failure/shot replacement and use/target/death/suppression rules; gun expiry; exit-card duration, doubled powers and identity/resource/history transfer. Visually verify uncertain role/card names and the rebroadcast's publisher relationship.
 
@@ -331,7 +333,7 @@ Shared Q170 through Q177 require complete deck/copy tables, opening/wake order, 
 
 ## Next increments
 
-1. Close only Negotiation's three pending owner-interaction packages, then independently review the exact ten-player table and build its manual definition/guide. Preserve every already accepted choice.
+1. Use the 33-row Negotiation source matrix to research each remaining collision. Preserve the sourced clauses and accepted owner choices; ask only a still-unsettled table or edition choice after research. Then independently review the complete ten-player manual definition and guide.
 2. Obtain the actual Representative updated PDF and Cafe Mafia v2 rolebook. The December 14 Representative access result is still no PDF bytes; neither file's metadata is a rules pass.
 3. Continue edition-specific source work on the remaining queue, using the precise missing branches above. Keep the new El Clasico caption findings source-scoped; complete ballots/endings before offering setup.
 4. Implement and verify center-card and identity/disclosure contracts for virtual One Night play. Preserve the existing physical-card guide scopes while that work proceeds.

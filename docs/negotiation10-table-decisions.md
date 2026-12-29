@@ -18,14 +18,23 @@ Both Detective and Reporter receive a positive result on a recruited player. Neg
 
 The owner allows the moderator to choose once-only or unlimited night armor before the game. Recruitment includes ordinary Town and eligible Armored. The final explanation ties Armored's loss of eligibility to the publicly known day-vote loss of armor, rather than merely a private night-shot event. The response also initially refers to intact night armor. The next question therefore spells out night-charge consumption, public day loss, remaining protection and post-conversion armor; those interactions remain pending until answered.
 
-## Pending bounded follow-up
+## Source research before further owner questions
 
-The December 15 request asks for these three packages together with every other remaining question. The [consolidated response guide](owner-rule-questionnaire-2026-12-15.md) and [localized data](../research/owner-rule-questionnaire-2026-12-15.json) expand the packages into 33 precise subquestions, with short aliases N1.1 through N3.15. All are unanswered. The accepted choices above are unchanged.
+On December 29, the owner asked the agents to research the answers rather than require a reply to all 33 subquestions. The December 15 questionnaire remains a dated map. The [current matrix](../research/verification/negotiation-clause-matrix-2026-12-29.json) maps all 33 aliases to 35 source facts, direct answers, scoped derivations, impossible branches and remaining gaps. Twenty-nine subquestions have at least one sourced clause, three are fully source-resolved and four contain unreachable or duplicate branches. These categories overlap; they do not mean that only four questions remain.
 
-1. Eight armor questions: day trigger and announcement, substitute daily exit, night hits, Doctor priority, public versus private armor loss, recruitment eligibility and armor after conversion.
-2. Ten night questions: Doctor headcount checkpoint, distinct saves and damage coverage, same-night action validity, Sniper target/fireback, Boss protection, team-shot authority and targets, Detective limits/results and conversion collisions.
-3. Fifteen procedure questions: recruitment unlock, opportunity/shot charging, Boss consent, failed attempts, refusal, conversion, recognition, Reporter timing/results, private/public announcements, wake/effect order and ordinary speech/disclosure.
+The [bilingual reference](../src/data/guides/negotiation-source-reference.ts) now provides 24 sections and nine bounded examples. It distinguishes the accepted owner choices above from each source's procedure. Source-only statements do not automatically amend the owner table.
 
-These proposals are questions, not accepted rules. The previously source-verified Gorgine failed-attempt cost remains attributed to that source; applying it to this owner table is part of the follow-up. Do not import the rejected Gorgine recruited-player negative inquiry or recruitability of Armored after public day-armor loss into this adaptation.
+Actually read clauses now establish the following in their named editions:
 
-No original questionnaire ID, source object, answer state, saved game, database name, Backup format or stable key was changed. The next implementation task is the exact ten-player manual profile after the unresolved interactions are answered and independently reviewed.
+- Gorgine grants one recruitment attempt, successful or failed. A request replaces that night's ordinary team shot. Retrying or re-unlocking after spending the only attempt is not a reachable branch.
+- Mafia Persian converts a successful target that night to ordinary Mafia, allows same-night positive Detective inquiry and Sniper targeting, and recognizes the recruit with the team the following night.
+- The linked Gorgine Negotiator role permits activation after one or two Mafia exits, including a lone Negotiator in the fixed three-Mafia deck. Mafia Persian instead requires one teammate; the owner's lone-recruitment permission remains fixed.
+- Gorgine wakes Reporter after failed recruitment and returns a negative result on the failed target. Mafia Persian returns negative on original Mafia. The linked Reporter page contradicts itself about a tracking-like duty; no tracking power is added.
+- Mafia Persian keeps Boss negative to Detective and immune to Sniper. Gorgine says Doctor cannot prevent Sniper's own-exit penalty. The mistaken Town target's fate and other protection collisions still need evidence.
+- Both scenario articles give the call order Mafia, Detective, Reporter, Sniper and Doctor. This does not by itself settle actor-death cancellation or simultaneous effects.
+
+The remaining research covers armor exit/notification and resource transitions; Doctor quota/protection and role target policies; mistaken Sniper shots, actor/target death and private results; recipient consent, canceled request costs, Reporter scope and recognition; and speech/disclosure. The original 33-row matrix retains the precise limits. Research the exact editions and relevant played examples before asking for a concrete owner-table choice.
+
+Gorgine's recruited-player negative inquiry and its conflicting Doctor quota statements do not replace the accepted owner choices. Its recruitable Armored-after-public-loss rule is also not imported. The once-only owner night-armor option still needs exact transition rules; unlimited Mafia Persian armor and MDS's shared shield cannot silently define that option.
+
+No original question text, stable ID, accepted answer, saved game, database name, Backup format or storage key changed. The next playable increment remains a complete independently reviewed ten-player manual definition, after the unresolved interactions have actual answers. Until then, the useful source reference is available separately with no setup action.

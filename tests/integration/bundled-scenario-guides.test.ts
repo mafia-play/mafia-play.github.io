@@ -3,6 +3,7 @@ import { isValidElement, type ReactElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-guide';
 import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
+import { negotiationSourceReferenceEntry } from '../../src/data/guides/negotiation-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
@@ -63,6 +64,23 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it('opens the Negotiation reference in both languages without offering game setup', () => {
+    const view = mount();
+    view.choose(negotiationSourceReferenceEntry.guide.title.en);
+    expect(view.content().props.guide).toBe(negotiationSourceReferenceEntry.guide);
+    expect(text(view.runner.value)).toContain('Negotiation source reference');
+    expect(text(view.runner.value)).not.toContain('Set up a game');
+    expect(text(view.runner.value)).not.toContain('day-one procedure');
+    const markup = renderGuide(view.content().props);
+    expect(markup).toContain('convert tonight, recognize next night');
+    expect(markup).toContain('two-living-Mafia requirement');
+    locale.language = 'fa';
+    view.runner.render();
+    expect(view.content().props.guide).toBe(negotiationSourceReferenceEntry.guide);
+    expect(text(view.runner.value)).toContain('مرجع مذاکره');
+    expect(text(view.runner.value)).not.toContain('آماده‌سازی بازی');
+    expect(view.navigate).not.toHaveBeenCalled();
+  });
   it('offers the Dadsetan table guide and retains its explicit choices in both languages', () => {
     const view = mount();
     view.choose(mafiaPlayDadestan10.name.en);

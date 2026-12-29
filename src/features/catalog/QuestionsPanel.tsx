@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { downloadBlob } from '../../app/utilities';
 import { Badge, Button, Field, safeLink } from '../../ui/components';
 import { usePrefs } from '../../ui/preferences';
+import { SourceWorkedExamples } from './SourceWorkedExamples';
+import { selectSourceWorkedExamples } from './sourceExamples';
 import { researchScenarioName, researchRoleName } from './displayNames';
 import {
   research,
@@ -67,6 +69,7 @@ export function downloadResearchReview(scenarioId?: string) {
     reviewSources: selectQuestionReviewSources(latestReviews),
     reviewHistory,
     reviewHistorySources: selectQuestionReviewSources(reviewHistory),
+    sourceWorkedExamples: selectSourceWorkedExamples(scenarioId),
     fieldGaps: research.researchAudit.gaps.filter((gap) => !scenarioId || gap.scenarioId === scenarioId),
     auditMethod: research.researchAudit.method,
     scenarios,
@@ -337,6 +340,7 @@ export function ResearchQuestionsPanel({
           <Button variant="secondary" icon="download" onClick={() => downloadResearchReview(scenarioId)}>
             {t('دریافت پرسش‌ها و منابع', 'Download questions and sources')}
           </Button>
+          <SourceWorkedExamples scenarioId={scenarioId} />
           {open.map((question) => (
             <Question key={question.id} question={question} />
           ))}

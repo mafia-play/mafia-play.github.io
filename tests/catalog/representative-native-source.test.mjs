@@ -77,7 +77,8 @@ function baseline() {
 }
 
 const files = readdirSync(new URL('../../research/updates/', import.meta.url))
-  .filter((file) => file.endsWith('.json'))
+  // Compare this historical update before later patches depend on its source.
+  .filter((file) => file.endsWith('.json') && file <= filename)
   .sort();
 const input = baseline();
 const inputBefore = structuredClone(input);

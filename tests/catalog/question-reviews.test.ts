@@ -44,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(383);
+    expect(questionReviewHistory).toHaveLength(404);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 6)).toHaveLength(383);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 5)).toHaveLength(376);
     expect(
       questionReviews.filter((review) => review.reviewPass === 3).map((review) => review.number),
@@ -54,8 +55,8 @@ describe('numbered research findings', () => {
     ).toEqual([42, 43, 44, 45, 46, 48, 49, 97, 98]);
     expect(
       questionReviews.filter((review) => review.reviewPass === 5).map((review) => review.number),
-    ).toEqual([42, 43, 44, 45, 46, 47, 48, 49]);
-    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(158);
+    ).toEqual([42, 43, 46, 47, 49]);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(141);
     for (const [pass, originals] of [
       [1, [...firstReview.questions, ...secondReview.questions]],
       [2, [...firstVerification.questions, ...secondVerification.questions]],
@@ -267,7 +268,9 @@ describe('numbered research findings', () => {
       expect(review.verificationState).toBe(previous.verificationState);
       expect(review.evidence.length).toBeGreaterThan(0);
       expect(review.evidence.every((entry) => sources.has(entry.sourceId))).toBe(true);
-      expect(latestQuestionReview(review.questionIds[0], 'fa_capo')).toMatchObject({
+      expect(
+        questionReviewHistory.find((entry) => entry.number === review.number && entry.reviewPass === 5),
+      ).toMatchObject({
         reviewPass: 5,
         reviewedAt: '2026-12-02',
         answerFa: review.answerFa,
@@ -289,7 +292,7 @@ describe('numbered research findings', () => {
     expect(mythicCapoPrimary.sources.find((source) => source.id === 'CAPO-PDF')?.access).toBe(
       'attachment-metadata-only',
     );
-    expect(questionReviewAsOf).toBe('2026-12-14');
+    expect(questionReviewAsOf).toBe('2026-12-29');
     expect(rofaghaCapoRulebook.scenarioSupportChanged).toBe(false);
   });
 
@@ -339,11 +342,13 @@ describe('numbered research findings', () => {
     });
     for (const review of elClasicoFollowup.questions) {
       const prior = secondVerification.questions.find((entry) => entry.number === review.number)!;
-      const current = latestQuestionReview(review.questionIds[0], 'fa_elclasico')!;
+      const recorded = questionReviewHistory.find(
+        (entry) => entry.number === review.number && entry.reviewPass === 6,
+      )!;
       expect(review.questionIds).toEqual(prior.questionIds);
       expect(review.questionFa).toBe(prior.questionFa);
       expect(review.verificationState).toBe(prior.verificationState);
-      expect(current).toMatchObject({
+      expect(recorded).toMatchObject({
         reviewPass: 6,
         reviewedAt: '2026-12-14',
         answerFa: review.answerFa,
@@ -384,19 +389,21 @@ describe('numbered research findings', () => {
     );
   });
 
-  it('exports El Clasico latest answers with all twenty-one historical reviews and only referenced sources', async () => {
+  it('exports El Clasico latest answers with every historical review and only referenced sources', async () => {
     const download = vi.spyOn(utilities, 'downloadBlob').mockImplementation(() => {});
     downloadResearchReview('fa_elclasico');
     const [blob, filename] = download.mock.calls[0]!;
     const output = JSON.parse(await blob.text());
-    expect(filename).toBe('mafia-research-fa_elclasico-2026-12-14.json');
+    expect(filename).toBe('mafia-research-fa_elclasico-2026-12-29.json');
     expect(output.latestReviews).toHaveLength(7);
-    expect(output.reviewHistory).toHaveLength(21);
-    expect(output.latestReviews.every((review: { reviewPass: number }) => review.reviewPass === 6)).toBe(
-      true,
-    );
+    expect(output.reviewHistory).toHaveLength(22);
+    expect(
+      output.latestReviews
+        .filter((review: { reviewPass: number }) => review.reviewPass === 7)
+        .map((review: { number: number }) => review.number),
+    ).toEqual([142]);
     expect(new Set(output.reviewHistory.map((review: { reviewPass: number }) => review.reviewPass))).toEqual(
-      new Set([1, 2, 6]),
+      new Set([1, 2, 6, 7]),
     );
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
@@ -419,7 +426,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(383);
+    expect(output.reviewHistory).toHaveLength(404);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -490,12 +497,14 @@ describe('numbered research findings', () => {
     expect(output.latestReviews.map((review: { number: number }) => review.number)).toEqual([
       42, 43, 44, 45, 46, 47, 48, 49,
     ]);
-    expect(output.latestReviews.every((review: { reviewPass: number }) => review.reviewPass === 5)).toBe(
-      true,
-    );
-    expect(output.reviewHistory).toHaveLength(31);
+    expect(
+      output.latestReviews
+        .filter((review: { reviewPass: number }) => review.reviewPass === 7)
+        .map((review: { number: number }) => review.number),
+    ).toEqual([44, 45, 48]);
+    expect(output.reviewHistory).toHaveLength(34);
     expect(new Set(output.reviewHistory.map((review: { reviewPass: number }) => review.reviewPass))).toEqual(
-      new Set([1, 2, 4, 5]),
+      new Set([1, 2, 4, 5, 7]),
     );
     expect(new Set(output.reviewSources.map((source: { id: string }) => source.id))).toEqual(
       new Set(

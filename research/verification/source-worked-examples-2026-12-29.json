@@ -1,0 +1,170 @@
+{
+  "format": "mafia-play-source-worked-examples/1",
+  "preparedAt": "2026-12-29",
+  "scope": "Original bilingual examples for the explicitly named source versions, with locators and limits. Not executable commands or a complete scenario.",
+  "freshRemoteRead": false,
+  "cases": [
+    {
+      "id": "hannibal-avenger-powered-town",
+      "scenarioId": "fa_hannibal",
+      "questionNumbers": [113],
+      "title": {
+        "fa": "انتقامجو و هدف شهروند نقش‌دار",
+        "en": "Avenger targeting powered Town"
+      },
+      "situation": {
+        "fa": "انتقامجو با شات معمول مافیا هدف شده و دکتر او را نجات نداده است. پس از فعال‌شدن، کارآگاه شهر را انتخاب می‌کند.",
+        "en": "An ordinary Mafia shot activates Avenger because Doctor did not save Avenger. Avenger selects the Town Detective."
+      },
+      "result": {
+        "fa": "در توضیح این آموزش، فقط زدن مافیای استعلام‌مثبت باعث خروج هدف همراه انتقامجو می‌شود. کارآگاه چنین هدفی نیست؛ با این واکنش فقط انتقامجو خارج می‌شود.",
+        "en": "The lesson limits a reactive co-kill to inquiry-positive Mafia. Town Detective does not meet that condition, so this reaction removes only Avenger."
+      },
+      "limits": {
+        "fa": "این مثال از شرط عمومی گفته‌شده نتیجه می‌شود؛ مثال جداگانه همین برخورد در آموزش بیان نشده است. اثر نجات روی هدف واکنش را مشخص نمی‌کند.",
+        "en": "This follows the stated general condition rather than a separately narrated powered-Town example. It does not determine protection on a valid reactive target."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+        "locator": "19:39-20:33",
+        "basis": "Consequence of explicitly stated positive-Mafia condition",
+        "access": "Cached native automatic-caption reread; no audio claim"
+      }
+    },
+    {
+      "id": "hannibal-one-team-offense",
+      "scenarioId": "fa_hannibal",
+      "questionNumbers": [113, 172],
+      "title": {
+        "fa": "شات یا ناتو در ترکیب ده‌کارتی",
+        "en": "Shot or NATO in the ten-card deck"
+      },
+      "situation": {
+        "fa": "پس از انتخاب‌های جداگانه سایه و هانیبال، تیم مافیا با هم بیدار می‌شود و رئیس اقدام نهایی تیم را تعیین می‌کند.",
+        "en": "After Shadow and Hannibal make their separate choices, the Mafia team wakes together and Boss selects its final offensive action."
+      },
+      "result": {
+        "fa": "آموزش انتخاب شات یا ناتو را توضیح می‌دهد. دو شات مستقل تیم در یک شب، حالت همین ترکیب ده‌کارتی نیست. واکنش انتقامجو با شات مستقل دوم تیم یکی نیست.",
+        "en": "The lesson describes a choice of shot or NATO. Two independent team shots in one night are not a case in this exact ten-card deck. Avenger reaction is not a second independent team shot."
+      },
+      "limits": {
+        "fa": "این محدودیت درباره همین ترکیب است. از آن برای نسخه بزرگ‌تر یا قدرتی که بعداً به ترکیب اضافه شود قانون نمی‌سازیم.",
+        "en": "This applies to the named deck. It does not supply rules for a larger edition or an added offensive power."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+        "locator": "02:01-02:10;08:02-08:29;19:39-20:33;21:46-22:30",
+        "basis": "Reachability from the named deck and explicit shot-or-NATO choice",
+        "access": "Cached native automatic-caption reread and prior full-deck evidence"
+      }
+    },
+    {
+      "id": "hannibal-doctor-before-champion",
+      "scenarioId": "fa_hannibal",
+      "questionNumbers": [111, 112, 172],
+      "title": {
+        "fa": "نجات پزشک پیش از زره قهرمان",
+        "en": "Doctor before Champion armor"
+      },
+      "situation": {
+        "fa": "مافیا قهرمان را با شات معمول هدف می‌گیرد. قهرمان هنوز زره دارد و پزشک هم همان شب او را نجات داده است.",
+        "en": "Mafia targets Champion with an ordinary shot. Champion still has armor and Doctor also saves Champion that night."
+      },
+      "result": {
+        "fa": "در آموزش، عمل پزشک بر زره قهرمان مقدم است. نجات پزشک تیر را می‌گیرد و نوبت مصرف زره نمی‌رسد.",
+        "en": "The lesson places Doctor before Champion armor. Doctor stops the shot, so the armor is not reached for consumption."
+      },
+      "limits": {
+        "fa": "مثال فقط یک شات معمول را بررسی می‌کند. حکم ناتو، چند آسیب یا زره نقش‌های دیگر از آن نتیجه نمی‌شود.",
+        "en": "This example covers one ordinary shot. It does not define NATO, multiple damage or another role armor."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+        "locator": "09:53-10:18",
+        "basis": "Explicit protection priority and its consumption consequence",
+        "access": "Cached native automatic-caption reread; no new rule claim"
+      }
+    },
+    {
+      "id": "hannibal-architect-nato-card",
+      "scenarioId": "fa_hannibal",
+      "questionNumbers": [109, 172],
+      "title": {
+        "fa": "کارت معمار با خروج ناتویی",
+        "en": "Architect card after NATO death"
+      },
+      "situation": {
+        "fa": "معمار کارت خود را برای گیرنده ثبت کرده است و همان شب با ناتو از بازی خارج می‌شود.",
+        "en": "Architect has registered a card for its recipient and exits by NATO that night."
+      },
+      "result": {
+        "fa": "در پاسخ پایانی آموزش، خروج ناتویی مانع تحویل کارت طراحی‌شده معمار نمی‌شود. این با انتقامجویی که پس از ناتو واکنش ندارد فرق دارد.",
+        "en": "The closing clarification preserves delivery of the planned Architect card despite NATO death. It distinguishes that card from Avenger, whose reaction is unavailable after NATO."
+      },
+      "limits": {
+        "fa": "این مثال، حق انتخاب خود، تساوی دوئل یا همه علت‌های دیگر لغو کارت را تعیین نمی‌کند.",
+        "en": "This example does not determine self-targeting, tied duels or every other card-cancellation cause."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+        "locator": "22:17-23:33",
+        "basis": "Explicit closing counterexample",
+        "access": "Cached native automatic-caption reread; no audio claim"
+      }
+    },
+    {
+      "id": "elclasico-martinez-two-powers",
+      "scenarioId": "fa_elclasico",
+      "questionNumbers": [140, 142],
+      "title": {
+        "fa": "تیر مارتینز با حدس نقش یکی نیست",
+        "en": "Martinez shot differs from role guess"
+      },
+      "situation": {
+        "fa": "ولاسکز شلیک مارتینز را برای آن شب بسته است. مارتینز هنوز فرصت حدس نقش خود را دارد.",
+        "en": "Velasquez disables Martinez shooting for that night. Martinez still has his role-guess opportunity."
+      },
+      "result": {
+        "fa": "آموزش صریحاً می‌گوید بستن شلیک، حدس نقش مارتینز را نمی‌بندد. استفاده از حدس روی سفید نیز جریمه مرگ ناشی از شلیک اشتباه به سفید را ندارد.",
+        "en": "The lesson expressly preserves Martinez role guess when shooting is blocked. Using the guess on White also does not carry the self-death penalty of shooting White."
+      },
+      "limits": {
+        "fa": "متن یک فرصت حدس معرفی می‌کند. تکرار نامحدود پس از خطا، اجرای هم‌زمان تیر و حدس و هزینه سرگیجه از این مثال ثابت نمی‌شوند.",
+        "en": "The text introduces one guess opportunity. It does not establish unlimited retries, shot-and-guess combination or dizziness charging."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+        "locator": "08:44-09:27",
+        "basis": "Explicit shot/guess exception",
+        "access": "Cached native automatic-caption reread; no new audio/card-visual claim"
+      }
+    },
+    {
+      "id": "elclasico-chaplin-purchase-dna",
+      "scenarioId": "fa_elclasico",
+      "questionNumbers": [138, 141],
+      "title": {
+        "fa": "حفاظت مشخص چاپلین",
+        "en": "Chaplin defined protection"
+      },
+      "situation": {
+        "fa": "چاپلین در شب اول یک فرد را انتخاب کرده است. بعداً بلانکو قصد خرید همان فرد را دارد یا کارت تغییر هویت او را هدف می‌گیرد.",
+        "en": "Chaplin chooses a player on the first night. Later Blanco attempts to purchase that player or an identity-change card targets that player."
+      },
+      "result": {
+        "fa": "در این آموزش، حفاظت چاپلین تا پایان بازی برای جلوگیری از خرید و تغییر هویت همان فرد تعریف شده است.",
+        "en": "This lesson defines Chaplin protection through the end of the game against purchase and identity change of the chosen player."
+      },
+      "limits": {
+        "fa": "این حفاظت را به شات، رأی، انتقال منابع هنگام جابه‌جایی یا برخورد با بلاک تعمیم نمی‌دهیم؛ متن این شاخه‌ها را جدا روشن نکرده است.",
+        "en": "This does not extend protection to shots, votes, resource transfer during swaps or blocking collisions; those branches are not separately clarified."
+      },
+      "source": {
+        "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+        "locator": "09:33-09:54;11:27-11:40",
+        "basis": "Explicit purchase/identity protection scope",
+        "access": "Cached native automatic-caption reread; no new audio/card-visual claim"
+      }
+    }
+  ]
+}

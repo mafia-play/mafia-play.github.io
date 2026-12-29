@@ -1,0 +1,963 @@
+{
+  "reviewDate": "2026-12-29",
+  "purpose": "Answer known clauses through actual source reading before asking the owner again",
+  "baselineChanged": false,
+  "scenarioSupportChanged": false,
+  "statusCountsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "historicalInputReviews": 383,
+  "frozenInputSha256": {
+    "research/reviews/questions-001-090-2026-12-01.json": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+    "research/reviews/questions-091-178-2026-12-01.json": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+    "research/verification/questions-001-090-2026-12-01.json": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+    "research/verification/questions-091-178-2026-12-01.json": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+    "research/verification/one-night-primary-followup-2026-12-01.json": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930",
+    "research/verification/mythic-capo-primary-followup-2026-12-01.json": "e89dd5d3fab6f5b6143a69d619ef4188af20846c575b6bb1815a144c38fe2464",
+    "research/verification/rofagha-capo-rulebook-2026-12-02.json": "f17ea28d47ef715f8542687fc7c9c228f16d5d2c8743d99fdb5ab51d05f00ecb",
+    "research/verification/el-clasico-question-followup-2026-12-14.json": "ac51233b611d4398a52053db2ef4a45b5b5b77cc1eff1e9680cf52cebae2b9b3"
+  },
+  "sourcePolicy": "Primary instruction, creator replies, secondary articles, preserved-caption rereads and deductions are explicitly attributed. Silence or source frequency never adopts an owner rule.",
+  "counts": {
+    "reviewed": 21,
+    "verified": 0,
+    "partial": 15,
+    "unresolved": 0,
+    "version-dependent": 6
+  },
+  "sources": [
+    {
+      "id": "NEG29-TG-ARTICLE",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "title": "Mafia Persian Negotiation scenario article",
+      "relationship": "implementation-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "In-session browser-visible body read and independent captured-text review",
+      "reviewedScope": "All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "limits": "This is Mafia Persian own implementation guide. It does not prove every Salamat season or settle actor-death cancellation, recipient refusal, target limits or complete effect semantics.",
+      "artifactSha256": "40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b",
+      "artifactBytes": 11079,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "NEG29-GORG-SCENARIO",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "title": "Gorgine Negotiation scenario article and site-authored inquiry reply",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "In-session browser-visible body read and independent captured-text review",
+      "reviewedScope": "Scenario rule body lines18-98 and actual publisher inquiry comment lines181-191; navigation/footer are not rule evidence",
+      "limits": "The same article differs internally on Doctor quota and Reporter uses, and its April4,2024 reply disagrees with Mafia Persian on recruited-player Detective results. Owner overrides stay separate.",
+      "artifactSha256": "545222027bcdc79a81fefee0742930cc7b482f99773e0df7a8e7fbfbe32b8977",
+      "artifactBytes": 19523,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "NEG29-GORG-FAQ",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "title": "Gorgine Negotiation, all ten expanded FAQ answers",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "In-session browser-visible body read and independent captured-text review",
+      "reviewedScope": "All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "limits": "This is another observed view of the same Gorgine scenario URL, not an independent authority. Explicit failed-ineligible-target cost does not prove a source/target-death cancellation policy.",
+      "artifactSha256": "4e4fab72f2d4d8c0cf5f7c07bc427662d01f0b78978b9d04078526fb0375d4a0",
+      "artifactBytes": 15670,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "NEG29-GORG-NEGOTIATOR",
+      "url": "https://gorgine.com/roles/negotiator/",
+      "title": "Gorgine linked Negotiator role article",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "In-session browser-visible body read and independent captured-text review",
+      "reviewedScope": "All role article paragraphs, including limitations, success/failure announcements and scenario attribution, lines27-97; footer is not rule evidence",
+      "limits": "The linked role article supports public success/failure and one-or-two Mafia exits, but its Armored eligibility differs from Mafia Persian and the accepted owner gate. No recipient-refusal or actor-death rule is supplied.",
+      "artifactSha256": "f80e4d1ad077fedbb97a8ccadba44ac1a87063f3e5c34fffae8802ba1548a0e4",
+      "artifactBytes": 11854,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "NEG29-GORG-REPORTER",
+      "url": "https://gorgine.com/roles/journalist/",
+      "title": "Gorgine linked Reporter role article",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "In-session browser-visible body read and independent captured-text review",
+      "reviewedScope": "Complete role article body through conclusion, including the contradictory pre-negotiation Tracker sentence and ordinary-Town paragraph; root-captured body independently read by child",
+      "limits": "A pre-negotiation Tracker sentence conflicts with the ordinary-Town statement in the same article and the scenario FAQ. No tracking ability is imported. Every-night activity does not settle all target/death limits.",
+      "artifactSha256": "430e00a8dbc1610fb52a5e98608e20a50ff61fa793ce7224e2a76fb38036ae55",
+      "artifactBytes": 10599,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "fresh-browser-text-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "F29-VIGIATO-BAZPORS",
+      "url": "https://vigiato.net/p/453561",
+      "title": "Vigiato Bazpors tutorial, current body and expanded FAQ observed December29",
+      "relationship": "secondary-tutorial-publisher",
+      "accessedAt": "2026-12-29",
+      "access": "content-read",
+      "reviewedScope": "Root read current article and expanded the FAQ in the in-session browser; child read the shared full current body and the actual expanded FAQ captures. Earlier December1 cached article was separately fully read.",
+      "limits": "Not a designer rulebook or a formal numbered edition. The article contains conflicting Researcher day-only and day/night trigger wording. No complete ordinary ballot, collision or victory checkpoint follows.",
+      "officialEditionNumber": null,
+      "retrievedArtifactSha256": "311cafca729d0732bfd905d8076fd9a85657641a7493fb020653d4f9b7a34fca",
+      "freshContentRead": true
+    },
+    {
+      "id": "F29-REP-DON-PRIMARY",
+      "url": "https://www.youtube.com/watch?v=Sxw8r0VFv_M",
+      "title": "Don Complex Representative introductory teaching event, full available native captions",
+      "relationship": "scenario-publisher-teaching-channel",
+      "accessedAt": "2026-12-29",
+      "access": "content-read",
+      "reviewedScope": "Root obtained the actual native Persian automatic-caption export through the in-session browser. Child read every one of834 timestamped rows,00:00-1:19:30, in seven contiguous bounded chunks. Formal moderator directions and postgame role instruction are distinguished from player claims and observed gameplay.",
+      "limits": "No continuous audio or visual verification. Last caption is at1:19:30 of the observed1:19:54 video. A complete caption reading does not create missing ordinary voting formulas, full effect precedence, all failure charging or a formal victory table. Guide calendar wording is ambiguous. Do not merge Don and Rofagha rules.",
+      "observedChannelName": "Don Complex",
+      "observedChannelHandle": "@donclub_complex",
+      "observedPublishedDate": "2024-05-14",
+      "observedDuration": "1:19:54",
+      "observedModeratorCredit": "Ali Akbar Mohammadi",
+      "officialEditionNumber": null,
+      "retrievedArtifactSha256": "f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76",
+      "retrievedArtifactBytes": 113684,
+      "nativeCaptionRows": 834,
+      "freshContentRead": true
+    },
+    {
+      "id": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+      "url": "https://www.youtube.com/watch?v=g8Y5AaqvAIc",
+      "title": "Rofagha Representative teaching, expanded channel-account rule replies",
+      "relationship": "same-video-publisher-channel-replies",
+      "accessedAt": "2026-12-29",
+      "access": "content-read",
+      "reviewedScope": "Root expanded selected comment threads in the in-session browser. Child independently read the final visible capture and matching AX nodes:18 displayed channel-account reply blocks, one strategy-only reply excluded from rule findings. Earlier intermediate captures were also compared. The child also reread the complete earlier captured Rofagha native captions,124 timestamped rows through14:46; those contextual video clauses are not claimed as a fresh discovery.",
+      "limits": "Not all92 comments or all hidden Read more text were read. Dates are displayed only as two years ago, with some edited labels. Two channel replies conflict on a mine planted before Mafia. No full PDF, full match, audio verification or universal designer rulebook is claimed.",
+      "observedReplyChannel": "https://www.youtube.com/@Mafia.Rofagha",
+      "channelIdentityEvidence": "Video owner AX links87/89 and reply author links point to the identical public handle; this is not a separate designer-identity or verified-badge claim.",
+      "retrievedArtifactSha256": "c21ca8ddecc89c908dfa77d287c51a4c6e8fbc4fd05dc28edec2dca077c3e252",
+      "axArtifactSha256": "6f7fcd7bf6310c02c0e14f6e9a8cda1e788ecee176d34a61c22c5b2a24a87738",
+      "freshContentRead": true,
+      "commentPermalinksCaptured": true,
+      "commentPermalinkProvenance": "Actual rendered timestamp hrefs captured by root; tracking parameters removed while preserving exact video and lc values",
+      "priorNativeCaptionArtifactSha256": "4d9f9089afa871d97b144310239c1fa0e767bfebf72f3fc37999c248fda57cad",
+      "priorNativeCaptionScope": "The ten-player Rofagha role lesson states one Doctor self-save at06:11-06:24, unlike the Don lesson two-self-save instruction."
+    },
+    {
+      "id": "HANNIBAL-CAPTION-REREAD-20261229",
+      "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+      "title": "Legendary Hannibal ten-player lesson, preserved native Persian caption reread",
+      "publisher": "Mafia Legendary (@Mafia_legendary)",
+      "relationship": "ten-player-primary-teaching-caption-artifact",
+      "sourceDate": "2025-09-24",
+      "sourceDateBasis": "Publication metadata observed by the coordinator during the original2026-12-03capture; not newly verified on the network.",
+      "originalAccessedAt": "2026-12-03",
+      "previousFullArtifactReviewAt": "2026-12-12",
+      "accessedAt": "2026-12-29",
+      "access": "Local reread of the preserved native Persian automatic-caption artifact; no fresh video visit or transcript acquisition in this pass.",
+      "reviewedScope": "Caption windows00:17-00:35,02:01-05:24,05:39-13:27 and13:30-23:33 were reread. The originally captured source has264 timestamp rows00:01-24:16 and was fully read in earlier dated passes. Current evidence uses the exact locators attached to each question.",
+      "limits": "Automatic captions do not certify audio, all card visuals or a numbered rules edition. Larger decks, complete ordinary ballots, all target/use restrictions and full outcome precedence are not established. Existing earlier source profiles and evidence remain separate.",
+      "artifactSha256": "9f0cc39bcd10d46deac5ddfc5a70619e564744eb4e6fc4c329ccf54724f48a33",
+      "artifactBytes": 31625,
+      "artifactTimestampedRows": 264,
+      "freshNetworkAccess": false,
+      "freshArtifactAcquisition": false,
+      "fullAvailableCaptionTextReadThisPass": false,
+      "fullAudioVerified": false,
+      "allCardVisualsVerified": false,
+      "origin": "preserved-native-caption-reread",
+      "reviewedInThisPass": true,
+      "priorSourceId": "HANNI-LEGENDARY-NATIVE-20261203"
+    },
+    {
+      "id": "ELCLASICO-CAPTION-REREAD-20261229",
+      "url": "https://www.youtube.com/watch?v=7HFYGsqo5GQ",
+      "title": "El Clasico Tesla lesson, preserved Filmdidi native Persian caption reread",
+      "publisher": "Filmdidi (@Filmdidi), as observed during the original capture",
+      "relationship": "rebroadcast-tutorial-attributed-to-Tesla",
+      "sourceDate": "Unknown; rebroadcast upload date is not established by this reread.",
+      "originalAccessedAt": "2026-12-14",
+      "accessedAt": "2026-12-29",
+      "access": "Local reread of the preserved native Persian automatic-caption artifact; no fresh video visit or transcript acquisition.",
+      "reviewedScope": "Selected caption windows02:10-05:48 and08:09-11:54 were reread, including Martinez08:44-09:27. All124available rows had been read in the earlier2026-12-14pass.",
+      "limits": "No complete audio, all-card visual or publisher/rebroadcast byte-identity verification. The one-guess wording does not independently settle failed, prevented or void-use charging, same-night shot/guess combination or secondary edition conflicts.",
+      "artifactSha256": "bf0952dcb2a0ac9b1144352aa0432b1860de2bc40805df61c4ee4fd691b4d526",
+      "artifactBytes": 17203,
+      "artifactTimestampedRows": 124,
+      "freshNetworkAccess": false,
+      "freshArtifactAcquisition": false,
+      "fullAvailableCaptionTextReadThisPass": false,
+      "fullAudioVerified": false,
+      "allCardVisualsVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "preserved-native-caption-reread",
+      "reviewedInThisPass": true,
+      "priorSourceId": "ELCLASICO-FILMDIDI-NATIVE-20261214"
+    },
+    {
+      "id": "CAPO-GORG-REPLIES-20261229",
+      "url": "https://gorgine.com/scenarios/capo/#comments",
+      "title": "Gorgine Capo article and signed clarification replies",
+      "accessedAt": "2026-12-29",
+      "access": "Fresh in-session visible article and all six comments read; independent local capture review",
+      "reviewedScope": "Article and three site-authored replies dated October 4, 2025, including trust ties, redirected self-save, Town anchors and voted-out poison target.",
+      "limits": "The site describes its Capo version. It is not proof of equivalence with Rofagha, Don teaching or every Filmnet release. No actual new PDF was obtained.",
+      "artifactSha256": "01ce3e1b472fab2f7efa01b632d007cca590d06873186f150c07ed3850bccd01",
+      "artifactBytes": 18467,
+      "freshNetworkAccess": true
+    },
+    {
+      "id": "P5-CAPO-ROFAGHA-PDF",
+      "url": "https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view",
+      "title": "قاعده‌نامه کاپو برای گروه رفقا، فایل عمومی پیوندشده از ویدیو",
+      "relationship": "club-publisher-rulebook",
+      "accessedAt": "2026-12-02",
+      "access": "downloaded-pdf-all-pages-visually-read",
+      "reviewedScope": "All 12 rendered pages were visually read after SHA-256 verification: cover attribution, group introduction, role clauses on pages 3-10 and the day-one trusted-gun procedure on pages 11-12.",
+      "limits": "This is the public Drive file linked from the Rofagha video description. The Telegram attachment was not compared byte-for-byte. No official printing number, complete ordinary ballot, full night order, recruitment contract or victory table was established. Inherited December 2 evidence, not a new PDF or video reading in this December 29 pass.",
+      "artifactSha256": "1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+      "artifactBytes": 1633096,
+      "pageCount": 12,
+      "driveModifiedAt": "2024-10-13T16:22:05.733Z",
+      "modifiedTimeIsRuleEdition": false,
+      "officialEditionNumber": null,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "new-primary-document-reading",
+      "originalReviewedInThisPass": true,
+      "inheritedFromReviewFile": "research/verification/rofagha-capo-rulebook-2026-12-02.json"
+    },
+    {
+      "id": "P5-CAPO-ROFAGHA-VIDEO",
+      "url": "https://www.youtube.com/watch?v=ZutG6ku6qqU",
+      "title": "معرفی کاپو در کانال رفقا، بازه آغازین آموزش",
+      "relationship": "club-teaching-caption",
+      "accessedAt": "2026-12-02",
+      "publishedAt": "2024-10-13",
+      "access": "in-session-caption-panel-read",
+      "reviewedScope": "Expanded description and contiguous Persian automatic-caption introduction 00:25-03:20 of the 1:44:06 video. The introduction names the ten-player roster and role clauses. Its before-night/nap wording for poison remains separate from the PDF first-following-night clause.",
+      "limits": "Automatic captions were not independently audio-verified. The full match and all 770 available caption segments were not reviewed. No transcript file or transcript hash was obtained. Written PDF clauses and caption findings remain separate evidence. Inherited December 2 evidence, not a new PDF or video reading in this December 29 pass.",
+      "channel": "Rofagha",
+      "duration": "1:44:06",
+      "captionKind": "automatic-Persian",
+      "audioVerified": false,
+      "transcriptFile": null,
+      "transcriptSha256": null,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "new-coordinator-scoped-caption-reading",
+      "originalReviewedInThisPass": true,
+      "inheritedFromReviewFile": "research/verification/rofagha-capo-rulebook-2026-12-02.json"
+    }
+  ],
+  "questions": [
+    {
+      "number": 39,
+      "questionIds": ["CORE-Q021"],
+      "scenarioId": "fa_negotiation",
+      "questionFa": "اگر مذاکره‌کننده یا هدف همان شب تیر بخورد، تغییر تیم و نتیجه استعلام با چه ترتیبی معتبر می‌شوند؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "negotiation-tg-same-night-conversion-versus-gorgine-inquiry-observed-2026-12-29",
+      "answerFa": "در مقاله مافیا پرشین، جذب موفق از همان شب فرد را به مافیای ساده تبدیل می‌کند؛ استعلام همان شب کارآگاه مثبت است و شلیک تک‌تیرانداز می‌تواند فرد جذب‌شده را خارج کند. پزشک در شب مذاکره هم بیدار می‌شود و می‌تواند شلیک تک‌تیرانداز به مافیا را خنثی کند. شناسایی هم‌تیمی‌ها از شب بعد است. ترتیب فراخوان، مافیا، کارآگاه، خبرنگار، تک‌تیرانداز و پزشک است. در مقابل، پاسخ نویسنده گرگینه برای کارآگاهِ استعلام‌گیرِ جذب‌شده منفی است؛ این اختلاف نسخه‌ای باقی است و پاسخ مثبت پذیرفته‌شده مالک تغییر نمی‌کند.",
+      "remainingFa": "اثر مرگ همان شب مذاکره‌کننده، لغو یا ماندن جذب با مرگ عامل و هدف، تحویل نتیجه در صورت مرگ استعلام‌گیر، و هزینه لغو ناشی از این مرگ‌ها صریح نشده‌اند. این‌ها با شکستِ انتخاب شهروند نقش‌دار فرق دارند که در راهنمای گرگینه فرصت و شات را مصرف می‌کند. ترتیب فراخوان به‌تنهایی همه تقدم اثرها را ثابت نمی‌کند. نتیجه منفی کارآگاه در گرگینه و نتیجه مثبت مافیا پرشین هنوز دو پروفایل‌اند؛ قواعد مالک نباید با رأی اکثریت منابع بازنویسی شوند.",
+      "evidenceLimitsFa": "متن قابل مشاهده مقاله‌ها و همه ده پاسخ بازشده گرگینه خوانده شده است. متن تازه دو نقش مرتبط هم خوانده شد. این پنج مشاهده چهار نشانی دارند و پنج منبع مستقل نیستند. از ویدیوی MafiaTube در این نوبت فقط توضیحات قابل مشاهده ثبت شد؛ استخراج رونوشت آن موفق نشد و تأیید صدا یا تصویر کارت‌ها ادعا نمی‌شود.",
+      "implementationImplicationFa": "تبدیل همان شب و شناسایی شب بعد را جدا ثبت کنید. حکم کارآگاه را به نسخه وابسته نگه دارید. رفتار خودکار برای مرگ عامل، لغو جذب یا تحویل نتیجه نامشخص نسازید. مثال ساده جذب موفق، استعلام مثبت و شلیک قابل نجات را می‌توان در مرجع محدود همان منبع توضیح داد؛ این به معنای کامل‌شدن سناریوی اجرایی نیست.",
+      "evidence": [
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Sections How negotiation takes place, Shot and inquiry during recruitment night, Night phase, and supplementary note4",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-SCENARIO",
+          "locator": "Captured lines72-91: night/Doctor/recognition clauses; lines181-191: actual site-authored reply datedApril4,2024",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-FAQ",
+          "locator": "All ten expanded answers; failed powered-Town request, spent attempt, negative failed-target inquiry and Reporter activation after failure",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-NEGOTIATOR",
+          "locator": "Captured lines45 and62-66: one-or-two exits and public success/failure; no actor-death cancellation clause",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-GORG-REPORTER",
+          "locator": "Abilities, strategy and Reporter-versus-Detective sections; before-attempt Tracker sentence compared with later ordinary-Town clause",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewId": "verification-001-090-2026-12-01:q39",
+      "reviewBasis": {
+        "kind": "fresh-article-and-expanded-FAQ-reading-with-linked-role-followup",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false,
+        "acceptedOwnerChoicesChanged": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+          "accessedAt": "2026-12-29",
+          "kind": "fresh-in-session-visible-body-reading"
+        },
+        {
+          "sourceId": "NEG29-GORG-SCENARIO",
+          "locator": "Scenario rule body lines18-98 and actual publisher inquiry comment lines181-191; navigation/footer are not rule evidence",
+          "accessedAt": "2026-12-29",
+          "kind": "fresh-in-session-visible-body-reading"
+        },
+        {
+          "sourceId": "NEG29-GORG-FAQ",
+          "locator": "All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+          "accessedAt": "2026-12-29",
+          "kind": "fresh-in-session-visible-body-reading"
+        },
+        {
+          "sourceId": "NEG29-GORG-NEGOTIATOR",
+          "locator": "All role article paragraphs, including limitations, success/failure announcements and scenario attribution, lines27-97; footer is not rule evidence",
+          "accessedAt": "2026-12-29",
+          "kind": "fresh-in-session-visible-body-reading"
+        },
+        {
+          "sourceId": "NEG29-GORG-REPORTER",
+          "locator": "Complete role article body through conclusion, including the contradictory pre-negotiation Tracker sentence and ordinary-Town paragraph; root-captured body independently read by child",
+          "accessedAt": "2026-12-29",
+          "kind": "fresh-in-session-visible-body-reading"
+        }
+      ],
+      "priorVerificationState": "version-dependent",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 44,
+      "questionIds": ["CORE-Q027"],
+      "scenarioId": "fa_capo",
+      "questionFa": "تساوی رای معتمد، امکان خودرای، مرگ معتمد و ترتیب دفاع/شلیک/اعلام سمت در روز اول چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-reference-and-gorgine-2025-replies-separated",
+      "answerFa": "ص۱۲ رفقا در پایان روز اول، معرفی معتمد به ترتیب صحبت و انتخاب صاحب بیشترین اعتماد را می‌گوید؛ رأی اعتماد به خود ممنوع است. معتمد دو نفر را به دفاع می‌آورد و یک تیر جنگی و یک مشقی دارد. در خواب نیمروزی مافیا ترتیب تیرها را به گرداننده می‌گوید؛ ص۳ تصمیم ترتیب را به دن نسبت می‌دهد. پس از دفاع، شلیک‌ها الزامی معرفی شده‌اند؛ حداکثر یک تیر هوایی مجاز است و یک نفر را نمی‌توان دوبار زد. خروج با تیر با اعلام سمت و ورود به شب همراه است.\n\nدر پاسخ امضاشده گرگینه در ۴ اکتبر ۲۰۲۵، برای تساوی بیشترین رای اعتماد، رای‌گیری فقط میان همان افراد تکرار می‌شود تا یک نفر به‌تنهایی بیشترین رای را بگیرد. این پاسخ نسخه گرگینه است؛ از آن، قانون تساوی دفترچه رفقا یا قاعده همه روزهای بازی ساخته نمی‌شود.",
+      "remainingFa": "برای نسخه رفقا هنوز تساوی اعتماد تصریح نشده است. مرگ دارنده اعتماد، ترتیب وصیت و مصرف گلوله دوم پس از کشنده‌بودن گلوله اول در پروفایل انتخابی کامل نیستند. تکرار رای اعتماد گرگینه، قواعد رای عادی روزهای بعد را تعیین نمی‌کند.",
+      "implementationImplicationFa": "ممنوعیت رأی اعتماد به خود و محدودیت یک تیر هوایی فقط برای این رویه در پروفایل رفقا ثبت شود؛ حکم خودرأی در رأی عادی، تساوی یا توقف پس از تیر اول خودکار حدس زده نشود.",
+      "evidenceLimitsFa": "متن مقاله و شش دیدگاه قابل مشاهده دوباره خوانده شدند. پاسخ امضاشده ناشر همین سایت از نظر بازدیدکنندگان جداست؛ نسخه رفقا، دون و گرگینه با هم یکی فرض نشده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۲ همه بندهای انتخاب معتمد؛ بند آخر ممنوعیت رأی اعتماد به خود؛ ص۳ هشدار تعیین ترتیب تیرها به دست دن",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "CAPO-GORG-REPLIES-20261229",
+          "locator": "Site-authored reply comment-2154, October 4, 2025, first answer, to parent comment-1281",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q44",
+      "reviewBasis": {
+        "kind": "fresh-publisher-site-clarification-with-edition-boundaries",
+        "statusPromoted": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۲ همه بندهای انتخاب معتمد؛ بند آخر ممنوعیت رأی اعتماد به خود؛ ص۳ هشدار تعیین ترتیب تیرها به دست دن",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        }
+      ],
+      "priorReviewFile": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 45,
+      "questionIds": ["CORE-Q028"],
+      "scenarioId": "fa_capo",
+      "questionFa": "زهر عطار، پادزهر دون و عطار، حفاظت زره‌ساز و بازتاب جادوگر به چه ترتیب حل می‌شوند و هرکدام چندبار قابل استفاده‌اند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-reference-and-gorgine-2025-replies-separated",
+      "answerFa": "عطار در ص۱۰ یک زهر و یک پادزهر دارد. زهر شب داده می‌شود؛ اگر هدف در بازی بماند، ابتدای روز بعد فقط ورود زهر به بازی اعلام می‌شود، نه نام هدف. اگر هدف تا شب بعد نرفته باشد، در آغاز همان شب هویتش اعلام و رأی شبانه پادزهر گرفته می‌شود. فقط فرد مسموم حق رأی ندارد و در تعداد حساب نمی‌شود، نه عطار به‌طور مستقل. متن نصاب را نصف به‌علاوه یک می‌نامد. پس از رأی موافقِ دارای نصاب، عطار هنوز می‌تواند پادزهر ندهد؛ با نبود عطار، همان رأی شب مبناست. خوددرمانی عطار مجاز است. آهنگر هر شب یک نجات و فقط یک نجات شخصی دارد؛ نجات شخصی تحمیل‌شده توسط ساحره، مصرف آن فرصت شخصی نیست.\n\nپاسخ امضاشده گرگینه به خروج روزانه هدف مسموم می‌گوید سهم زهر برنمی‌گردد؛ گرداننده در پایان همان روز، پیش از پادزهر، اعلام می‌کند زهر از بازی خارج شده است. این حکم درباره خروج همان هدف در روز است و قاعده احیای زهر یا همه مرگ‌های شب را ایجاد نمی‌کند.",
+      "remainingFa": "نصاب و گردکردن تعداد فرد، اختیار عطار زنده پس از رای منفی، حفاظت در برابر سم و همه حالت‌های مرگ یا لغو هدف همچنان باید برای نسخه منتخب روشن شوند. پاسخ گرگینه فقط شاخه هدف مسمومِ خارج‌شده در روز را می‌بندد؛ حکم تمام حالت‌های رفقا نیست.",
+      "implementationImplicationFa": "زمان اعلام ورود زهر و زمان معرفی هدف جدا نگه داشته شوند. در رأی رفقا تنها هدف مسموم از رأی و مخرج کنار گذاشته شود. اختیار عطار پس از رأی موافق یا جدول تقدم کامل به شاخه‌های نوشته‌نشده تعمیم داده نشود.",
+      "evidenceLimitsFa": "متن مقاله و شش دیدگاه قابل مشاهده دوباره خوانده شدند. پاسخ امضاشده ناشر همین سایت از نظر بازدیدکنندگان جداست؛ نسخه رفقا، دون و گرگینه با هم یکی فرض نشده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۰ عطار: یک زهر/پادزهر، زمان روز بعد و رأی شب، استثنای فقط هدف مسموم، تصمیم عطار و نبود عطار؛ ص۷ آهنگر و هشدار ساحره؛ ص۴ بازتاب توانایی",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ عبارت زمانی زهر و پادزهر پیش از شب/خواب نیمروزی، جدا از عبارت آغاز شب در PDF",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "CAPO-GORG-REPLIES-20261229",
+          "locator": "Site-authored reply comment-2150, October 4, 2025, to poisoned-target day-exit question comment-1289",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q45",
+      "reviewBasis": {
+        "kind": "fresh-publisher-site-clarification-with-edition-boundaries",
+        "statusPromoted": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۱۰ عطار: یک زهر/پادزهر، زمان روز بعد و رأی شب، استثنای فقط هدف مسموم، تصمیم عطار و نبود عطار؛ ص۷ آهنگر و هشدار ساحره؛ ص۴ بازتاب توانایی",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ عبارت زمانی زهر و پادزهر پیش از شب/خواب نیمروزی، جدا از عبارت آغاز شب در PDF",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ],
+      "priorReviewFile": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 48,
+      "questionIds": ["CORE-Q031"],
+      "scenarioId": "fa_capo",
+      "questionFa": "وارث چه نقش‌هایی را می‌تواند انتخاب کند، چه نوع مرگی ارث را فعال می‌کند و کدام مصرف‌ها یا محدودیت‌ها منتقل می‌شوند؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-reference-and-gorgine-2025-replies-separated",
+      "answerFa": "وارث در ص۸ شب معارفه یک بازیکن را انتخاب می‌کند. با لنگر شهروند، تا حضور آن فرد در بازی نامیراست؛ پس از خروج شهروند نقش‌دار، نقش را می‌گیرد ولی مصرف توانایی‌ها از نو شروع نمی‌شود. مثال صریح، نجات شخصی مصرف‌شده آهنگر است که دوباره به وارث داده نمی‌شود. انتخاب مظنون یا یکی از دو شهروند ساده، ارثِ نقشی نمی‌دهد. انتخاب مافیا وارث را از همان شب میرا می‌کند.\n\nگرگینه در پاسخ‌های امضاشده تصریح می‌کند انتخاب شهروند ساده یا مظنون هم تا حضور آن فرد، نامیرایی می‌دهد؛ وارث پیش از خروج فرد انتخابی نقش او را نمی‌گیرد، حتی اگر نقش شهروند ساده باشد. دفترچه رفقا نیز جدا با همان انتساب حفظ می‌شود؛ این شاهد انتقال تیم یا بازنشانی منابع را اضافه نمی‌کند.",
+      "remainingFa": "خودانتخابی وارث، دانستن نقش پیوند، علت‌های دقیق خروج تحت نامیرایی، تغییر تیم یا نقش پیوند و مرگ هم‌زمان در پروفایل منتخب کامل نیستند. نقش‌گرفتن پیش از خروج پیوند دوباره پرسش باز نیست؛ منابع مصرف‌شده باید با قواعد همان نسخه نگه داشته شوند.",
+      "implementationImplicationFa": "مصرف و سابقه توانایی ارثی حفظ شود؛ نامیرایی یا تغییر تیم عمومی و بی‌قید از این توصیف ساخته نشود.",
+      "evidenceLimitsFa": "متن مقاله و شش دیدگاه قابل مشاهده دوباره خوانده شدند. پاسخ امضاشده ناشر همین سایت از نظر بازدیدکنندگان جداست؛ نسخه رفقا، دون و گرگینه با هم یکی فرض نشده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۸ وارث: شب معارفه، لنگر شهروند، ارث بدون بازنشانی مصرف، استثنای مظنون/دو ساده و میراشدن با انتخاب مافیا",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند وارث با لنگر شهروند و مافیا",
+          "accessedAt": "2026-12-02"
+        },
+        {
+          "sourceId": "CAPO-GORG-REPLIES-20261229",
+          "locator": "Site-authored replies comment-2154 and comment-2153, October 4, 2025, Town/Suspect anchor and no inheritance before anchor departure",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewId": "verification-mythic-capo-primary-2026-12-01:q48",
+      "reviewBasis": {
+        "kind": "fresh-publisher-site-clarification-with-edition-boundaries",
+        "statusPromoted": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-PDF",
+          "locator": "ص۸ وارث: شب معارفه، لنگر شهروند، ارث بدون بازنشانی مصرف، استثنای مظنون/دو ساده و میراشدن با انتخاب مافیا",
+          "accessedAt": "2026-12-02",
+          "kind": "primary-pdf-page-reading"
+        },
+        {
+          "sourceId": "P5-CAPO-ROFAGHA-VIDEO",
+          "locator": "معرفی۰۰:۲۵ تا۰۳:۲۰؛ بند وارث با لنگر شهروند و مافیا",
+          "accessedAt": "2026-12-02",
+          "kind": "coordinator-caption-or-link-reading"
+        }
+      ],
+      "priorReviewFile": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 69,
+      "questionIds": ["CORE-Q053"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "عضو جذب‌شده در شب سوداگری با تیم ملاقات می‌کند یا شب بعد؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "در مقاله ویجیاتو، جذب موفق همان شب با بیدارشدن و آشنایی عضو تازه با تیم مافیا همراه است. این یک پاسخ مشخص برای همین متن است؛ اختلاف زمان آشنایی در دو بند مافیا پرشین با این شاهد حذف نمی‌شود.",
+      "remainingFa": "این متن، تمام مراحل مرگ عامل یا هدف و زمان قطعی تغییر تیم نسبت به استعلام و تیرها را مشخص نمی‌کند.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Trading section, successful recruitment paragraph",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 70,
+      "questionIds": ["CORE-Q054"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "اگر سوداگری شکست بخورد، عضو قربانی می‌میرد و فرصت مصرف می‌شود؟ تیم شات جایگزین دارد؟ اگر فقط رئیس مانده باشد، مرگ او پیش از جذب است یا بعد از آن؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "این متن سوداگری را یک بار و با حضور رئیس مجاز می‌داند؛ هدف موفق شهروند ساده یا رویین‌تن است. با انتخاب نقش نامعتبر، مافیای قربانی خارج می‌شود و جایگزینی نمی‌آید. رئیسِ تنها نیز می‌تواند خودش را قربانی کند.",
+      "remainingFa": "امتناع هدف، مرگ همان شب عامل یا هدف، بازگشت به شات و ترتیب بررسی برد در فاصله قربانی تا جذب، صریح نشده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Trading section and Boss role row",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 71,
+      "questionIds": ["CORE-Q055"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "انتخاب محقق هر شب جای قبلی را می‌گیرد یا پیوندهای صحیح انباشته می‌شوند؟ اگر ناتو/شیاد پیشتر مرده یا تیم عوض کرده باشد چه می‌شود؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "بخش محقق و پرسش متداول ویجیاتو فقط آخرین پیوند شب قبل را معتبر می‌دانند. متن درباره نوع خروج یکدست نیست: شرح نخست فقط خروج رأیی روز را می‌گوید، ولی جدول نقش بعداً خروج روز یا تیر شب را هم نام می‌برد.",
+      "remainingFa": "تعارض خروج روز و شب در خود مقاله باقی است. برخورد پیوند با جذب، تردست یا ناتو و مرگ هم‌زمان از این متن به قانون قطعی تبدیل نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Researcher section, Researcher role row and expanded latest-link FAQ",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 72,
+      "questionIds": ["CORE-Q056"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "بازپرس می‌تواند با یک هدف زنده جلسه برگزار کند یا هدف تکراری انتخاب کند؟ اگر شب حذف شود، هنوز می‌تواند جلسه را لغو کند؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "طبق نکات نقش‌ها، کشته‌شدن خود بازپرس با تیر شب جلسه انتخاب‌شده را لغو نمی‌کند. اگر یکی از دو هدف همان شب تیر بخورد، توانایی به بازپرس برمی‌گردد؛ اما لغو داوطلبانه در نیم‌روز فرصت استفاده دوباره نمی‌دهد. اجرای جلسه در شرح مقاله به زنده‌ماندن هر دو هدف تا روز بعد وابسته است.",
+      "remainingFa": "خودانتخابی، هدف تکراری و بی‌اعتبارشدن هدف با علت‌های غیر از تیر شب در این مقاله کامل مشخص نشده‌اند.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Investigator procedure and three Investigator role-note branches",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 73,
+      "questionIds": ["CORE-Q057"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "نصاب رای عادی، تساوی و حق رای مدافعان چیست؟ آیا پس از خروج بازپرسی همان روز خروج رای عادی نیز ممکن است؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "در بازپرسیِ ادامه‌یافته، مقاله رأی‌دادن بین دو هدف را اجباری می‌نامد؛ رأی بیشتر خروج می‌آورد و تساوی هر دو را نگه می‌دارد. پیش از آن هر هدف دو نوبت سی‌ثانیه‌ای صحبت دارد و دیگران هنگام دفاع حق لایک یا دیسلایک ندارند.",
+      "remainingFa": "حق رأی خود دو هدف، نصاب و حقوق رأی عادی و امکان خروج عادی دیگری در همان روز از این متن به‌طور کامل مشخص نمی‌شوند. زمان سی‌ثانیه‌ای همین متن با متن یک‌دقیقه‌ایِ منبع دیگر ادغام نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Investigator procedure and expanded tied-vote FAQ",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 74,
+      "questionIds": ["CORE-Q058"],
+      "scenarioId": "fa_bazpors",
+      "questionFa": "ترتیب بیداری کامل و تقدم سوداگری، شیاد، استعلام، شلیک، محقق و حفاظت چیست؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-vigiato-web-observed-2026-12-29",
+      "answerFa": "فهرست صریح فراخوان ویجیاتو: محقق، تیم مافیا، شیاد، کارآگاه، اسنایپر، پزشک و بازپرس. پرسش متداول جداگانه، ناتویی‌شدن همه نقش‌های شهروندی، از جمله رویین‌تن و محقق را مجاز می‌داند.",
+      "remainingFa": "این فهرست ترتیب بیداری است و جدول کامل اعمال اثرها نیست؛ تقدم جذب، پیوند، حفاظت، تیر و پاسخ استعلام و استثناهای مرگ همچنان به قرارداد همان نسخه نیاز دارند.",
+      "evidence": [
+        {
+          "sourceId": "F29-VIGIATO-BAZPORS",
+          "locator": "Explicit wake-order list and expanded Rooyintan/Researcher NATO FAQ",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 76,
+      "questionIds": ["CORE-Q060"],
+      "scenarioId": "fa_representative",
+      "questionFa": "در ده‌نفره ناتویی قابلیت تیم است یا فقط نقش ناتوی افزوده در دوازده‌نفره آن را دارد؟ با حذف ناتو قابلیت باقی می‌ماند؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "درس کامل دن یک ترکیب ده‌کارتی را نشان می‌دهد: رئیس، یاغی و هکر؛ پزشک، مین‌گذار، وکیل، راهنما، محافظ و دو شهروند ساده. ناتو یک توانایی مشترکِ یک‌بارمصرف تیم و جایگزین شات است؛ خنثی‌سازی مین نیز یک بار همراه شات توصیف می‌شود. در توضیح پایانی دن، پزشک دو خودنجات دارد؛ درس ده‌نفره رفقا یک خودنجات می‌گوید. این دو نسخه با هم یکسان فرض نمی‌شوند و دک دوازده‌نفره ربات با ناتوی مستقل و سرباز جدا می‌ماند.",
+      "remainingFa": "این منابع جای نسخه‌های دیگر را نمی‌گیرند. همه هدف‌ها و هزینه خطا یا شکست ناتو و خنثی‌سازی و بقای هر اختیار پس از مرگ رئیس، کامل مشخص نشده‌اند. عبارت راهنما در دن درباره یک شب در میان، میان تقویم استفاده و منع تکرار یک هدف مبهم است و به قاعده قطعی تبدیل نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:12:06-1:17:16: Postgame ten-role instruction; Doctor limits; team NATO and neutralizing shot",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "Prior native role instruction06:11-06:24, one Doctor self-save; contextual reread, not a newly discovered comment clause",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 77,
+      "questionIds": ["CORE-Q061"],
+      "scenarioId": "fa_representative",
+      "questionFa": "رای خیانت دقیقا یک رای است؟ امکان منفی‌شدن آرا، تغییر نصاب، تساوی پس از تغییر و هم‌هدف‌شدن دو نماینده چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "در توضیح رسمی پایانی دن، رأی خیانت با دستور رئیس است و رئیس اگر خودش نماینده باشد نمی‌تواند رأی خیانت را روی نمایندگی خودش بگذارد. پس از انتخاب نماینده‌ها و پیش از اعلام هدف‌ها، مافیا در شب کوتاه یکی را برای مثبت یا منفی یک انتخاب می‌کند. مثال دن، سه رأی عادی و مثبت یک را چهار رأی خروج می‌داند. پاسخ جداگانه رفقا اعلانِ پس از رأی را حتی برای هدفِ صفررأیِ باقی‌مانده تأیید می‌کند.",
+      "remainingFa": "حداقل صفر یا مجازبودن رأی منفی، هدف مشترک دو نماینده، تساوی ناشی از اصلاح و همه حالت‌های نبود رئیس روشن نشده‌اند؛ از مثال سه‌به‌چهار یا اعلان صفررأی، فرمول تازه ساخته نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:13:09-1:13:23: Boss authority and self-Representative restriction",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:18:21-1:19:08: Betrayal placement, signed modifier and concrete tally example",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugwc1HHiUShgRSBcJ6Z4AaABAg.A3kp35HWVJpA3peHbWI5h3 (@karimamini1358 thread, AX node2118)",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 78,
+      "questionIds": ["CORE-Q062"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نماینده‌ها فقط روز اول‌اند یا هر روز انتخاب می‌شوند؟ اگر دور دوم مساوی شود، نماینده اول حق رای دارد و هدف می‌تواند نماینده دیگر یا خودش باشد؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "توضیح پایانی دن می‌گوید در دور اول، دو نفرِ هم‌رأیِ صدر جدول، هر دو نماینده همان روز می‌شوند. اگر در هر دور بیش از دو نفر هم‌رأی باشند، میان همان افراد دوباره رأی گرفته می‌شود. در حالت عادی انتخاب اول از سر صحبت و انتخاب دوم در جهت عکس است. این شاهد، دو شاخه تساوی را برای نسخه دن مشخص می‌کند.",
+      "remainingFa": "تساوی دقیقاً دو نفر در دور دوم، حق رأی و نامزدشدن نماینده اول در دور دوم، خودرأی، خودهدف‌گیری و قواعد روزهای بعد به‌طور کامل گفته نشده‌اند. خطابِ منع رأی در کپشن۳۰:۵۴ مبهم است و به ممنوعیت قطعی یک گروه تبدیل نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:17:16-1:18:25: Forward/reverse elections, first-round two-way tie and multiway runoff",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "29:50-31:08: Observed elections;30:54 restriction token has unclear addressee",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 79,
+      "questionIds": ["CORE-Q063"],
+      "scenarioId": "fa_representative",
+      "questionFa": "در انفجار مین کدام عضو مافیا قربانی می‌شود؟ اگر دون یا مین‌گذار همان شب بمیرد، ناتویی استفاده شود یا چند حمله برسد چه نتیجه‌ای دارد؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "در نسخه رفقا، پاسخ‌های حساب ناشر می‌گویند مین پس از خروج مین‌گذار باقی می‌ماند؛ تنها شب اول گذاشته می‌شود و تغییر ندارد. نجات دکتر مانع فعال‌شدن همان شب است و مین برای شبی دیگر باقی می‌ماند. اما توضیح پایانی دن صریحاً می‌گوید حتی با نجات دکتر مین منفجر می‌شود و مافیا باید فدایی بدهد. شاتِ همراه خنثی‌سازی در دن یک فرصت دارد. این اختلاف نسخه‌ای حفظ می‌شود؛ سرنوشت خود هدفِ نجات‌یافته در همان جمله دن کاملاً صریح نیست.",
+      "remainingFa": "در خود پاسخ‌های رفقا هم دو گفته ناسازگار درباره مین جلوی مافیا هست: خنثی‌شدن خودکار در برابر فعال‌شدن با شات عادی به هم‌تیمی و الزام فدایی. ترتیب اصلاح آن‌ها معلوم نیست. مصرف خنثی‌سازیِ نجات‌یافته یا نامعتبر، اثر دقیق ناتو و مرگ هم‌زمان تصمیم‌گیرندگان نیز کامل نیستند. فرض چند تیر مستقل در یک شب، شرط ساخت نسخه ده‌نفره دن نیست؛ این دک تیرانداز شهر ندارد و ناتو جای شات است.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:14:06-1:14:48: Mine instruction, sacrifice and Doctor-does-not-stop-trigger clause",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:16:32-1:17:16: Once-only neutralization accompanying a shot",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "42:17-43:47: Observed mine activation, sacrifice and dawn announcement",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxCZiWHiPnuyZwxtuR4AaABAg.A6MkZF8YBP5A6VM6rjlmIK (@ehsaniyan thread, AX node917); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw_KTo2Tfhk5LBUQnN4AaABAg.A3SHpXi25EUA3X2v4gDEtG (@alisamadi3753 thread, AX node1030); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugyl8_7DWozCDAthuVR4AaABAg.A3MKJDnSxw_A3ObETwV8ND (@mohammadreza_sh1073 thread, AX node1866); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzDn-q4P1vwfc_zU1V4AaABAg.A3RTExlfHzhA3Rvs24c6FH (@arvinvgm thread, AX node1920); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzOW1wm98cSi-WVb594AaABAg.A3NBZdYG_5cA3NXbmMPr8D (@alissabet thread, AX node2018); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxxJCzgE5kH2UoDDd54AaABAg.A3MOO8aO39lA3OhaYG9hyE (@rasi_pic8023 thread, AX node2493); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw77_fzZixHJ89nFit4AaABAg.A3gwtX8Z7wJA3ilS4JkKhX (@MehdiHossini-dd3sl thread, AX node2597); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwcWpRWZ-_InFDy7oV4AaABAg.A3RSuvJ46HdA3Rv6Vsj-N_ (@arvinvgm thread, AX node2243); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw7vvzE5Jg2pL-jY4l4AaABAg.A3LYXFPmc3dA3LZaaJJi0z (@مهردادرضایی2 thread, AX node2273); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgytnEgYOkNeuky00xJ4AaABAg.A3Nu_fvL_qpA3O1MtP1UOs (@mahla_mohamadi thread, AX node2327)",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 80,
+      "questionIds": ["CORE-Q064"],
+      "scenarioId": "fa_representative",
+      "questionFa": "هکر توانایی همان شب را می‌خواند یا شب بعد را؟ بلاک متقابل، توانایی چندهدفه، شات تیمی و مشخص بودن گیرنده جواب چگونه مدیریت می‌شوند؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "توضیح پایانی دن هک را مختل‌کردن عمل یک بازیگر روی یک مقصد مشخص می‌داند و می‌گوید هدف علامت دیفیوز نمی‌بیند. پاسخ‌های رفقا نیز جمع‌کردن انتخاب همه بازیگران با وجود هک و پنهان‌ماندن غیرفعال‌شدن را تأیید می‌کنند. هک راهنما نتیجه را معکوس نمی‌کند؛ عملِ درست‌تشخیص‌داده‌شده اجرا نمی‌شود. پاسخ رفقا درباره وکیل، غیرفعال‌شدن را فقط همان شب می‌داند و درباره مین، از گذاشته‌نشدن آن می‌گوید.",
+      "remainingFa": "این شاهدها خروجی اطلاعاتی مستقلی برای هکر تعریف نمی‌کنند. همه مصرف‌های شکست و هدف نامعتبر یا برخورد با شات تیم صریح نیستند. هک متقابل دو هکر و قدرت چندهدفه، موضوع نسخه‌های ترکیبی دیگر است و خلأ ضروری همین دک یک‌هکره محسوب نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:15:51-1:16:32: Directed Hacker edge and silent suppression",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxP-9lBfEVZiJ3IhvR4AaABAg.A3SITzT0-NVA3X3TD17WA4 (@alisamadi3753 thread, AX node944); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzDn-q4P1vwfc_zU1V4AaABAg.A3RTExlfHzhA3Rvs24c6FH (@arvinvgm thread, AX node1920); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwtHqN9KSqecI41VrJ4AaABAg.A3LYOOl7IQkA3OcPpYh88C (@مهردادرضایی2 thread, AX node2085); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgwhMGJuejy2DUBFhI54AaABAg.A3XX7wvMqDgA3XY8CaaS9e (@alisamadi3753 thread, AX node2836)",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 81,
+      "questionIds": ["CORE-Q065"],
+      "scenarioId": "fa_representative",
+      "questionFa": "سرباز خودش را می‌تواند انتخاب کند؟ شلیک گیرنده با حفاظت، فایربک، هک و تغییر تیم چه تعاملی دارد و مصرف تیر چه زمانی قطعی است؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "ترکیب ده‌کارتیِ خوانده‌شده دن و رفقا سرباز ندارد؛ پس خودانتخابی و تیر سرباز، شرط تکمیل همین نسخه‌ها نیست. پرسش اصلی برای نسخه دوازده‌نفره ربات یا گسترشی که واقعاً سرباز دارد حفظ می‌شود و با پاسخ یک دک دیگر پر نمی‌شود.",
+      "remainingFa": "در نسخه دارای سرباز، خودانتخابی، زمان مصرف و برخورد تیر گیرنده با هک یا تغییر تیم هنوز از این دو منبع ده‌نفره نتیجه نمی‌شود. وضعیت پژوهشی اصلی حفظ می‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "7:43-9:14: Introduction role calls",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:12:06-1:16:32: The ten role explanations contain no Soldier",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 82,
+      "questionIds": ["CORE-Q066"],
+      "scenarioId": "fa_representative",
+      "questionFa": "وکیل ورود با تارگت نماینده را هم متوقف می‌کند یا فقط ورود با رای عادی؟ محافظ از چه زمانی تا چه زمانی جلوی یاغی را می‌گیرد؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "پاسخ رفقا مرز مصرف وکیل را رسیدن هدف انتخابی به دفاع می‌داند. توضیح پایانی دن دو شاخه دیگر را صریح می‌کند: با تیرخوردن هدف در همان شب، وکیل شب بعد می‌تواند هدف تازه بگیرد؛ با خروج خود وکیل، وکالت ثبت‌شده فقط روز بعد معتبر است و در روزهای بعد باقی نمی‌ماند. محافظِ دن خود و هدفش را در برابر ترور نگه می‌دارد، انتخاب تکراری دارد و یاغی با هدف‌گرفتن فرد محافظت‌شده تنها خارج می‌شود؛ همان لحظه شب می‌شود.",
+      "remainingFa": "ورود اجباری نماینده در برابر ورود عادی، خودانتخابی و بعضی هدف‌های نامعتبر و مدت دقیق زره پس از مرگ محافظ جداگانه تصریح نشده‌اند. شرط شب در میانِ راهنما در کپشن دن هم مبهم است و از قاعده ربات دوازده‌نفره برای رفع آن استفاده نمی‌شود.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:12:38-1:13:09: Lawyer target-shot retry and source-death next-day protection",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:13:23-1:14:06: Guard repeat shielding, personal protection and failed Terror followed by night",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzDn-q4P1vwfc_zU1V4AaABAg.A3RTExlfHzhA3Rvs24c6FH (@arvinvgm thread, AX node1920); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzUfkQztR8aiKx3V_14AaABAg.A3YGH6325RCA3cAVeI6Udi (@mehrdadalmasi1747 thread, AX node2195)",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 83,
+      "questionIds": ["CORE-Q067"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نصاب خروج و ترتیب کامل شب چیست؟ بعد از انفجار یاغی یا مین، برد چه زمانی بررسی می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "representative-don10-primary-and-separate-rofagha10-replies",
+      "answerFa": "گرداننده دن در روز اولِ ده‌نفره چهار رأی برای خروج اعلام می‌کند؛ در همان نمونه، سه رأیِ یک هدف و دو رأی به‌علاوه رأی خیانتِ هدف دیگر، هر دو سه می‌شوند و کسی خارج نمی‌شود. در پنج زنده، دو رأی برای دفاع و سپس دو رأی خروجِ تک‌مدافع اعلام می‌شود. رفقا جداگانه از روز دوم تا هشت زنده چهار رأی دفاع و امکان رأی یک نفر به هر دو هدف نماینده را می‌گوید. هر دو آموزش مهلت ترور یاغی را پیش از رأی اول می‌دانند؛ اعلام ترور فوراً شب می‌آورد.",
+      "remainingFa": "این نقاط مشخص، جدول کامل نصاب همه تعدادها یا حقوق مدافعان، خودرأی و تساوی نیستند. فرمول کامل رأی عادی، ترتیب اعمال نتیجه‌های شب و شرط برد و زمان بررسی آن از این مثال‌ها ساخته نمی‌شوند. تفاوت مین و دکتر و سهم خودنجات دو نسخه حفظ می‌شود و دو منبع بدون انتخاب آگاهانه یک قرارداد واحد نمی‌شوند.",
+      "evidence": [
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "38:23-38:50: Ten-player day-one four-vote exit declaration and3/2+1 no-exit example",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:09:03-1:09:25: Five-player two-vote defense declaration",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:11:47-1:12:01: Five-player single-defender two-vote exit declaration",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "1:15:17-1:15:39: Rebel deadline before first ballot",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-DON-PRIMARY",
+          "locator": "37:03-37:16: Moderator bans reactions during defense",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+          "locator": "https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgxLE0OGlMfQUixMKfR4AaABAg.A5Q9NmWKcsCA5QcIU3IPlL (@miladlashgari1159 thread, AX node1000); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=Ugw77_fzZixHJ89nFit4AaABAg.A3gwtX8Z7wJA3ilS4JkKhX (@MehdiHossini-dd3sl thread, AX node2599); https://www.youtube.com/watch?v=g8Y5AaqvAIc&lc=UgzySeH2dnaUbDyelp94AaABAg.A3OUTKKRaWAA3Ob0cZ0ARR (@Siamak_parsa thread, AX node2170)",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 107,
+      "questionIds": ["EXT-Q-HANNI-01"],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "نسخه مدنظر ۱۰، ۱۲ یا ۱۳ نفره است و کدام آموزش همان نسخه را پوشش می‌دهد؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "hannibal-legendary-ten-native-VY15KLeWlZM",
+      "answerFa": "در متن بومی حفظ‌شده آموزش لجندری، ده‌نفره‌بودن نسخه در 00:22 صریح است و توضیح دوازده و سیزده‌نفره به بعد موکول می‌شود. ترکیب آغازین هانیبال، سایه، طرفدار، پزشک، کارآگاه، قهرمان، معمار، انتقامجو و دو شهروند ساده است. رئیس در شب معارفه با سازوکار انتخاب هانیبال و طرفدار ایجاد می‌شود؛ کارت یازدهم به این دک اضافه نمی‌کنیم. این فایل برخلاف شرح قدیمیِ بازه محدود، قبلاً با همه ۲۶۴ ردیف خوانده شده و در این نوبت بخش‌های مربوط دوباره خوانده شدند.",
+      "remainingFa": "این منبع ترکیب نسخه‌های دوازده یا سیزده‌نفره را نمی‌دهد و کامل‌بودن قواعد رأی، پایان، هدف و مصرف نقش‌های ده‌نفره را هم ثابت نمی‌کند. دک‌های بزرگ‌تر و تعهد نهایی نسخه‌ها باید با منابع مربوط خودشان تثبیت شوند؛ انتخاب یک نسخه پژوهشی، پاسخ از طرف کاربر یا تایید انتشار نیست.",
+      "evidenceLimitsFa": "بازخوانی محلی زیرنویس خودکار است؛ فایل تازه، شنیدن مستقل صدا یا شناسایی چاپ رسمی ادعا نمی‌شود. تاریخ انتشار از مشاهده اولیه هماهنگ‌کننده حفظ شده است.",
+      "evidence": [
+        {
+          "sourceId": "HANNIBAL-CAPTION-REREAD-20261229",
+          "locator": "00:17-00:35;02:01-04:34;09:16-11:12;13:30-14:07;18:56-20:37",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-091-178-2026-12-01.json",
+      "priorVerificationState": "version-dependent",
+      "reviewBasis": {
+        "kind": "preserved-native-caption-reconciliation",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false,
+        "freshNetworkAccess": false,
+        "newArtifactAcquisition": false,
+        "derivationLabelled": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "HANNIBAL-CAPTION-REREAD-20261229",
+          "locator": "00:17-00:35;02:01-04:34;09:16-11:12;13:30-14:07;18:56-20:37",
+          "accessedAt": "2026-12-29",
+          "kind": "local-preserved-caption-reread",
+          "newPrimaryArtifact": false
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 113,
+      "questionIds": ["EXT-Q-HANNI-07"],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "انتقام به شهروند نقش‌دار چه می‌کند و اگر خود انتقامجو با دو حمله یا ناتویی خارج شود فعال می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "hannibal-legendary-ten-native-VY15KLeWlZM",
+      "answerFa": "در آموزش ده‌نفره لجندری، انتقامجوی نجات‌نیافته با شات فعال می‌شود. توضیح عمومی 19:39-20:33 خروج همراه را فقط برای مافیای استعلام‌مثبت، یعنی هانیبال یا سایه، بیان می‌کند. از همین شرط نتیجه می‌شود انتخاب یک شهروند نقش‌دار مانند کارآگاه، هدف را همراه او خارج نمی‌کند؛ این نتیجه از شرط عمومی است، نه مثال جداگانه روایت‌شده. در 22:17-22:30 صریحاً گفته می‌شود ناتو واکنش انتقامجو را فعال نمی‌کند. تصمیم نهایی تیم در این ترکیب شات یا ناتو است؛ دو شات مستقل تیم در همان شب، برخورد موجود در این دک ده‌کارتی نیست.",
+      "remainingFa": "اثر نجات پزشک روی هدف معتبر واکنش هنوز در متن صریح نشده است. نبود دو شات مستقل تیم، قانون عمومی برای هر نوع واکنش تکراری یا نسخه بزرگ‌تر نمی‌سازد. برخورد چند حمله ناشی از نقش یا ترکیب افزوده باید با منبع همان نسخه بررسی شود.",
+      "evidenceLimitsFa": "حکم هدف شهروند نقش‌دار از شرط عمومی مافیای استعلام‌مثبت استنتاج شده و مثال مستقل ناشر برای آن خوانده نشده است. مرز دو شات از ترکیب و انتخاب شات یا ناتو نتیجه می‌شود. این‌ها ادعای اجرای خودکار یا تعیین همه برخوردهای حفاظت نیستند.",
+      "evidence": [
+        {
+          "sourceId": "HANNIBAL-CAPTION-REREAD-20261229",
+          "locator": "05:39-06:03;08:02-08:29;19:18-20:33;21:40-22:30",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/questions-091-178-2026-12-01.json",
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "preserved-native-caption-reconciliation",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false,
+        "freshNetworkAccess": false,
+        "newArtifactAcquisition": false,
+        "derivationLabelled": true
+      },
+      "newEvidence": [
+        {
+          "sourceId": "HANNIBAL-CAPTION-REREAD-20261229",
+          "locator": "05:39-06:03;08:02-08:29;19:18-20:33;21:40-22:30",
+          "accessedAt": "2026-12-29",
+          "kind": "local-preserved-caption-reread",
+          "newPrimaryArtifact": false
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    },
+    {
+      "number": 142,
+      "questionIds": ["EXT-Q-EL-06"],
+      "scenarioId": "fa_elclasico",
+      "questionFa": "حدس موفق مارتینز دقیقا یک بار است؟ حدس غلط یا مسدودشده روی تیر و فرصت بعدی چه اثری دارد؟",
+      "verificationState": "partial",
+      "ruleProfile": "el-clasico-tesla-filmdidi-native-observed-2026-12-14",
+      "answerFa": "بازخوانی 08:44-09:27 همان آموزش، یک شلیک و یک فرصت حدس نقش برای مارتینز را تایید می‌کند. حدس روی سفید، جریمه مرگ ناشی از شلیک اشتباه به سفید را ندارد و با بسته‌شدن شلیک توسط ولاسکز نیز در دسترس می‌ماند. عبارت یک فرصت، مجوز تکرار نامحدود تا موفقیت نیست؛ در عین حال به‌تنهایی ثابت نمی‌کند تلاش غلط، بسته‌شده یا باطل در کدام لحظه مصرف می‌شود. شرح ثانویه تکرار پس از خطا با این درس ادغام نمی‌شود.",
+      "remainingFa": "هزینه یا بازگشت فرصت پس از حدس غلط، بسته‌شده یا باطل و اثر آن بر تیر ذخیره‌شده همچنان روشن نیست. امکان اجرای تیر و حدس در یک شب و برخورد با سرگیجه یا اثرهای دیگر نیاز به بند مستقیم همان نسخه دارد.",
+      "evidenceLimitsFa": "این یک بازخوانی محلی از فایل ۲۰۲۶-۱۲-۱۴ است، نه دسترسی تازه به ویدیو یا تایید صدا و تصویر کارت‌ها. مقدار یک فرصت را از قانون مصرف تلاش ناموفق جدا نگه می‌داریم.",
+      "evidence": [
+        {
+          "sourceId": "ELCLASICO-CAPTION-REREAD-20261229",
+          "locator": "08:44-09:27",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "priorReviewFile": "research/verification/el-clasico-question-followup-2026-12-14.json",
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "preserved-native-caption-reconciliation",
+        "statusPromoted": false,
+        "scenarioSupportChanged": false,
+        "freshNetworkAccess": false,
+        "newArtifactAcquisition": false,
+        "derivationLabelled": false
+      },
+      "newEvidence": [
+        {
+          "sourceId": "ELCLASICO-CAPTION-REREAD-20261229",
+          "locator": "08:44-09:27",
+          "accessedAt": "2026-12-29",
+          "kind": "local-preserved-caption-reread",
+          "newPrimaryArtifact": false
+        }
+      ],
+      "reviewDisposition": "Additional source-backed clauses and narrower residuals, preserving each edition and accepted owner rules"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 تاریخ بازبینی: 2026-11-23
 
-دامنه: 30 پرونده سناریو، 202 رکورد نقش و نسخه، 208 منبع.
+دامنه: 30 پرونده سناریو، 202 رکورد نقش و نسخه، 213 منبع.
 
 پرسش‌های مشخص: 177؛ پاسخ مستند ثبت‌شده: 8؛ موارد باز، اختلافی یا وابسته به انتخاب نسخه: 169.
 
@@ -26,8 +26,8 @@
 | پدرخوانده / Godfather؛ نوستراداموس | 1 | 7 | 25 | 13 |
 | پدرخوانده ۲ / Godfather؛ جک اسپارو | 0 | 6 | 11 | 0 |
 | پدرخوانده ۳ / Godfather؛ شرلوک | 0 | 6 | 9 | 2 |
-| بازپرس / Interrogator | 0 | 7 | 42 | 12 |
-| نماینده / Representative | 0 | 8 | 39 | 16 |
+| بازپرس / Interrogator | 0 | 7 | 39 | 12 |
+| نماینده / Representative | 0 | 8 | 37 | 15 |
 | تکاور / Ranger؛ ناتو سلامت | 0 | 7 | 24 | 9 |
 | ناتو / NATO | 1 | 0 | 12 | 0 |
 | میتیک / Mythic؛۱۲ نفره | 0 | 7 | 18 | 8 |
@@ -557,8 +557,8 @@
 - **مذاکره / Negotiator، نصاب و تساوی** (fa_negotiation:9؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **مذاکره / Negotiator، تعامل‌ها** (fa_negotiation:11؛ بخش نیازمند بازبینی): بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست
 - **مذاکره / Negotiator، شرایط برد** (fa_negotiation:12؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **مذاکره / Negotiator، اختلاف‌های باز** (fa_negotiation:14؛ بخش نیازمند بازبینی): گردکردن تعداد تیر، بهای مذاکره ناموفق، ترکیب دقیق تعدادهای مختلف، نصاب و تساوی همچنان نیازمند سند نسخه‌اند.
 - **مذاکره / Negotiator، مثال دور** (fa_negotiation:17؛ داده استخراج نشده): استخراج نشده
+- **مذاکره / Negotiator، دامنه پژوهش** (fa_negotiation:18؛ بخش نیازمند بازبینی): مقاله مافیا پرشین، متن اصلی گرگینه و هر ده FAQ بازشده و دو نقش‌نامه مرتبط دوباره خوانده شدند. نقش‌نامه خبرنگار هم فعالیت پس از درخواست ناموفق را می‌گوید؛ جمله ردگیریِ پیش از مذاکره با بخش شهروند ساده همان متن ناسازگار است و قدرت تازه‌ای از آن ساخته نمی‌شود. مرجع همراه برنامه، بندهای منبع‌دار و انتخاب‌های ثبت‌شده مالک را جدا توضیح می‌دهد؛ سناریوی کامل قابل شروع یا اجرای خودکار تازه‌ای اعلام نشده است. [NEG29-GORG-NEGOTIATOR؛ NEG29-GORG-REPORTER]
 - **رئیس مافیا، تعداد استفاده** (R017:1؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **رئیس مافیا، هدف‌های مجاز** (R017:2؛ بخش نیازمند بازبینی): یک پیشنهاد/انتخاب برای شات؛ خودهدف‌گیری تصریح نشده. [P04، نقش‌ها و ترتیب بیداری]
 - **رئیس مافیا، برد اختصاصی** (R017:4؛ داده استخراج نشده): نامشخص، استخراج نشده
@@ -1315,12 +1315,9 @@
 
 - **بازپرس / Interrogator، تکرار و محدودیت نقش** (fa_bazpors:4؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **بازپرس / Interrogator، شروع و معارفه** (fa_bazpors:5؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **بازپرس / Interrogator، ترتیب بیداری** (fa_bazpors:6؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **بازپرس / Interrogator، ترتیب اثرها** (fa_bazpors:7؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **بازپرس / Interrogator، محدودیت توانایی** (fa_bazpors:10؛ بخش نیازمند بازبینی): بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست
 - **بازپرس / Interrogator، تعامل‌ها** (fa_bazpors:11؛ بخش نیازمند بازبینی): بخش استخراج‌شده در برگه نقش‌ها؛ کامل نیست
-- **بازپرس / Interrogator، شرایط برد** (fa_bazpors:12؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **بازپرس / Interrogator، اختلاف‌های باز** (fa_bazpors:14؛ بخش نیازمند بازبینی): زمان ملاقات عضو خریده‌شده در بخش سوداگری همان شب، ولی در شرح رئیس شب بعد است؛ تعارض پابرجاست. هزینه خرید ناموفق، تقدم مرگ‌ها و رای عادی تصریح نشده‌اند.
+- **بازپرس / Interrogator، اختلاف‌های باز** (fa_bazpors:14؛ بخش نیازمند بازبینی): ویجیاتو هزینه سوداگری ناموفق را از دست‌رفتن قربانی بدون جایگزین می‌گوید و رئیس تنها را مجاز به فداکردن خود می‌داند. خود مقاله در بخش محقق بین خروج روزانه و خروج روز یا شب ناسازگار است؛ این تعارض و اختلاف زمان ملاقات در مافیا پرشین باقی‌اند. قواعد رای عادی، همه حقوق متهمان، لغو مرگ‌ها و اثرهای زنجیره‌ای هنوز کامل نیستند. [F29-VIGIATO-BAZPORS؛ CORE-MP-BAZPORS]
 - **بازپرس / Interrogator، مثال دور** (fa_bazpors:17؛ داده استخراج نشده): استخراج نشده
 - **رئیس مافیا، برد اختصاصی** (R047:4؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **رئیس مافیا، ترتیب بیداری** (R047:5؛ داده استخراج نشده): نامشخص، استخراج نشده
@@ -1507,15 +1504,12 @@
 
 - **نماینده / Representative، منابع و تاریخ‌ها** (fa_representative:0؛ بخش نیازمند بازبینی): آموزش رفقا با تاریخ انتشار 2024-05-12 در متن کامل زیرنویس خودکار فارسی، 00:00 تا 14:46 و ۱۲۴ ردیف، بازخوانی شده است. صدا مستقلا تایید نشده و دسترسی‌های قدیمی در سوابق منبع حفظ می‌شوند. فایل به‌روزرسانی پست 228 فقط در حد اعلان دیده شده؛ PDF دریافت یا خوانده نشده است. [REP-ROFAGHA-NATIVE-20261202؛ CORE-ROFAGHA-REP-VIDEO؛ CORE-ROFAGHA-REP-PDF]
 - **نماینده / Representative، تکرار و محدودیت نقش** (fa_representative:4؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **نماینده / Representative، ترتیب بیداری** (fa_representative:6؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **نماینده / Representative، ترتیب اثرها** (fa_representative:7؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **نماینده / Representative، نصاب و تساوی** (fa_representative:9؛ بخش نیازمند بازبینی): رفقا حداقل رای لازم برای خروج را نام می‌برد ولی عدد یا مخرج آن را نمی‌دهد؛ تساوی، خودرای، هدف مشترک، کف رای خیانت و حقوق نماینده اول در انتخاب دوم کامل نیستند. قاعده قبلی انتخاب دو نفرِ مساوی یا تکرار میان بیش از دو نفر، متعلق به شرح مافیا پرشین است و از درس رفقا نتیجه نمی‌شود. [REP-ROFAGHA-NATIVE-20261202، 12:24-14:19؛ CORE-MP-REPRESENTATIVE]
-- **نماینده / Representative، محدودیت توانایی** (fa_representative:10؛ بخش نیازمند بازبینی): رفقا: ناتویی یک فرصت مشترک کل تیم است و با خروج دن از بین نمی‌رود؛ یاغی یا هکر هم می‌توانند آن را به کار ببرند. شات خنثیِ دن یک فرصت شخصی است. پزشک هر شب یک نجات و در کل بازی فقط یک خودنجات دارد؛ وکیل یک فرصت دارد. این یک خودنجات با دو خودنجاتِ رکورد پزشک در شرح مافیا پرشین متفاوت است؛ رکورد نقش آن نسخه جایگزین نشده است. شرط حدس غلط، همه مصرف‌های ناموفق و محدودیت‌های کامل هدف تعیین نشده‌اند. [REP-ROFAGHA-NATIVE-20261202، 02:04-03:01 و 05:57-06:24 و 08:18-08:36؛ CORE-MP-REPRESENTATIVE]
-- **نماینده / Representative، تعامل‌ها** (fa_representative:11؛ بخش نیازمند بازبینی): رفقا: هکر مسیر جهت‌دار اکشن شهروند X روی شهروند Y را می‌سوزاند، نه همه اکشن‌های هر دو نفر؛ مثال‌ها نجات و زره‌اند. مینِ نصب‌شده شب اول با حمله مافیا و نجات‌ندادن پزشک فعال می‌شود؛ پایان همان شب دن، یا در نبود او یاغی، فدایی را تعیین می‌کند و هدف مین و فدایی روز بعد با هم خارج می‌شوند. شات خنثی دن مین را فعال نمی‌کند، اما مصرف و ادامه مین پس از آن روشن نیست. راهنما به گیرنده شهروند امکان استعلام می‌دهد: دن منفی و یاغی/هکر مثبت؛ با انتخاب اشتباه مافیا، هویت راهنما به همان فرد گفته می‌شود و در همان حالت ناتویی راهنما منع شده است. یاغی پس از خروج دن یا هکر ترور می‌شود؛ محافظ و گیرنده زره او از این ترور در امان‌اند. شات تیم، چندهدفه، جانشین در نبود دن و یاغی، زمان دقیق زره و ترتیب کامل برخوردها حل نشده‌اند. [REP-ROFAGHA-NATIVE-20261202، 03:25-05:06 و 06:45-07:37 و 08:59-10:59]
+- **نماینده / Representative، تعامل‌ها** (fa_representative:11؛ بخش نیازمند بازبینی): در پاسخ رفقا، مین با خروج مین‌گذار باقی می‌ماند؛ فقط شب اول گذاشته می‌شود و جابه‌جایی ندارد. نجات دکتر، فعال‌شدن همان شب را متوقف می‌کند ولی مین برای شب دیگر می‌ماند. در توضیح دن، با وجود نجات هم انفجار و فدایی مافیا برقرارند؛ سرنوشت خود هدف نجات‌یافته در همان جمله کامل نیست. هک راهنما در پاسخ رفقا لغو بی‌خبر عمل است، نه وارونه‌شدن استعلام؛ راوی همچنان انتخاب همه را می‌گیرد. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]
 - **نماینده / Representative، شرایط برد** (fa_representative:12؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **نماینده / Representative، استثناها** (fa_representative:13؛ داده استخراج نشده): نامشخص، استخراج نشده
-- **نماینده / Representative، اختلاف‌های باز** (fa_representative:14؛ بخش نیازمند بازبینی): اختلاف نسخه‌ها حفظ می‌شود: رفقا یک خودنجات پزشک و جلوگیری از فعال‌شدن مین با نجات پزشک را می‌گوید؛ شرح مافیا پرشین دو خودنجات و باقی‌ماندن تلفات مین با نجات را دارد. ناتویی مشترک ده‌نفره رفقا به معنای همان نقش مستقل دک دوازده‌نفره نیست. روایت‌های ناتو، سرباز و سوداگری در پرونده قبلی باید با منبع خود بمانند. اعلان فایل به‌روزرسانی پست 228 سند خواندن PDF یا حل این اختلاف‌ها نیست. [REP-ROFAGHA-NATIVE-20261202؛ CORE-MP-REPRESENTATIVE؛ CORE-ROFAGHA-REP-PDF]
+- **نماینده / Representative، اختلاف‌های باز** (fa_representative:14؛ بخش نیازمند بازبینی): اختلاف‌ها صریح‌اند: پزشک دن دو خودنجات و رفقا یکی؛ نجات پزشک در رفقا جلوی فعال‌شدن همان شب مین را می‌گیرد ولی در دن انفجار و فدایی را نمی‌گیرد. دو پاسخ خود رفقا درباره مین جلوی مافیا هم ناسازگارند: خنثی‌شدن خودکار در برابر فعال‌شدن با شات عادی به هم‌تیمی. تقدم اصلاح آن‌ها معلوم نیست. عبارت یک شب در میان راهنما در کپشن دن نیز میان تقویم استفاده و منع تکرار هدف مبهم می‌ماند. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]
 - **نماینده / Representative، مثال دور** (fa_representative:17؛ داده استخراج نشده): استخراج نشده
+- **نماینده / Representative، دامنه پژوهش** (fa_representative:18؛ بخش نیازمند بازبینی): تمام ۸۳۴ ردیف زیرنویس خودکار ایونت آموزشی دن و هجده پاسخ نمایان حساب رفقا در رشته‌های انتخابی خوانده و جدا بررسی شدند. PDF به‌روزرسانی پست 228 همچنان دریافت و خوانده نشده است. صدا و همه تصاویر تایید مستقل ندارند. بندهای دقیق رای و نقش‌ها روشن‌ترند، ولی فرمول همه تعدادها، بعضی حق‌رای‌ها، هزینه خطا، تقدم مرگ و جدول پایان هنوز کامل نیستند؛ سناریوی قابل شروع یا خودکار تازه‌ای اعلام نشده است. [F29-REP-DON-PRIMARY؛ F29-REP-ROFAGHA-CREATOR-REPLIES]
 - **رئیس مافیا، تعداد استفاده** (R058:1؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **رئیس مافیا، تعامل‌ها** (R058:3؛ داده استخراج نشده): نامشخص، استخراج نشده
 - **رئیس مافیا، برد اختصاصی** (R058:4؛ داده استخراج نشده): نامشخص، استخراج نشده
@@ -6725,6 +6719,76 @@ https://www.youtube.com/watch?v=7HFYGsqo5GQ
 حدود شاهد: این اعلان به شناسه یوتیوب 7HFYGsqo5GQ لینک نمی‌دهد و یکسانی فایل بازنشر یا همه ویرایش‌های قواعد را ثابت نمی‌کند. متن ویدیو یا صفحه سریال نماوا از این اعلان خوانده نشده است.
 
 https://t.me/s/namava_ir/9848
+
+### NEG29-GORG-NEGOTIATOR: Gorgine linked Negotiator role article
+
+ناشر: Gorgine
+
+تاریخ منبع: 2023-12-28؛ تاریخ دسترسی: 2026-12-29
+
+مشاهده: Visible source text read in the in-session browser, with independently checked captures
+
+نسبت منبع: Source platform role article, linked from its Negotiation guide
+
+حدود شاهد: The linked role article supports public success/failure and one-or-two Mafia exits, but its Armored eligibility differs from Mafia Persian and the accepted owner gate. No recipient-refusal or actor-death rule is supplied.
+
+https://gorgine.com/roles/negotiator/
+
+### NEG29-GORG-REPORTER: Gorgine linked Reporter role article
+
+ناشر: Gorgine
+
+تاریخ منبع: 2024-01-13؛ تاریخ دسترسی: 2026-12-29
+
+مشاهده: Visible source text read in the in-session browser, with independently checked captures
+
+نسبت منبع: Source platform Reporter article, with its internal Tracker inconsistency retained
+
+حدود شاهد: A pre-negotiation Tracker sentence conflicts with the ordinary-Town statement in the same article and the scenario FAQ. No tracking ability is imported. Every-night activity does not settle all target/death limits.
+
+https://gorgine.com/roles/journalist/
+
+### F29-VIGIATO-BAZPORS: Vigiato Bazpors tutorial, current body and expanded FAQ observed December29
+
+ناشر: Vigiato
+
+تاریخ منبع: Displayed 5 Esfand 1402; no numbered rule edition؛ تاریخ دسترسی: 2026-12-29
+
+مشاهده: Visible source text read in the in-session browser, with independently checked captures
+
+نسبت منبع: Secondary tutorial, distinct from designer instruction and other web versions
+
+حدود شاهد: Not a designer rulebook or a formal numbered edition. The article contains conflicting Researcher day-only and day/night trigger wording. No complete ordinary ballot, collision or victory checkpoint follows.
+
+https://vigiato.net/p/453561
+
+### F29-REP-DON-PRIMARY: Don Complex Representative introductory teaching event, full available native captions
+
+ناشر: Don Complex
+
+تاریخ منبع: 2024-05-14؛ تاریخ دسترسی: 2026-12-29
+
+مشاهده: Visible source text read in the in-session browser, with independently checked captures
+
+نسبت منبع: Scenario teaching event on the publisher channel; formal directions distinguished from player claims
+
+حدود شاهد: No continuous audio or visual verification. Last caption is at1:19:30 of the observed1:19:54 video. A complete caption reading does not create missing ordinary voting formulas, full effect precedence, all failure charging or a formal victory table. Guide calendar wording is ambiguous. Do not merge Don and Rofagha rules.
+
+https://www.youtube.com/watch?v=Sxw8r0VFv_M
+
+### F29-REP-ROFAGHA-CREATOR-REPLIES: Rofagha Representative teaching, expanded channel-account rule replies
+
+ناشر: Rofagha
+
+تاریخ منبع: Replies display only two years ago, some edited; exact publication dates unknown؛ تاریخ دسترسی: 2026-12-29
+
+مشاهده: Visible source text read in the in-session browser, with independently checked captures
+
+نسبت منبع: Replies by the same public account that owns the teaching video; not a separate designer-identity claim
+
+حدود شاهد: Not all92 comments or all hidden Read more text were read. Dates are displayed only as two years ago, with some edited labels. Two channel replies conflict on a mine planted before Mafia. No full PDF, full match, audio verification or universal designer rulebook is claimed.
+
+https://www.youtube.com/watch?v=g8Y5AaqvAIc
 
 ### PROJECT-ART-20261123: آیکون‌های اختصاصی نقش‌ها در این پروژه
 
