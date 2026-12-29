@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed December 29, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site remains usable under the owner's publication approval; [Current live verification](../quality/source-clauses-live-2026-12-29.md) records reviewed source `c9cd378`, all 61 HTTPS hashes, sixteen retained collections and scoped restore/replay. The new [source-first review](source-first-rule-review-2026-12-29.md) adds actual answers and a useful offline reference. It does not replace the separate local/browser publication checks or unfinished full-release acceptance.
+Reviewed December 29, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site remains usable under the owner's publication approval; [current live verification](../quality/negotiation-live-2026-12-29.md) records reviewed source `f478587`, all 61 HTTPS hashes, seventeen retained visible collection labels and a new isolated twelve-event restore/replay. All 2,080 local tests pass. Source research and three received owner answers narrow Negotiation to one pending authority clause. They do not replace unfinished full-release acceptance.
 
 The [complete scenario queue](scenario-completion-2026-12-14.md) covers every one of the 29 active entries with current playable/guide scope, finite missing essentials and the exact source or decision lane. It distinguishes seven bundled manual definitions from incomplete research dossiers, aliases and family labels. It is the detailed answer to what each remaining scenario needs.
 
@@ -20,11 +20,13 @@ From Groups, use Set up game, or choose Set up a game on a definition in Scenari
 
 ## Questions still open
 
-The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. All 383 previous reviews remain, with 21 new clause reviews making 404. Five source registrations bring the registry to 213 sources. Eighteen overview-field corrections update Negotiation, Bazpors and Representative without changing roles or support.
+The raw history retains 178 questions and 159 incomplete items, including retired Coolly Q150. Active discovery has 177 questions and 158 incomplete items: 19 documented within a profile, 109 partial, 24 unresolved and 25 version-dependent. Six additive Negotiation reviews preserve all 404 predecessors, making 410 over eight passes. The registry stays at 213 source records; eleven new bounded reading receipts are separate. Original publisher-question classifications remain distinct from the newly selected owner-table answers.
+
+For the fixed ten-player Negotiation table, 32 of the 33 detailed aliases are covered. The only pending procedure is who has final recruitment-target authority after Boss exits; the agreed ordinary-shot consensus does not answer it. Both armor variants have reviewed 24-section guides and 24 passing draft tests, but remain unregistered version 0.1.0 definitions. After the actual answer, close that provenance clause, promote/register the two variants and verify setup, role cards, complete-night recording, Backup and offline recovery. Do not invent a larger deck or scaling formula.
 
 Latest owner instruction, December 29, 2026: use agents and actual source research to answer the remaining rules before asking the owner. Work through clauses individually, including teaching transcripts, rulebooks and attributable creator replies. The December 15 questionnaire stays a dated coverage map, not a required response batch. The new source-first review preserves accepted choices and source conflicts; only a still-unsettled concrete table or edition choice should return to the owner. Read [the current source-first findings](source-first-rule-review-2026-12-29.md).
 
-The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Seven review passes and 404 review records are available in the offline question reader; older answers keep their dates and source namespaces.
+The [full numbered question list](open-questions-2026-12-02.md) retains every currently incomplete question, its original stable ID, review state and remaining evidence gap. The original questionnaire has 178 questions: 19 documented within a specified profile, 109 partial, 25 unresolved and 25 version-dependent. There are **159 questions still requiring a source, edition decision or further verification**, not 159 questions the owner must answer personally. Eight review passes and 410 records are available in the offline reader; older answers keep their dates and source namespaces. Source editions and owner adaptations have separate closure criteria.
 
 The main decisions and evidence needs are:
 
@@ -33,7 +35,7 @@ The main decisions and evidence needs are:
 3. **Conflicting source versions.** Attribute each answer to its edition, date and locator. Keep retired Coolly as source history and retain the separate Destroyer source variants. The owner authorized its removal from active discovery after unsuccessful searches; do not ask again for an unknown link. Panahban's identity clarification is already answered; do not ask it again.
 4. **Capo interactions.** Ordinary voting, the full night order, Yakuza/recruitment, poison/inheritance collisions and formal victory still have missing clauses in the reviewed Rofagha material. The eight newest findings do not settle those gaps.
 5. **Local table choices.** Russian voting rounding, ties and voting rights need an agreed table procedure. That profile labels those choices explicitly. Other profiles' stated local choices need the same treatment.
-6. **Post-disclosure corrections.** Finish the explicit reallocation workflow without erasing the disclosure/history barriers. Confirm metric meanings before extending statistics that depend on it.
+6. **Post-disclosure correction acceptance.** The reasoned same-deck reallocation and two-player swap workflows are implemented and tested. Complete their remaining physical-device and human acceptance without erasing disclosure/history barriers. Confirm metric meanings before extending statistics that depend on them.
 7. **The older workspace observation.** What caused the recorded DATABASE_CLOSED/missing workspace? Its cause is not established. Preserve data while reproducing connection, origin/path, upgrade and tab lifecycle conditions.
 8. **Real-use results.** Which failures occur on the actual Android/iPhone/browser combinations, under interruption and during novice/experienced moderator sessions? Availability is confirmed; the results have not yet been supplied or measured.
 
@@ -41,6 +43,11 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 
 ## Product and research TODOs
 
+- [x] Add one-command role/team conversion with team preview, private projections, stale-writer refusal, Backup and replay coverage; publish the verified UI.
+- [x] Record the three exact Negotiation follow-up answers, eleven bounded reading receipts and six additive pass-eight answers, preserving original questions and states.
+- [x] Retain the two independently reviewed ten-card armor drafts and 24 tests in source control without enabling an incomplete scenario.
+- [x] Publish the checked follow-up through manual Pages run 52608914203, verify all 61 HTTPS hashes, retain the seventeen prior visible labels and replay a new encrypted-v2 restore before/after reload. Disable Actions again.
+- [ ] Receive the actual post-Boss recruitment-target authority answer, finalize/register both Negotiation variants and verify their complete setup and recovery paths.
 - [x] Publish the verified December 14 update manually, match all 61 live hashes, preserve all fifteen prior collections and verify a new encrypted ten-event correction/reveal replay before/after reload. Disable Actions again.
 
 - [x] Fix demonstrated session creation after database closure; pass the eight lifecycle cases and all 96 storage checks. The historical missing-workspace cause remains unproven.
