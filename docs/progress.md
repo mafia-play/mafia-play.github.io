@@ -1,6 +1,6 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `764754c`, artifact `7e20cea`, build `1d81abfa8ec6934f37e1`, deployed December 14, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
 ## Source-first rule answers, December 29, 2026
 
@@ -8,7 +8,7 @@ The owner's latest instruction replaces the large reply batch with actual agent-
 
 Learn now supplies the independently reviewed 24-section Negotiation source reference with nine bounded examples and 14 references. Six further worked cases appear in the question reader and scoped research exports. Eleven guide/reference choices include the same seven manual definitions; no new full profile or owner rule is inferred. The 33-row Negotiation matrix records sourced clauses and impossible branches before returning any genuine table/edition choice to the owner.
 
-All 2,047 tests in 148 files, TypeScript/build, 58 essential hashes, 300 contrast checks and root/subdirectory static paths pass. Build `8b66745e154e18f47cf3` has 61 snapshot files. Actual in-session browser checks cover the new reference in Persian/English, source expansion, narrow layout, question selection/export and a fresh cached tab after the host stopped. Offline encrypted v1 restore into a fresh QA destination and Worker replay of all ten events also pass. [Local evidence](../quality/source-clauses-local-2026-12-29.md) retains exact scope. Full-release prechecks still refuse 45 conditions; no physical/human gate is closed. The December 14 live runtime remains unchanged until a separately recorded manual deployment.
+All 2,047 tests in 148 files, TypeScript/build, 58 essential hashes, 300 contrast checks and root/subdirectory static paths pass. Build `8b66745e154e18f47cf3` has 61 snapshot files. Actual in-session browser checks cover the new reference in Persian/English, source expansion, narrow layout, question selection/export and a fresh cached tab after the host stopped. Offline encrypted v1 restore into a fresh QA destination and Worker replay of all ten events also pass. [Local evidence](../quality/source-clauses-local-2026-12-29.md) retains exact scope. Full-release prechecks still refuse 45 conditions; no physical/human gate is closed. Artifact `0183653` and manual Pages run `52537305668` now publish the exact reviewed source `c9cd378`. All 61 HTTPS hashes match, all sixteen prior collection identities/labels remain, and a fresh synthetic restore replays ten events before/after reload. The new bilingual reference, source answers and exports pass on the live URL. Actions is disabled again. [Live evidence](../quality/source-clauses-live-2026-12-29.md) records scope and unperformed gates.
 
 ## Consolidated owner questions, December 15, 2026
 

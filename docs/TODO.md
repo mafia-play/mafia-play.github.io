@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed December 29, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site remains usable under the owner's publication approval; [December 14 live verification](../quality/scenario-recovery-live-2026-12-14.md) retains its exact build and 61-file scope. The new [source-first review](source-first-rule-review-2026-12-29.md) adds actual answers and a useful offline reference. It does not replace the separate local/browser publication checks or unfinished full-release acceptance.
+Reviewed December 29, 2026 (Los Angeles). This is the current work index, not a completion percentage. The live site remains usable under the owner's publication approval; [Current live verification](../quality/source-clauses-live-2026-12-29.md) records reviewed source `c9cd378`, all 61 HTTPS hashes, sixteen retained collections and scoped restore/replay. The new [source-first review](source-first-rule-review-2026-12-29.md) adds actual answers and a useful offline reference. It does not replace the separate local/browser publication checks or unfinished full-release acceptance.
 
 The [complete scenario queue](scenario-completion-2026-12-14.md) covers every one of the 29 active entries with current playable/guide scope, finite missing essentials and the exact source or decision lane. It distinguishes seven bundled manual definitions from incomplete research dossiers, aliases and family labels. It is the detailed answer to what each remaining scenario needs.
 

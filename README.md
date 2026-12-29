@@ -20,7 +20,7 @@ The [current TODO list](docs/TODO.md) separates product gaps, research and all 3
 
 The archive was imported as a new history because the destination repository had no refs. Its original recorded commit remains in `handoff/ORIGIN.json` as provenance. Start with [START_HERE.fa.md](START_HERE.fa.md) and [CODEX_CONTINUE_PROMPT.fa.md](CODEX_CONTINUE_PROMPT.fa.md); engineering and handoff documentation is in English despite the retained historical filenames.
 
-The December 14 published checkpoint is source `764754c`, build `1d81abfa8ec6934f37e1`. [Its live receipt](quality/scenario-recovery-live-2026-12-14.md) records the exact artifact and preserved data. The new source-first work adds a Negotiation reference and worked examples; [local verification](quality/source-clauses-local-2026-12-29.md) records 2,047 passing tests and actual cached use with the preview host stopped. It is not a full-release or device acceptance claim. [Progress](docs/progress.md) keeps the dated checkpoints and remaining work.
+The current published source is `c9cd378`, build `8b66745e154e18f47cf3`. I added a Negotiation reference and source-scoped examples so known clauses are easier to use while the remaining edition differences are researched. [Local verification](quality/source-clauses-local-2026-12-29.md) records 2,047 passing tests and actual cached use with the preview host stopped. [The live receipt](quality/source-clauses-live-2026-12-29.md) records all 61 HTTPS hashes, retained collections and restore/replay. Physical-device, human and full-release acceptance remain open. [Progress](docs/progress.md) keeps dated checkpoints and remaining work.
 
 ## Run locally
 

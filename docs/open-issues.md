@@ -1,6 +1,6 @@
 # Open implementation issues
 
-This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses reviewed source `764754c`; [current evidence](../quality/scenario-recovery-live-2026-12-14.md) preserves remaining conditions. The interface has practical session wording without a general test banner. The December 15 [questionnaire checkpoint](owner-rule-questionnaire-2026-12-15.md) changes no runtime or support claim.
+This records unresolved defects and limits. Passing tests for part of a capability do not establish its full-release acceptance; pending F01 through F30 does not mean 30 implementations are missing. The [owner-approved live site](public-test-release.md) uses reviewed source `c9cd378`; [current evidence](../quality/source-clauses-live-2026-12-29.md) preserves remaining conditions. The interface has practical session wording without a general test banner. The [source-first review](source-first-rule-review-2026-12-29.md) replaces the large response-batch approach without promoting incomplete scenarios.
 
 ## Current release blockers and implementation queue
 
