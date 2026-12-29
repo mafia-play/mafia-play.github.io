@@ -1,0 +1,7 @@
+# Negotiation armor attribution correction
+
+Reviewed December 29, 2026, America/Los_Angeles. Independent procedure review found an incorrect sentence in the owner-table decision record: it attributed recruitment after public day-armor loss to Gorgine. The actually captured Gorgine FAQ and linked Negotiator article forbid that recruitment and instead permit recruitment after private night-armor loss.
+
+The [decision record](../docs/negotiation10-table-decisions.md) now states that distinction correctly. This does not settle the owner's optional once-only night-armor transitions. The accepted public-day-loss prohibition remains fixed. The [current source reference](../src/data/guides/negotiation-source-reference.ts) and [33-row source matrix](../research/verification/negotiation-clause-matrix-2026-12-29.json) already expressed the correct distinction and were not changed.
+
+Evidence: the preserved expanded FAQ capture `.local-work/research-2026-12-29/negotiation/gorgine-all-faq-visible.txt`, plus the freshly viewed [linked role article](https://gorgine.com/roles/negotiator/), section on Negotiator restrictions. No complete additional FAQ was inferred from a tab click that produced no new answers. All four existing Negotiation reference tests and the whitespace check passed. This correction changes engineering prose only; the published build, source counts, accepted owner answers, original question states and saved-data contracts remain unchanged.

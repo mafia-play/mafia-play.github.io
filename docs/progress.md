@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Negotiation source attribution, December 29, 2026
+
+Independent follow-up caught one incorrect attribution in the owner decision record. Gorgine forbids recruitment after public day-armor loss and permits it after private night-armor loss; the old sentence incorrectly described the public-loss clause. The [correction receipt](../quality/negotiation-attribution-2026-12-29.md) records the actual source scope and four passing reference tests. The app reference and 33-row matrix were already correct. No rule, source count, support level or published artifact changed. Further armor, protection and death research continues separately toward the requested complete ten-player profile.
+
 ## Source-first rule answers, December 29, 2026
 
 The owner's latest instruction replaces the large reply batch with actual agent-assisted source research. The [source-first findings](source-first-rule-review-2026-12-29.md) preserve the December 15 questionnaire as a coverage snapshot. Twenty-one additive clause reviews now make 404 historical records without changing any original question state. Five actual source registrations and 18 overview-field corrections bring the registry to 30/202/213; all earlier source objects and role records remain. Fresh Don native captions contain 834 timestamp rows, while 18 visible Rofagha creator replies retain individual links. Unread PDFs, failed caption retrievals and cached-caption rereads have separate access limits.
