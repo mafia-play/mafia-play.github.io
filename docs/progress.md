@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Negotiation definition drafts, December 29, 2026
+
+The two independently reviewed ten-card armor variants are retained as unregistered version 0.1.0 drafts, with the one unanswered post-Boss recruitment-target clause declared in provenance. Their 24 new tests pass, including one-revision conversion/deaths, private results, permanent day-loss marker, explicit completed-effects outcomes, encrypted gzip Backup and replay. The [draft receipt](../quality/negotiation-drafts-2026-12-29.md) names the remaining promotion checks. They do not change the seven playable scenarios or current live artifact.
+
 ## Negotiation accepted follow-up and source reference, December 29, 2026
 
 Three received owner cards now settle armor transitions, night/death/protection and disclosure. Eleven bounded capture receipts and independent review supply further source clauses without rewriting the 213-record registry. The additive 33-alias owner-table record covers 32; recruitment-target authority after Boss death remains one pending precision clause. Two manual-profile candidates stay private until it is answered. No playable support is promoted.
