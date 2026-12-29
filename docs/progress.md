@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `c9cd378`, artifact `0183653`, build `8b66745e154e18f47cf3`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Negotiation follow-up production verification, December 29, 2026
+
+Reviewed source `f478587` passes all 2,080 tests in 151 files, TypeScript/build, formatting, 58 essential hashes, 300 contrast checks and static paths. Build `005069df482305d58d28` has 61 snapshot files. Actual local browser checks cover the combined role/team/status command in one revision, unchanged public projection, twelve-event Worker replay, both guide languages and the six pass-eight answers/export. After all local clients closed and the preview stopped, a fresh cached tab exported encrypted gzip v2, restored it into a fourth separate collection and replayed the same twelve events. The [local receipt](../quality/negotiation-local-2026-12-29.md) records exact scope and the viewport limitation. The drafts remain excluded; full-release prechecks still refuse 45 conditions. This paragraph records local verification, not publication.
+
 ## Negotiation definition drafts, December 29, 2026
 
 The two independently reviewed ten-card armor variants are retained as unregistered version 0.1.0 drafts, with the one unanswered post-Boss recruitment-target clause declared in provenance. Their 24 new tests pass, including one-revision conversion/deaths, private results, permanent day-loss marker, explicit completed-effects outcomes, encrypted gzip Backup and replay. The [draft receipt](../quality/negotiation-drafts-2026-12-29.md) names the remaining promotion checks. They do not change the seven playable scenarios or current live artifact.
