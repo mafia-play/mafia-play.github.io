@@ -1,0 +1,175 @@
+{
+  "format": "mafia-play-hannibal-source-readings/1",
+  "reviewDate": "2026-12-29",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Public-safe evidence for a source reference, not a complete playable profile. Existing caption clauses are assembled into one bilingual guide; no fresh remote retrieval, full audio check or new universal rulebook is claimed.",
+  "sources": [
+    {
+      "sourceId": "HREF-01",
+      "reviewSourceId": "HANNI-LEGENDARY-NATIVE-20261203",
+      "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+      "capturePath": ".local-work/sources/hannibal-2026-12-03/mafia-legendary-hannibal-native.txt",
+      "sha256": "9f0cc39bcd10d46deac5ddfc5a70619e564744eb4e6fc4c329ccf54724f48a33",
+      "bytes": 31625,
+      "originalAccessDate": "2026-12-03",
+      "previousDocumentedRereadDate": "2026-12-12",
+      "independentReadDate": "2026-12-29",
+      "captionRows": 264,
+      "firstTimestamp": "00:01",
+      "lastTimestamp": "24:16",
+      "language": "fa",
+      "captionType": "native automatic captions",
+      "readScope": "All 264 available timestamped rows, including the opening, all role explanations, the specific Architect challenge example, closing NATO discussion and final non-rule noise. A complete caption read does not make the lesson a complete rules edition.",
+      "limits": "No new browser, transcript-service or network request. No independent audio or complete card-image verification. The source leaves ordinary ballots, endings, several resource/cost policies and Architect death pronouns unresolved. Other publisher or larger-deck rules are not merged.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceId": "HREF-01",
+      "windows": ["00:01-24:16"],
+      "basis": "Full-reading scope and explicit missing-rule boundary"
+    },
+    {
+      "sectionId": "ten-player-boundary",
+      "sourceId": "HREF-01",
+      "windows": ["00:17-02:10", "03:19-04:34", "09:16-21:37"],
+      "basis": "Explicit ten-player scope, two initial Mafia, Fan branches and named Town roles"
+    },
+    {
+      "sectionId": "offer-choice",
+      "sourceId": "HREF-01",
+      "windows": ["03:19-03:35"],
+      "basis": "Hannibal recognizes Shadow but makes the offer without consultation"
+    },
+    {
+      "sectionId": "fan-branches",
+      "sourceId": "HREF-01",
+      "windows": ["03:37-04:34"],
+      "basis": "Accepted Town offer, refusal and direct Fan choice are separate explicit branches"
+    },
+    {
+      "sectionId": "godfather-team-offense",
+      "sourceId": "HREF-01",
+      "windows": ["05:39-06:03", "07:49-08:29"],
+      "basis": "Godfather-dependent NATO replaces the shared shot; partial wake order is not a full effect order"
+    },
+    {
+      "sectionId": "shadow-reflection",
+      "sourceId": "HREF-01",
+      "windows": ["06:39-07:23"],
+      "basis": "Explicit Doctor and Detective self-reflection examples"
+    },
+    {
+      "sectionId": "shadow-shot-limit",
+      "sourceId": "HREF-01",
+      "windows": ["08:38-09:09"],
+      "basis": "Combined Shadow-plus-shot nonconsecutive wording, without a universal standalone repeat rule"
+    },
+    {
+      "sectionId": "champion",
+      "sourceId": "HREF-01",
+      "windows": ["09:16-10:43"],
+      "basis": "Active selected powered-Town protection, separate night armor and Doctor-first priority"
+    },
+    {
+      "sectionId": "doctor",
+      "sourceId": "HREF-01",
+      "windows": ["11:01-11:27", "13:11-13:27"],
+      "basis": "Normal one save, two self-saves, taught voluntary boost and rejection of three-save accumulation"
+    },
+    {
+      "sectionId": "doctor-nato-carry",
+      "sourceId": "HREF-01",
+      "windows": ["11:31-12:19", "13:11-13:27"],
+      "basis": "Specific announced NATO-night carry, not a universal refund/expiry contract"
+    },
+    {
+      "sectionId": "doctor-shadow",
+      "sourceId": "HREF-01",
+      "windows": ["12:32-12:45"],
+      "basis": "Single self-save effect from a Shadowed boosted Doctor; stored remainder and self-counter charging are unstated"
+    },
+    {
+      "sectionId": "detective",
+      "sourceId": "HREF-01",
+      "windows": ["07:17-07:23", "10:50-10:55"],
+      "basis": "Hannibal/Shadow positive, Godfather negative, reflected Detective negative"
+    },
+    {
+      "sectionId": "architect-speech",
+      "sourceId": "HREF-01",
+      "windows": ["14:00-16:05"],
+      "basis": "Scheduled-turn challenge example and four alternating thirty-second turns; no universal early-challenge announcement trigger"
+    },
+    {
+      "sectionId": "architect-vote-order",
+      "sourceId": "HREF-01",
+      "windows": ["16:05-16:37", "17:20-17:50", "18:28-18:43"],
+      "basis": "Start/direction, strategy rather than a forced final voter, and next voter in the chosen direction after a shot"
+    },
+    {
+      "sectionId": "architect-death-limits",
+      "sourceId": "HREF-01",
+      "windows": ["17:59-18:22", "22:35-23:33"],
+      "basis": "Pronoun ambiguity preserved; later NATO-card exception does not solve every death case"
+    },
+    {
+      "sectionId": "avenger",
+      "sourceId": "HREF-01",
+      "windows": ["19:18-20:33"],
+      "basis": "Unsaved ordinary-shot activation, saved actor learns no shot and inquiry-positive Mafia target condition"
+    },
+    {
+      "sectionId": "hannibal-day-link",
+      "sourceId": "HREF-01",
+      "windows": ["02:48-03:11", "18:46-18:51", "21:40-22:16"],
+      "basis": "Ordinary-Town link, day/Architect exits and explicit exclusion of night retaliation trigger"
+    },
+    {
+      "sectionId": "nato-power-differences",
+      "sourceId": "HREF-01",
+      "windows": ["22:17-23:33"],
+      "basis": "Avenger no retaliation under NATO versus separate planned Architect-card delivery"
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceId": "HREF-01",
+      "windows": ["03:19-04:34", "06:39-07:23", "09:16-10:43", "11:16-13:27", "19:39-22:16"],
+      "basis": "Six original bounded teaching examples with separately declared expected outcomes"
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceId": "HREF-01",
+      "windows": ["00:01-24:16"],
+      "basis": "Full-reading absence assessment; no ordinary ballots, all endings or complete role-cost/death contract invented"
+    }
+  ],
+  "exampleScope": {
+    "count": 6,
+    "directClauseExamples": [
+      "hannibal-offer-accepted",
+      "hannibal-offer-refused",
+      "hannibal-fan-selected",
+      "hannibal-doctor-nato-carry"
+    ],
+    "deducedExamples": ["hannibal-champion-protected-doctor", "hannibal-avenger-night-link"],
+    "rules": "These expected fields are source-level outcomes, not GameCommands or automatic resolver results. The Doctor carry assumes Doctor remains alive; the Champion example has no other damage; the Avenger example has no Doctor rescue or reaction-target protection. No full winner or missing resource charge is inferred."
+  },
+  "independentAudit": {
+    "fullCaptionRereadConfirmed": true,
+    "sectionAndExampleReview": "Two independent reviewers read all 20 sections and six structured examples against all 264 caption rows; both reported substantive alignment. The offer/Fan overview window was tightened to 04:34 and the day-link consequence made explicitly conditional before finalization.",
+    "scope": "Independent source and test reviewers separately confirmed the complete caption rows and pinned bytes/hash, then reviewed the actual assembled private candidate. They preserved the Doctor charging limits, Architect pronoun ambiguity, scheduled-turn example and separate NATO exceptions. This is source review, not audio, physical-device or human-moderator acceptance."
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false
+}

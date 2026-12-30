@@ -5,6 +5,7 @@ import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-gui
 import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
 import { negotiationSourceReferenceEntry } from '../../src/data/guides/negotiation-source-reference';
 import { bazporsSourceReferenceEntry } from '../../src/data/guides/bazpors-source-reference';
+import { hannibalSourceReferenceEntry } from '../../src/data/guides/hannibal-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -74,6 +75,27 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it.each(['en', 'fa'] as const)(
+    'opens the bounded Hannibal lesson without a dealing action (%s)',
+    (language) => {
+      locale.language = language;
+      const view = mount();
+      view.choose(hannibalSourceReferenceEntry.guide.title[language]);
+      expect(view.content().props.guide).toBe(hannibalSourceReferenceEntry.guide);
+      expect(view.content().props.sources).toBe(hannibalSourceReferenceEntry.sources);
+      expect(relatedActions(view.runner.value)).toBeUndefined();
+      expect(view.navigate).not.toHaveBeenCalled();
+      const body = text(view.runner.value);
+      expect(body).toContain(language === 'fa' ? 'مرجع هانیبال' : 'Hannibal source reference');
+      expect(body).not.toContain(language === 'fa' ? 'آماده‌سازی بازی' : 'Set up a game');
+      const markup = renderGuide(view.content().props);
+      const scope = hannibalSourceReferenceEntry.guide.sections[0]!;
+      expect(markup).toContain(scope.title[language]);
+      expect(markup).toContain(scope.body[language].split('\n')[0]);
+      expect(markup).not.toContain(scope.title[language === 'fa' ? 'en' : 'fa']);
+    },
+  );
+
   it.each(['en', 'fa'] as const)(
     'opens the Bazpors source reference without a dealing action (%s)',
     (language) => {

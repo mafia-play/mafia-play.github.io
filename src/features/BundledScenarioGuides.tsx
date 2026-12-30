@@ -3,6 +3,7 @@ import { oneNightBaseGuideEntry } from '../data/guides/one-night-base-guide';
 import { rofaghaCapoReferenceEntry } from '../data/guides/rofagha-capo-reference';
 import { negotiationSourceReferenceEntry } from '../data/guides/negotiation-source-reference';
 import { bazporsSourceReferenceEntry } from '../data/guides/bazpors-source-reference';
+import { hannibalSourceReferenceEntry } from '../data/guides/hannibal-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -55,6 +56,14 @@ const guides = [
       summary: {
         fa: 'روال بازپرسی، رأی ویژه و توانایی ناتو و شیاد را با نام منبع بخوان. تفاوت روایت‌ها و مثال‌ها کنار قواعد آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Read interrogation, its special vote, NATO and Shiad with each source named. Edition differences and examples stay beside the rules; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: hannibalSourceReferenceEntry,
+      label: { fa: 'مرجع هانیبال', en: 'Hannibal source reference' },
+      summary: {
+        fa: 'پیشنهاد ریاست، نقش طرفدار و برخوردهای توانایی‌ها را طبق درس ده‌نفره لجندری بخوان. مثال‌ها و مرزهای منبع روشن‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Read the opening offer, Fan and ability interactions from the Legendary ten-player lesson. Examples keep their source limits; this reference is not a complete scenario for dealing.',
       },
     },
   ].map(({ entry, label, summary }) => ({
