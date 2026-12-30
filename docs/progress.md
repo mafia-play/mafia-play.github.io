@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Bounded replay and selected-prefix results, December 30, 2026
+
+Backup and Game History now replay complete journals through bounded Worker jobs, preserving whole-journal duplicate checks, all original data limits, verified bases, 30-second job deadlines and exact final Backup comparison. Scope/cursor changes abort and clear obsolete private results; a later timeout cannot retain an old verified badge. [Review evidence](../quality/bounded-replay-2026-12-30.md) records the independent corruption/lifecycle cases and reproduced badge issue. [Large-workload evidence](../quality/performance-current-2026-12-30.md) retains the separate Node timings and unperformed browser/device acceptance. Actual final browser verification remains a later step.
+
 ## Actual publisher rulebooks and offline references, December 30, 2026
 
 The actual 15-page Representative and seven-page Cafe Mafia PDFs are retrieved and fully read, with independent source comparisons and exact hashes. Learn gains 20/26-section bilingual references and sixteen worked cases, for seventeen choices in source. Eleven additive question reviews preserve all earlier records and classifications, bringing history to 425 across twelve passes. All 87 focused integrator tests in six files pass. [Evidence and remaining rules](../quality/publisher-rulebooks-2026-12-30.md) retain the separate roster/edition boundaries, genuine ballot/order/win gaps and lack of support promotion. Publication and full integrated browser/build checks remain separate steps.

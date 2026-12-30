@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../app/AppProvider';
 import { downloadBlob } from '../app/utilities';
 import { readAllGameEvents } from '../app/history';
+import { replayHistory } from '../app/replayHistory';
 import type { GameEvent, GameState } from '../domain/types';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -53,11 +54,21 @@ export function GameHistory({ game }: { game: GameState }) {
     [failure, setFailure] = useState(''),
     [replaying, setReplaying] = useState(false);
   const replayAbort = useRef<AbortController | null>(null);
-  useEffect(() => () => replayAbort.current?.abort(), []);
+  useEffect(() => {
+    setReplayed(null);
+    setFailure('');
+    setReplaying(false);
+    return () => {
+      replayAbort.current?.abort();
+      replayAbort.current = null;
+    };
+  }, [app.store, app.session, game.id, game.lastSequence]);
   useEffect(() => {
     const controller = new AbortController();
+    setEvents([]);
+    setCursor(1);
+    setLoading(!!app.store && !!app.session);
     if (!app.store || !app.session) return;
-    setLoading(true);
     readAllGameEvents(app.store, app.session, game.id, controller.signal)
       .then((list) => {
         if (!controller.signal.aborted) {
@@ -79,11 +90,13 @@ export function GameHistory({ game }: { game: GameState }) {
     replayAbort.current?.abort();
     const controller = new AbortController();
     replayAbort.current = controller;
+    setReplayed(null);
+    setFailure('');
     setReplaying(true);
     try {
-      const result = await app.compute(
-        'replay',
-        { base: null, events: events.slice(0, cursor) },
+      const result = await replayHistory(
+        (payload, options) => app.compute('replay', payload, options),
+        events.slice(0, cursor),
         { signal: controller.signal },
       );
       if (controller.signal.aborted) return;
@@ -147,7 +160,14 @@ export function GameHistory({ game }: { game: GameState }) {
                 min="1"
                 max={Math.max(events.length, 1)}
                 value={cursor}
-                onChange={(e) => setCursor(Number(e.target.value))}
+                onChange={(e) => {
+                  replayAbort.current?.abort();
+                  replayAbort.current = null;
+                  setReplayed(null);
+                  setFailure('');
+                  setReplaying(false);
+                  setCursor(Number(e.target.value));
+                }}
               />
             </label>
             <div className="actions">

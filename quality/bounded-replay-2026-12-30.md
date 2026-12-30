@@ -1,0 +1,15 @@
+# Bounded complete-history replay, December 30, 2026
+
+Backup validation and private Game History now verify a complete journal through bounded Worker jobs. A valid large history no longer needs to finish entirely within one job's 30-second deadline. The domain engine, protocol version, saved rules, history policy and import ceilings are unchanged.
+
+The application first checks the existing whole-history JSON/event limits and takes one detached event snapshot. A global command-ID check spans every chunk, including commands no longer present in bounded undo history. Each job carries at most sixteen events and targets 250,000 event nodes; an individually valid larger event runs alone. Only the immediately preceding verified Worker result becomes the next base. Creation, sequence/revision, recorded-result and state validation still run in the Worker. Backup still compares the final result exactly with the expected snapshot.
+
+The original signal is captured once. Abort, context change, timeout and disposal retain actual Worker termination; no failed job is retried and no successful prefix is exposed as a completed replay. Game History also aborts and clears old results/journals when its store, workspace, game or journal head changes. Changing the selected cursor aborts and clears the previous result. Starting a new reconstruction removes an earlier verified badge before another job can fail.
+
+## Independent checks
+
+The focused suite includes a real 84-event journal that reuses a command ID 68 events later, after the first use has left undo history. Naive independent chunk calls accept it; the new whole-history guard rejects it before dispatch. Further cases cover cross-boundary creation/order/result corruption, detached caller input, complete-message limits, verified-base identity, pending-chunk signal replacement, abort/context/disposal, the unchanged deadline, locked encrypted restore and actual UI consumers. The integrator reran 80 focused tests in seven files, including six workload cases. All passed, with no failed or pending tests. These subsets overlap earlier evidence and do not establish a full-suite total.
+
+An independent review found the selected-cursor/old-badge issue and reproduced three failing cases before the fix. They now check a newly selected prefix, a cursor change during a later chunk and a timeout after an earlier successful replay. The integrator's focused and full-suite results are recorded with the production verification receipt.
+
+The [measured Node workloads](performance-current-2026-12-30.md) explain why one whole journal could exceed the original deadline, and distinguish direct replay from the native Node Worker measurement. Browser restore/replay, responsiveness, physical devices and human acceptance remain separate observations. A single unusually expensive event can still time out; the adapter does not bypass that guard or promise a maximum total duration. CI stays disabled and this source commit does not itself publish the site.

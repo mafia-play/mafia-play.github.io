@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BackupHistoryVerifier } from '../../src/app/backupHistoryVerifier';
 import type { EngineWorkerPort, EngineWorkerRequest } from '../../src/app/engineClient';
 import { processEngineRequest } from '../../src/domain/engine.worker';
-import { createGame } from '../../src/domain';
-import { createInput } from '../domain/fixtures';
+import { createGame, executeCommand } from '../../src/domain';
+import { createInput, envelope } from '../domain/fixtures';
 
 class WorkerPort implements EngineWorkerPort {
   onmessage: EngineWorkerPort['onmessage'] = null;
@@ -33,12 +33,69 @@ function fixture() {
   if (created.status !== 'accepted') throw new Error('Synthetic creation failed');
   return { verifier, workers, snapshot: created.nextState, events: created.events };
 }
+function multiChunkJournal() {
+  const created = createGame({ ...createInput(), historyPolicy: 'budgeted-v1' });
+  if (created.status !== 'accepted') throw new Error('Synthetic creation failed');
+  let state = created.nextState;
+  const events = [...created.events];
+  for (let index = 0; index < 35; index++) {
+    const accepted = executeCommand(
+      state,
+      envelope(state, { type: 'rename-game', name: `Synthetic rename ${index}` }),
+    );
+    if (accepted.status !== 'accepted') throw new Error('Synthetic rename failed');
+    state = accepted.nextState;
+    events.push(...accepted.events);
+  }
+  return { state, events };
+}
+const nextChunk = async () => {
+  for (let index = 0; index < 10; index++) await Promise.resolve();
+};
 afterEach(() => {
   verifiers.splice(0).forEach((verifier) => verifier.dispose());
   vi.useRealTimers();
 });
 
 describe('session-independent backup history verification', () => {
+  it('waits for every verified chunk before accepting the exact snapshot', async () => {
+    const { verifier, workers } = fixture();
+    const journal = multiChunkJournal();
+    let completed = false;
+    const checked = verifier.validate(journal.state, journal.events, {});
+    const settled = Promise.resolve(checked).then(() => {
+      completed = true;
+    });
+    expect(workers[0].requests[0].payload).toMatchObject({ base: null });
+    for (let index = 0; index < 3; index++) {
+      expect(completed).toBe(false);
+      expect(workers[0].requests).toHaveLength(index + 1);
+      const request = workers[0].requests[index];
+      expect(request.operation).toBe('replay');
+      if (request.operation === 'replay') expect(request.payload.events.length).toBeLessThanOrEqual(16);
+      workers[0].reply();
+      await nextChunk();
+    }
+    await settled;
+    expect(completed).toBe(true);
+  });
+
+  it('rejects a final snapshot mismatch after every chunk has been verified', async () => {
+    const { verifier, workers } = fixture();
+    const journal = multiChunkJournal();
+    const checked = verifier.validate(
+      { ...journal.state, name: 'Synthetic unrecorded rename' },
+      journal.events,
+      {},
+    );
+    const rejected = expect(checked).rejects.toThrow('HISTORY_SNAPSHOT_MISMATCH');
+    for (let index = 0; index < 3; index++) {
+      workers[0].reply();
+      await nextChunk();
+    }
+    await rejected;
+  });
+
   it('replays actual history without a collection session, shares a batch and disposes when idle', async () => {
     vi.useFakeTimers();
     const { verifier, workers, snapshot, events } = fixture();

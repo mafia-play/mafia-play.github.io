@@ -2,6 +2,7 @@ import type { GameEvent } from '../domain/types';
 import type { OpenLocalStoreOptions } from '../storage/types';
 import { EngineClient, EngineClientError, type EngineClientOptions } from './engineClient';
 import { sameJsonValue } from './history';
+import { replayHistory } from './replayHistory';
 
 /** Backup validation has its own lifecycle, without opening a game collection. */
 export class BackupHistoryVerifier {
@@ -30,9 +31,9 @@ export class BackupHistoryVerifier {
     const client = this.#client;
     this.#active++;
     try {
-      const result = await client.run(
-        'replay',
-        { base: null, events: events as GameEvent[] },
+      const result = await replayHistory(
+        (payload, options) => client.run('replay', payload, options),
+        events as GameEvent[],
         { signal: context.signal },
       );
       if (this.#closed) throw new EngineClientError('ENGINE_CLOSED');
