@@ -44,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass on the same date and preserves both earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(413);
+    expect(questionReviewHistory).toHaveLength(414);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 10)).toHaveLength(413);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 9)).toHaveLength(411);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 8)).toHaveLength(410);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 7)).toHaveLength(404);
@@ -59,7 +60,7 @@ describe('numbered research findings', () => {
     expect(
       questionReviews.filter((review) => review.reviewPass === 5).map((review) => review.number),
     ).toEqual([42, 43, 46, 47, 49]);
-    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(136);
+    expect(questionReviews.filter((review) => review.reviewPass === 2)).toHaveLength(135);
     for (const [pass, originals] of [
       [1, [...firstReview.questions, ...secondReview.questions]],
       [2, [...firstVerification.questions, ...secondVerification.questions]],
@@ -430,7 +431,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(413);
+    expect(output.reviewHistory).toHaveLength(414);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -558,7 +559,7 @@ describe.each(['fa', 'en'] as const)('scoped research reader (%s)', (language) =
   });
 
   it('shows the current pass and dedicated searches from both research bundle shapes', () => {
-    for (const number of [2, 108]) {
+    for (const number of [2, 109]) {
       const review = questionReviews.find((entry) => entry.number === number)!;
       const query = review.searchAttempts!.flatMap((attempt) =>
         attempt.query ? [attempt.query] : (attempt.queries ?? []),

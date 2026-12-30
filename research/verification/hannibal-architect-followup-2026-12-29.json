@@ -1,0 +1,101 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "One additive correction to the current Q108 Architect announcement claim, limited to the scheduled-turn example in the preserved ten-player Legendary lesson. The earlier review and its partial state remain historical evidence.",
+  "sources": [
+    {
+      "id": "HANN-ARCH-NATIVE-REREAD-20261229",
+      "url": "https://www.youtube.com/watch?v=VY15KLeWlZM",
+      "title": "Mafia Legendary: preserved ten-player Architect timing example",
+      "accessedAt": "2026-12-29",
+      "originalAccessedAt": "2026-12-03",
+      "previousFullArtifactReviewAt": "2026-12-12",
+      "access": "Independent local reread of all 264 preserved native Persian automatic-caption rows. No fresh video visit, remote caption retrieval or audio listening was performed.",
+      "reviewedScope": "The complete preserved artifact, 00:01-24:16, was reread. This correction uses 14:26-14:37 and 15:30-15:50 for the scheduled recipient turn and invited-challenger branches, with 14:00-16:37 for card setup and turn context.",
+      "limits": "Automatic captions do not certify the audio or all card images. The example does not define every earlier challenge speech as a card-announcement trigger, nor the lifetime card count, all target/cost restrictions, all actor/recipient-death branches, ordinary ballots or full outcomes. This is one named ten-player lesson, not every Hannibal edition.",
+      "relationship": "preserved-ten-player-teaching-caption-artifact",
+      "origin": "preserved-native-caption-reread",
+      "reviewedInThisPass": true,
+      "priorSourceId": "HANNI-LEGENDARY-NATIVE-20261203",
+      "artifactPath": ".local-work/sources/hannibal-2026-12-03/mafia-legendary-hannibal-native.txt",
+      "artifactSha256": "9f0cc39bcd10d46deac5ddfc5a70619e564744eb4e6fc4c329ccf54724f48a33",
+      "artifactBytes": 31625,
+      "artifactTimestampedRows": 264,
+      "firstTimestamp": "0:01",
+      "lastTimestamp": "24:16",
+      "fullAvailableCaptionTextReadThisPass": true,
+      "freshNetworkAccess": false,
+      "freshArtifactAcquisition": false,
+      "fullAudioVerified": false,
+      "allCardVisualsVerified": false
+    }
+  ],
+  "questions": [
+    {
+      "number": 108,
+      "questionIds": ["EXT-Q-HANNI-02"],
+      "scenarioId": "fa_hannibal",
+      "questionFa": "معمار یک بار کارت می‌دهد یا هر شب؟ اعلان کارت قبل از صحبت هدف است یا بعد آن؟",
+      "verificationState": "partial",
+      "ruleProfile": "hannibal-legendary-ten-native-architect-turn-VY15KLeWlZM",
+      "answerFa": "در آموزش ده‌نفره لجندری، معمار شب گیرنده کارت، نفر آغاز رأی و جهت رأی را تعیین می‌کند. مثال اعلان، نوبت خود گیرنده را شرح می‌دهد: وقتی نوبتش رسیده، اگر چالش‌گیرنده را پیش از خودش به صحبت بفرستد، آن چالش می‌تواند پیش از اعلان کارت اجرا شود؛ اگر چالش را به بعد از خودش موکول کند، گرداننده همان لحظه کارت معماری را اعلام می‌کند. بنابراین از این مثال نمی‌توان قانونِ اعلان فوری با هر صحبت زودتر در یک چالش را ساخت. پس از اعلان، گیرنده حریف را انتخاب می‌کند؛ چهار نوبت سی‌ثانیه‌ای به‌ترتیب حریف، گیرنده، حریف و گیرنده شرح داده می‌شود.",
+      "remainingFa": "این مثال، سقف یک‌بار یا هرشبِ کارت را تعیین نمی‌کند و یک قانون عمومی برای همه چالش‌های احتمالی پیش از نوبت گیرنده نیست. هدف‌های مجاز، هزینه و مصرف، تساوی رأی معماری و تمام حالت‌های مرگ عامل یا گیرنده نیز از این اصلاح نتیجه نمی‌شوند. اختلاف نسخه‌های بزرگ‌تر یا منابع ثانویه جدا باقی می‌ماند؛ وضعیت این سؤال همچنان جزئی است.",
+      "evidence": [
+        {
+          "sourceId": "HANN-ARCH-NATIVE-REREAD-20261229",
+          "locator": "14:26-14:37: recipient remains private until the described recipient-turn procedure. 15:30-15:50: an invited challenger can speak first; deferring that challenger until after the recipient is followed by immediate card announcement. 15:53-16:37: opponent/recipient speaking turns and the chosen voting start/direction.",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "همه ۲۶۴ ردیف کپشن بومیِ حفظ‌شده مستقل بازخوانی و اثرانگشت فایل تطبیق داده شد؛ دریافت تازه، شنیدن صدا یا بررسی همه تصاویر کارت ادعا نمی‌شود. اصلاح فقط برداشت گسترده‌ترِ اعلان با هر چالش را کنار می‌گذارد و به مثال مشخصِ نوبت گیرنده برمی‌گردد. کارت، شب کامل یا سناریوی قابل‌اجرا و خودکار از آن ساخته نشده است.",
+      "priorReviewFile": "research/verification/questions-091-178-2026-12-01.json",
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "preserved-caption-specific-turn-example-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      }
+    }
+  ],
+  "timingExamples": [
+    {
+      "id": "recipient-turn-challenger-first",
+      "basis": "consequence-of-described-turn-example",
+      "situation": {
+        "fa": "نوبت عادی گیرنده رسیده و او از چالش‌گیرنده می‌خواهد پیش از خودش صحبت کند.",
+        "en": "The recipient reaches their scheduled turn and invites the challenger to speak before them."
+      },
+      "expectedPublicOrder": [
+        "recipient-turn-reached",
+        "invited-challenger-speaks",
+        "card-announcement-before-recipient-own-speech"
+      ],
+      "limitsEn": "Only this scheduled-turn branch. It does not establish a universal trigger for a different earlier challenge speech.",
+      "sourceId": "HANN-ARCH-NATIVE-REREAD-20261229",
+      "locator": "14:26-14:37;15:30-15:50"
+    },
+    {
+      "id": "recipient-turn-challenger-deferred",
+      "basis": "direct-source-clause",
+      "situation": {
+        "fa": "نوبت عادی گیرنده رسیده و او چالش‌گیرنده را به صحبت پس از خودش موکول می‌کند.",
+        "en": "The recipient reaches their scheduled turn and defers the challenger until after them."
+      },
+      "expectedPublicOrder": ["recipient-turn-reached", "challenger-deferred", "card-announced-immediately"],
+      "limitsEn": "No ordinary recipient speech before this announcement is implied. Duel costs, voting thresholds and other challenge situations are outside this example.",
+      "sourceId": "HANN-ARCH-NATIVE-REREAD-20261229",
+      "locator": "15:38-15:50"
+    }
+  ],
+  "priorReviewFile": "research/verification/questions-091-178-2026-12-01.json",
+  "priorReviewSha256": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false
+}

@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f478587`, artifact `5acc896`, build `005069df482305d58d28`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Hannibal Architect timing correction, December 29, 2026
+
+An additive Q108 correction replaces the overbroad earlier-challenge announcement claim with the actual scheduled-recipient-turn example in the preserved 264-row Legendary lesson. The two challenger-order branches remain distinct; no lifetime card count or wider target/death rule is inferred. The exact question/partial state and all 413 predecessors remain, for 414 records over eleven passes. The [receipt](../quality/hannibal-architect-2026-12-29.md) records 32 passing focused tests, TypeScript and the original capture boundary. No playable Hannibal profile or live artifact is claimed.
+
 ## Related setup action semantics, December 29, 2026
 
 The source-reference setup pair now exposes a named group instead of a generic container. All 14 guide interaction tests and TypeScript pass; the [receipt](../quality/guide-actions-2026-12-29.md) records the actual browser finding and final-verification boundary.
