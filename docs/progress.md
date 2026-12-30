@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Verified recovery and guide publication, December 30, 2026
+
+Manual Pages run `52730774320` published source `5d71013`/artifact `dd58177`; Actions is disabled again after one standard deployment job. All 62 HTTPS hashes match. Ordinary reopening retained all nineteen prior collection IDs/labels. A new encrypted namespace restored the complete 100-player/335-event history and passed full Worker replay before and after reload/unlock. Both new references render in both languages; the 178-latest/427-history live research export is byte-identical to the audited offline file. A further complete host-absent encrypted export also passed independent validation and full replay. All 59 essential files report ready and the checked console is empty. [Live evidence](../quality/todo-completion-live-2026-12-30.md) and [local evidence](../quality/todo-completion-local-2026-12-30.md) preserve the still-open exact-edition, real-device and human acceptance conditions.
+
 ## Complete large-history local recovery, December 30, 2026
 
 Source `5d71013` passes all 2,251 tests in 169 files, TypeScript/build/formatting, 59 essential hashes, 300 contrast checks and static paths for build `d6e028799c20336c9c4b`. The final in-session browser exported encrypted gzip v2, refused a wrong phrase, cancelled/retried checking and restored the complete 100-player/335-event game with the verified host absent. All original local collections remained; prefix and full Worker replay, cursor cancellation, reload/unlock and expected statistics passed. Both new references work in both languages, and the actual offline export preserves 178 latest/427 historical reviews. [Evidence](../quality/todo-completion-local-2026-12-30.md) records the export tool timeout, exact hashes and unperformed device/human criteria. The 62-file prepared artifact and its 70 tests pass; publication is separate.
@@ -36,7 +40,7 @@ Statistics and Game History now stop reading more journal pages after effect cle
 
 Pending saves/deletes now retain their submitted revision, and Backup export/stage/restore retain their submitted scope and protection. Transaction fallback failures use the existing stable error codes. Four stale-write, seven Backup-choice and three transaction-start cases reproduce the prior failures and check preservation after reopening. The integrator reran all 110 storage tests in 11 files successfully. [Evidence and limits](../quality/storage-request-safety-2026-12-30.md) distinguish this fix from the unresolved historical workspace observation and unperformed physical-device acceptance. All project files remain in the project folder; builds/tests stay local. This source change does not itself publish a site.
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `a969574`, artifact `84dc4fa`, build `b2e7caea8be6faf9ba69`, deployed December 29, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations remain historical. Current published reviewed source is `5d71013`, artifact `dd58177`, build `d6e028799c20336c9c4b`, deployed December 30, 2026. Later evidence/documentation commits do not change that runtime.
 
 ## Playable Negotiation verified publication, December 29, 2026
 

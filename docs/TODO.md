@@ -1,6 +1,6 @@
 # Mafia Play questions, problems and TODOs
 
-Reviewed December 30, 2026 (Los Angeles). This is the current work index, not a completion percentage. The new source increments fix pending storage choices, cancelled reads, bounded replay and stale replay badges, and add actual publisher-book/played-source references. Source now has nine manual profiles and seventeen Learn choices. Their [reading](../quality/publisher-rulebooks-2026-12-30.md), [played-source](../quality/representative-played-2026-12-30.md), [replay](../quality/bounded-replay-2026-12-30.md) and [performance](../quality/performance-current-2026-12-30.md) receipts retain actual scope. The existing live checkpoint remains December 29 build `b2e7caea8be6faf9ba69` until the new production/browser update is verified. Actions remains disabled between manual free Pages deployments. Other exact editions and full-release acceptance remain work.
+Reviewed December 30, 2026 (Los Angeles). This is the current work index, not a completion percentage. Reviewed source `5d71013`, artifact `dd58177` and build `d6e028799c20336c9c4b` are live after manual Pages run `52730774320`. All 2,251 tests in 169 files and all 62 HTTPS file hashes pass. The final browser verifies complete 100-player/335-event encrypted restore/replay before and after reload, locally with the host absent and on HTTPS. Nine manual profiles and seventeen Learn choices retain their support limits. Read [local evidence](../quality/todo-completion-local-2026-12-30.md) and [live evidence](../quality/todo-completion-live-2026-12-30.md). Actions is disabled again, build/test CI stays off, and other editions plus full-release acceptance remain work.
 
 The [complete scenario queue](scenario-completion-2026-12-14.md) covers every one of the 29 active entries with its dated playable/guide scope, missing essentials and source or decision lane. Its earlier seven-definition count is historical; current source has nine bundled manual definitions. Incomplete research dossiers, aliases and family labels remain separate from those playable definitions.
 
@@ -52,7 +52,7 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 - [x] Retrieve/read both actual publisher PDFs, add their bilingual references and eleven additive original-question reviews. Preserve incomplete ballot/order/win contracts. [Evidence](../quality/publisher-rulebooks-2026-12-30.md).
 - [x] Read complete available played captions, retain distinct Representative tie procedures and numerical vote points, and add Q78/Q83 without a universal formula or death policy. [Evidence](../quality/representative-played-2026-12-30.md).
 - [x] Replace the deployment action's Node 20 pin with the reviewed official Node 24 release, retaining manual-only deployment and CI off. [Evidence](../quality/pages-runtime-2026-12-30.md).
-- [ ] Publish the locally verified update and check the real HTTPS result. The final build, complete 100-player/335-event encrypted restore/replay, host-absent recovery, reload, guides and research export pass within their [recorded scope](../quality/todo-completion-local-2026-12-30.md). Keep the current live artifact until manual publication and HTTPS checks pass.
+- [x] Publish the verified update through manual Pages run 52730774320, match all 62 HTTPS hashes, retain all nineteen earlier collection IDs/labels and verify a separate 100-player/335-event encrypted restore and full Worker replay before/after reload. Disable Actions again. [Live evidence](../quality/todo-completion-live-2026-12-30.md) keeps device/human/full-release acceptance open.
 
 - [x] Add one-command role/team conversion with team preview, private projections, stale-writer refusal, Backup and replay coverage; publish the verified UI.
 - [x] Record the three exact Negotiation follow-up answers, eleven bounded reading receipts and six additive pass-eight answers, preserving original questions and states.
@@ -108,38 +108,38 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 
 Implementation exists for all rows below. A pending acceptance row is not proof that its whole feature is missing. The [full capability matrix](../handoff/REMAINING_WORK.fa.md#full-approved-capability-matrix) retains implemented behavior, principal paths and closure criteria.
 
-| ID  | Remaining work or acceptance                                                                                                                        |
-| --- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| F01 | Multiple games/workspaces through refresh, background/resume and correct reopening; explain the historical missing-workspace observation.           |
-| F02 | Process/OS interruption, I/O/quota and closure during saves on target devices; recover only committed state.                                        |
-| F03 | Frozen tabs, BFCache, late notifications, conflicting writers and concurrent lock/Reset without silent text loss.                                   |
-| F04 | Committed-edition composition guidance and device/human/accessibility acceptance; no unsupported balance claims.                                    |
-| F05 | Refresh during allocation/reveal, seating changes and long mixed names without redealing.                                                           |
-| F06 | Shared-phone background/back/forward, keyboard and real paper/PDF privacy, with only the current private card disclosed.                            |
-| F07 | Independent source-backed night/action cases for committed editions, including death/use/conflict policies and explicit manual handling.            |
-| F08 | Required defense/day powers and exact voting conventions; specialized ballots only for profiles needing them.                                       |
-| F09 | Committed-profile triggers, interactions, timing and wins; retain the implemented nonmanual finish-checkpoint evidence.                             |
-| F10 | Larger-history correction/replay and device/human acceptance; reasoned post-disclosure setup correction is locally verified.                        |
-| F11 | Complete source-backed role definitions and interactions, keeping same-name roles separate.                                                         |
-| F12 | Final exact-edition catalog commitments, guides and independent expectations; resolve remaining source identities.                                  |
-| F13 | Builder behavior examples and coverage of any newly supported operations; imported data cannot add executable code.                                 |
-| F14 | Real package selection, revision conflicts, quota, cancellation and visible partial outcomes without changing old games.                            |
-| F15 | Large Backup memory/quota/performance on phones/Safari, full UI matrix and single large-game history; preserve all bounded/cancellation checks.     |
-| F16 | Phone key-derivation benchmarks and background/multiple-tab lock behavior, with no sensitive DOM after lock.                                        |
-| F17 | Denied storage, eviction, absent estimates and full storage, with clear Backup recovery and scoped deletion.                                        |
-| F18 | Improved Groups/favorites on real devices, refresh and multiple tabs; preserve stale drafts and explicit conflict recovery.                         |
-| F19 | Complete essential translated forms/errors/guides and mixed names during play.                                                                      |
-| F20 | Themes/styles, focus, disabled states, zoom, motion and readable font combinations on the actual interface.                                         |
-| F21 | Novice and experienced moderator sessions for the implemented use modes.                                                                            |
-| F22 | Public-display DOM/print/URL/channel privacy through publisher closure, BFCache and workspace changes.                                              |
-| F23 | Remaining edition-specific offline learning and complex interaction guides; novice/moderator comprehension.                                         |
-| F24 | Large statistics history, cancellation, workspace changes, export, final corrections and documented metric meaning.                                 |
-| F25 | Phone timer/audio background/resume and Safari/Chrome gesture behavior; silence must not block play.                                                |
-| F26 | Cold lazy routes, incomplete install/cache, interrupted two-build updates, eviction, real installation and offline Backup.                          |
-| F27 | Manual WCAG 2.2 AA checks, screen reader, keyboard, announcements, focus, touch, zoom and rotation.                                                 |
-| F28 | Card/art readability at small/large/print/light/dark sizes, same-name distinction and public privacy.                                               |
-| F29 | Hostile input/display audit through import/restore, quota/abort/compression limits and prior-data preservation on phones.                           |
-| F30 | Android/iPhone and Chrome/Safari/Firefox/Edge, 30/50/100-player UI, memory, serialization, key derivation, weak network, migration and old Backups. |
+| ID  | Remaining work or acceptance                                                                                                                                   |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| F01 | Multiple games/workspaces through refresh, background/resume and correct reopening; explain the historical missing-workspace observation.                      |
+| F02 | Process/OS interruption, I/O/quota and closure during saves on target devices; recover only committed state.                                                   |
+| F03 | Frozen tabs, BFCache, late notifications, conflicting writers and concurrent lock/Reset without silent text loss.                                              |
+| F04 | Committed-edition composition guidance and device/human/accessibility acceptance; no unsupported balance claims.                                               |
+| F05 | Refresh during allocation/reveal, seating changes and long mixed names without redealing.                                                                      |
+| F06 | Shared-phone background/back/forward, keyboard and real paper/PDF privacy, with only the current private card disclosed.                                       |
+| F07 | Independent source-backed night/action cases for committed editions, including death/use/conflict policies and explicit manual handling.                       |
+| F08 | Required defense/day powers and exact voting conventions; specialized ballots only for profiles needing them.                                                  |
+| F09 | Committed-profile triggers, interactions, timing and wins; retain the implemented nonmanual finish-checkpoint evidence.                                        |
+| F10 | Broader history/correction and device/human acceptance beyond the complete 335-event browser replay; preserve disclosure/history boundaries.                   |
+| F11 | Complete source-backed role definitions and interactions, keeping same-name roles separate.                                                                    |
+| F12 | Final exact-edition catalog commitments, guides and independent expectations; resolve remaining source identities.                                             |
+| F13 | Builder behavior examples and coverage of any newly supported operations; imported data cannot add executable code.                                            |
+| F14 | Real package selection, revision conflicts, quota, cancellation and visible partial outcomes without changing old games.                                       |
+| F15 | Phone/Safari memory, quota and performance plus the wider UI matrix beyond the checked 100-player/335-event file; retain every bound and cancellation check.   |
+| F16 | Phone key-derivation benchmarks and background/multiple-tab lock behavior, with no sensitive DOM after lock.                                                   |
+| F17 | Denied storage, eviction, absent estimates and full storage, with clear Backup recovery and scoped deletion.                                                   |
+| F18 | Improved Groups/favorites on real devices, refresh and multiple tabs; preserve stale drafts and explicit conflict recovery.                                    |
+| F19 | Complete essential translated forms/errors/guides and mixed names during play.                                                                                 |
+| F20 | Themes/styles, focus, disabled states, zoom, motion and readable font combinations on the actual interface.                                                    |
+| F21 | Novice and experienced moderator sessions for the implemented use modes.                                                                                       |
+| F22 | Public-display DOM/print/URL/channel privacy through publisher closure, BFCache and workspace changes.                                                         |
+| F23 | Remaining edition-specific offline learning and complex interaction guides; novice/moderator comprehension.                                                    |
+| F24 | Larger browser statistics workloads, device cancellation/workspace/export/correction acceptance and metric comprehension; one 100-identity journal now passes. |
+| F25 | Phone timer/audio background/resume and Safari/Chrome gesture behavior; silence must not block play.                                                           |
+| F26 | Cold lazy routes, incomplete install/cache, interrupted two-build updates, eviction, real installation and offline Backup.                                     |
+| F27 | Manual WCAG 2.2 AA checks, screen reader, keyboard, announcements, focus, touch, zoom and rotation.                                                            |
+| F28 | Card/art readability at small/large/print/light/dark sizes, same-name distinction and public privacy.                                                          |
+| F29 | Hostile input/display audit through import/restore, quota/abort/compression limits and prior-data preservation on phones.                                      |
+| F30 | Real Android/iPhone and desktop browser matrix, target-device 30/50/100-player memory/latency, serialization/KDF, weak network, migration and old Backups.     |
 
 ## Final validation and publication TODOs
 
