@@ -1,6 +1,10 @@
 # Implementation progress and recorded evidence
 
-This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f478587`, artifact `5acc896`, build `005069df482305d58d28`, deployed December 29, 2026. Later documentation commits do not change that runtime.
+This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `a969574`, artifact `84dc4fa`, build `b2e7caea8be6faf9ba69`, deployed December 29, 2026. Later documentation commits do not change that runtime.
+
+## Playable Negotiation verified publication, December 29, 2026
+
+Manual Pages run `52660009204` published source `a969574`/artifact `84dc4fa`; Actions was disabled again after its one standard deployment job. All 62 HTTPS hashes match. Ordinary closing/reopening activated the new entry without Reset. All eighteen prior collection IDs and labels remained; a new encrypted namespace added both Negotiation games and eighteen events. Both fourteen/four-event Worker replays passed before/after HTTPS reload/unlock, with private conversion and unannounced-death privacy intact. Both exact setup routes preserved ten names and the fixed deck. Nine playable manual definitions, fifteen Learn choices, both new reference languages, the 178-current/414-history export and 59-file readiness passed. The checked live console log was empty, and the synthetic review collection was locked. [Live evidence](../quality/negotiation-launch-live-2026-12-29.md) and its JSON receipt retain exact scope and the still-refused 45/46 full-release findings. No physical-device, cold-process or human acceptance is invented.
 
 ## Playable Negotiation production and offline verification, December 29, 2026
 
