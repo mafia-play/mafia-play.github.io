@@ -1,0 +1,1106 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-30T09:07:46.809Z",
+  "complete": true,
+  "environment": {
+    "node": "24.24.0",
+    "platform": "win32",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+    "logicalCpus": 24
+  },
+  "configuration": {
+    "players": [30, 50, 100],
+    "abilitiesPerPlayer": 5,
+    "editsPerPlayerProfile": 128,
+    "largeHistory": {
+      "players": 30,
+      "edits": 1024
+    },
+    "statisticsGames": 1000
+  },
+  "scope": "Real pure engine, replay, Backup codec and statistics code through Vite SSR. Synthetic rules, names and outcomes. No player data or private state is written to the receipt.",
+  "timingScope": "One measured pass per workload without a warmup. Command distributions contain different successive commands, not repeated independent experiments. Timer lateness is a Node event-loop probe with a 5 ms interval. Memory observations are process snapshots, not peaks.",
+  "exclusions": [
+    "Physical Android or iPhone",
+    "Browser rendering and DedicatedWorker transport",
+    "IndexedDB, disk durability and quota",
+    "Offline cache and network behavior",
+    "Human usability",
+    "Scenario balance or publisher-rule certification",
+    "Full-release acceptance"
+  ],
+  "sourceDigests": [
+    {
+      "path": "src/domain/engine.ts",
+      "bytes": 39066,
+      "sha256": "901c229230dc9cce2afc0962e7008ca635dfcaf497c6e7eac2210abe7d9260b7"
+    },
+    {
+      "path": "src/domain/replay.ts",
+      "bytes": 3041,
+      "sha256": "cdc0e6b8034a12f6c0e4a8895b224ac97f733409089b768ef460f43590ee9035"
+    },
+    {
+      "path": "src/domain/history.ts",
+      "bytes": 2983,
+      "sha256": "00a99ed0ad2d95d30e10838f86c587e938743dd7bbb0f917aa07316c1be245d0"
+    },
+    {
+      "path": "src/domain/validation.ts",
+      "bytes": 78459,
+      "sha256": "6694ac4612fff6bbc5414574d20b80b1c31b3aba76627dadac904487abdf8fe4"
+    },
+    {
+      "path": "src/domain/safety.ts",
+      "bytes": 4512,
+      "sha256": "5856e1bced1e83b0ea623449c4c02592ccfa611302536362cad701d12dfeb555"
+    },
+    {
+      "path": "src/storage/backup.ts",
+      "bytes": 19107,
+      "sha256": "67c90eff1ae57be52f71fefe39d99ee7899a4678adccebe8f7f23fa888041fd4"
+    },
+    {
+      "path": "src/storage/compression.ts",
+      "bytes": 5576,
+      "sha256": "ad67c4b6161e87dd97f47fc56f44607db91294cd8b2d4a2ad90197fb485adbaa"
+    },
+    {
+      "path": "src/storage/json.ts",
+      "bytes": 7788,
+      "sha256": "d1856fe198c2c80adefb1212c8121d3db3c574ac3198130c84cfc750ec5b05ab"
+    },
+    {
+      "path": "src/app/statistics.ts",
+      "bytes": 18110,
+      "sha256": "1dfe08a210f959d855743295f40bcd83b0f03d60a7fa40a7c901284978dc82d7"
+    },
+    {
+      "path": "scripts/performance/workloads.ts",
+      "bytes": 5760,
+      "sha256": "4021fb7748f66c0b10a43abdd576a60b661f79777ad88c89ebcc6ad2aea198f3"
+    },
+    {
+      "path": "scripts/performance/assertions.ts",
+      "bytes": 5460,
+      "sha256": "0c190222315313ffd9d72cc98253b0d1d5bdde5061d427cab7c8d5b3f1c38c86"
+    },
+    {
+      "path": "scripts/performance/run-current-workloads.mjs",
+      "bytes": 13640,
+      "sha256": "ccb330f29d88bfc5fc2e19266ceef6db832b147312c23dc6a96ed2ea956f781f"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "current-30",
+      "playerCount": 30,
+      "noteEdits": 128,
+      "stages": [
+        {
+          "name": "current-30:commands",
+          "ms": 13802.47,
+          "maxTimerLatenessMs": 13799.6,
+          "rssBytesAfter": 773660672,
+          "heapUsedBytesAfter": 168692528
+        },
+        {
+          "name": "current-30:independent-expectations",
+          "ms": 47.28,
+          "maxTimerLatenessMs": 47.25,
+          "rssBytesAfter": 776409088,
+          "heapUsedBytesAfter": 208482312
+        },
+        {
+          "name": "current-30:full-replay",
+          "ms": 13733.89,
+          "maxTimerLatenessMs": 13731.11,
+          "rssBytesAfter": 808214528,
+          "heapUsedBytesAfter": 185279576
+        },
+        {
+          "name": "current-30:bundle-validation",
+          "ms": 296.93,
+          "maxTimerLatenessMs": 294.06,
+          "rssBytesAfter": 826908672,
+          "heapUsedBytesAfter": 214796280
+        }
+      ],
+      "backupModes": [
+        {
+          "mode": "plain-v1",
+          "stages": [
+            {
+              "name": "current-30:plain-v1:serialize",
+              "ms": 721.35,
+              "maxTimerLatenessMs": 494.13,
+              "rssBytesAfter": 922828800,
+              "heapUsedBytesAfter": 303400136
+            },
+            {
+              "name": "current-30:plain-v1:parse",
+              "ms": 680.84,
+              "maxTimerLatenessMs": 378.83,
+              "rssBytesAfter": 960905216,
+              "heapUsedBytesAfter": 314840560
+            }
+          ],
+          "fileBytes": 5895359,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-v1",
+          "stages": [
+            {
+              "name": "current-30:encrypted-v1:serialize",
+              "ms": 723.17,
+              "maxTimerLatenessMs": 522.48,
+              "rssBytesAfter": 927719424,
+              "heapUsedBytesAfter": 141953384
+            },
+            {
+              "name": "current-30:encrypted-v1:parse",
+              "ms": 916.91,
+              "maxTimerLatenessMs": 465.72,
+              "rssBytesAfter": 876052480,
+              "heapUsedBytesAfter": 160073600
+            }
+          ],
+          "fileBytes": 7860523,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "plain-gzip-v2",
+          "stages": [
+            {
+              "name": "current-30:plain-gzip-v2:serialize",
+              "ms": 530.83,
+              "maxTimerLatenessMs": 503.89,
+              "rssBytesAfter": 893120512,
+              "heapUsedBytesAfter": 149980040
+            },
+            {
+              "name": "current-30:plain-gzip-v2:parse",
+              "ms": 493.05,
+              "maxTimerLatenessMs": 473.84,
+              "rssBytesAfter": 852594688,
+              "heapUsedBytesAfter": 150055696
+            }
+          ],
+          "fileBytes": 114232,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-gzip-v2",
+          "stages": [
+            {
+              "name": "current-30:encrypted-gzip-v2:serialize",
+              "ms": 595.51,
+              "maxTimerLatenessMs": 507.13,
+              "rssBytesAfter": 868552704,
+              "heapUsedBytesAfter": 134426552
+            },
+            {
+              "name": "current-30:encrypted-gzip-v2:parse",
+              "ms": 536.28,
+              "maxTimerLatenessMs": 446.72,
+              "rssBytesAfter": 897421312,
+              "heapUsedBytesAfter": 138172760
+            }
+          ],
+          "fileBytes": 114337,
+          "roundTripEqual": true
+        }
+      ],
+      "correctness": {
+        "acceptedRequestedCommands": true,
+        "independentStateAndTimelineExpectations": true,
+        "revision": 195,
+        "eventCount": 195,
+        "resourceCount": 150,
+        "activeMs": 190000,
+        "historyTrimWarnings": 160,
+        "fullReplayEqualsSnapshot": true
+      },
+      "commandDistribution": {
+        "samples": 194,
+        "meanMs": 71.07,
+        "p50Ms": 75.42,
+        "p95Ms": 87.24,
+        "maxMs": 101.03
+      },
+      "commandTypes": [
+        {
+          "type": "set-allocation",
+          "samples": 1,
+          "meanMs": 8.68,
+          "p50Ms": 8.68,
+          "p95Ms": 8.68,
+          "maxMs": 8.68
+        },
+        {
+          "type": "start-game",
+          "samples": 1,
+          "meanMs": 6.15,
+          "p50Ms": 6.15,
+          "p95Ms": 6.15,
+          "maxMs": 6.15
+        },
+        {
+          "type": "record-intent",
+          "samples": 30,
+          "meanMs": 58.66,
+          "p50Ms": 71.31,
+          "p95Ms": 83.38,
+          "maxMs": 95.07
+        },
+        {
+          "type": "record-vote",
+          "samples": 30,
+          "meanMs": 59.72,
+          "p50Ms": 70.3,
+          "p95Ms": 82.11,
+          "maxMs": 92.58
+        },
+        {
+          "type": "set-note",
+          "samples": 128,
+          "meanMs": 77.76,
+          "p50Ms": 76.64,
+          "p95Ms": 87.24,
+          "maxMs": 101.03
+        },
+        {
+          "type": "pause-game",
+          "samples": 1,
+          "meanMs": 78.79,
+          "p50Ms": 78.79,
+          "p95Ms": 78.79,
+          "maxMs": 78.79
+        },
+        {
+          "type": "rename-game",
+          "samples": 1,
+          "meanMs": 78.73,
+          "p50Ms": 78.73,
+          "p95Ms": 78.73,
+          "maxMs": 78.73
+        },
+        {
+          "type": "resume-game",
+          "samples": 1,
+          "meanMs": 75.88,
+          "p50Ms": 75.88,
+          "p95Ms": 75.88,
+          "maxMs": 75.88
+        },
+        {
+          "type": "finish-game",
+          "samples": 1,
+          "meanMs": 35.55,
+          "p50Ms": 35.55,
+          "p95Ms": 35.55,
+          "maxMs": 35.55
+        }
+      ],
+      "snapshot": {
+        "nodes": 2320,
+        "stringUnits": 27206,
+        "bytes": 38835
+      },
+      "preFinishSnapshot": {
+        "nodes": 99432,
+        "stringUnits": 1179199,
+        "bytes": 1658101
+      },
+      "preFinishUndoCount": 26,
+      "journal": {
+        "nodes": 352447,
+        "stringUnits": 4148649,
+        "bytes": 5856134
+      },
+      "journalSha256": "f9e24bc611d57ca3d8e1cf2c81e39ec04d64d5f069dae4a68868e48bdc60cedc",
+      "replayExceedsDefaultWorkerTimeout": false,
+      "bundle": {
+        "nodes": 354778,
+        "stringUnits": 4175992,
+        "bytes": 5895163
+      },
+      "bundleValidation": {
+        "valid": true
+      }
+    },
+    {
+      "id": "current-50",
+      "playerCount": 50,
+      "noteEdits": 128,
+      "stages": [
+        {
+          "name": "current-50:commands",
+          "ms": 17720.49,
+          "maxTimerLatenessMs": 17717.11,
+          "rssBytesAfter": 842809344,
+          "heapUsedBytesAfter": 299532112
+        },
+        {
+          "name": "current-50:independent-expectations",
+          "ms": 51.77,
+          "maxTimerLatenessMs": 46.83,
+          "rssBytesAfter": 846266368,
+          "heapUsedBytesAfter": 336236840
+        },
+        {
+          "name": "current-50:full-replay",
+          "ms": 18317.98,
+          "maxTimerLatenessMs": 18314.81,
+          "rssBytesAfter": 882716672,
+          "heapUsedBytesAfter": 451066792
+        },
+        {
+          "name": "current-50:bundle-validation",
+          "ms": 582.14,
+          "maxTimerLatenessMs": 577.24,
+          "rssBytesAfter": 890273792,
+          "heapUsedBytesAfter": 148618976
+        }
+      ],
+      "backupModes": [
+        {
+          "mode": "plain-v1",
+          "stages": [
+            {
+              "name": "current-50:plain-v1:serialize",
+              "ms": 1518.99,
+              "maxTimerLatenessMs": 1043.69,
+              "rssBytesAfter": 1121325056,
+              "heapUsedBytesAfter": 325944408
+            },
+            {
+              "name": "current-50:plain-v1:parse",
+              "ms": 1414.93,
+              "maxTimerLatenessMs": 761.33,
+              "rssBytesAfter": 1053802496,
+              "heapUsedBytesAfter": 251549296
+            }
+          ],
+          "fileBytes": 11466567,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-v1",
+          "stages": [
+            {
+              "name": "current-50:encrypted-v1:serialize",
+              "ms": 1341.16,
+              "maxTimerLatenessMs": 982.61,
+              "rssBytesAfter": 1213038592,
+              "heapUsedBytesAfter": 353445656
+            },
+            {
+              "name": "current-50:encrypted-v1:parse",
+              "ms": 1695.01,
+              "maxTimerLatenessMs": 877.84,
+              "rssBytesAfter": 985874432,
+              "heapUsedBytesAfter": 187129600
+            }
+          ],
+          "fileBytes": 15288799,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "plain-gzip-v2",
+          "stages": [
+            {
+              "name": "current-50:plain-gzip-v2:serialize",
+              "ms": 1064.35,
+              "maxTimerLatenessMs": 966.06,
+              "rssBytesAfter": 1029357568,
+              "heapUsedBytesAfter": 201147944
+            },
+            {
+              "name": "current-50:plain-gzip-v2:parse",
+              "ms": 914.63,
+              "maxTimerLatenessMs": 859.75,
+              "rssBytesAfter": 943886336,
+              "heapUsedBytesAfter": 172751568
+            }
+          ],
+          "fileBytes": 1033646,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-gzip-v2",
+          "stages": [
+            {
+              "name": "current-50:encrypted-gzip-v2:serialize",
+              "ms": 1111.51,
+              "maxTimerLatenessMs": 952.45,
+              "rssBytesAfter": 1019023360,
+              "heapUsedBytesAfter": 182840656
+            },
+            {
+              "name": "current-50:encrypted-gzip-v2:parse",
+              "ms": 977.76,
+              "maxTimerLatenessMs": 844.01,
+              "rssBytesAfter": 948023296,
+              "heapUsedBytesAfter": 169668928
+            }
+          ],
+          "fileBytes": 1033751,
+          "roundTripEqual": true
+        }
+      ],
+      "correctness": {
+        "acceptedRequestedCommands": true,
+        "independentStateAndTimelineExpectations": true,
+        "revision": 235,
+        "eventCount": 235,
+        "resourceCount": 250,
+        "activeMs": 230000,
+        "historyTrimWarnings": 212,
+        "fullReplayEqualsSnapshot": true
+      },
+      "commandDistribution": {
+        "samples": 234,
+        "meanMs": 75.7,
+        "p50Ms": 77.42,
+        "p95Ms": 90.73,
+        "maxMs": 102.74
+      },
+      "commandTypes": [
+        {
+          "type": "set-allocation",
+          "samples": 1,
+          "meanMs": 7.4,
+          "p50Ms": 7.4,
+          "p95Ms": 7.4,
+          "maxMs": 7.4
+        },
+        {
+          "type": "start-game",
+          "samples": 1,
+          "meanMs": 11.67,
+          "p50Ms": 11.67,
+          "p95Ms": 11.67,
+          "maxMs": 11.67
+        },
+        {
+          "type": "record-intent",
+          "samples": 50,
+          "meanMs": 70.84,
+          "p50Ms": 74.93,
+          "p95Ms": 87.03,
+          "maxMs": 91.33
+        },
+        {
+          "type": "record-vote",
+          "samples": 50,
+          "meanMs": 71.7,
+          "p50Ms": 75.14,
+          "p95Ms": 86.34,
+          "maxMs": 100.02
+        },
+        {
+          "type": "set-note",
+          "samples": 128,
+          "meanMs": 80.1,
+          "p50Ms": 78.3,
+          "p95Ms": 90.73,
+          "maxMs": 102.74
+        },
+        {
+          "type": "pause-game",
+          "samples": 1,
+          "meanMs": 90.96,
+          "p50Ms": 90.96,
+          "p95Ms": 90.96,
+          "maxMs": 90.96
+        },
+        {
+          "type": "rename-game",
+          "samples": 1,
+          "meanMs": 87.25,
+          "p50Ms": 87.25,
+          "p95Ms": 87.25,
+          "maxMs": 87.25
+        },
+        {
+          "type": "resume-game",
+          "samples": 1,
+          "meanMs": 90.8,
+          "p50Ms": 90.8,
+          "p95Ms": 90.8,
+          "maxMs": 90.8
+        },
+        {
+          "type": "finish-game",
+          "samples": 1,
+          "meanMs": 46.19,
+          "p50Ms": 46.19,
+          "p95Ms": 46.19,
+          "maxMs": 46.19
+        }
+      ],
+      "snapshot": {
+        "nodes": 3540,
+        "stringUnits": 41906,
+        "bytes": 59275
+      },
+      "preFinishSnapshot": {
+        "nodes": 102332,
+        "stringUnits": 1221109,
+        "bytes": 1709671
+      },
+      "preFinishUndoCount": 16,
+      "journal": {
+        "nodes": 686447,
+        "stringUnits": 8109117,
+        "bytes": 11406902
+      },
+      "journalSha256": "f967e1a9be77055838414c624f359c3bb4a641d0db7f631505f34828d06a51d3",
+      "replayExceedsDefaultWorkerTimeout": false,
+      "bundle": {
+        "nodes": 689998,
+        "stringUnits": 8151160,
+        "bytes": 11466371
+      },
+      "bundleValidation": {
+        "valid": true
+      }
+    },
+    {
+      "id": "current-100",
+      "playerCount": 100,
+      "noteEdits": 128,
+      "stages": [
+        {
+          "name": "current-100:commands",
+          "ms": 28833.75,
+          "maxTimerLatenessMs": 28833.65,
+          "rssBytesAfter": 1003601920,
+          "heapUsedBytesAfter": 275136368
+        },
+        {
+          "name": "current-100:independent-expectations",
+          "ms": 55.88,
+          "maxTimerLatenessMs": 54.91,
+          "rssBytesAfter": 1006682112,
+          "heapUsedBytesAfter": 274426408
+        },
+        {
+          "name": "current-100:full-replay",
+          "ms": 42452.72,
+          "maxTimerLatenessMs": 42460.62,
+          "rssBytesAfter": 1092796416,
+          "heapUsedBytesAfter": 641233120
+        },
+        {
+          "name": "current-100:bundle-validation",
+          "ms": 2200.54,
+          "maxTimerLatenessMs": 2201.65,
+          "rssBytesAfter": 1065574400,
+          "heapUsedBytesAfter": 142956120
+        }
+      ],
+      "backupModes": [
+        {
+          "mode": "plain-v1",
+          "stages": [
+            {
+              "name": "current-100:plain-v1:serialize",
+              "ms": 4786.19,
+              "maxTimerLatenessMs": 3449.55,
+              "rssBytesAfter": 1224400896,
+              "heapUsedBytesAfter": 194213840
+            },
+            {
+              "name": "current-100:plain-v1:parse",
+              "ms": 4462.02,
+              "maxTimerLatenessMs": 2635.7,
+              "rssBytesAfter": 1210519552,
+              "heapUsedBytesAfter": 213571992
+            }
+          ],
+          "fileBytes": 31470917,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-v1",
+          "stages": [
+            {
+              "name": "current-100:encrypted-v1:serialize",
+              "ms": 4330.18,
+              "maxTimerLatenessMs": 3341.88,
+              "rssBytesAfter": 1488482304,
+              "heapUsedBytesAfter": 432033672
+            },
+            {
+              "name": "current-100:encrypted-v1:parse",
+              "ms": 5883.21,
+              "maxTimerLatenessMs": 3276.25,
+              "rssBytesAfter": 1345323008,
+              "heapUsedBytesAfter": 331513984
+            }
+          ],
+          "fileBytes": 41961267,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "plain-gzip-v2",
+          "stages": [
+            {
+              "name": "current-100:plain-gzip-v2:serialize",
+              "ms": 3692.67,
+              "maxTimerLatenessMs": 3278.87,
+              "rssBytesAfter": 1140359168,
+              "heapUsedBytesAfter": 210489232
+            },
+            {
+              "name": "current-100:plain-gzip-v2:parse",
+              "ms": 3038.42,
+              "maxTimerLatenessMs": 2854.32,
+              "rssBytesAfter": 1262485504,
+              "heapUsedBytesAfter": 238559048
+            }
+          ],
+          "fileBytes": 2524315,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-gzip-v2",
+          "stages": [
+            {
+              "name": "current-100:encrypted-gzip-v2:serialize",
+              "ms": 3909,
+              "maxTimerLatenessMs": 3443.41,
+              "rssBytesAfter": 1169813504,
+              "heapUsedBytesAfter": 202184320
+            },
+            {
+              "name": "current-100:encrypted-gzip-v2:parse",
+              "ms": 3379.7,
+              "maxTimerLatenessMs": 3044.06,
+              "rssBytesAfter": 1230671872,
+              "heapUsedBytesAfter": 237667384
+            }
+          ],
+          "fileBytes": 2524420,
+          "roundTripEqual": true
+        }
+      ],
+      "correctness": {
+        "acceptedRequestedCommands": true,
+        "independentStateAndTimelineExpectations": true,
+        "revision": 335,
+        "eventCount": 335,
+        "resourceCount": 500,
+        "activeMs": 330000,
+        "historyTrimWarnings": 322,
+        "fullReplayEqualsSnapshot": true
+      },
+      "commandDistribution": {
+        "samples": 334,
+        "meanMs": 86.3,
+        "p50Ms": 86.57,
+        "p95Ms": 100.6,
+        "maxMs": 116.5
+      },
+      "commandTypes": [
+        {
+          "type": "set-allocation",
+          "samples": 1,
+          "meanMs": 10.92,
+          "p50Ms": 10.92,
+          "p95Ms": 10.92,
+          "maxMs": 10.92
+        },
+        {
+          "type": "start-game",
+          "samples": 1,
+          "meanMs": 15.75,
+          "p50Ms": 15.75,
+          "p95Ms": 15.75,
+          "maxMs": 15.75
+        },
+        {
+          "type": "record-intent",
+          "samples": 100,
+          "meanMs": 85.13,
+          "p50Ms": 85.19,
+          "p95Ms": 96.75,
+          "maxMs": 104.79
+        },
+        {
+          "type": "record-vote",
+          "samples": 100,
+          "meanMs": 86.78,
+          "p50Ms": 86.35,
+          "p95Ms": 103.36,
+          "maxMs": 108.61
+        },
+        {
+          "type": "set-note",
+          "samples": 128,
+          "meanMs": 88.16,
+          "p50Ms": 86.77,
+          "p95Ms": 98.41,
+          "maxMs": 116.5
+        },
+        {
+          "type": "pause-game",
+          "samples": 1,
+          "meanMs": 93.01,
+          "p50Ms": 93.01,
+          "p95Ms": 93.01,
+          "maxMs": 93.01
+        },
+        {
+          "type": "rename-game",
+          "samples": 1,
+          "meanMs": 95.58,
+          "p50Ms": 95.58,
+          "p95Ms": 95.58,
+          "maxMs": 95.58
+        },
+        {
+          "type": "resume-game",
+          "samples": 1,
+          "meanMs": 88.74,
+          "p50Ms": 88.74,
+          "p95Ms": 88.74,
+          "maxMs": 88.74
+        },
+        {
+          "type": "finish-game",
+          "samples": 1,
+          "meanMs": 45.58,
+          "p50Ms": 45.58,
+          "p95Ms": 45.58,
+          "maxMs": 45.58
+        }
+      ],
+      "snapshot": {
+        "nodes": 6590,
+        "stringUnits": 78672,
+        "bytes": 110392
+      },
+      "preFinishSnapshot": {
+        "nodes": 104774,
+        "stringUnits": 1256352,
+        "bytes": 1753231
+      },
+      "preFinishUndoCount": 8,
+      "journal": {
+        "nodes": 1888947,
+        "stringUnits": 22336263,
+        "bytes": 31360134
+      },
+      "journalSha256": "b629f90e7a95fcc104f0ef23012b4cd4cae2544454642c583a178df5642e81af",
+      "replayExceedsDefaultWorkerTimeout": true,
+      "bundle": {
+        "nodes": 1895548,
+        "stringUnits": 22415073,
+        "bytes": 31470721
+      },
+      "bundleValidation": {
+        "valid": true
+      }
+    },
+    {
+      "id": "current-long-history",
+      "playerCount": 30,
+      "noteEdits": 1024,
+      "stages": [
+        {
+          "name": "current-long-history:commands",
+          "ms": 107588.56,
+          "maxTimerLatenessMs": 107599.41,
+          "rssBytesAfter": 1220857856,
+          "heapUsedBytesAfter": 464541352
+        },
+        {
+          "name": "current-long-history:independent-expectations",
+          "ms": 62.42,
+          "maxTimerLatenessMs": 61.2,
+          "rssBytesAfter": 1224114176,
+          "heapUsedBytesAfter": 512716528
+        },
+        {
+          "name": "current-long-history:full-replay",
+          "ms": 107384.01,
+          "maxTimerLatenessMs": 107392.02,
+          "rssBytesAfter": 1308319744,
+          "heapUsedBytesAfter": 247195864
+        },
+        {
+          "name": "current-long-history:bundle-validation",
+          "ms": 2181.17,
+          "maxTimerLatenessMs": 2180.08,
+          "rssBytesAfter": 1306615808,
+          "heapUsedBytesAfter": 263510784
+        }
+      ],
+      "backupModes": [
+        {
+          "mode": "plain-v1",
+          "stages": [
+            {
+              "name": "current-long-history:plain-v1:serialize",
+              "ms": 4980.39,
+              "maxTimerLatenessMs": 3501.34,
+              "rssBytesAfter": 1855987712,
+              "heapUsedBytesAfter": 644277632
+            },
+            {
+              "name": "current-long-history:plain-v1:parse",
+              "ms": 4923.73,
+              "maxTimerLatenessMs": 2698.88,
+              "rssBytesAfter": 1522069504,
+              "heapUsedBytesAfter": 332308768
+            }
+          ],
+          "fileBytes": 34161231,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-v1",
+          "stages": [
+            {
+              "name": "current-long-history:encrypted-v1:serialize",
+              "ms": 4476.01,
+              "maxTimerLatenessMs": 3504.42,
+              "rssBytesAfter": 1772081152,
+              "heapUsedBytesAfter": 464490200
+            },
+            {
+              "name": "current-long-history:encrypted-v1:parse",
+              "ms": 5681.14,
+              "maxTimerLatenessMs": 3181.2,
+              "rssBytesAfter": 1579761664,
+              "heapUsedBytesAfter": 345821352
+            }
+          ],
+          "fileBytes": 45548351,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "plain-gzip-v2",
+          "stages": [
+            {
+              "name": "current-long-history:plain-gzip-v2:serialize",
+              "ms": 3590.26,
+              "maxTimerLatenessMs": 3394.86,
+              "rssBytesAfter": 1352269824,
+              "heapUsedBytesAfter": 223066240
+            },
+            {
+              "name": "current-long-history:plain-gzip-v2:parse",
+              "ms": 3251.43,
+              "maxTimerLatenessMs": 3155.87,
+              "rssBytesAfter": 1489276928,
+              "heapUsedBytesAfter": 247448696
+            }
+          ],
+          "fileBytes": 600950,
+          "roundTripEqual": true
+        },
+        {
+          "mode": "encrypted-gzip-v2",
+          "stages": [
+            {
+              "name": "current-long-history:encrypted-gzip-v2:serialize",
+              "ms": 3771.73,
+              "maxTimerLatenessMs": 3406.68,
+              "rssBytesAfter": 1374961664,
+              "heapUsedBytesAfter": 221230976
+            },
+            {
+              "name": "current-long-history:encrypted-gzip-v2:parse",
+              "ms": 3386.19,
+              "maxTimerLatenessMs": 3178.95,
+              "rssBytesAfter": 1490653184,
+              "heapUsedBytesAfter": 247506632
+            }
+          ],
+          "fileBytes": 601059,
+          "roundTripEqual": true
+        }
+      ],
+      "correctness": {
+        "acceptedRequestedCommands": true,
+        "independentStateAndTimelineExpectations": true,
+        "revision": 1091,
+        "eventCount": 1091,
+        "resourceCount": 150,
+        "activeMs": 1086000,
+        "historyTrimWarnings": 1056,
+        "fullReplayEqualsSnapshot": true
+      },
+      "commandDistribution": {
+        "samples": 1090,
+        "meanMs": 98.69,
+        "p50Ms": 96.64,
+        "p95Ms": 133.07,
+        "maxMs": 170.76
+      },
+      "commandTypes": [
+        {
+          "type": "set-allocation",
+          "samples": 1,
+          "meanMs": 10.62,
+          "p50Ms": 10.62,
+          "p95Ms": 10.62,
+          "maxMs": 10.62
+        },
+        {
+          "type": "start-game",
+          "samples": 1,
+          "meanMs": 8.53,
+          "p50Ms": 8.53,
+          "p95Ms": 8.53,
+          "maxMs": 8.53
+        },
+        {
+          "type": "record-intent",
+          "samples": 30,
+          "meanMs": 70.83,
+          "p50Ms": 79.18,
+          "p95Ms": 105.44,
+          "maxMs": 118.24
+        },
+        {
+          "type": "record-vote",
+          "samples": 30,
+          "meanMs": 77.34,
+          "p50Ms": 82.43,
+          "p95Ms": 120.77,
+          "maxMs": 150.43
+        },
+        {
+          "type": "set-note",
+          "samples": 1024,
+          "meanMs": 100.4,
+          "p50Ms": 97.07,
+          "p95Ms": 133.48,
+          "maxMs": 170.76
+        },
+        {
+          "type": "pause-game",
+          "samples": 1,
+          "meanMs": 95.37,
+          "p50Ms": 95.37,
+          "p95Ms": 95.37,
+          "maxMs": 95.37
+        },
+        {
+          "type": "rename-game",
+          "samples": 1,
+          "meanMs": 87.08,
+          "p50Ms": 87.08,
+          "p95Ms": 87.08,
+          "maxMs": 87.08
+        },
+        {
+          "type": "resume-game",
+          "samples": 1,
+          "meanMs": 79.57,
+          "p50Ms": 79.57,
+          "p95Ms": 79.57,
+          "maxMs": 79.57
+        },
+        {
+          "type": "finish-game",
+          "samples": 1,
+          "meanMs": 37.74,
+          "p50Ms": 37.74,
+          "p95Ms": 37.74,
+          "maxMs": 37.74
+        }
+      ],
+      "snapshot": {
+        "nodes": 2320,
+        "stringUnits": 27218,
+        "bytes": 38850
+      },
+      "preFinishSnapshot": {
+        "nodes": 99432,
+        "stringUnits": 1179288,
+        "bytes": 1658218
+      },
+      "preFinishUndoCount": 26,
+      "journal": {
+        "nodes": 2045887,
+        "stringUnits": 24251841,
+        "bytes": 34121980
+      },
+      "journalSha256": "955c6f7f930e657649fa1413acad33637bf3446fdd617f15bfc6efc92e1834bf",
+      "replayExceedsDefaultWorkerTimeout": true,
+      "bundle": {
+        "nodes": 2048218,
+        "stringUnits": 24279206,
+        "bytes": 34161035
+      },
+      "bundleValidation": {
+        "valid": true
+      }
+    }
+  ],
+  "budgets": {
+    "backup": {
+      "fileBytes": 67108864,
+      "depth": 32,
+      "nodes": 500000,
+      "aggregateNodes": 4194304,
+      "stringBytes": 1048576,
+      "idCharacters": 128,
+      "recordIdCharacters": 256,
+      "workspaces": 64,
+      "documents": 10000,
+      "events": 100000,
+      "minIterations": 600000,
+      "maxIterations": 2000000
+    },
+    "defaultWorkerTimeoutMs": 30000,
+    "budgetedHistoryNodes": 100000,
+    "budgetedHistoryStringUnits": 2097152
+  },
+  "statistics": {
+    "scope": "1000 distinct real-engine-created synthetic journals, with only their small derived summaries retained. Player IDs repeat intentionally across sessions. No full event arrays are retained between sessions.",
+    "stages": [
+      {
+        "name": "statistics:derive-real-journals",
+        "ms": 13699.15,
+        "maxTimerLatenessMs": 13695.13,
+        "rssBytesAfter": 1303330816,
+        "heapUsedBytesAfter": 293219216
+      },
+      {
+        "name": "statistics:aggregate",
+        "ms": 32.59,
+        "maxTimerLatenessMs": 33.44,
+        "rssBytesAfter": 1302286336,
+        "heapUsedBytesAfter": 148911176
+      }
+    ],
+    "correctness": {
+      "games": 1000,
+      "completed": 1000,
+      "compositionGroups": 3,
+      "uniquePlayerIds": 100,
+      "activeMs": 1000000,
+      "individualWinsInvented": false
+    },
+    "derivedSummaries": {
+      "nodes": 424821,
+      "stringUnits": 5447166,
+      "bytes": 7675377
+    },
+    "aggregates": {
+      "nodes": 1464,
+      "stringUnits": 19509,
+      "bytes": 27742
+    }
+  },
+  "completedAt": "2026-12-30T09:15:24.877Z"
+}

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-30T09:29:45.507Z",
+  "node": "24.24.0",
+  "platform": "win32/x64",
+  "scope": "Actual EngineClient, shared replay adapter and domain dispatcher in a native Node Worker thread. No storage write, rule inference or main-thread replay engine. The separately regenerated TEST_ONLY Backup is not the earlier timing artifact bytes.",
+  "exclusions": [
+    "Browser DedicatedWorker, CSP and offline caching",
+    "IndexedDB and encrypted restore",
+    "Android/iOS and human acceptance"
+  ],
+  "timingScope": "One native-thread pass. Per-job round trips include startup and transfer until the main receiver callback, before receiver validation. Total time includes complete-history preparation and receiver validation.",
+  "input": {
+    "path": ".local-work\\todo-completion-2026-12-30\\performance\\TEST_ONLY-browser-history-100-335.plain-gzip-v2.json",
+    "bytes": 2533819,
+    "sha256": "131cf0852e3a370a14a84b76d8ed5a160a69639a08a2a3d010777e9839bba52e",
+    "events": 335,
+    "revision": 335,
+    "lifecycle": "finished"
+  },
+  "totalMs": 58342.96,
+  "jobs": [
+    {
+      "eventCount": 16,
+      "firstSequence": 1,
+      "lastSequence": 16,
+      "baseRevision": null,
+      "requestId": 1,
+      "roundTripBeforeReceiverValidationMs": 3869.47,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 17,
+      "lastSequence": 32,
+      "baseRevision": 16,
+      "requestId": 2,
+      "roundTripBeforeReceiverValidationMs": 2473.69,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 33,
+      "lastSequence": 48,
+      "baseRevision": 32,
+      "requestId": 3,
+      "roundTripBeforeReceiverValidationMs": 2032.81,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 49,
+      "lastSequence": 64,
+      "baseRevision": 48,
+      "requestId": 4,
+      "roundTripBeforeReceiverValidationMs": 2255.13,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 65,
+      "lastSequence": 80,
+      "baseRevision": 64,
+      "requestId": 5,
+      "roundTripBeforeReceiverValidationMs": 2124.9,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 81,
+      "lastSequence": 96,
+      "baseRevision": 80,
+      "requestId": 6,
+      "roundTripBeforeReceiverValidationMs": 2275.95,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 97,
+      "lastSequence": 112,
+      "baseRevision": 96,
+      "requestId": 7,
+      "roundTripBeforeReceiverValidationMs": 2205.04,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 113,
+      "lastSequence": 128,
+      "baseRevision": 112,
+      "requestId": 8,
+      "roundTripBeforeReceiverValidationMs": 2286.35,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 129,
+      "lastSequence": 144,
+      "baseRevision": 128,
+      "requestId": 9,
+      "roundTripBeforeReceiverValidationMs": 2200.6,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 145,
+      "lastSequence": 160,
+      "baseRevision": 144,
+      "requestId": 10,
+      "roundTripBeforeReceiverValidationMs": 1864,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 161,
+      "lastSequence": 176,
+      "baseRevision": 160,
+      "requestId": 11,
+      "roundTripBeforeReceiverValidationMs": 2153.95,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 177,
+      "lastSequence": 192,
+      "baseRevision": 176,
+      "requestId": 12,
+      "roundTripBeforeReceiverValidationMs": 2240.9,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 193,
+      "lastSequence": 208,
+      "baseRevision": 192,
+      "requestId": 13,
+      "roundTripBeforeReceiverValidationMs": 2342.48,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 209,
+      "lastSequence": 224,
+      "baseRevision": 208,
+      "requestId": 14,
+      "roundTripBeforeReceiverValidationMs": 2363.6,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 225,
+      "lastSequence": 240,
+      "baseRevision": 224,
+      "requestId": 15,
+      "roundTripBeforeReceiverValidationMs": 2225.23,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 241,
+      "lastSequence": 256,
+      "baseRevision": 240,
+      "requestId": 16,
+      "roundTripBeforeReceiverValidationMs": 2209.6,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 257,
+      "lastSequence": 272,
+      "baseRevision": 256,
+      "requestId": 17,
+      "roundTripBeforeReceiverValidationMs": 2185.03,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 273,
+      "lastSequence": 288,
+      "baseRevision": 272,
+      "requestId": 18,
+      "roundTripBeforeReceiverValidationMs": 2278.93,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 289,
+      "lastSequence": 304,
+      "baseRevision": 288,
+      "requestId": 19,
+      "roundTripBeforeReceiverValidationMs": 2120.31,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 16,
+      "firstSequence": 305,
+      "lastSequence": 320,
+      "baseRevision": 304,
+      "requestId": 20,
+      "roundTripBeforeReceiverValidationMs": 2535.4,
+      "responseStatus": "success"
+    },
+    {
+      "eventCount": 15,
+      "firstSequence": 321,
+      "lastSequence": 335,
+      "baseRevision": 320,
+      "requestId": 21,
+      "roundTripBeforeReceiverValidationMs": 2107.14,
+      "responseStatus": "success"
+    }
+  ],
+  "jobCount": 21,
+  "maxJobRoundTripMs": 3869.47,
+  "unchangedJobTimeoutMs": 30000,
+  "finalSnapshotEqual": true,
+  "finalSnapshotSha256": "bbdb56df0962b4dd0a419af330a662624eb5f1dce5035117cecd9a463e59510b",
+  "cancellation": [
+    {
+      "code": "ENGINE_CANCELLED",
+      "abortToRejectionMs": 0.94,
+      "jobsStarted": 2,
+      "returnedPartialState": false,
+      "nativeTerminateCalls": 1,
+      "callerReplacedOptionsSignal": true,
+      "replacementSignalAborted": false
+    }
+  ],
+  "sourceDigests": [
+    {
+      "path": "src/app/replayHistory.ts",
+      "bytes": 3424,
+      "sha256": "e2815e9998ad34d404911852fc9293a42eb305fe64417ab86992ea16b919efe1"
+    },
+    {
+      "path": "src/app/engineClient.ts",
+      "bytes": 15208,
+      "sha256": "cc118652a90fcdae43cbea276601ff7c2ff78726427b556b9f9b20caa6a8feca"
+    },
+    {
+      "path": "src/domain/engine.worker.ts",
+      "bytes": 5305,
+      "sha256": "2051e8feed0deb61b9b044f848b79408b4958dfb33e97c09c03bea371f89959d"
+    },
+    {
+      "path": "scripts/performance/node-engine-worker.mjs",
+      "bytes": 754,
+      "sha256": "f349f83d8ce8c54b269e452ab910fe6b3b91a98f199c7d9b4cd3a4f275e8b400"
+    },
+    {
+      "path": "scripts/performance/run-worker-replay.mjs",
+      "bytes": 7935,
+      "sha256": "2cb18f24dc23b67ab5a61756647a3043ea16609548c10394b599a43a6c757f20"
+    }
+  ]
+}

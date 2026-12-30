@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Reproducible large-player workloads, December 30, 2026
+
+New local probes and six contract tests exercise real 30/50/100-player games, five resources per player, a 1,091-event history, sixteen Backup codec round trips and one thousand distinct statistics journals. All independent expectations pass. A separately regenerated 335-event game passes native Node Worker replay through 21 bounded jobs with an exact final snapshot; replacing the options signal still permits cancellation through the original controller. [Actual timing receipts and limits](../quality/performance-current-2026-12-30.md) preserve the measured preparation delay and distinguish Node from browser, physical-device and human acceptance. The scripts write project-local private output and do not enable CI.
+
 ## Bounded replay and selected-prefix results, December 30, 2026
 
 Backup and Game History now replay complete journals through bounded Worker jobs, preserving whole-journal duplicate checks, all original data limits, verified bases, 30-second job deadlines and exact final Backup comparison. Scope/cursor changes abort and clear obsolete private results; a later timeout cannot retain an old verified badge. [Review evidence](../quality/bounded-replay-2026-12-30.md) records the independent corruption/lifecycle cases and reproduced badge issue. [Large-workload evidence](../quality/performance-current-2026-12-30.md) retains the separate Node timings and unperformed browser/device acceptance. Actual final browser verification remains a later step.
