@@ -27,12 +27,18 @@ describe('actually read publisher rulebook question evidence', () => {
         .at(-1)!;
       expect(question.verificationState).toBe(prior.verificationState);
       expect(question.priorVerificationState).toBe(prior.verificationState);
+      const retained = questionReviewHistory.find(
+        (value) => value.number === question.number && value.reviewId === reviewId,
+      )!;
+      expect(retained).toMatchObject({ reviewId, reviewPass: 12, reviewedAt: '2026-12-30' });
+      expect(retained.answerFa).toBe(question.answerFa);
+      expect(retained.remainingFa).toBe(question.remainingFa);
       for (const id of question.questionIds) {
         const current = latestQuestionReview(id, question.scenarioId)!;
-        expect(current).toMatchObject({ reviewId, reviewPass: 12, reviewedAt: '2026-12-30' });
-        expect(current.answerFa).toBe(question.answerFa);
-        expect(current.remainingFa).toBe(question.remainingFa);
-        for (const evidence of current.evidence)
+        expect(current).toBe(questionReviews.find((value) => value.number === question.number));
+        expect(current.verificationState).toBe(question.verificationState);
+        expect(current.reviewPass).toBe([78, 83].includes(question.number) ? 13 : 12);
+        for (const evidence of retained.evidence)
           expect(reviewedQuestionSource(evidence.sourceId)).toMatchObject({
             reviewId,
             accessedAt: '2026-12-30',

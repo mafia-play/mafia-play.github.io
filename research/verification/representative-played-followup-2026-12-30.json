@@ -1,0 +1,162 @@
+{
+  "reviewDate": "2026-12-30",
+  "scope": "Additive played-source review for original Representative Q78 and Q83 only. Exact identities, partial states, all prior evidence and the pinned book variants are retained. Caption-sourced moderator rulings and declared points do not create a full playable or automatic profile.",
+  "sources": [
+    {
+      "id": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+      "url": "https://www.youtube.com/watch?v=sk8iTtAdmPM",
+      "title": "Rofagha May 12, 2024 Representative played event, complete available native captions",
+      "relationship": "publisher-channel-played-event-with-moderator-rulings",
+      "accessedAt": "2026-12-30",
+      "publishedAt": "2024-05-12",
+      "access": "Actual in-session native-caption capture, complete local reading",
+      "reviewedScope": "All 1,246 available timestamped Persian automatic-caption rows, 00:00-2:34:30 of the observed 2:34:35 video. Formal moderator first-election tie ruling, declared nine/seven-living vote points and a postgame action recap are separated from player claims and strategy.",
+      "limits": "No full audio or all-card-image verification. Night-choice intervals are largely muted or music. Observed numerical points are not a universal formula; the played winner does not establish a formal ending table. The May 12 event, May 15 posted PDF and other teaching/reply variants are not merged.",
+      "artifactSha256": "3bef30e1743b6ec535f0b289f2a8a9c482d727c0b58ada1020b4e44b294df1b2",
+      "artifactBytes": 154222,
+      "captionRows": 1246,
+      "completeAvailableCaptionsRead": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "origin": "new-root-in-session-capture-and-complete-caption-reading",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "REP-DON-IDENTICAL-NATIVE-20261230",
+      "url": "https://www.youtube.com/watch?v=Sxw8r0VFv_M",
+      "title": "Don Complex May 14, 2024 Representative teaching, byte-identical fresh capture",
+      "relationship": "scenario-publisher-teaching-channel",
+      "accessedAt": "2026-12-30",
+      "publishedAt": "2024-05-14",
+      "access": "Actual in-session native-caption capture, complete local rereading and byte comparison",
+      "reviewedScope": "All 834 available timestamped Persian automatic-caption rows, 00:00-1:19:30 of the observed 1:19:54 video, were reread. Closing instruction 1:17:52-1:18:21 supplies the first-election tie branches; declared ten/five-player vote points retain their earlier source scope.",
+      "limits": "This fresh file is byte-identical to the complete December 29 reading and is not a second independent authority or a new Don rule discovery. No new audio or complete card-image verification. Second-election two-way ties, complete voter rights, Guide calendar wording and full death/win semantics remain unresolved within this lesson.",
+      "artifactSha256": "f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76",
+      "artifactBytes": 113684,
+      "captionRows": 834,
+      "sameArtifactAsSourceId": "F29-REP-DON-PRIMARY",
+      "priorCompleteReadingDate": "2026-12-29",
+      "byteIdenticalToPriorCapture": true,
+      "newIndependentAuthority": false,
+      "completeAvailableCaptionsRead": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "origin": "fresh-capture-of-identical-previously-read-artifact",
+      "reviewedInThisPass": true
+    },
+    {
+      "id": "REP-ROFAGHA-PDF-20261230",
+      "url": "https://t.me/Rofagha_Kanal/228",
+      "title": "Rofagha Representative: actual publisher PDF from post 228",
+      "accessedAt": "2026-12-30",
+      "access": "Actual attachment downloaded through the in-session browser; two independent source reviewers each visually read all 15 rendered pages. The integrator independently inspected complete pages 6, 7, 9, 10 and 15.",
+      "reviewedScope": "Complete printed PDF, including image-only divider pages 12 and 14; page-specific rule comparison against preserved lesson and creator-reply variants.",
+      "limits": "No numbered edition metadata. May 15, 2024 is the edited post date. The file omits complete ordinary ballots, night precedence and victory tables. Earlier lesson/reply variants are not rewritten.",
+      "artifactPath": ".local-work/todo-completion-2026-12-30/research/Rofagha-Representative-2024-05-15.pdf",
+      "artifactSha256": "09e2e3bdbe00e96c8cd7959ab69f7d3cc97b6a94546ef438b3ebd219b3a99dfe",
+      "artifactBytes": 3313894,
+      "pages": 15,
+      "fullVisualRead": true,
+      "fullAudioVerified": false,
+      "origin": "inherited-actual-pdf-reading-from-prior-book-increment",
+      "reviewedInThisPass": false,
+      "inheritanceLimit": "This follow-up retains the already completed PDF reading; it does not claim a second new PDF retrieval or silently change its printed clauses."
+    }
+  ],
+  "questions": [
+    {
+      "number": 78,
+      "questionIds": ["CORE-Q062"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نماینده‌ها فقط روز اول‌اند یا هر روز انتخاب می‌شوند؟ اگر دور دوم مساوی شود، نماینده اول حق رای دارد و هدف می‌تواند نماینده دیگر یا خودش باشد؟",
+      "verificationState": "partial",
+      "ruleProfile": "Separate Rofagha May 12 played event, Don May 14 teaching and pinned Rofagha PDF; no merged election contract",
+      "answerFa": "روال صفحه ۱۳ با عنوان روز اول آمده است: به جای رای عادی، دو نماینده انتخاب می‌شوند. دور اول از ابتدای صحبت به انتها و دور دوم در جهت معکوس پیش می‌رود و بیشترین رای، نماینده را مشخص می‌کند. کتاب این روال را به همه روزها تعمیم نمی‌دهد و تمام حقوق دور دوم یا تساوی را تعیین نمی‌کند.\nدر اجرای رفقا با تاریخ ۱۲ مه ۲۰۲۴، گرداننده در 55:07-55:54 تساوی چهارچهارِ دو نفر در صدر دور اول را اعلام می‌کند و فقط بین همان دو نفر دوباره رای می‌گیرد تا یک نماینده اول مشخص شود؛ سپس دور جداگانه نماینده دوم را اجرا می‌کند. در مقابل، توضیح پایانی دن در 1:17:52-1:18:21 می‌گوید دقیقاً دو هم‌رایِ صدر دور اول، هر دو نماینده همان روز می‌شوند و با بیش از دو هم‌رای، میان همان افراد دوباره رای گرفته می‌شود. این دو شاخه با نام منبع خودشان حفظ می‌شوند و سکوت PDF درباره تساوی را به یک قاعده مشترک تبدیل نمی‌کنند.",
+      "answerEn": "The written procedure is explicitly day one: select two Representatives instead of an ordinary ballot. First choices proceed from speaking head to tail; second choices reverse from tail to head; the highest tally selects the Representative. In the May 12 Rofagha event, the moderator explicitly reruns a two-leader 4-4 first-election tie among those leaders to select one first Representative, followed by a separate second election. Don closing instruction instead selects both exactly two tied first-election leaders as that day Representatives and reruns among leaders when more than two tie. These are different source branches; neither silently fills the PDF election-tie gap.",
+      "remainingFa": "در روایت رفقا، تساوی بیش از دو نفر و تساوی دور دوم، و در درس دن تساوی دقیقاً دو نفر در دور دوم از این بندها کامل نمی‌شوند. حق رای و نامزدی نماینده اول، خودرای، خودهدف و روال همه روزهای بعد هم قرارداد کامل ندارند. فراخواندن نماینده اول در یک رای‌گیریِ مشاهده‌شده، به‌تنهایی حق عمومی همه نسخه‌ها را ثابت نمی‌کند.",
+      "remainingEn": "The Rofagha multiway and second-election ties and Don exactly-two second-election tie remain incomplete. Full first-Representative voting/candidacy rights, self-voting, self-targeting and later-day procedure are not established. Observed participation in one vote is not a universal entitlement.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pp. 12-13, inherited actual full-book reading; day-one election directions but no complete tie policy",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+          "locator": "55:07-55:54: moderator declares 4-4 and orders a rerun between the two; 55:54-56:58: one first Representative and separate reverse second election",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-DON-IDENTICAL-NATIVE-20261230",
+          "locator": "1:17:52-1:18:21: two tied first-election leaders both selected; more-than-two leader tie rerun",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "دو رونوشتِ در دسترس کامل خوانده شدند، اما صدا و همه تصاویر کارت‌ها مستقل تایید نشده‌اند. ضبط تازه دن از نظر بایت با متن کاملِ خوانده‌شده در ۲۹ دسامبر یکی است و منبع مستقل تازه نیست. حکم مشخص یک اجرا، فرمول همه تساوی‌ها نیست.",
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Additive source-scoped tie contrast; original question, partial state, earlier book and all prior source records retained"
+    },
+    {
+      "number": 83,
+      "questionIds": ["CORE-Q067"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نصاب خروج و ترتیب کامل شب چیست؟ بعد از انفجار یاغی یا مین، برد چه زمانی بررسی می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "Declared points in the May 12 Rofagha event and separate Don lesson; no universal threshold or death/win contract",
+      "answerFa": "کتاب واقعی همه پانزده صفحه را دارد و اکنون کامل خوانده شده است. نقش‌ها، انتخاب نماینده روز اول و زمان رای خیانت در آن آمده‌اند، اما جدول کامل رای عادی، ترتیب کامل اثرهای شب و شرط و زمان برد را چاپ نکرده است. این خواندن، خلأهای همان کتاب را مشخص می‌کند و مجوز پرکردنشان با قواعد کلاسیک یا یک ناشر دیگر نیست.\nدر اجرای رفقا، پس از اولین کشته نه نفر زنده‌اند؛ در 1:34:29-1:34:52 وکیل یکی از دو مدافع رای عادی را کنار می‌گذارد و در 1:37:45 گرداننده چهار رای خروج برای تک‌مدافع اعلام می‌کند. پس از اعلام سه خروج، در روز هفت‌نفره، 1:57:50-1:58:37 سه رای دفاع و 2:01:44-2:01:57 سه رای خروج با سه مدافع اعلام می‌شود. این‌ها نقطه‌های عددیِ صریح همان اجرا هستند، نه فرمول مخرج و گردکردن برای همه تعدادها. درس دن هم جدا چهار رای خروج روز اول ده‌نفره و دو رای دفاع و خروج در پنج زنده را می‌گوید. گزارش پس از بازی رفقا، انتخاب راهنمای کشته‌شده و استعلام گیرنده از خود او را در همان شب ثبت می‌کند، اما جواب خصوصی و زمان تحویلش را نشان نمی‌دهد.",
+      "answerEn": "Rebel declaration is before the first ballot; the PDF itself does not state the full subsequent effect/ending path. First-day targets defend and betrayal counts toward the required exit minimum, but the numerical minimum is not supplied. The ordinary mine case has next-day unordered, no-role-disclosure victim announcements. In Rofagha, nine players remain after the first victim; Lawyer removes one ordinary defense entrant and the moderator declares four exit votes for the single remaining defender. At seven living she declares three defense votes and, with three defenders, three exit votes. These are numerical points, not a universal denominator or rounding formula. Don separately retains its four-vote first-day ten-player exit and two-vote five-living defense/exit points. Rofagha postgame recap records the shot Guide granting an inquiry whose recipient queried the Guide that night, but exposes no private result checkpoint.",
+      "remainingFa": "فرمول کامل ورود و خروج در همه تعدادها، حقوق رای‌دهندگان و مدافعان، خودرای و تساوی هنوز مشخص نیستند. از شمارش نویزی کپشن، برگه رای واقعی یا نتیجه تساوی ساخته نمی‌شود. گزارش اکت یک راهنما، قاعده عمومی بقای تمام توانایی‌ها با مرگ نیست؛ ترتیب کامل اثرهای شب، مصرف شکست، جواب خصوصی، نتیجه هم‌زمان و شرط و زمان برد پس از ترور یا مین هنوز کامل نشده‌اند.",
+      "remainingEn": "A complete across-count entry/exit formula, voter/defender rights, self-voting and ties remain absent. No actual ballot reconstruction or tied result is inferred from noisy counts. One Guide recap is not a universal action-survival policy; full night effect order, failed-use charging, private-result checkpoint, simultaneous outcomes and formal victory/checkpoints after Rebel or mine-linked exits remain incomplete.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pp. 4, 6, 13, 15; inherited role/day-one clauses and absent complete ordinary-ballot, effect-order and win tables",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+          "locator": "1:14:56-1:15:07: first victim, leaving nine; 1:34:29-1:34:52: Lawyer removes one of two ordinary defense entrants; 1:37:45: four exit votes declared",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+          "locator": "1:43:29-1:43:45: three have left ten; 1:57:50-1:58:37: three defense votes; 2:01:44-2:01:57: three exit votes with three defenders",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+          "locator": "2:03:23-2:05:06: moderator role/action recap includes the shot Guide choice and recipient inquiry, not private answer delivery",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "REP-DON-IDENTICAL-NATIVE-20261230",
+          "locator": "38:23-38:45: first-day ten-player exit needs four; 1:09:03-1:09:16 and 1:11:47-1:11:53: five-living declared two-vote defense and exit points, already read in the earlier pass",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "تمام کپشن‌های موجود هر دو ویدیو خوانده شده‌اند؛ بخش زیادی از شب اجرای رفقا بی‌صدا یا با موسیقی است. گفت‌وگوی بازیکنان یا اعلام برنده همان بازی، جدول رسمی همه پایان‌ها نیست. رونوشت تازه دن عین شاهد قبلی است، نه تایید مستقل دوم؛ قواعد PDF، درس‌ها، پاسخ‌ها و اجرا جدا می‌مانند.",
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Additive declared numerical points and limited recorded-action scope; no universal formula, ending or state promotion"
+    }
+  ],
+  "frozenPriorInputs": [
+    {
+      "file": "research/verification/publisher-rulebooks-followup-2026-12-30.json",
+      "sha256": "bfea7603787e340112ebb3abf9c56054ec67cba9831b6ffa30c52f231afe6ed3"
+    },
+    {
+      "file": "research/verification/source-clause-followup-2026-12-29.json",
+      "sha256": "d1e89c1baabdc060d7c8b4d156e8b3af3edeb0fca346885e1a0704aec5716a7c"
+    }
+  ],
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "sourceBaselineRewritten": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false,
+  "completeVotingFormulaClaimed": false,
+  "universalDeathPolicyClaimed": false
+}

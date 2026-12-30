@@ -9,6 +9,8 @@ import {
 } from '../../src/data/guides/representative-source-reference';
 import readings from '../../research/verification/representative-rulebook-readings-2026-12-30.json';
 import priorReviews from '../../research/verification/source-clause-followup-2026-12-29.json';
+import publisherReviews from '../../research/verification/publisher-rulebooks-followup-2026-12-30.json';
+import playedFollowup from '../../research/verification/representative-played-followup-2026-12-30.json';
 import { projectScenarios } from '../../src/features/catalog/builtins';
 import { validateScenario } from '../../src/domain';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
@@ -39,7 +41,7 @@ describe('Representative actual-PDF source reference', () => {
     expect(entry).toMatchObject({
       id: 'representative-source-reference',
       scenarioId: 'fa_representative',
-      version: 'pdf-2026-12-30-reference-1',
+      version: 'sources-2026-12-30-reference-2',
       support: 'source-reference',
     });
     expect(validateScenario(entry).valid).toBe(false);
@@ -120,8 +122,8 @@ describe('Representative actual-PDF source reference', () => {
   });
 
   it('provides a closed bilingual reference over exact clause and example locators', () => {
-    expect(guide.sections).toHaveLength(20);
-    expect(new Set(guide.sections.map((value) => value.id)).size).toBe(20);
+    expect(guide.sections).toHaveLength(23);
+    expect(new Set(guide.sections.map((value) => value.id)).size).toBe(23);
     expect(readings.sectionEvidence.map((value) => value.sectionId)).toEqual(
       guide.sections.map((value) => value.id),
     );
@@ -138,7 +140,7 @@ describe('Representative actual-PDF source reference', () => {
         );
       }
     }
-    expect(examples).toHaveLength(8);
+    expect(examples).toHaveLength(13);
     expect(entry.examples).toEqual(examples);
     expect(readings.exampleEvidence.map((value) => value.exampleId)).toEqual(
       examples.map((value) => value.id),
@@ -273,6 +275,204 @@ describe('Representative actual-PDF source reference', () => {
     expect(section('source-differences').ruleRefs).toEqual(expect.arrayContaining(['RREF-15', 'RREF-16']));
     expect(section('source-differences').body.en).toContain('Preserve both');
     expect(section('source-differences').body.en).toContain('relative age is insufficient');
+  });
+
+  it('pins both complete played-caption reads without counting the identical Don copy as another authority', () => {
+    expect(entry.sourcePins.slice(2)).toEqual([
+      {
+        sourceId: 'RREF-19',
+        sha256: '3bef30e1743b6ec535f0b289f2a8a9c482d727c0b58ada1020b4e44b294df1b2',
+        bytes: 154222,
+      },
+      {
+        sourceId: 'RREF-20',
+        sha256: 'f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76',
+        bytes: 113684,
+      },
+    ]);
+    const rofagha = readings.sources.find((value) => value.sourceId === 'RREF-19');
+    const don = readings.sources.find((value) => value.sourceId === 'RREF-20');
+    expect(rofagha).toMatchObject({
+      publishedDate: '2024-05-12',
+      originalAccessDate: '2026-12-30',
+      captionRows: 1246,
+      firstTimestamp: '0:00',
+      lastTimestamp: '2:34:30',
+      allAvailableCaptionRowsRead: true,
+      fullAudioVerified: false,
+      fullVideoWatched: false,
+    });
+    expect(don).toMatchObject({
+      publishedDate: '2024-05-14',
+      captionRows: 834,
+      lastTimestamp: '1:19:30',
+      byteIdenticalToPriorCapture: true,
+      priorCompleteReadingDate: '2026-12-29',
+      priorSourceId: 'F29-REP-DON-PRIMARY',
+      newIndependentAuthority: false,
+    });
+    expect(readings.priorBookCheckpoint).toMatchObject({
+      sourceCommit: '7510534',
+      sections: 20,
+      examples: 8,
+    });
+    expect(readings.playedFollowup).toMatchObject({
+      sections: 23,
+      examples: 13,
+      priorPdfAuditCoversPlayedAdditions: false,
+      completeVotingFormulaClaimed: false,
+      universalDeathPolicyClaimed: false,
+    });
+    expect(readings.playedFollowup.independentReview).toMatchObject({
+      sectionIds: ['played-election-ties', 'declared-vote-points', 'played-action-recap'],
+      additionalExamplesChecked: 5,
+      originalQuestionsChecked: [78, 83],
+      materialSourceBlockerFound: false,
+      secondCompleteCaptionReadClaimed: false,
+      fullAudioVerified: false,
+    });
+    expect(sources.find((value) => value.id === 'RREF-20')?.locator).toContain(
+      'not another independent authority',
+    );
+  });
+
+  it('keeps the two-way first-election branches different in the two named sources', () => {
+    const rofagha = example('representative-rofagha-first-tie');
+    expect(rofagha.expected).toEqual({
+      tiedLeaders: 2,
+      votesEach: 4,
+      rerunAmongTiedLeaders: true,
+      firstRepresentativesAfterRerun: 1,
+      separateSecondElectionHeld: true,
+    });
+    expect(rofagha.source).toMatchObject({
+      sourceId: 'RREF-19',
+      locators: ['55:07-56:58'],
+      scope: 'single-event-ruling',
+    });
+    const don = example('representative-don-first-tie');
+    expect(don.expected).toEqual({
+      tiedLeaders: 2,
+      rerunAmongTiedLeaders: false,
+      representativesSelected: 2,
+      separateSecondElectionNeeded: false,
+    });
+    expect(don.source).toMatchObject({ sourceId: 'RREF-20', locators: ['1:17:52-1:18:07'] });
+    expect(rofagha.source.url).not.toBe(don.source.url);
+    expect(section('played-election-ties').body.en).toContain('PDF is silent on ties');
+    expect(section('played-election-ties').body.en).toContain('second election');
+    expect(section('day-one-election').body.en).toContain('does not fully define election ties');
+  });
+
+  it('uses the declared nine-living four-vote exit only as a bounded exercise after ordinary Lawyer intervention', () => {
+    const value = example('representative-nine-exit-point');
+    expect(value.expected).toEqual({
+      living: 9,
+      defendersAfterLawyer: 1,
+      declaredExitVotes: 4,
+      threeVotesMeetMinimum: false,
+      fourVotesMeetMinimum: true,
+      universalFormulaEstablished: false,
+    });
+    expect(value.source.basis).toBe('consequence-of-explicit-clauses');
+    expect(value.source.scope).toBe('declared-point-exercise');
+    expect(value.source.locators).toContain('1:37:45');
+    expect(value.situation.en).toContain('hypothetical totals');
+    expect(value.limits.en).toContain('ordinary votes, not a Representative directive');
+    for (const key of ['actualVotesCast', 'eligibleVoters', 'winner', 'universalThresholdFormula'])
+      expect(value.expected).not.toHaveProperty(key);
+  });
+
+  it('keeps the declared seven-living defense and exit points from becoming a general rounding or tie rule', () => {
+    const value = example('representative-seven-vote-points');
+    expect(value.expected).toEqual({
+      living: 7,
+      defenders: 3,
+      declaredDefenseVotes: 3,
+      declaredExitVotes: 3,
+      twoVotesMeetMinimum: false,
+      threeVotesMeetMinimum: true,
+      universalFormulaEstablished: false,
+    });
+    expect(value.source.locators).toEqual(['1:43:29-1:43:45', '1:57:50-1:58:37', '2:01:44-2:01:57']);
+    expect(value.source.scope).toBe('declared-point-exercise');
+    expect(value.limits.en).toContain('not a rounding rule for all counts');
+    expect(value.result.en).toContain('neither a tied-exit result');
+    expect(section('declared-vote-points').body.en).toContain('no half-living formula');
+    expect(value.expected).not.toHaveProperty('tiedExit');
+    expect(value.expected).not.toHaveProperty('simultaneousExits');
+  });
+
+  it('reports a death-night Guide recap without exposing a private answer or granting every victim an action', () => {
+    const value = example('representative-played-guide-death');
+    expect(value.expected).toEqual({
+      guideWasNightVictim: true,
+      guideChoiceRecordedInRecap: true,
+      recipientQueriedGuide: true,
+      privateResultCheckpoint: 'not exposed',
+      universalDeathPolicyEstablished: false,
+    });
+    expect(value.source.scope).toBe('recorded-action-recap');
+    expect(value.source.locators).toEqual(['1:43:29-1:43:45', '2:03:23-2:05:06']);
+    expect(value.situation.en).toContain('After the game');
+    expect(value.result.en).toContain('do not expose the private answer');
+    expect(value.expected).not.toHaveProperty('inquiryResult');
+    expect(value.expected).not.toHaveProperty('allActorsActDespiteDeath');
+    expect(section('played-action-recap').body.en).toContain('not a universal cancellation or survival rule');
+  });
+
+  it('retains the already known Mine Layer departure and fixed-placement reply after adding played sources', () => {
+    const source = sources.find((value) => value.id === 'RREF-18');
+    expect(source?.url).toContain('lc=Ugw77_fzZixHJ89nFit4AaABAg.A3gwtX8Z7wJA3ilS4JkKhX');
+    expect(source?.locator).toContain('mine remains after Mine Layer leaves');
+    expect(section('source-differences').body.en).toContain('preserve the mine after Mine Layer departure');
+    expect(section('source-differences').body.en).toContain('restrict fixed placement to the first night');
+    expect(section('mine').body.en).toContain('not silently added to the PDF');
+  });
+
+  it('adds only the two exact partial original questions while retaining inherited PDF evidence and source limits', () => {
+    expect(
+      playedFollowup.questions.map((value) => [
+        value.number,
+        value.questionIds,
+        value.scenarioId,
+        value.verificationState,
+      ]),
+    ).toEqual([
+      [78, ['CORE-Q062'], 'fa_representative', 'partial'],
+      [83, ['CORE-Q067'], 'fa_representative', 'partial'],
+    ]);
+    const sourceIds = new Set(playedFollowup.sources.map((value) => value.id));
+    for (const value of playedFollowup.questions) {
+      const old = publisherReviews.questions.find((question) => question.number === value.number);
+      expect(value.questionFa).toBe(old?.questionFa);
+      expect(value.priorVerificationState).toBe(old?.verificationState);
+      expect(value.answerFa).toContain(old!.answerFa);
+      expect(value.answerEn).toContain(old!.answerEn);
+      expect(value.evidence.some((item) => item.sourceId === 'REP-ROFAGHA-PDF-20261230')).toBe(true);
+      for (const item of value.evidence) {
+        expect(sourceIds.has(item.sourceId)).toBe(true);
+        expect(item.locator.trim()).not.toBe('');
+      }
+    }
+    const sameDon = playedFollowup.sources.find((value) => value.id === 'REP-DON-IDENTICAL-NATIVE-20261230');
+    expect(sameDon).toMatchObject({
+      artifactSha256: 'f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76',
+      byteIdenticalToPriorCapture: true,
+      newIndependentAuthority: false,
+    });
+    for (const key of [
+      'historicalQuestionStatesChanged',
+      'originalQuestionTextAndIdsChanged',
+      'acceptedOwnerAnswersChanged',
+      'sourceBaselineRewritten',
+      'scenarioSupportChanged',
+      'automaticExecutionClaimed',
+      'publisherEditionEquivalenceClaimed',
+      'completeVotingFormulaClaimed',
+      'universalDeathPolicyClaimed',
+    ] as const)
+      expect(playedFollowup[key]).toBe(false);
   });
 
   it('maps all eight original questions without rewriting their identities or classifications', () => {

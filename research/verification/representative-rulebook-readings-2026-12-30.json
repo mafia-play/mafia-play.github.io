@@ -2,7 +2,7 @@
   "format": "mafia-play-representative-source-readings/1",
   "reviewDate": "2026-12-30",
   "timeZone": "America/Los_Angeles",
-  "scope": "New actual publisher PDF reading for a bilingual source reference. Fifteen rendered pages were read visually; earlier lesson/reply variants remain separately attributed. No complete playable or automatic profile is certified.",
+  "scope": "Actual fifteen-page publisher PDF plus separately attributed lesson, reply and played-event evidence for a bilingual source reference. Complete available captions add bounded tie branches, declared numerical points and a limited action recap; no universal formula, death policy or complete playable/automatic profile is certified.",
   "sources": [
     {
       "sourceId": "RREF-01",
@@ -99,6 +99,127 @@
       "hiddenReadMoreTextClaimed": false,
       "exactReplyDatesEstablished": false,
       "limits": "The guide does not treat relative ages or edited labels as an amendment order. Two own-channel Mafia-mine replies directly contradict. Doctor suppresses mine only in the named reply variant; neutral-shot Doctor rescue does not establish resource refunds."
+    },
+    {
+      "sourceId": "RREF-19",
+      "reviewSourceId": "REP-ROFAGHA-PLAYED-NATIVE-20261230",
+      "url": "https://www.youtube.com/watch?v=sk8iTtAdmPM",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/rofagha-representative-played-sk8iTtAdmPM.txt",
+      "bytes": 154222,
+      "sha256": "3bef30e1743b6ec535f0b289f2a8a9c482d727c0b58ada1020b4e44b294df1b2",
+      "publishedDate": "2024-05-12",
+      "originalAccessDate": "2026-12-30",
+      "completeLocalReadDate": "2026-12-30",
+      "captionRows": 1246,
+      "firstTimestamp": "0:00",
+      "lastTimestamp": "2:34:30",
+      "observedDuration": "2:34:35",
+      "allAvailableCaptionRowsRead": true,
+      "newRemoteAccess": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "readWindows": [
+        {
+          "fileLines": [1, 130],
+          "timestamps": "00:00-14:07"
+        },
+        {
+          "fileLines": [131, 255],
+          "timestamps": "14:15-28:59"
+        },
+        {
+          "fileLines": [256, 380],
+          "timestamps": "29:04-49:24"
+        },
+        {
+          "fileLines": [381, 505],
+          "timestamps": "49:29-1:06:02"
+        },
+        {
+          "fileLines": [506, 630],
+          "timestamps": "1:06:07-1:24:06"
+        },
+        {
+          "fileLines": [631, 755],
+          "timestamps": "1:24:13-1:37:55"
+        },
+        {
+          "fileLines": [756, 880],
+          "timestamps": "1:38:02-1:53:58"
+        },
+        {
+          "fileLines": [881, 1005],
+          "timestamps": "1:54:10-2:08:17"
+        },
+        {
+          "fileLines": [1006, 1130],
+          "timestamps": "2:08:22-2:21:35"
+        },
+        {
+          "fileLines": [1131, 1251],
+          "timestamps": "2:21:41-2:34:30"
+        }
+      ],
+      "limits": "Night-choice intervals are largely music or muted. Player claims and postgame strategy are not moderator rule declarations. No universal threshold or ending is extrapolated from repeated play.",
+      "distinctArtifactFromEarlierLesson": true,
+      "samePublisherAsEarlierLesson": true,
+      "independentAuthorityCountClaimed": false
+    },
+    {
+      "sourceId": "RREF-20",
+      "reviewSourceId": "REP-DON-IDENTICAL-NATIVE-20261230",
+      "url": "https://www.youtube.com/watch?v=Sxw8r0VFv_M",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/don-representative-teaching-Sxw8r0VFv_M.txt",
+      "bytes": 113684,
+      "sha256": "f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76",
+      "publishedDate": "2024-05-14",
+      "originalAccessDate": "2026-12-30",
+      "completeLocalReadDate": "2026-12-30",
+      "captionRows": 834,
+      "firstTimestamp": "0:00",
+      "lastTimestamp": "1:19:30",
+      "observedDuration": "1:19:54",
+      "allAvailableCaptionRowsRead": true,
+      "newRemoteAccess": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "readWindows": [
+        {
+          "fileLines": [1, 125],
+          "timestamps": "00:00-11:19"
+        },
+        {
+          "fileLines": [126, 250],
+          "timestamps": "11:23-21:49"
+        },
+        {
+          "fileLines": [251, 375],
+          "timestamps": "21:53-32:44"
+        },
+        {
+          "fileLines": [376, 500],
+          "timestamps": "32:49-46:45"
+        },
+        {
+          "fileLines": [501, 625],
+          "timestamps": "46:51-59:07"
+        },
+        {
+          "fileLines": [626, 750],
+          "timestamps": "59:15-1:10:55"
+        },
+        {
+          "fileLines": [751, 839],
+          "timestamps": "1:11:00-1:19:30"
+        }
+      ],
+      "limits": "The fresh copy is byte-identical to the already fully read source. Formal closing teaching is distinguished from player claims; the Guide calendar caption and some ordinary voting rights remain ambiguous.",
+      "byteIdenticalToPriorCapture": true,
+      "priorCompleteReadingDate": "2026-12-29",
+      "priorSourceId": "F29-REP-DON-PRIMARY",
+      "newIndependentAuthority": false
     }
   ],
   "sectionEvidence": [
@@ -197,6 +318,12 @@
       "basis": "Day-one two-election directions; no unstated tie or later-day rules"
     },
     {
+      "sectionId": "played-election-ties",
+      "sourceIds": ["RREF-10", "RREF-19", "RREF-20"],
+      "locators": ["PDF pp. 12-13", "Rofagha 55:07-56:58", "Don 1:17:52-1:18:21"],
+      "basis": "Explicit Rofagha two-way first-election rerun versus separate Don both-leaders instruction; PDF tie silence retained"
+    },
+    {
       "sectionId": "betrayal",
       "sourceIds": ["RREF-11", "RREF-02"],
       "locators": ["pp. 3, 13, 15"],
@@ -207,6 +334,19 @@
       "sourceIds": ["RREF-10", "RREF-11"],
       "locators": ["pp. 13, 15"],
       "basis": "Target defense and required minimum without an invented numeric threshold"
+    },
+    {
+      "sectionId": "declared-vote-points",
+      "sourceIds": ["RREF-19"],
+      "locators": [
+        "1:14:56-1:15:07",
+        "1:34:29-1:34:52",
+        "1:37:45",
+        "1:43:29-1:43:45",
+        "1:57:50-1:58:37",
+        "2:01:44-2:01:57"
+      ],
+      "basis": "Nine/seven-living declared minima, with hypothetical comparison only and no actual ballot reconstruction or universal denominator"
     },
     {
       "sectionId": "team-powers",
@@ -221,10 +361,21 @@
       "basis": "Mine persistence/day-exit branch and direct Mafia-target contradiction"
     },
     {
+      "sectionId": "played-action-recap",
+      "sourceIds": ["RREF-07", "RREF-19"],
+      "locators": ["PDF p. 8", "1:34:29-1:34:52", "1:43:29-1:43:45", "2:03:23-2:05:06"],
+      "basis": "Observed ordinary Lawyer intervention and explicit postgame Guide action recap; no universal actor-death/result policy"
+    },
+    {
       "sectionId": "worked-examples",
-      "sourceIds": ["RREF-05", "RREF-06", "RREF-07", "RREF-08", "RREF-11", "RREF-14"],
-      "locators": ["pp. 3, 4, 6, 7, 8, 9, 13, 15", "displayed neutral-shot reply"],
-      "basis": "Eight bounded instruction expectations; one signed-vote arithmetic consequence is labeled"
+      "sourceIds": ["RREF-05", "RREF-06", "RREF-07", "RREF-08", "RREF-11", "RREF-14", "RREF-19", "RREF-20"],
+      "locators": [
+        "pp. 3, 4, 6, 7, 8, 9, 13, 15",
+        "displayed neutral-shot reply",
+        "Rofagha 55:07-56:58, nine/seven-living declarations and 2:03:23-2:05:06 recap",
+        "Don 1:17:52-1:18:07"
+      ],
+      "basis": "Thirteen bounded instruction cases; hypothetical threshold comparisons and signed-vote arithmetic are labeled consequences, while the Guide recap is not a universal death contract"
     },
     {
       "sectionId": "remaining-scope",
@@ -281,6 +432,45 @@
       "sourceId": "RREF-14",
       "pages": [],
       "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-rofagha-first-tie",
+      "sourceId": "RREF-19",
+      "pages": [],
+      "windows": ["55:07-56:58"],
+      "basis": "direct-source-clause",
+      "scope": "single-event-ruling"
+    },
+    {
+      "exampleId": "representative-don-first-tie",
+      "sourceId": "RREF-20",
+      "pages": [],
+      "windows": ["1:17:52-1:18:07"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-nine-exit-point",
+      "sourceId": "RREF-19",
+      "pages": [],
+      "windows": ["1:14:56-1:15:07", "1:34:29-1:34:52", "1:37:45"],
+      "basis": "consequence-of-explicit-clauses",
+      "scope": "declared-point-exercise"
+    },
+    {
+      "exampleId": "representative-seven-vote-points",
+      "sourceId": "RREF-19",
+      "pages": [],
+      "windows": ["1:43:29-1:43:45", "1:57:50-1:58:37", "2:01:44-2:01:57"],
+      "basis": "consequence-of-explicit-clauses",
+      "scope": "declared-point-exercise"
+    },
+    {
+      "exampleId": "representative-played-guide-death",
+      "sourceId": "RREF-19",
+      "pages": [],
+      "windows": ["1:43:29-1:43:45", "2:03:23-2:05:06"],
+      "basis": "direct-source-clause",
+      "scope": "recorded-action-recap"
     }
   ],
   "questionImpacts": [
@@ -411,5 +601,45 @@
   "completeProfileOrReleasePromoted": false,
   "runtimeDefinitionAdded": false,
   "automaticExecutionClaimed": false,
-  "independentReviewScope": "The author and a separate source reviewer each visually read all fifteen actual PDF pages. The source reviewer compared all twenty bilingual guide sections and eight cases with no material source blocker. Root additionally visually checked pages 6, 7, 9, 10 and 15. These reads do not establish new audio/video verification or independent re-verification of every historical reply."
+  "independentReviewScope": "The author and a separate source reviewer each visually read all fifteen actual PDF pages. The source reviewer compared all twenty bilingual guide sections and eight cases with no material source blocker. Root additionally visually checked pages 6, 7, 9, 10 and 15. These reads do not establish new audio/video verification or independent re-verification of every historical reply. The later three played-source sections and five additional cases are a separate increment; the prior twenty-section/eight-case independent book audit is not claimed as their review. A separate bounded-window caption audit then checked all three added sections, five cases and Q78/Q83 with no material blocker; this is not a second complete-caption or audio review.",
+  "priorBookCheckpoint": {
+    "sourceCommit": "7510534",
+    "referenceVersion": "pdf-2026-12-30-reference-1",
+    "sections": 20,
+    "examples": 8,
+    "readingsSha256BeforePlayedIncrement": "babb67a2b2f8bab7a6c39c3b490e30acefd487c27330d3f80bcb9fb3e714def7",
+    "priorFullPdfAndGuideAuditPreserved": true
+  },
+  "playedFollowup": {
+    "file": "research/verification/representative-played-followup-2026-12-30.json",
+    "referenceVersion": "sources-2026-12-30-reference-2",
+    "sections": 23,
+    "examples": 13,
+    "originalQuestionNumbers": [78, 83],
+    "statesRemain": ["partial", "partial"],
+    "fullAvailableCaptionReads": [1246, 834],
+    "priorPdfAuditCoversPlayedAdditions": false,
+    "newDonIndependentAuthorityClaimed": false,
+    "completeVotingFormulaClaimed": false,
+    "universalDeathPolicyClaimed": false,
+    "independentReview": {
+      "reviewDate": "2026-12-30",
+      "sectionIds": ["played-election-ties", "declared-vote-points", "played-action-recap"],
+      "additionalExamplesChecked": 5,
+      "originalQuestionsChecked": [78, 83],
+      "scope": "A separate source reviewer checked the actual selected Rofagha/Don caption windows against all three added bilingual sections, five bounded cases and both question answers. Moderator declarations, player claims and anonymous teaching cases remain distinct.",
+      "materialSourceBlockerFound": false,
+      "secondCompleteCaptionReadClaimed": false,
+      "fullAudioVerified": false,
+      "independentRofaghaWindows": [
+        "55:07-56:58",
+        "1:14:56-1:15:07",
+        "1:34:29-1:37:55",
+        "1:43:29-1:43:45",
+        "1:57:50-2:01:57",
+        "2:03:23-2:05:06"
+      ],
+      "independentDonWindows": ["38:23-38:45", "1:09:03-1:09:16", "1:11:47-1:11:53", "1:17:52-1:18:21"]
+    }
+  }
 }

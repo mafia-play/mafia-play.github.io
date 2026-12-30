@@ -2,6 +2,8 @@ import type { RuleSource, ScenarioGuideV1 } from '../../domain/types';
 
 const pdfUrl = 'https://t.me/Rofagha_Kanal/228';
 const lessonUrl = 'https://www.youtube.com/watch?v=g8Y5AaqvAIc';
+const playedUrl = 'https://www.youtube.com/watch?v=sk8iTtAdmPM';
+const donUrl = 'https://www.youtube.com/watch?v=Sxw8r0VFv_M';
 const pdfSha256 = '09e2e3bdbe00e96c8cd7959ab69f7d3cc97b6a94546ef438b3ebd219b3a99dfe';
 const replyUrl = (id: string) => `${lessonUrl}&lc=${id}`;
 
@@ -10,7 +12,7 @@ export const representativeSourceReferenceSources: readonly RuleSource[] = [
     id: 'RREF-01',
     title: 'Rofagha: actual Representative rolebook from publisher post 228',
     url: pdfUrl,
-    locator: `Public attachment downloaded in the in-session browser December 30, 2026; all 15 rendered pages visually read by the author and a separate source reviewer, who also checked all 20 guide sections and eight cases. Cover p. 1 credits preparation for Rofagha and scenario design to Don Club. File has 3,313,894 bytes and SHA-256 ${pdfSha256}. The edited post displays May 15, 2024; neither that date nor PDF metadata establishes a numbered rules edition. Pages 12 and 14 are image-only dividers. No complete ordinary-ballot, effect-order or victory table is supplied.`,
+    locator: `Public attachment downloaded in the in-session browser December 30, 2026; all 15 rendered pages visually read by the author and a separate source reviewer, who also checked the original 20-section/eight-case reference before its played-source follow-up. Cover p. 1 credits preparation for Rofagha and scenario design to Don Club. File has 3,313,894 bytes and SHA-256 ${pdfSha256}. The edited post displays May 15, 2024; neither that date nor PDF metadata establishes a numbered rules edition. Pages 12 and 14 are image-only dividers. No complete ordinary-ballot, effect-order or victory table is supplied.`,
     accessedAt: null,
   },
   {
@@ -149,6 +151,22 @@ export const representativeSourceReferenceSources: readonly RuleSource[] = [
       'Displayed @Mafia.Rofagha multi-question reply captured December 29, 2026 and reread locally December 30. The mine remains after Mine Layer leaves and cannot be relocated; placement is first night only in this reply. That first-night-only wording is not printed on PDF p. 6.',
     accessedAt: null,
   },
+  {
+    id: 'RREF-19',
+    title: 'Rofagha: May 12, 2024 played-event moderator rulings',
+    url: playedUrl,
+    locator:
+      'Native Persian automatic captions retrieved through the in-session browser December 30, 2026; all 1,246 rows, 00:00-2:34:30 of the observed 2:34:35 video, read locally. File has 154,222 bytes, SHA-256 3bef30e1743b6ec535f0b289f2a8a9c482d727c0b58ada1020b4e44b294df1b2. First-election 4-4 rerun 55:07-55:54; nine-living Lawyer intervention and four-vote exit 1:14:56-1:15:07, 1:34:29-1:34:52, 1:37:45; seven-living declared three-vote points 1:43:29-1:43:45, 1:57:50-1:58:37, 2:01:44-2:01:57; role/action recap 2:03:23-2:05:06. These are attributed event rulings and recorded actions, not a universal vote/death contract. Most night intervals are muted or music; no independent audio, all-card review or formal win table is claimed.',
+    accessedAt: null,
+  },
+  {
+    id: 'RREF-20',
+    title: 'Don Complex: May 14, 2024 first-election tie instruction',
+    url: donUrl,
+    locator:
+      'Fresh in-session native Persian automatic-caption retrieval December 30, 2026; all 834 rows, 00:00-1:19:30 of the observed 1:19:54 video, reread locally. The 113,684-byte file is byte-identical to the full December 29 reading, SHA-256 f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76, so it is not another independent authority. Closing instruction 1:17:52-1:18:21 gives both exactly two tied first-election leaders the Representative positions and reruns a tie of more than two among those leaders. This remains separate from the May 12 Rofagha event, the PDF silence and the unresolved two-way second-election tie. No new audio verification is claimed.',
+    accessedAt: null,
+  },
 ];
 
 interface ReferenceExample {
@@ -163,6 +181,7 @@ interface ReferenceExample {
     readonly url: string;
     readonly locators: readonly string[];
     readonly basis: 'direct-source-clause' | 'consequence-of-explicit-clauses';
+    readonly scope?: 'single-event-ruling' | 'declared-point-exercise' | 'recorded-action-recap';
   };
 }
 
@@ -359,6 +378,157 @@ export const representativeSourceReferenceExamples: readonly ReferenceExample[] 
       basis: 'direct-source-clause',
     },
   },
+  {
+    id: 'representative-rofagha-first-tie',
+    title: { fa: 'تساوی چهارچهار در اجرای رفقا', en: 'Rofagha reruns the first-election 4-4 tie' },
+    situation: {
+      fa: 'در اجرای ۱۲ مه ۲۰۲۴ رفقا، دو نفر در صدر دور اول انتخاب نماینده، هرکدام چهار رأی آورده‌اند. این همان موقعیتی است که گرداننده اعلام می‌کند.',
+      en: 'In Rofagha May 12, 2024 event, exactly two candidates lead the first Representative election with four votes each. This is the position explicitly announced by the moderator.',
+    },
+    result: {
+      fa: 'گرداننده رأی‌گیری را فقط بین همان دو نفر تکرار می‌کند تا یک نماینده اول مشخص شود؛ سپس انتخاب جداگانه نماینده دوم در جهت عکس انجام می‌شود.',
+      en: 'The moderator reruns the vote only between those two to select one first Representative, then holds the separate reverse-direction second election.',
+    },
+    limits: {
+      fa: 'این حکمِ همین اجرای رفقاست؛ تساوی بیش از دو نفر، تساوی دور دوم و همه روزهای دیگر را تعیین نمی‌کند. درس دن برای تساوی دو نفر در دور اول روش دیگری دارد.',
+      en: 'This is the ruling in that Rofagha event, not a rule for multiway ties, second-election ties or every later day. Don teaches a different two-way first-election branch.',
+    },
+    expected: {
+      tiedLeaders: 2,
+      votesEach: 4,
+      rerunAmongTiedLeaders: true,
+      firstRepresentativesAfterRerun: 1,
+      separateSecondElectionHeld: true,
+    },
+    source: {
+      sourceId: 'RREF-19',
+      url: playedUrl,
+      locators: ['55:07-56:58'],
+      basis: 'direct-source-clause',
+      scope: 'single-event-ruling',
+    },
+  },
+  {
+    id: 'representative-don-first-tie',
+    title: { fa: 'همان تساوی در دستور درس دن', en: 'Don assigns both first-election leaders' },
+    situation: {
+      fa: 'در قرارداد توضیح پایانی دن، دقیقاً دو نفر در صدر رأی‌های دور اول انتخاب نماینده برابر شده‌اند؛ نفر سوم هم‌رأی نداریم.',
+      en: 'Under Don closing instruction, exactly two leaders tie in the first Representative election, with no third co-leader.',
+    },
+    result: {
+      fa: 'هر دو نفر نماینده همان روز می‌شوند؛ برای این شاخه، تکرار بین آن دو یا انتخاب جداگانه نماینده دوم لازم نیست.',
+      en: 'Both become that day Representatives; this branch does not need a rerun between the two or a separate second election.',
+    },
+    limits: {
+      fa: 'این بندِ درس دن است، نه قاعده چاپ‌شده PDF یا حکم اجرای رفقا. تساوی دقیقاً دو نفر در دور دوم از این بند حل نمی‌شود.',
+      en: 'This is Don instruction, not a printed PDF rule or the Rofagha event ruling. It does not resolve exactly two tied candidates in the second election.',
+    },
+    expected: {
+      tiedLeaders: 2,
+      rerunAmongTiedLeaders: false,
+      representativesSelected: 2,
+      separateSecondElectionNeeded: false,
+    },
+    source: {
+      sourceId: 'RREF-20',
+      url: donUrl,
+      locators: ['1:17:52-1:18:07'],
+      basis: 'direct-source-clause',
+    },
+  },
+  {
+    id: 'representative-nine-exit-point',
+    title: { fa: 'تمرین حد خروجِ اعلام‌شده در نه زنده', en: 'Use the declared nine-living exit point' },
+    situation: {
+      fa: 'در اجرای رفقا، بعد از کشته اول نه نفر زنده‌اند. وکیل یکی از دو مدافعِ رأی عادی را کنار می‌گذارد و یک مدافع می‌ماند. گرداننده چهار رأی خروج اعلام می‌کند. حالا فقط برای تمرین، جمع سه و چهار رأی را با همین عدد مقایسه کنید.',
+      en: 'After the first victim, Rofagha has nine living. Lawyer removes one of two ordinary defense entrants, leaving one defender; the moderator declares four exit votes. For this exercise, compare hypothetical totals of three and four with that declared point.',
+    },
+    result: {
+      fa: 'سه رأی به حد اعلام‌شده نمی‌رسد و چهار رأی می‌رسد. این تمرین شمارش واقعی رأی‌های آن ویدیو را بازسازی نمی‌کند.',
+      en: 'Three is below the declared minimum; four meets it. This exercise does not reconstruct the actual votes cast in the video.',
+    },
+    limits: {
+      fa: 'از این یک عدد، مخرج رأی، حقوق رأی‌دهندگان یا فرمول همه تعدادها نتیجه نمی‌شود. ورود هدف وکیل در این نمونه با رأی عادی بوده، نه دستور نماینده.',
+      en: 'This point supplies no universal denominator, voter rights or formula across counts. The Lawyer ward here entered through ordinary votes, not a Representative directive.',
+    },
+    expected: {
+      living: 9,
+      defendersAfterLawyer: 1,
+      declaredExitVotes: 4,
+      threeVotesMeetMinimum: false,
+      fourVotesMeetMinimum: true,
+      universalFormulaEstablished: false,
+    },
+    source: {
+      sourceId: 'RREF-19',
+      url: playedUrl,
+      locators: ['1:14:56-1:15:07', '1:34:29-1:34:52', '1:37:45'],
+      basis: 'consequence-of-explicit-clauses',
+      scope: 'declared-point-exercise',
+    },
+  },
+  {
+    id: 'representative-seven-vote-points',
+    title: { fa: 'ورود و خروجِ اعلام‌شده در هفت زنده', en: 'Keep the seven-living declared points bounded' },
+    situation: {
+      fa: 'گرداننده اجرای رفقا می‌گوید سه نفر از ده نفر خارج شده‌اند. در روز هفت‌نفره، سه رأی دفاع اعلام می‌کند و با سه مدافع، سه رأی خروج می‌گوید. برای تمرین، دو و سه رأی را با همین حدها بسنجید.',
+      en: 'The Rofagha moderator states that three of the ten players have left. On the seven-living day she declares three defense votes and, with three defenders, three exit votes. Compare exercise totals of two and three with those declared points.',
+    },
+    result: {
+      fa: 'دو رأی به این حدها نمی‌رسد و سه رأی می‌رسد. نتیجه تساوی یا تعداد خروج هم‌زمان از این مقایسه معلوم نمی‌شود.',
+      en: 'Two is below these declared minima; three meets them. The comparison establishes neither a tied-exit result nor how many players may leave simultaneously.',
+    },
+    limits: {
+      fa: 'این نقطه هفت‌نفره است، نه دستور گردکردن برای همه تعدادها. رأی‌های شنیده‌شده در کپشن برای بازسازی دقیق هر برگه کافی نیستند.',
+      en: 'This is the seven-living point, not a rounding rule for all counts. The noisy caption tally is insufficient to reconstruct every ballot.',
+    },
+    expected: {
+      living: 7,
+      defenders: 3,
+      declaredDefenseVotes: 3,
+      declaredExitVotes: 3,
+      twoVotesMeetMinimum: false,
+      threeVotesMeetMinimum: true,
+      universalFormulaEstablished: false,
+    },
+    source: {
+      sourceId: 'RREF-19',
+      url: playedUrl,
+      locators: ['1:43:29-1:43:45', '1:57:50-1:58:37', '2:01:44-2:01:57'],
+      basis: 'consequence-of-explicit-clauses',
+      scope: 'declared-point-exercise',
+    },
+  },
+  {
+    id: 'representative-played-guide-death',
+    title: { fa: 'اکت راهنما در گزارش شبِ مرگ خودش', en: 'A Guide action appears in the death-night recap' },
+    situation: {
+      fa: 'در اجرای رفقا، گرداننده بازیکنی را کشته شب اعلام می‌کند. در گزارش پس از بازی می‌گوید او راهنما بوده، همان شب راهنمایی را به بازیکنی داده و گیرنده از خود راهنما استعلام گرفته است.',
+      en: 'In the Rofagha event, the moderator announces a player as a night victim. After the game she identifies that player as Guide and recounts that the inquiry recipient queried the Guide that night.',
+    },
+    result: {
+      fa: 'این انتخاب و استعلام در گزارش همان شب ثبت شده‌اند، با اینکه راهنما همان شب کشته شده است. کپشن، جواب خصوصی و زمان تحویل آن را نشان نمی‌دهد.',
+      en: 'That choice and inquiry are recorded in the same-night recap despite Guide being that night victim. The captions do not expose the private answer or its delivery checkpoint.',
+    },
+    limits: {
+      fa: 'از این گزارش، قاعده عمومیِ اجرای همه توانایی‌های افراد کشته‌شده یا اعتبار همه جواب‌ها پس از مرگ هدف ساخته نمی‌شود.',
+      en: 'This recap is not a universal rule that every victim ability executes or every private answer survives target death.',
+    },
+    expected: {
+      guideWasNightVictim: true,
+      guideChoiceRecordedInRecap: true,
+      recipientQueriedGuide: true,
+      privateResultCheckpoint: 'not exposed',
+      universalDeathPolicyEstablished: false,
+    },
+    source: {
+      sourceId: 'RREF-19',
+      url: playedUrl,
+      locators: ['1:43:29-1:43:45', '2:03:23-2:05:06'],
+      basis: 'direct-source-clause',
+      scope: 'recorded-action-recap',
+    },
+  },
 ];
 
 const section = (
@@ -492,6 +662,14 @@ export const representativeSourceReferenceGuide: ScenarioGuideV1 = {
       ['RREF-10'],
     ),
     section(
+      'played-election-ties',
+      'دو روش متفاوت برای تساوی دور اول',
+      'Two source-specific first-election tie branches',
+      'در اجرای رفقا با تاریخ ۱۲ مه ۲۰۲۴، گرداننده تساوی چهارچهارِ دو نفر در صدر دور اول را اعلام می‌کند و فقط بین همان دو نفر دوباره رأی می‌گیرد تا نماینده اول مشخص شود؛ بعد دور جداگانه انتخاب نماینده دوم اجرا می‌شود.\nدر توضیح پایانی درس دن با تاریخ ۱۴ مه، دقیقاً دو نفرِ هم‌رأیِ صدر دور اول، هر دو نماینده همان روز می‌شوند. دن برای بیش از دو هم‌رأی، تکرار میان همان افراد را می‌گوید. این دو روایت را یک حکم یکسان ننامید. PDF درباره تساوی ساکت است و تساوی دقیقاً دو نفر در دور دوم هم از این مثال‌ها کامل نمی‌شود.',
+      'In Rofagha May 12, 2024 event, the moderator declares a 4-4 tie between the two first-election leaders and reruns only among them to select one first Representative; a separate second election follows.\nIn Don May 14 closing instruction, exactly two tied first-election leaders both become that day Representatives. Don reruns among tied leaders when more than two tie. These are different source branches. The PDF is silent on ties, and these examples do not fully resolve exactly two tied candidates in the second election.',
+      ['RREF-10', 'RREF-19', 'RREF-20'],
+    ),
+    section(
       'betrayal',
       'انتخاب خیانت پیش از هدف و اعلام پس از رأی',
       'Choose betrayal before targets and announce it after voting',
@@ -506,6 +684,14 @@ export const representativeSourceReferenceGuide: ScenarioGuideV1 = {
       'پس از خواب نیمروزی، دو نماینده به‌نوبت ضمن صحبت یک هدف برای دفاع معرفی می‌کنند. رأی میان هدف‌های نماینده‌ها برگزار می‌شود و رأی خیانت در رسیدن به حداقل لازم خروج حساب می‌شود.\nاین سند عدد یا فرمول کامل حدنصاب را نمی‌دهد. حقوق مدافعان، رأی به خود، ممتنع، تساوی و همه حالت‌های دو هدف هم کامل نیستند. پیش از استفاده در میز کامل، قواعد همین موارد باید برای نسخه انتخاب‌شده مشخص باشند؛ صرف جمع‌زدن رأی، حکم قطعی خروج ایجاد نمی‌کند.',
       'After midday, each Representative speaks in turn and names one defense target. Voting is between those targets, with betrayal included in reaching the required exit minimum.\nThe document supplies no numeric threshold or complete formula. Defender rights, self-voting, abstention, ties and every two-target case are also incomplete. A full selected table needs those rules; arithmetic alone does not authorize an exit.',
       ['RREF-10', 'RREF-11'],
+    ),
+    section(
+      'declared-vote-points',
+      'عددهای گفته‌شده، بدون فرمول‌سازی',
+      'Read the declared points without inventing a formula',
+      'در اجرای رفقا، پس از اولین کشته، نه نفر زنده‌اند. وکیل یکی از دو مدافع رأی عادی را کنار می‌گذارد و گرداننده برای تک‌مدافع باقی‌مانده چهار رأی خروج اعلام می‌کند. روز بعد، با هفت زنده، سه رأی دفاع و با سه مدافع، سه رأی خروج می‌گوید.\nاین‌ها نقطه‌های مشخصِ اعلام‌شده‌اند. از آن‌ها فرمول نصف تعداد، مخرج رأی، حقوق مدافعان، همه تساوی‌ها یا همه تعدادهای میانی نسازید. شمارش بعضی رأی‌های ویدیو در کپشن نویزی است؛ مثال‌های این مرجع فقط جمع فرضی را با حد صریح مقایسه می‌کنند و برگه‌های واقعی را بازسازی نمی‌کنند.',
+      'In the Rofagha event, nine players remain after the first victim. Lawyer removes one of two ordinary defense entrants, and the moderator declares four exit votes for the remaining single defender. The next day, with seven living, she declares three defense votes and, with three defenders, three exit votes.\nThese are explicitly declared points. They establish no half-living formula, denominator, defender rights, all ties or every intermediate count. Some caption tallies are noisy; the examples compare hypothetical totals with declared minima rather than reconstructing the actual ballots.',
+      ['RREF-19'],
     ),
     section(
       'team-powers',
@@ -524,9 +710,17 @@ export const representativeSourceReferenceGuide: ScenarioGuideV1 = {
       ['RREF-15', 'RREF-16', 'RREF-17', 'RREF-18'],
     ),
     section(
+      'played-action-recap',
+      'گزارش اکت، جای قاعده عمومی مرگ نیست',
+      'An action recap is not a universal death policy',
+      'در اجرای رفقا، کناررفتن هدف وکیل از دفاع عادی واقعاً اعلام می‌شود؛ این نمونه، ورود اجباری هدف نماینده را تعیین نمی‌کند. گرداننده در گزارش پس از بازی هم می‌گوید راهنمای کشته‌شده در همان شب، راهنمایی را داده و گیرنده از خود او استعلام گرفته است.\nاین گزارشِ یک موقعیت است. جواب خصوصی، زمان تحویل آن و اعتبار تمام توانایی‌ها هنگام مرگ در کپشن دیده نمی‌شوند. بخش‌های زیادی از شب بی‌صدا یا با موسیقی‌اند؛ از ندیدن یا تکرار یک عمل، قانون عمومیِ لغو یا بقای اکت نسازید.',
+      'The Rofagha event actually announces Lawyer removing a ward from ordinary defense; that does not decide forced Representative entry. In the postgame recap the moderator also records the shot Guide granting an inquiry that night, whose recipient queried the Guide.\nThis is a record of one position. The captions do not show the private answer, its delivery checkpoint or every ability validity on death. Many night intervals are muted or music; absence or repetition of a visible action is not a universal cancellation or survival rule.',
+      ['RREF-07', 'RREF-19'],
+    ),
+    section(
       'worked-examples',
-      'هشت مثال با نتیجه محدود',
-      'Eight bounded source cases',
+      'سیزده مثال با نتیجه محدود',
+      'Thirteen bounded source cases',
       representativeSourceReferenceExamples
         .map(
           (value, index) =>
@@ -539,7 +733,7 @@ export const representativeSourceReferenceGuide: ScenarioGuideV1 = {
             `${index + 1}. ${value.title.en}\n${value.situation.en}\n${value.result.en}\n${value.limits.en}`,
         )
         .join('\n\n'),
-      ['RREF-05', 'RREF-06', 'RREF-07', 'RREF-08', 'RREF-11', 'RREF-14'],
+      ['RREF-05', 'RREF-06', 'RREF-07', 'RREF-08', 'RREF-11', 'RREF-14', 'RREF-19', 'RREF-20'],
     ),
     section(
       'remaining-scope',
@@ -555,11 +749,11 @@ export const representativeSourceReferenceGuide: ScenarioGuideV1 = {
 export const representativeSourceReferenceEntry = {
   id: 'representative-source-reference',
   scenarioId: 'fa_representative',
-  version: 'pdf-2026-12-30-reference-1',
+  version: 'sources-2026-12-30-reference-2',
   support: 'source-reference',
   scope: {
-    fa: 'مرجع قاعده‌نامه پانزده‌صفحه‌ای رفقا برای نقش‌ها، روز اول و رأی خیانت، با مثال‌های محدود و تفاوت‌های منبع.',
-    en: 'Reference for the fifteen-page Rofagha rolebook, roles, first day and betrayal, with bounded cases and explicit source differences.',
+    fa: 'مرجع قاعده‌نامه پانزده‌صفحه‌ای رفقا، نقش‌ها و روز اول، با تفاوت تساوی در دو آموزش، عددهای رأی اعلام‌شده و مثال‌های محدود.',
+    en: 'Reference for the fifteen-page Rofagha rolebook and first day, with two attributed election-tie branches, declared ballot points and bounded examples.',
   },
   examples: representativeSourceReferenceExamples,
   sourcePins: [
@@ -568,6 +762,16 @@ export const representativeSourceReferenceEntry = {
       sourceId: 'RREF-12',
       sha256: '4d9f9089afa871d97b144310239c1fa0e767bfebf72f3fc37999c248fda57cad',
       bytes: 15585,
+    },
+    {
+      sourceId: 'RREF-19',
+      sha256: '3bef30e1743b6ec535f0b289f2a8a9c482d727c0b58ada1020b4e44b294df1b2',
+      bytes: 154222,
+    },
+    {
+      sourceId: 'RREF-20',
+      sha256: 'f3820e6582841182ea9830fbaba8c590095e3702cdb7ec9cd884376e7fd54b76',
+      bytes: 113684,
     },
   ],
   sources: representativeSourceReferenceSources,

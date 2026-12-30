@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Representative played-source variants, December 30, 2026
+
+The complete available Rofagha/Don caption artifacts add a formal election-tie contrast, declared nine/seven-player vote points and limited Lawyer/Guide examples. The version 2 reference has 23 sections and thirteen cases. Q78/Q83 retain partial states, and all prior book/lesson answers remain, for 427 historical records over thirteen passes. [Exact reading and limits](../quality/representative-played-2026-12-30.md) distinguish moderator rulings from player claims, byte-identical Don retrieval from independent authority, and numerical points from a full formula. No complete scenario or automatic support is inferred.
+
 ## Reproducible large-player workloads, December 30, 2026
 
 New local probes and six contract tests exercise real 30/50/100-player games, five resources per player, a 1,091-event history, sixteen Backup codec round trips and one thousand distinct statistics journals. All independent expectations pass. A separately regenerated 335-event game passes native Node Worker replay through 21 bounded jobs with an exact final snapshot; replacing the options signal still permits cancellation through the original controller. [Actual timing receipts and limits](../quality/performance-current-2026-12-30.md) preserve the measured preparation delay and distinguish Node from browser, physical-device and human acceptance. The scripts write project-local private output and do not enable CI.

@@ -133,11 +133,11 @@ Evidence/decision lane: Continue the [recorded teaching](https://www.youtube.com
 
 Original questions 76 through 83.
 
-Current: The actual 15-page Rofagha PDF is now fully visually read by two independent reviewers, with an additional five-page integrator check. A 20-section bilingual source reference and eight cases accompany original Q76-Q83 additions. Earlier Don/Rofagha teaching and creator replies remain separate source variants.
+Current: The actual 15-page Rofagha PDF is fully visually read by two independent reviewers, with an additional five-page integrator check. The version 2 reference has 23 bilingual sections and thirteen cases. Complete available Rofagha/Don caption readings add named first-election tie variants and declared vote points. Original Q76-Q83 reviews and the later Q78/Q83 additions retain all earlier states and evidence.
 
 Finish: Freeze and complete the exact ten-card or separate larger deck. The PDF answers Guardian nonself/repeated-other targeting, Guide's consecutive-recipient prohibition, two Doctor self-saves and betrayal timing. Preserve differing earlier lessons and mine replies. Ordinary vote formulas/ties, adjusted-vote floor, common targets, election rights, complete night/death/consumption precedence and wins remain incomplete. Known Lawyer and Mine Layer departure branches stay answered within their source scope.
 
-Evidence/decision lane: [Actual PDF reading and limits](../quality/publisher-rulebooks-2026-12-30.md) supersede the December 29 no-bytes attempt as current access evidence. The edited May 15, 2024 post date does not establish a numbered edition. The PDF and earlier lessons are not merged into a universal rulebook.
+Evidence/decision lane: [Actual PDF reading and limits](../quality/publisher-rulebooks-2026-12-30.md) supersede the December 29 no-bytes attempt as current access evidence. The edited May 15, 2024 post date does not establish a numbered edition. [Played-source findings](../quality/representative-played-2026-12-30.md) retain the May 12 rerun versus Don's two-selected-leaders instruction. Neither that contrast nor the observed nine/seven-player points supplies a universal ballot or complete win table.
 
 ### fa_commando: Ranger (Commando, Salamat)
 

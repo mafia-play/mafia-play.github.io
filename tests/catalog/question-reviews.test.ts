@@ -44,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass and preserves earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(425);
+    expect(questionReviewHistory).toHaveLength(427);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 12)).toHaveLength(425);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 11)).toHaveLength(414);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 10)).toHaveLength(413);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 9)).toHaveLength(411);
@@ -432,7 +433,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(425);
+    expect(output.reviewHistory).toHaveLength(427);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
