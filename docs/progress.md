@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f478587`, artifact `5acc896`, build `005069df482305d58d28`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Playable Negotiation production and offline verification, December 29, 2026
+
+Reviewed source `a969574` passes all 2,133 tests in 156 files, TypeScript/build, formatting, 59 essential hashes, 300 contrast checks and static paths. Final build `b2e7caea8be6faf9ba69` preserves both named games after ordinary update activation. With every local app client closed and the verified preview stopped, a fresh cached tab exported encrypted gzip v2, restored both variants into a new encrypted collection and replayed fourteen/four events before and after reload/unlock. Saved guides, initial/current role and team, unannounced public privacy, both new references and the 178-current/414-history research export passed. The [local receipt](../quality/negotiation-launch-local-2026-12-29.md) keeps pre-final setup checks, final-entry checks and unperformed physical/human/cold-process acceptance separate. The prepared 62-file snapshot and its 70 artifact tests also pass; publication is a subsequent step.
+
 ## Hannibal source-specific guide, December 29, 2026
 
 The preserved Legendary lesson now has a 20-section bilingual offline reference with six bounded examples. Three agents reread the complete 264-row artifact and retained exact source/derivation limits. Opening offer/Fan, solo Hannibal choice, active Champion, Doctor/NATO carry, Architect and Avenger exceptions are available together without a playable-profile claim. All 27 focused guide/integration tests, TypeScript and formatting pass. Learn now has fifteen choices. The [guide receipt](../quality/hannibal-reference-2026-12-29.md) keeps final browser/publication and unperformed full-release acceptance separate.
