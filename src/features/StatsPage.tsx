@@ -45,7 +45,7 @@ export function StatsPage() {
         if (!isCurrent()) return;
         let events: GameEvent[] | null = null;
         try {
-          events = await readAllGameEvents(db, workspace, game.id);
+          events = await readAllGameEvents(db, workspace, game.id, controller.signal);
           if (!isCurrent()) return;
           rows.push({ gameId: game.id, name: game.name, result: deriveTimeline(game, events, scope.asOf) });
         } catch {

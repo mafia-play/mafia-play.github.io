@@ -6,11 +6,22 @@ export async function readAllGameEvents(
   store: LocalStore,
   session: WorkspaceSession,
   gameId: string,
+  signal?: AbortSignal,
 ): Promise<GameEvent[]> {
+  const checkCurrent = () => {
+    if (signal?.aborted) throw new DOMException('HISTORY_READ_ABORTED', 'AbortError');
+  };
   const events: GameEvent[] = [];
   let afterSequence = 0;
   for (;;) {
-    const batch = await store.readGameEvents<GameEvent>(session, gameId, { afterSequence, limit: 1000 });
+    checkCurrent();
+    let batch: GameEvent[];
+    try {
+      batch = await store.readGameEvents<GameEvent>(session, gameId, { afterSequence, limit: 1000 });
+    } finally {
+      // A pending storage read may finish, but an expired scope starts no next page.
+      checkCurrent();
+    }
     if (!batch.length) return events;
     if (batch[0].sequence <= afterSequence || events.length + batch.length > 100000)
       throw new Error('HISTORY_LIMIT');

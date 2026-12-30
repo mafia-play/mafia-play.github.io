@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Cancelled journal pagination, December 30, 2026
+
+Statistics and Game History now stop reading more journal pages after effect cleanup. The real helper probe changed from three later reads and a returned partial-scope result to zero later reads and a fixed AbortError. All ten focused helper/consumer tests pass in the integrator run. [Evidence](../quality/history-read-cancellation-2026-12-30.md) records scope changes, stale errors, compatible callers and the non-interruptible current read. Larger-history timing and actual browser/device performance remain separate checks.
+
 ## Pending storage request safety, December 30, 2026
 
 Pending saves/deletes now retain their submitted revision, and Backup export/stage/restore retain their submitted scope and protection. Transaction fallback failures use the existing stable error codes. Four stale-write, seven Backup-choice and three transaction-start cases reproduce the prior failures and check preservation after reopening. The integrator reran all 110 storage tests in 11 files successfully. [Evidence and limits](../quality/storage-request-safety-2026-12-30.md) distinguish this fix from the unresolved historical workspace observation and unperformed physical-device acceptance. All project files remain in the project folder; builds/tests stay local. This source change does not itself publish a site.

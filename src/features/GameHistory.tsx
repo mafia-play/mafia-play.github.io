@@ -55,22 +55,24 @@ export function GameHistory({ game }: { game: GameState }) {
   const replayAbort = useRef<AbortController | null>(null);
   useEffect(() => () => replayAbort.current?.abort(), []);
   useEffect(() => {
-    let disposed = false;
+    const controller = new AbortController();
     if (!app.store || !app.session) return;
     setLoading(true);
-    readAllGameEvents(app.store, app.session, game.id)
+    readAllGameEvents(app.store, app.session, game.id, controller.signal)
       .then((list) => {
-        if (!disposed) {
+        if (!controller.signal.aborted) {
           setEvents(list);
           setCursor(list.length);
         }
       })
-      .catch(app.report)
+      .catch((error) => {
+        if (!controller.signal.aborted) app.report(error);
+      })
       .finally(() => {
-        if (!disposed) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      disposed = true;
+      controller.abort();
     };
   }, [app.store, app.session, game.id, game.lastSequence]);
   const replay = async () => {
