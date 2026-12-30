@@ -143,6 +143,6 @@ Implementation exists for all rows below. A pending acceptance row is not proof 
 - [ ] Finish real HTTPS installation, interrupted update and network-loss acceptance at `https://mafia-play.github.io/`. A cached page in a still-running browser is only partial offline evidence.
 - [ ] Keep recovery/user guidance current, including origin/path limits and independent Backup. Do not promise browser storage can never be cleared.
 
-Routine deployment maintenance: the successful December 14 Pages run reported that its pinned deploy-pages action targets Node 20 and was forced to Node 24. Review an officially supported pinned replacement before a future deployment; this is not a failed current run or a reason to enable CI.
+Completed deployment maintenance on December 30: the Pages workflow and narrow action allowlist now pin the official deploy-pages v5.0.1 commit, whose action definition uses Node 24. The previous Node 20 warning remains historical. [Review evidence](../quality/pages-runtime-2026-12-30.md) records the exact source and local checks. Deployment remains manual; builds/tests stay local and Actions stays disabled between approved deployments.
 
 QR transfer, WebRTC and spoken offline guidance remain optional proposals. They are not hidden release blockers. Existing staged voting, guards, redirection, deferred effects, item inventory, ability grants/transfers, individual wins, compressed Backup, composition and use modes should not be reimplemented because an old checklist still says pending.
