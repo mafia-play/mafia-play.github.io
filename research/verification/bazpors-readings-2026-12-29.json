@@ -1,0 +1,62 @@
+{
+  "format": "mafia-play-bazpors-source-readings/1",
+  "reviewDate": "2026-12-29",
+  "scope": "Public-safe capture provenance only. No full third-party body, caption transcript, player data or footer contacts are tracked.",
+  "sources": [
+    {
+      "sourceId": "BZREF-01",
+      "reviewSourceId": "BAZ29-TG-ARTICLE",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/bazpors/",
+      "sha256": "68f9ef1d5f198a3e69cc88372174b07a9a3aecbfe5572da74877b7bf258e6d12",
+      "bytes": 12695,
+      "originalAccessDate": "2026-12-29",
+      "independentReadDate": "2026-12-29",
+      "readScope": "Fresh root in-session article, independently read through all role paragraphs and the comment-form boundary; detailed procedure line 51, role rows 72/76/92.",
+      "limits": "Fresh browser capture; no video, audio or hidden-comment read. Same-night/following-night recognition conflict at 43/68 preserved.",
+      "newRemoteAccess": true,
+      "fullAudioVerified": false
+    },
+    {
+      "sourceId": "BZREF-02",
+      "reviewSourceId": "BAZ29-VIGIATO-REREAD",
+      "url": "https://vigiato.net/p/453561",
+      "sha256": "311cafca729d0732bfd905d8076fd9a85657641a7493fb020653d4f9b7a34fca",
+      "bytes": 18721,
+      "originalAccessDate": "2026-12-29",
+      "independentReadDate": "2026-12-29",
+      "readScope": "Substantive article lines 56-122 reread locally: interrogation 72-89 and NATO/Shiad rows 99-104.",
+      "limits": "Pinned root browser capture reread, not another fresh remote access. Thirty-second/full-role and Researcher trigger differences preserved.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false
+    },
+    {
+      "sourceId": "BZREF-03",
+      "reviewSourceId": "BAZ29-VIGIATO-REREAD",
+      "url": "https://vigiato.net/p/453561",
+      "sha256": "456f56987bbe8506057c491479c040152912a544576c81a32c834a5e930e6c50",
+      "bytes": 18902,
+      "originalAccessDate": "2026-12-29",
+      "independentReadDate": "2026-12-29",
+      "readScope": "Previously expanded tied-vote answer line 131 and all-Town NATO answer line 136 independently reread.",
+      "limits": "Another view of the same article URL, not an independent source or hidden new FAQ answer.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false
+    },
+    {
+      "sourceId": "BZREF-04",
+      "reviewSourceId": "BAZ29-MAFIASHOW-CAPTIONS",
+      "url": "https://www.youtube.com/watch?v=ULYfn4dod0c",
+      "sha256": "b7cb318c26b7c17549a60d8d2c93ed0d51751be45ffc250946d0b67e401c3fdf",
+      "bytes": 22820,
+      "originalAccessDate": "2026-12-01",
+      "independentReadDate": "2026-12-29",
+      "readScope": "All 164 pinned automatic-caption rows reread locally December 29, from noisy 0.000-second lead-in through final row ending 492.120 seconds; NATO/Doctor at 416.879-429.120 and Researcher at 59.719-101.360.",
+      "limits": "No new video/audio/caption retrieval or role-card image certification. Ordinary-Mafia Researcher target differs from Vigiato; old caption access date retained.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false
+    }
+  ],
+  "historicalQuestionStatesChanged": false,
+  "publisherEquivalenceClaimed": false,
+  "supportOrReleasePromoted": false
+}

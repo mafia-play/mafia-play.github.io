@@ -1,4 +1,5 @@
 import sourceExamples from '../../../research/verification/source-worked-examples-2026-12-29.json';
+import bazporsExamples from '../../../research/examples/bazpors-source-cases-2026-12-29.json';
 
 interface BilingualText {
   fa: string;
@@ -22,5 +23,7 @@ export interface SourceWorkedExample {
 }
 
 export function selectSourceWorkedExamples(scenarioId?: string): readonly SourceWorkedExample[] {
-  return sourceExamples.cases.filter((entry) => !scenarioId || entry.scenarioId === scenarioId);
+  return [...sourceExamples.cases, ...bazporsExamples.cases].filter(
+    (entry) => !scenarioId || entry.scenarioId === scenarioId,
+  );
 }

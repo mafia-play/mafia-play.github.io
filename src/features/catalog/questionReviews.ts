@@ -9,6 +9,7 @@ import elClasicoFollowup from '../../../research/verification/el-clasico-questio
 import sourceClauseFollowup from '../../../research/verification/source-clause-followup-2026-12-29.json';
 import negotiationNightFollowup from '../../../research/verification/negotiation-night-followup-2026-12-29.json';
 import negotiationAuthorityFollowup from '../../../research/verification/negotiation-authority-followup-2026-12-29.json';
+import bazporsFollowup from '../../../research/verification/bazpors-question-followup-2026-12-29.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -101,6 +102,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-negotiation-authority-2026-12-29',
     pass: 9,
     data: negotiationAuthorityFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-bazpors-followup-2026-12-29',
+    pass: 10,
+    data: bazporsFollowup as ReviewBundleInput,
   },
 ];
 

@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f478587`, artifact `5acc896`, build `005069df482305d58d28`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Bazpors source reference and clause follow-up, December 29, 2026
+
+An independently reviewed 18-section bilingual reference and four bounded examples now explain Bazpors interrogation, special voting, NATO, Shiad and source conflicts without inventing a playable definition. A fresh in-session Mafia Persian article reading and explicit rereads of pinned Vigiato/164-row captions support two additive Q73/Q74 answers. Their identities and partial states remain; history reaches 413 records over ten passes, with the catalog's 213 source records unchanged. The [checkpoint](../quality/bazpors-reference-2026-12-29.md) records 61 passing focused tests, TypeScript and formatting. Live verification remains separate.
+
 ## Negotiation owner-table activation, December 29, 2026
 
 The received authority answer closes the remaining alias without changing the earlier three-card packet or 32-of-33 evidence. Both ten-player night-armor variants are registered as manual version 1.0.0 definitions, with exact decks, pinned bilingual guides and no executable power/ballot/win claims. The comparison reference links directly to both setup paths. One additive Q38 review raises history to 411 while retaining the original states. The [activation checkpoint](../quality/negotiation-activation-2026-12-29.md) records 148 passing focused tests and TypeScript, including named choices, variant-change review, encrypted Backup and replay. Production browser/offline checks and publication remain subsequent work at this checkpoint.

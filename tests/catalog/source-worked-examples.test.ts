@@ -19,7 +19,7 @@ describe('source-scoped worked examples', () => {
     expect(hannibal).toHaveLength(4);
     expect(elClasico).toHaveLength(2);
     expect(selectSourceWorkedExamples('fa_negotiation')).toEqual([]);
-    expect(selectSourceWorkedExamples()).toHaveLength(6);
+    expect(selectSourceWorkedExamples()).toHaveLength(10);
     expect(hannibal.find((entry) => entry.id === 'hannibal-avenger-powered-town')?.limits.en).toContain(
       'general condition',
     );

@@ -1,0 +1,129 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Additive source-scoped review of exactly original questions 73/74, preserving original identities, Persian question strings and partial states.",
+  "sources": [
+    {
+      "id": "BAZ29-TG-ARTICLE",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/bazpors/",
+      "title": "Mafia Persian Bazpors, detailed interrogation and role procedures",
+      "accessedAt": "2026-12-29",
+      "access": "Fresh root in-session visible article capture, independently read by child",
+      "reviewedScope": "All substantive article through the comment-form boundary. Detailed interrogation at captured lines 47-51; NATO 70-72; Shiad 74-76; role paragraphs through 108. Visible publication date November 24,2025.",
+      "limits": "Own implementation guide, not a complete universal Salamat edition. Detailed interrogation excludes the two subjects from voting; generic all-player wording later is read with that explicit exception. Same-night versus following-night Yakuza recognition contradicts itself at 43/68. No ordinary-ballot formula, full effect precedence or NATO wrong-guess penalty is supplied by this text.",
+      "origin": "fresh-root-in-session-capture-independent-text-review",
+      "reviewedInThisPass": true,
+      "captureBytes": 12695,
+      "captureSha256": "68f9ef1d5f198a3e69cc88372174b07a9a3aecbfe5572da74877b7bf258e6d12"
+    },
+    {
+      "id": "BAZ29-VIGIATO-REREAD",
+      "url": "https://vigiato.net/p/453561",
+      "title": "Vigiato Bazpors role table and expanded FAQ, pinned capture reread",
+      "accessedAt": "2026-12-29",
+      "access": "Independent local reread of root browser captures previously registered in pass 7; no new remote access",
+      "reviewedScope": "Article substantive lines 56-122 reread, particularly NATO/Shiad rows 99-104 and Investigator branches 72-89. Previously expanded tied-vote and all-Town NATO FAQ answers at lines 131/136 of the pinned NATO-FAQ capture reread.",
+      "limits": "One article and its FAQ views, not independent authorities. Vigiato gives 30-second defenses and role disclosure; Mafia Persian gives one-minute turns and side disclosure. Researcher day-only versus day/night trigger remains contradictory. Wrong guess explicitly causes no NATO exit, but pre-commit cancellation/refund and all source-death costs are not defined.",
+      "origin": "reread-of-pinned-root-browser-captures",
+      "originalAccessedAt": "2026-12-29",
+      "rereadAt": "2026-12-29",
+      "inheritedFromReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "originalSourceId": "F29-VIGIATO-BAZPORS",
+      "reviewedInThisPass": true,
+      "captureBytes": 18721,
+      "captureSha256": "311cafca729d0732bfd905d8076fd9a85657641a7493fb020653d4f9b7a34fca",
+      "faqCaptureSha256": "456f56987bbe8506057c491479c040152912a544576c81a32c834a5e930e6c50",
+      "faqCaptureBytes": 18902
+    },
+    {
+      "id": "BAZ29-MAFIASHOW-CAPTIONS",
+      "url": "https://www.youtube.com/watch?v=ULYfn4dod0c",
+      "title": "Mafia Show Bazpors teaching, previously captured automatic captions reread",
+      "accessedAt": "2026-12-01",
+      "access": "Pinned automatic-caption JSON independently reread locally; no fresh video, audio or caption retrieval",
+      "reviewedScope": "All 164 captured rows read, from the noisy lead-in at 0.000 through the final 492.120-second row. Relevant NATO segment 416.879-438.599 seconds; Researcher scope 59.719-101.360 seconds.",
+      "limits": "Caption text only. No original audio or role-card image certification. This teaching includes ordinary Mafia among Researcher-linked departures, unlike Vigiato. Its NATO succession clause addresses ordinary shot authority after Boss death and does not resolve every combined-use/death policy.",
+      "origin": "explicit-reread-of-pinned-automatic-captions",
+      "originalAccessedAt": "2026-12-01",
+      "rereadAt": "2026-12-29",
+      "inheritedFromReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "originalSourceId": "BAZ-VIDEO",
+      "reviewedInThisPass": true,
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "captureBytes": 22820,
+      "captureSha256": "b7cb318c26b7c17549a60d8d2c93ed0d51751be45ffc250946d0b67e401c3fdf"
+    }
+  ],
+  "questions": [
+    {
+      "number": 73,
+      "questionIds": ["CORE-Q057"],
+      "scenarioId": "fa_bazpors",
+      "scope": "Mafia Persian written procedure, Vigiato written rules and Mafia Show caption scope kept separate.",
+      "questionFa": "نصاب رای عادی، تساوی و حق رای مدافعان چیست؟ آیا پس از خروج بازپرسی همان روز خروج رای عادی نیز ممکن است؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-source-scoped-vote-nato-shiad-followup-2026-12-29",
+      "answerFa": "در روند تفصیلی مافیا پرشین، خود دو فردِ بازپرسی حق رأی ندارند. رأیِ سایر افراد به یکی از آن دو اجباری و نفر‌به‌نفر است و از سرِ صحبت روز جدید شروع می‌شود. رأی بیشتر خروج می‌آورد؛ پس از وصیت فقط تیم خوانده می‌شود. تساوی هر دو را نگه می‌دارد. لغو جلسه بدون رأی است و در هر حالت روز ادامه پیدا می‌کند. این جمله به‌تنهایی مجوز یا نصاب یک خروج عادیِ دوم نیست. ویجیاتو نیز رأی اجباری و نبود خروج در تساوی را می‌گوید، ولی حق رأی خود دو هدف را صریح جدا نمی‌کند؛ زمان‌های آن سی‌ثانیه‌ای و افشای خروجش نقش است. این‌ها با زمان یک‌دقیقه‌ای و افشای تیم در مافیا پرشین یک روایت فرض نمی‌شوند.",
+      "remainingFa": "حق رأی دو هدف برای همین روند تفصیلی مافیا پرشین پاسخ دارد. جدول و حقوق رأی عادی، خودرأی، سقف خروج همان روز و اجازه قطعی یک خروج عادی پس از بازپرسی هنوز از ادامه‌داشتن روز نتیجه نمی‌شوند. حقوق رأیِ نامصرح ویجیاتو یا همه فصل‌های تلویزیون با این بند پر نمی‌شوند.",
+      "evidence": [
+        {
+          "sourceId": "BAZ29-TG-ARTICLE",
+          "locator": "Detailed interrogation, captured line 51: subjects excluded, compulsory per-person order from new-day speaking head, greater total, side after will, tied/canceled case continues day; role summary line 92 says day always continues.",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "BAZ29-VIGIATO-REREAD",
+          "locator": "Pinned article lines 72-74: two 30-second defenses and role disclosure; line 89 plus expanded FAQ line 131: tied vote removes nobody. No explicit subject-voting exception here.",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "متن تازه مافیا پرشین در مرورگر داخل جلسه خوانده و ثبت شد. متن و FAQ ثبت‌شده ویجیاتو و ۱۶۴ ردیف کپشن ازقبل ثبت‌شده مستقل دوباره خوانده شدند؛ برای آن‌ها دسترسی وب یا تماشای تازه ادعا نمی‌شود. فقط بندهای مشخص همین روایت‌ها پاسخ گرفته‌اند؛ قواعد رای عادی، همه برخوردهای مرگ و نسخه اجرایی کامل ساخته نشده است.",
+      "priorReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "priorVerificationState": "partial",
+      "historicalStatePromoted": false,
+      "scenarioSupportChanged": false
+    },
+    {
+      "number": 74,
+      "questionIds": ["CORE-Q058"],
+      "scenarioId": "fa_bazpors",
+      "scope": "Mafia Persian written procedure, Vigiato written rules and Mafia Show caption scope kept separate.",
+      "questionFa": "ترتیب بیداری کامل و تقدم سوداگری، شیاد، استعلام، شلیک، محقق و حفاظت چیست؟",
+      "verificationState": "partial",
+      "ruleProfile": "bazpors-source-scoped-vote-nato-shiad-followup-2026-12-29",
+      "answerFa": "فراخوان صریح ویجیاتو محقق، تیم مافیا، شیاد، کارآگاه، اسنایپر، پزشک و بازپرس است. در جدول نقش‌های همان مقاله، ناتو فقط یک بار در بازی از قابلیت خود استفاده می‌کند؛ در شب ناتویی تیم شات عادی ندارد و حدس غلط باعث خروج خود ناتو نمی‌شود. مافیا پرشین نیز یک‌باربودن و جایگزینی ناتو با شات را صریح می‌گوید، اما درباره جریمه حدس غلط جمله مستقلی ندارد. هر دو مقاله اجازه هدف‌گرفتن یک نفر توسط شیاد در دو شب پیاپی را می‌دهند؛ اگر آن هدف کارآگاه باشد، استعلام آن شب برای هر فرد منفی می‌شود. در کپشنِ ازقبل ثبت‌شده Mafia Show، نجات پزشک مانع خروج ناشی از حدس درست ناتو نیست. این بندهای معلوم را از جدول کامل تقدمِ همه اثرها جدا نگه دارید.",
+      "remainingFa": "فهرست فراخوان همچنان جدول نهایی حل اثرها نیست. ترکیب ناتو با سوداگری، مرگ همان‌شب عامل یا هدف، همه هزینه‌های لغو پیش از ثبت حدس و تقدم دقیق پیوند، تبدیل، حفاظت، تیر و استعلام در یک نسخه کامل نشده‌اند. مجازبودن تکرار هدف شیاد و نبود شات عادی در شب ناتویی دیگر در این دو متن نامعلوم نیستند. کپشن Mafia Show و دو روایت مکتوب به‌طور خودکار نسخه واحد نمی‌شوند.",
+      "evidence": [
+        {
+          "sourceId": "BAZ29-TG-ARTICLE",
+          "locator": "Captured lines 70-76: NATO one use replaces team shot; Shiad consecutive same target explicitly permitted. Detective paragraph line 88: every inquiry negative when correctly targeted by Shiad.",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "BAZ29-VIGIATO-REREAD",
+          "locator": "Pinned article lines 77-83: wake order; NATO/Shiad rows 99-104: wrong guess does not eliminate NATO, one use, no team shot, consecutive repeats; expanded FAQ line 136: all Town roles can be NATO targets.",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "BAZ29-MAFIASHOW-CAPTIONS",
+          "locator": "Pinned automatic caption rows 139-142, 416.879-429.120 seconds: correct NATO identification bypasses Doctor; no new audio or remote transcript read claimed.",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "متن تازه مافیا پرشین در مرورگر داخل جلسه خوانده و ثبت شد. متن و FAQ ثبت‌شده ویجیاتو و ۱۶۴ ردیف کپشن ازقبل ثبت‌شده مستقل دوباره خوانده شدند؛ برای آن‌ها دسترسی وب یا تماشای تازه ادعا نمی‌شود. فقط بندهای مشخص همین روایت‌ها پاسخ گرفته‌اند؛ قواعد رای عادی، همه برخوردهای مرگ و نسخه اجرایی کامل ساخته نشده است.",
+      "priorReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "priorVerificationState": "partial",
+      "historicalStatePromoted": false,
+      "scenarioSupportChanged": false
+    }
+  ],
+  "newlyAnsweredClauses": [
+    "TG special-vote subjects cannot vote",
+    "TG compulsory speaking-head vote order",
+    "Vigiato NATO wrong guess does not remove NATO",
+    "NATO once and replaces ordinary team shot",
+    "Shiad consecutive same-target use permitted"
+  ],
+  "supportPromotion": false,
+  "fullProfileClaimed": false
+}
