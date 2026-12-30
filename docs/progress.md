@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Implemented-profile catalog synchronization, December 30, 2026
+
+The release catalog now records both accepted Negotiation 1.0.0 armor variants, preserving all fourteen earlier candidates and every other catalog field. All nine bundled manual profiles resolve to exact catalog IDs and existing definitions. Seven focused checks cover prior-record preservation, manual support, owner/source evidence and unresolved release commitments. Sixteen candidates do not finalize the release scope or certify automatic rules; committed counts and approval remain unset. [Evidence](../quality/catalog-sync-2026-12-30.md) records the distinction.
+
 ## Representative played-source variants, December 30, 2026
 
 The complete available Rofagha/Don caption artifacts add a formal election-tie contrast, declared nine/seven-player vote points and limited Lawyer/Guide examples. The version 2 reference has 23 sections and thirteen cases. Q78/Q83 retain partial states, and all prior book/lesson answers remain, for 427 historical records over thirteen passes. [Exact reading and limits](../quality/representative-played-2026-12-30.md) distinguish moderator rulings from player claims, byte-identical Don retrieval from independent authority, and numerical points from a full formula. No complete scenario or automatic support is inferred.

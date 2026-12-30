@@ -797,6 +797,150 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original summaries and owner-selected table instructions; no publisher card artwork, PDF or full transcript is bundled."
       }
+    },
+    {
+      "candidateId": "mafia-play-negotiation10-once-owner-table-2026-12-29",
+      "baselineResearchIds": ["fa_negotiation"],
+      "versionBasis": "A separate Mafia Play ten-card owner table selected on 2026-12-03 and completed by the accepted 2026-12-29 decisions, with once-only night armor. Other publisher editions and larger decks remain separate.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Negotiation10: once-only night armor",
+      "ownerDecisionRecord": "docs/negotiation10-table-decisions.md",
+      "ownerDecisionEvidence": [
+        "research/decisions/negotiation10-table-2026-12-29.json",
+        "research/decisions/negotiation10-authority-2026-12-29.json",
+        "research/verification/negotiation-owner-rule-completion-2026-12-29.json"
+      ],
+      "sourceEvidenceRecord": "research/verification/negotiation-readings-2026-12-29.json",
+      "implementationEvidence": [
+        "quality/negotiation-activation-2026-12-29.md",
+        "quality/negotiation-launch-local-2026-12-29.md"
+      ],
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "support": "manual-app-profile",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "The once-only night-armor variant has an exact ten-card deck, nine role types and a pinned 24-section bilingual guide. The moderator records powers, ballots and outcomes; they do not run automatically.",
+        "definition": "src/data/scenarios/mafia-play-negotiation10.ts",
+        "definitionId": "mafia-play-negotiation10-once@1.0.0",
+        "sourceReview": "docs/negotiation10-table-decisions.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, wider browser/offline and human-moderator acceptance remain part of full-release verification. This records the implemented owner table without certifying other publisher editions or automatic execution.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "All 33 owner-table aliases are closed. Preserve the exact decisions, source differences and existing saved games; larger decks and other publisher editions are not supplied by this profile.",
+      "sourceRefs": [
+        {
+          "id": "MPN10-S1",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+          "title": "Mafia Persian: Negotiation recruitment, night calls and Boss",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual article body read in-session and independently reread. Selected recruitment, conversion and recognition clauses remain separate from this source's teammate, ballot and speech rules, which the owner table does not adopt. See the pinned definition and reading record for exact clause scope."
+        },
+        {
+          "id": "MPN10-S2",
+          "url": "https://gorgine.com/scenarios/negotiator/",
+          "title": "Gorgine: Negotiation article and expanded FAQ",
+          "accessedAt": "2026-12-29",
+          "accessType": "Article body and all ten expanded answers actually read. Attempt and failed-request clauses are selected; conflicting Doctor and recruited-player inquiry clauses do not replace the owner decisions. The definition separately attributes the article Boss immunity paragraph."
+        },
+        {
+          "id": "MPN10-S4",
+          "url": "https://gorgine.com/roles/sniper/",
+          "title": "Gorgine: Sniper mistaken Town target is not hit",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual linked role body and FAQ read with captured locators. The selected small-game fireback clause removes Sniper instead of hitting the mistaken Town target. The owner table supplies the exact one-shot quota and other night policies."
+        },
+        {
+          "id": "MPN10-S5",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/armored-one/",
+          "title": "RoundGangs: Armored public day-vote loss",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual role body and repeated FAQ read. First selected vote-exit protection, public role reveal and subsequent ordinary-Town transition are selected by the accepted owner table. The separate scenario introduction conflict and all added table consequences retain their own attribution."
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and accepted owner-table instructions; no publisher PDF, role-card artwork or full transcript is bundled."
+      }
+    },
+    {
+      "candidateId": "mafia-play-negotiation10-unlimited-owner-table-2026-12-29",
+      "baselineResearchIds": ["fa_negotiation"],
+      "versionBasis": "A separate Mafia Play ten-card owner table selected on 2026-12-03 and completed by the accepted 2026-12-29 decisions, with unlimited night armor until public day loss or recruitment. Other publisher editions and larger decks remain separate.",
+      "rulesEditionEstablished": "owner-selected-table-version",
+      "proposedLabel": "Negotiation10: unlimited night armor",
+      "ownerDecisionRecord": "docs/negotiation10-table-decisions.md",
+      "ownerDecisionEvidence": [
+        "research/decisions/negotiation10-table-2026-12-29.json",
+        "research/decisions/negotiation10-authority-2026-12-29.json",
+        "research/verification/negotiation-owner-rule-completion-2026-12-29.json"
+      ],
+      "sourceEvidenceRecord": "research/verification/negotiation-readings-2026-12-29.json",
+      "implementationEvidence": [
+        "quality/negotiation-activation-2026-12-29.md",
+        "quality/negotiation-launch-local-2026-12-29.md"
+      ],
+      "current": {
+        "researchLevel": "L2",
+        "executableDefinition": true,
+        "execution": "manual",
+        "support": "manual-app-profile",
+        "independentGoldenTests": false,
+        "independentRuleReview": true,
+        "statementEn": "The unlimited night-armor variant has an exact ten-card deck, nine role types and a pinned 24-section bilingual guide. The moderator records powers, ballots and outcomes; they do not run automatically.",
+        "definition": "src/data/scenarios/mafia-play-negotiation10.ts",
+        "definitionId": "mafia-play-negotiation10-unlimited@1.0.0",
+        "sourceReview": "docs/negotiation10-table-decisions.md"
+      },
+      "conditionalTarget": {
+        "statementEn": "Real device, wider browser/offline and human-moderator acceptance remain part of full-release verification. This records the implemented owner table without certifying other publisher editions or automatic execution.",
+        "approved": false
+      },
+      "blockerQuestionIds": [],
+      "decisionEn": "All 33 owner-table aliases are closed. Preserve the exact decisions, source differences and existing saved games; larger decks and other publisher editions are not supplied by this profile.",
+      "sourceRefs": [
+        {
+          "id": "MPN10-S1",
+          "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+          "title": "Mafia Persian: Negotiation recruitment, night calls and Boss",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual article body read in-session and independently reread. Selected recruitment, conversion and recognition clauses remain separate from this source's teammate, ballot and speech rules, which the owner table does not adopt. See the pinned definition and reading record for exact clause scope."
+        },
+        {
+          "id": "MPN10-S2",
+          "url": "https://gorgine.com/scenarios/negotiator/",
+          "title": "Gorgine: Negotiation article and expanded FAQ",
+          "accessedAt": "2026-12-29",
+          "accessType": "Article body and all ten expanded answers actually read. Attempt and failed-request clauses are selected; conflicting Doctor and recruited-player inquiry clauses do not replace the owner decisions. The definition separately attributes the article Boss immunity paragraph."
+        },
+        {
+          "id": "MPN10-S4",
+          "url": "https://gorgine.com/roles/sniper/",
+          "title": "Gorgine: Sniper mistaken Town target is not hit",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual linked role body and FAQ read with captured locators. The selected small-game fireback clause removes Sniper instead of hitting the mistaken Town target. The owner table supplies the exact one-shot quota and other night policies."
+        },
+        {
+          "id": "MPN10-S5",
+          "url": "https://roundgangs.com/fa/games/mafia/roles/armored-one/",
+          "title": "RoundGangs: Armored public day-vote loss",
+          "accessedAt": "2026-12-29",
+          "accessType": "Actual role body and repeated FAQ read. First selected vote-exit protection, public role reveal and subsequent ordinary-Town transition are selected by the accepted owner table. The separate scenario introduction conflict and all added table consequences retain their own attribution."
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original summaries and accepted owner-table instructions; no publisher PDF, role-card artwork or full transcript is bundled."
+      }
     }
   ],
   "researchQueues": [
