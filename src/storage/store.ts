@@ -330,9 +330,12 @@ class BrowserLocalStore implements LocalStore {
         mode === 'readwrite' ? { durability: 'strict' } : undefined,
       );
     } catch (error) {
-      if (mode === 'readwrite' && error instanceof TypeError)
+      if (mode !== 'readwrite' || !(error instanceof TypeError)) throw storageFailure(error);
+      try {
         transaction = this.#db.transaction(STORE_NAMES, mode);
-      else throw storageFailure(error);
+      } catch (fallbackError) {
+        throw storageFailure(fallbackError);
+      }
     }
     const completion = transaction.done;
     void completion.catch(() => undefined);
@@ -622,11 +625,12 @@ class BrowserLocalStore implements LocalStore {
   ): Promise<StoredDocument<T>> {
     collection(collectionName);
     recordKey(documentId);
-    expectedRevision(options.expectedRevision);
+    const expected = options.expectedRevision;
+    expectedRevision(expected);
     if ((collectionName as Collection) === 'games') throw new StorageError('INVALID_DATA');
     const state = this.#session(session);
     const value = this.#documentValue(collectionName, input, documentId);
-    const revision = nextRevision(options.expectedRevision);
+    const revision = nextRevision(expected);
     const row: DocumentRow = {
       schemaVersion: 1,
       workspaceId: state.workspaceId,
@@ -643,7 +647,7 @@ class BrowserLocalStore implements LocalStore {
       const store = transaction.objectStore('documents');
       const previous = await store.get([state.workspaceId, collectionName, documentId]);
       if (previous) checkDocumentRow(previous, state.workspaceId, collectionName, documentId);
-      compareRevision(previous, options.expectedRevision);
+      compareRevision(previous, expected);
       await store.put(row);
     });
     this.#emit({
@@ -664,15 +668,16 @@ class BrowserLocalStore implements LocalStore {
   ): Promise<void> {
     collection(collectionName);
     recordKey(documentId);
-    integer(options.expectedRevision, 1);
+    const expected = options.expectedRevision;
+    integer(expected, 1);
     const state = this.#session(session);
-    const revision = nextRevision(options.expectedRevision);
+    const revision = nextRevision(expected);
     await this.#transaction('readwrite', async (transaction) => {
       await this.#checkSession(transaction, session);
       const store = transaction.objectStore('documents');
       const previous = await store.get([state.workspaceId, collectionName, documentId]);
       if (previous) checkDocumentRow(previous, state.workspaceId, collectionName, documentId);
-      compareRevision(previous, options.expectedRevision);
+      compareRevision(previous, expected);
       await store.put({
         schemaVersion: 1,
         workspaceId: state.workspaceId,
@@ -922,19 +927,23 @@ class BrowserLocalStore implements LocalStore {
   }
 
   async exportBackup(selection: BackupSelection, options: BackupExportOptions = {}): Promise<Blob> {
-    return this.#withOperation(options.signal, async (operation) => {
-      const sessions = selection.kind === 'workspaces' ? [...selection.sessions] : [selection.session];
+    const kind = selection.kind;
+    const sessions = kind === 'workspaces' ? [...selection.sessions] : [selection.session];
+    const gameId = kind === 'game' ? selection.gameId : undefined;
+    const selectedCollections = kind === 'collections' ? [...selection.collections] : [];
+    const { passphrase, compression, signal } = options;
+    return this.#withOperation(signal, async (operation) => {
       if (
         !sessions.length ||
         sessions.length > LIMITS.workspaces ||
         new Set(sessions.map((token) => this.#session(token).workspaceId)).size !== sessions.length
       )
         throw new StorageError('INVALID_DATA');
-      if (selection.kind === 'collections') {
-        if (!selection.collections.length) throw new StorageError('INVALID_DATA');
-        selection.collections.forEach(collection);
-      } else if (selection.kind === 'game') id(selection.gameId);
-      else if (selection.kind !== 'workspaces') throw new StorageError('INVALID_DATA');
+      if (kind === 'collections') {
+        if (!selectedCollections.length) throw new StorageError('INVALID_DATA');
+        selectedCollections.forEach(collection);
+      } else if (kind === 'game') id(gameId);
+      else if (kind !== 'workspaces') throw new StorageError('INVALID_DATA');
       const snapshots = await this.#transaction('readonly', async (transaction) => {
         await this.#verifyOperation(operation, transaction);
         const result: {
@@ -954,13 +963,13 @@ class BrowserLocalStore implements LocalStore {
           const documents = allDocuments.filter(
             (document) =>
               !document.deleted &&
-              (selection.kind === 'game'
-                ? document.collection === 'games' && document.id === selection.gameId
-                : selection.kind === 'collections'
-                  ? selection.collections.includes(document.collection)
+              (kind === 'game'
+                ? document.collection === 'games' && document.id === gameId
+                : kind === 'collections'
+                  ? selectedCollections.includes(document.collection)
                   : true),
           );
-          if (selection.kind === 'game' && documents.length !== 1) throw new StorageError('INVALID_DATA');
+          if (kind === 'game' && documents.length !== 1) throw new StorageError('INVALID_DATA');
           const gameIds = new Set(
             documents.filter((document) => document.collection === 'games').map((document) => document.id),
           );
@@ -1001,7 +1010,7 @@ class BrowserLocalStore implements LocalStore {
       await validateBundleHistories(bundle, this.#options.validateGameHistory, operation.signal);
       await this.#verifyOperation(operation);
       for (const session of sessions) await this.refreshSession(session);
-      const blob = await serializeBackup(bundle, options.passphrase, operation.signal, options.compression);
+      const blob = await serializeBackup(bundle, passphrase, operation.signal, compression);
       for (const session of sessions) await this.refreshSession(session);
       await this.#verifyOperation(operation);
       return blob;
@@ -1012,10 +1021,11 @@ class BrowserLocalStore implements LocalStore {
     input: Blob | string,
     options: { passphrase?: string; signal?: AbortSignal } = {},
   ): Promise<StagedImport> {
-    return this.#withOperation(options.signal, async (operation) => {
+    const { passphrase, signal } = options;
+    return this.#withOperation(signal, async (operation) => {
       const result = await parseBackup(
         input,
-        options.passphrase,
+        passphrase,
         this.#options.validateDocument,
         this.#options.validateEvent,
         operation.signal,
@@ -1040,11 +1050,13 @@ class BrowserLocalStore implements LocalStore {
     options: { protection: WorkspaceProtection; labelSuffix?: string; signal?: AbortSignal },
   ): Promise<WorkspaceInfo[]> {
     this.#assertOpen();
+    const { labelSuffix, signal } = options;
+    const protection = { ...options.protection };
     const staged = this.#imports.get(stage);
     if (!staged || staged.status !== 'ready') throw new StorageError('INVALID_IMPORT_TOKEN');
     staged.status = 'restoring';
     try {
-      return await this.#withOperation(options.signal, async (operation) => {
+      return await this.#withOperation(signal, async (operation) => {
         if (staged.resetEpoch !== operation.resetEpoch || this.#imports.get(stage) !== staged) {
           this.#imports.delete(stage);
           throw new StorageError('INVALID_IMPORT_TOKEN');
@@ -1061,7 +1073,7 @@ class BrowserLocalStore implements LocalStore {
         const prepared: { workspace: WorkspaceRow; documents: DocumentRow[]; events: EventRow[] }[] = [];
         for (const source of bundle.workspaces) {
           const target = await awaitAbortable(
-            () => this.#prepareWorkspace(source.label + (options.labelSuffix ?? ''), options.protection),
+            () => this.#prepareWorkspace(source.label + (labelSuffix ?? ''), protection),
             operation.signal,
           );
           const documents: DocumentRow[] = [];

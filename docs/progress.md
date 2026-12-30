@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Pending storage request safety, December 30, 2026
+
+Pending saves/deletes now retain their submitted revision, and Backup export/stage/restore retain their submitted scope and protection. Transaction fallback failures use the existing stable error codes. Four stale-write, seven Backup-choice and three transaction-start cases reproduce the prior failures and check preservation after reopening. The integrator reran all 110 storage tests in 11 files successfully. [Evidence and limits](../quality/storage-request-safety-2026-12-30.md) distinguish this fix from the unresolved historical workspace observation and unperformed physical-device acceptance. All project files remain in the project folder; builds/tests stay local. This source change does not itself publish a site.
+
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `a969574`, artifact `84dc4fa`, build `b2e7caea8be6faf9ba69`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
 ## Playable Negotiation verified publication, December 29, 2026
