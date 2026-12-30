@@ -1,0 +1,126 @@
+{
+  "reviewDate": "2026-12-29",
+  "scope": "Additive answer to original Q38 after the exact fourth owner reply; all earlier bundles, source captures, stable identities and question states are preserved.",
+  "sources": [
+    {
+      "id": "NEG29-TG-ARTICLE",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-mozakere/",
+      "title": "Mafia Persian Negotiation scenario article",
+      "relationship": "implementation-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited pass-eight reading or owner record; no new remote access claimed in this answer",
+      "reviewedScope": "Inherited scope: Inherited registered reading only. All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "limits": "This is Mafia Persian own implementation guide. It does not prove every Salamat season or settle actor-death cancellation, recipient refusal, target limits or complete effect semantics.",
+      "artifactSha256": "40261593c9a424c45f789fab410f0238184d01f4f2d4569f20b167852ca8530b",
+      "artifactBytes": 11079,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "All article paragraphs and role sections through the comment boundary, lines1-114; remaining footer read separately",
+      "originalLimits": "This is Mafia Persian own implementation guide. It does not prove every Salamat season or settle actor-death cancellation, recipient refusal, target limits or complete effect semantics.",
+      "inheritedFromReviewFile": "research/verification/negotiation-night-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG29-GORG-FAQ",
+      "url": "https://gorgine.com/scenarios/negotiator/",
+      "title": "Gorgine Negotiation, all ten expanded FAQ answers",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited pass-eight reading or owner record; no new remote access claimed in this answer",
+      "reviewedScope": "Inherited scope: Inherited registered reading only. All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "limits": "This is another observed view of the same Gorgine scenario URL, not an independent authority. Explicit failed-ineligible-target cost does not prove a source/target-death cancellation policy.",
+      "artifactSha256": "4e4fab72f2d4d8c0cf5f7c07bc427662d01f0b78978b9d04078526fb0375d4a0",
+      "artifactBytes": 15670,
+      "officialEditionNumber": null,
+      "fullAudioVerified": false,
+      "publisherCopyIdentityVerified": false,
+      "origin": "inherited-registered-review",
+      "reviewedInThisPass": false,
+      "originalReviewOrigin": "fresh-browser-text-reading",
+      "originalReviewedInThisPass": true,
+      "originalReviewedScope": "All ten FAQ questions and answers expanded by root, lines19-57, with recorded comment context",
+      "originalLimits": "This is another observed view of the same Gorgine scenario URL, not an independent authority. Explicit failed-ineligible-target cost does not prove a source/target-death cancellation policy.",
+      "inheritedFromReviewFile": "research/verification/negotiation-night-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG-FU-OWNER-CARDS",
+      "url": "https://github.com/mafia-play/mafia-play.github.io/blob/main/research/decisions/negotiation10-table-2026-12-29.json",
+      "title": "Mafia Play owner decisions for ten-player Negotiation, December 29",
+      "accessedAt": "2026-12-29",
+      "access": "Inherited pass-eight reading or owner record; no new remote access claimed in this answer",
+      "reviewedScope": "Inherited scope: All three exact Persian cards and selected answers; normalized ARMOR/NIGHT/PROCEDURE clauses, received date/timezone, and explicit ARMOR.sourceContext separating the source-backed first day-vote exit trigger.",
+      "limits": "Owner-selected ten-player adaptation only. Not proof of a publisher edition. Recruitment target authority after Boss death remains the single pending fourth card and is not silently inferred from ordinary-shot succession.",
+      "relationship": "owner-table-evidence",
+      "artifactSha256": "dc0230dfbe3bf377be1cfd56deac059a90aef11559244b55c16324dbb653bef5",
+      "origin": "received-owner-decisions-local-record",
+      "reviewedInThisPass": false,
+      "publisherEditionCertification": false,
+      "inheritedFromReviewFile": "research/verification/negotiation-night-followup-2026-12-29.json"
+    },
+    {
+      "id": "NEG-AUTH-OWNER",
+      "url": "https://github.com/mafia-play/mafia-play.github.io/blob/main/research/decisions/negotiation10-authority-2026-12-29.json",
+      "title": "Mafia Play owner answer: final recruitment target after Boss exits",
+      "accessedAt": "2026-12-29",
+      "access": "Exact user reply received in this session, not a publisher reading",
+      "reviewedScope": "The received Persian answer selects Negotiator as final recruitment-target authority after Boss exits. The additive JSON preserves the earlier three-card packet hash.",
+      "limits": "Fixed ten-player owner table only. Ordinary-shot consensus and living-Boss source approval remain separate. This does not certify every Salamat or publisher edition.",
+      "reviewedInThisPass": true,
+      "origin": "exact-owner-answer",
+      "artifactSha256": "2b004620172b4e054b3dcfd56447ee9237f7bd6c4eb23bf2e56d15ae0db27eee"
+    }
+  ],
+  "questions": [
+    {
+      "number": 38,
+      "questionIds": ["CORE-Q020"],
+      "scenarioId": "fa_negotiation",
+      "scope": "Owner fixed ten-player adaptation and named source editions kept separate; historical verificationState preserved.",
+      "questionFa": "اگر مذاکره هدف نامجاز انتخاب کند، فرصت مذاکره مصرف می‌شود؟ شات از دست می‌رود؟ امکان تلاش شب بعد و اعلام عمومی شکست چیست؟",
+      "verificationState": "verified",
+      "ruleProfile": "mafia-play-negotiation10-authority-complete-2026-12-29",
+      "answerFa": "در FAQ گرگینه، انتخاب شهروند نقش‌دارِ غیرقابل‌جذب یک تلاش واقعی و ناموفق است: تنها فرصت مذاکره مصرف می‌شود، شات همان شب نداریم، شب بعد تلاشی باقی نیست و شکست عمومی اعلام می‌شود. میز ده‌نفره مالک نیز درخواست و نتیجه را بدون نام اعلام می‌کند؛ فقط گیرنده موفق خصوصی باخبر می‌شود، حق رد جذب ندارد و هدف ناموفق خبر خصوصی نمی‌گیرد. در روال ثبت مافیابازی، انتخاب آشکارا مرده، خود یا هم‌تیمی شناخته‌شده پیش از درخواست اصلاح می‌شود؛ این راهی برای آزمودن نقش پنهان نیست. پاسخ تازه مالک آخرین اختیار باز را بسته است: بعد از خروج رئیس، هدف نهایی جذب با مذاکره‌کننده است، حتی اگر مافیای ساده هم مانده باشد. مخالفت او وتو یا شرط توافق ایجاد نمی‌کند. توافق بازمانده‌ها همچنان قانون شات عادی است؛ جذب و شات عادی در یک شب با هم نداریم.",
+      "remainingFa": "برای دو نسخه ثابت ده‌نفره مافیابازی، این اختیار و قواعد درخواست بسته شده‌اند و راهنمای نسخه ۱.۰.۰ ملاک است. قواعد همه ناشران یا فصل‌های سلامت و پذیرش فرمان نامعتبر در آن‌ها از این انتخاب محلی ثابت نمی‌شوند. تاریخچه سؤال ناشر و طبقه‌بندی آن بازنویسی نشده است.",
+      "evidence": [
+        {
+          "sourceId": "NEG29-GORG-FAQ",
+          "locator": "Previously registered expanded FAQ lines 19-29: failed powered-Town target spends sole attempt, no retry and public failure",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG29-TG-ARTICLE",
+          "locator": "Previously registered article lines 42-46: committed request publicly announced and replaces ordinary team shot",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-FU-OWNER-CARDS",
+          "locator": "decisions[id=NEG10-20261229-PROCEDURE]: no veto, success-only private notification, event-only announcements and preserved sole-attempt/failed-request-Reporter rules",
+          "accessedAt": "2026-12-29"
+        },
+        {
+          "sourceId": "NEG-AUTH-OWNER",
+          "locator": "NEG10-20261229-RECRUITMENT-AUTHORITY, exact answer and the two normalized authority clauses",
+          "accessedAt": "2026-12-29"
+        }
+      ],
+      "evidenceLimitsFa": "پاسخ تازه، انتخاب میز مالک است؛ منابع قبلی با تاریخ و دامنه ثبت‌شده به ارث رسیده‌اند. هیچ خواندن تازه ویدیو، صدا یا PDF برای این پاسخ ادعا نمی‌شود. قواعد نسخه‌های ناشران از کامل‌شدن میز مالک نتیجه گرفته نمی‌شوند.",
+      "priorReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "priorVerificationState": "verified",
+      "reviewBasis": {
+        "kind": "received-owner-cards-with-exact-source-scope-followup",
+        "historicalStatePromoted": false,
+        "publisherRulesEquatedWithOwnerTable": false,
+        "scenarioSupportChangedByThisCandidate": false
+      }
+    }
+  ],
+  "priorReviewFile": "research/verification/negotiation-night-followup-2026-12-29.json",
+  "priorReviewSha256": "c00db7e6ce2f66952ff307eeaa96cb7e7efb165f2ed716862b6d601fc7f3ae01",
+  "acceptedOwnerTableClausesCompleted": true,
+  "historicalQuestionStatesChanged": false,
+  "publisherEquivalenceClaimed": false
+}

@@ -4,7 +4,7 @@ import { validateDocument, validateStoredEvent } from '../../src/app/validation'
 import {
   mafiaPlayNegotiation10Once,
   mafiaPlayNegotiation10Unlimited,
-} from '../../src/data/scenarios/drafts/mafia-play-negotiation10';
+} from '../../src/data/scenarios/mafia-play-negotiation10';
 import {
   createGame,
   evaluateWin,
@@ -35,6 +35,7 @@ import {
 import { envelope } from '../domain/fixtures';
 import { makeStore } from '../storage/helpers';
 import { projectScenarios } from '../../src/features/catalog/builtins';
+import authorityDecision from '../../research/decisions/negotiation10-authority-2026-12-29.json';
 
 const DECK = [
   'boss',
@@ -198,11 +199,12 @@ describe.each([
     });
     expect(profile.id).toBe(`mafia-play-negotiation10-${mode}`);
     expect(profile.execution).toBe('manual');
-    expect(profile.version).toBe('0.1.0');
-    expect(profile.provenance.unresolved).toEqual([
-      'Post-Boss recruitment target authority awaits the actual owner answer.',
-    ]);
-    expect(projectScenarios.some((entry) => entry.id === profile.id)).toBe(false);
+    expect(profile.version).toBe('1.0.0');
+    expect(profile.provenance.unresolved).toEqual([]);
+    expect(
+      projectScenarios.find((entry) => entry.id === profile.id && entry.version === profile.version),
+    ).toEqual(profile);
+    expect(projectScenarios.filter((entry) => entry.id === profile.id)).toHaveLength(1);
     expect(profile.winRules).toEqual([]);
     expect(profile.roles.flatMap((role) => role.abilities)).toEqual([]);
     expect(profile.phases.map((phase) => phase.id)).toEqual(['intro-day', 'recognition', 'day', 'night']);
@@ -279,6 +281,71 @@ describe.each([
     expect(session.state.notes[0]!.text).toContain('"sniperShotsLeft":0');
     expect(projectPublicGame(session.state)).toEqual(publicBefore);
     expect(section(profile, 'doctor').body.en).toContain('every ordinary Mafia and Sniper shot');
+    replay(session);
+  });
+  it('keeps post-Boss recruitment with Negotiator while ordinary shots still require survivor agreement', () => {
+    const recruitment = [section(profile, 'recruitment-gate'), section(profile, 'recruitment-protocol')]
+      .map((part) => part.body.en)
+      .join(' ');
+    expect(recruitment).toMatch(
+      /after Boss (?:exits|leaves)(?=[^.]*Negotiator)(?=[^.]*(?:target|recipient))/i,
+    );
+    expect(recruitment).toContain('even when ordinary Mafia remains');
+    expect(section(profile, 'mafia-shot').body.en).toMatch(
+      /after Boss exits,[^.]*survivors must agree[^.]*no shot/i,
+    );
+    const authority = profile.provenance.sources.find((source) =>
+      source.locator?.includes('NEG10-20261229-RECRUITMENT-AUTHORITY'),
+    );
+    expect(authority?.locator).toContain('Negotiator');
+    expect(authority?.locator).toContain('ordinary Mafia');
+    expect(authority?.locator).toContain('research/decisions/negotiation10-authority-2026-12-29.json');
+    expect(
+      authorityDecision.decisions.find((decision) => decision.id === 'NEG10-20261229-RECRUITMENT-AUTHORITY'),
+    ).toMatchObject({
+      accepted: true,
+      clauses: {
+        recruitmentTargetAuthorityAfterBossExit: 'negotiator-final-choice',
+        survivingMafiaAgreementRequiredForRecruitmentTarget: false,
+      },
+    });
+    const session = firstDay(profile);
+    deaths(session, ['p1']);
+    next(session, 'night', 'TEST_ONLY p1 exits; Mafia');
+    expect(counts(session)).toEqual([2, 7]);
+    const publicBefore = projectPublicGame(session.state);
+    note(session, {
+      ordinaryShotAgreement: false,
+      ordinaryShot: 'none',
+      recruitmentAuthority: 'p2',
+      negotiatorTarget: 'p9',
+      ordinaryMafiaPreference: 'p10',
+      committedRecruitmentTarget: 'p9',
+      recruitmentAttemptsLeft: 0,
+      reporterActive: true,
+    });
+    const revision = session.state.revision;
+    ruling(session, [
+      { kind: 'set-role', playerId: 'p9', roleId: 'mafia' },
+      { kind: 'set-team', playerId: 'p9', teamId: 'mafia' },
+    ]);
+    expect(session.state.revision).toBe(revision + 1);
+    expect(session.state.phase?.resolved).toBe(true);
+    expect(counts(session)).toEqual([3, 6]);
+    expect(session.state.players.find((player) => player.id === 'p9')).toMatchObject({
+      roleId: 'mafia',
+      teamId: 'mafia',
+      initialRoleId: 'citizen',
+      initialTeamId: 'town',
+    });
+    expect(session.state.players.find((player) => player.id === 'p10')).toMatchObject({
+      roleId: 'citizen',
+      teamId: 'town',
+      status: 'alive',
+    });
+    expect(session.state.notes[0]!.text).toContain('"committedRecruitmentTarget":"p9"');
+    expect(projectPublicGame(session.state)).toEqual(publicBefore);
+    expect(session.state.intents).toEqual([]);
     replay(session);
   });
   it('stores both starting-night actors dying in a legal Mafia-versus-Sniper exchange', () => {

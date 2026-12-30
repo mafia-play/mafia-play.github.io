@@ -14,11 +14,11 @@ describe('Negotiation source reference', () => {
   it('keeps the reference outside executable definitions and validates every bilingual source link', () => {
     expect(entry.support).toBe('source-reference');
     expect(validateScenario(entry).valid).toBe(false);
-    expect(projectScenarios).toHaveLength(7);
-    expect(projectScenarios.some((value) => value.id.includes('negotiation'))).toBe(false);
+    expect(projectScenarios).toHaveLength(9);
+    expect(projectScenarios.filter((value) => value.familyId === 'mafia-play-negotiation10')).toHaveLength(2);
     expect(guide.sections).toHaveLength(24);
-    expect(sources).toHaveLength(17);
-    expect(entry.version).toBe('sources-2026-12-29-reference-2');
+    expect(sources).toHaveLength(18);
+    expect(entry.version).toBe('sources-2026-12-29-reference-3');
     const ids = new Set(sources.map((source) => source.id));
     for (const value of guide.sections) {
       expect(value.title.fa.trim()).not.toBe('');
@@ -82,7 +82,7 @@ describe('Negotiation source reference', () => {
       townTargetHitBySniper: false,
       townArmoredChargeSpentBySniper: false,
     });
-    expect(section('before-full-play').body.en).toContain('actor death');
+    expect(section('before-full-play').body.en).toContain('Actor death');
     expect(section('before-full-play').body.en).toContain('once-only armor');
     for (const value of entry.examples) expect(value.scope).toContain('no complete-night or game outcome');
   });

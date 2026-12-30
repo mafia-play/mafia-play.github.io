@@ -18,6 +18,10 @@ import { RoleAbilityPreview } from '../../src/features/setup/RoleAbilityPreview'
 import { RolePicker } from '../../src/features/setup/RolePicker';
 import { Button } from '../../src/ui/components';
 import { validSetupDraft, type SetupDraft } from '../../src/features/setup/setupRecovery';
+import {
+  mafiaPlayNegotiation10Once,
+  mafiaPlayNegotiation10Unlimited,
+} from '../../src/data/scenarios/mafia-play-negotiation10';
 
 const bridge = vi.hoisted(() => ({
   app: {} as Record<string, any>,
@@ -208,6 +212,187 @@ beforeEach(() => {
 afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 
 describe('manual setup UI to game commands', () => {
+  it.each([mafiaPlayNegotiation10Once, mafiaPlayNegotiation10Unlimited])(
+    'assigns named players the pinned roles and armor instructions for $id',
+    async (profile) => {
+      const deck = [
+        'boss',
+        'negotiator',
+        'mafia',
+        'doctor',
+        'detective',
+        'sniper',
+        'armored',
+        'reporter',
+        'citizen',
+        'citizen',
+      ];
+      const players = deck.map((_role, index) => ({
+        id: `p${index + 1}`,
+        name: index < 2 ? 'TEST_ONLY same name' : `TEST_ONLY named player ${index + 1}`,
+      }));
+      bridge.draft.value = {
+        ...bridge.draft.value,
+        scenarioKey: `${profile.id}@1.0.0`,
+        presetId: 'negotiation10',
+        players,
+        counts: {
+          boss: 1,
+          negotiator: 1,
+          mafia: 1,
+          doctor: 1,
+          detective: 1,
+          sniper: 1,
+          armored: 1,
+          reporter: 1,
+          citizen: 2,
+        },
+      };
+      const { runner, navigate } = mount();
+      manual(runner);
+      chooseRole(runner, 'p7', 'armored');
+      expect(button(runner.value, 'Create game').props.disabled).toBe(true);
+      fill(runner);
+      expect(editor(runner).props.complete).toBe(true);
+      const armor = profile.roles.find((role) => role.id === 'armored')!;
+      const preview = text(RoleAbilityPreview({ role: armor, scenario: profile, describe: true }));
+      expect(preview).toContain(
+        profile.id.endsWith('-once') ? 'one night-armor charge' : 'unlimited night armor',
+      );
+      expect(preview).toContain('The moderator records any required outcomes');
+      button(runner.value, 'Create game').props.onClick();
+      await runner.settle();
+      expect(bridge.app.command).toHaveBeenCalledExactlyOnceWith(expect.anything(), {
+        type: 'set-allocation',
+        method: 'manual',
+        allocation: players.map((player, index) => ({ playerId: player.id, roleId: deck[index] })),
+      });
+      expect(bridge.game!.scenario).toEqual(profile);
+      expect(bridge.game!.players.map((player) => player.name)).toEqual(players.map((player) => player.name));
+      expect(bridge.game!.players.map((player) => player.roleId)).toEqual(deck);
+      expect(bridge.game!.players.filter((player) => player.teamId === 'mafia')).toHaveLength(3);
+      expect(bridge.game!.scenario.guide).toEqual(profile.guide);
+      expect(projectPrivateRole(bridge.game!, 'p7')?.role?.description).toEqual(armor.description);
+      expect(JSON.stringify(projectPublicGame(bridge.game!))).not.toContain('roleId');
+      expect(replayGame(null, bridge.events)).toEqual({ valid: true, state: bridge.game });
+      expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/TEST_ONLY_game');
+    },
+  );
+
+  it.each(['keep', 'restart'] as const)(
+    'reviews a once-to-unlimited armor change before the moderator can %s named assignments',
+    async (confirmation) => {
+      const players = Array.from({ length: 10 }, (_unused, index) => ({
+        id: `p${index + 1}`,
+        name: index < 2 ? 'TEST_ONLY same name' : `TEST_ONLY named player ${index + 1}`,
+      }));
+      bridge.draft.value = {
+        ...bridge.draft.value,
+        scenarioKey: 'mafia-play-negotiation10-once@1.0.0',
+        presetId: 'negotiation10',
+        players,
+        counts: {
+          boss: 1,
+          negotiator: 1,
+          mafia: 1,
+          doctor: 1,
+          detective: 1,
+          sniper: 1,
+          armored: 1,
+          reporter: 1,
+          citizen: 2,
+        },
+      };
+      const { runner, navigate } = mount();
+      manual(runner);
+      chooseRole(runner, 'p3', 'armored');
+      chooseRole(runner, 'p2', 'doctor');
+      fill(runner);
+      const earlier = structuredClone(bridge.draft.value.manualAssignment);
+      expect(editor(runner).props.complete).toBe(true);
+      expect(button(runner.value, 'Create game').props.disabled).toBe(false);
+
+      change(runner, 'Scenario', 'mafia-play-negotiation10-unlimited@1.0.0');
+      expect(bridge.draft.value.players).toEqual(players);
+      expect(bridge.draft.value.manualAssignment).toEqual(earlier);
+      expect(editor(runner).props.scenario).toBe(mafiaPlayNegotiation10Unlimited);
+      expect(editor(runner).props.current).toBe(false);
+      expect(editor(runner).props.complete).toBe(false);
+      expect(text(editor(runner).tree)).toContain('Earlier choices are retained for review');
+      expect(text(editor(runner).tree)).toContain('Review earlier choices with the current rules');
+      const armor = elements(editor(runner).tree).find(
+        (node) => node.type === RoleAbilityPreview && node.props.role.id === 'armored',
+      )!;
+      expect(armor.props.scenario).toBe(mafiaPlayNegotiation10Unlimited);
+      expect(text(RoleAbilityPreview(armor.props as Parameters<typeof RoleAbilityPreview>[0]))).toContain(
+        'unlimited night armor',
+      );
+      for (const label of ['Create game', 'Create and open game']) {
+        expect(button(runner.value, label).props.disabled).toBe(true);
+        button(runner.value, label).props.onClick();
+      }
+      await runner.settle();
+      expect(bridge.app.create).not.toHaveBeenCalled();
+      expect(bridge.app.command).not.toHaveBeenCalled();
+      expect(navigate).not.toHaveBeenCalled();
+      expect(bridge.draft.value.manualAssignment).toEqual(earlier);
+
+      if (confirmation === 'keep') {
+        button(editor(runner).tree, 'Keep these choices with the current rules').props.onClick();
+        runner.render();
+        expect(bridge.draft.value.manualAssignment).toEqual({
+          ...earlier,
+          scenarioKey: 'mafia-play-negotiation10-unlimited@1.0.0',
+        });
+      } else {
+        button(editor(runner).tree, 'Start assignments for this deck').props.onClick();
+        runner.render();
+        expect(bridge.draft.value.manualAssignment.assignments).toEqual([]);
+        expect(editor(runner).props.current).toBe(true);
+        expect(editor(runner).props.complete).toBe(false);
+        expect(button(runner.value, 'Create game').props.disabled).toBe(true);
+        chooseRole(runner, 'p3', 'armored');
+        chooseRole(runner, 'p2', 'doctor');
+        fill(runner);
+      }
+      expect(bridge.draft.value.players).toEqual(players);
+      expect(editor(runner).props.current).toBe(true);
+      expect(editor(runner).props.complete).toBe(true);
+      expect(text(editor(runner).tree)).not.toContain('Earlier choices are retained for review');
+      expect(button(runner.value, 'Create game').props.disabled).toBe(false);
+      button(runner.value, 'Create game').props.onClick();
+      await runner.settle();
+      const allocation = [
+        { playerId: 'p1', roleId: 'boss' },
+        { playerId: 'p2', roleId: 'doctor' },
+        { playerId: 'p3', roleId: 'armored' },
+        { playerId: 'p4', roleId: 'negotiator' },
+        { playerId: 'p5', roleId: 'mafia' },
+        { playerId: 'p6', roleId: 'detective' },
+        { playerId: 'p7', roleId: 'sniper' },
+        { playerId: 'p8', roleId: 'reporter' },
+        { playerId: 'p9', roleId: 'citizen' },
+        { playerId: 'p10', roleId: 'citizen' },
+      ];
+      expect(bridge.operations).toEqual(['flush', 'create', 'set-allocation']);
+      expect(bridge.app.command).toHaveBeenCalledExactlyOnceWith(expect.anything(), {
+        type: 'set-allocation',
+        method: 'manual',
+        allocation,
+      });
+      expect(bridge.game!.scenario).toEqual(mafiaPlayNegotiation10Unlimited);
+      expect(bridge.game!.players.map(({ id, name }) => ({ id, name }))).toEqual(players);
+      expect(bridge.game!.players.map(({ id, roleId }) => ({ playerId: id, roleId }))).toEqual(allocation);
+      expect(projectPrivateRole(bridge.game!, 'p3')?.role?.description).toEqual(
+        mafiaPlayNegotiation10Unlimited.roles.find((role) => role.id === 'armored')!.description,
+      );
+      expect(bridge.game!.resources).toEqual([]);
+      expect(bridge.game!.disclosures).toEqual([]);
+      expect(replayGame(null, bridge.events)).toEqual({ valid: true, state: bridge.game });
+      expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/TEST_ONLY_game');
+    },
+  );
+
   it('starts with no chosen player roles and blocks both creation entry points until complete', async () => {
     const { runner, navigate } = mount();
     manual(runner);

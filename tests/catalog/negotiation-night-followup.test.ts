@@ -5,11 +5,7 @@ import closure from '../../research/verification/negotiation-owner-rule-closure-
 import readings from '../../research/verification/negotiation-readings-2026-12-29.json';
 import followup from '../../research/verification/negotiation-night-followup-2026-12-29.json';
 import { negotiationSourceReferenceEntry as reference } from '../../src/data/guides/negotiation-source-reference';
-import {
-  questionReviewHistory,
-  questionReviews,
-  reviewedQuestionSource,
-} from '../../src/features/catalog/questionReviews';
+import { questionReviewHistory, reviewedQuestionSource } from '../../src/features/catalog/questionReviews';
 
 const reviewId = 'verification-negotiation-night-2026-12-29';
 const filesModule: string = 'node:fs';
@@ -81,7 +77,7 @@ describe('Negotiation received answers and source follow-up', () => {
     expect(armor.sourceContext!.dayArmorTrigger).toContain('RoundGangs');
   });
 
-  it('selects six additive answers without changing compound question states or earlier evidence', () => {
+  it('retains six pass-eight answers without changing question states or earlier evidence', () => {
     expect(followup.questions.map((row) => row.number)).toEqual([36, 37, 38, 39, 40, 41]);
     expect(followup.questions.map((row) => row.questionIds)).toEqual([
       ['CORE-Q018'],
@@ -101,7 +97,9 @@ describe('Negotiation received answers and source follow-up', () => {
       expect(row.questionIds).toEqual(old.questionIds);
       expect(row.scenarioId).toBe(old.scenarioId);
       expect(row.verificationState).toBe(old.verificationState);
-      expect(questionReviews.find((item) => item.number === row.number)).toMatchObject({
+      expect(
+        questionReviewHistory.find((item) => item.number === row.number && item.reviewId === reviewId),
+      ).toMatchObject({
         reviewId,
         reviewPass: 8,
         answerFa: row.answerFa,

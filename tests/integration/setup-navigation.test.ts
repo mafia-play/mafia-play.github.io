@@ -294,6 +294,52 @@ describe('saved group setup flow', () => {
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
   });
 
+  it.each(['once', 'unlimited'])(
+    'keeps all ten group members and the exact Negotiation %s table through creation',
+    async (mode) => {
+      const group = savedGroup(`TEST_ONLY_negotiation_${mode}`, 10);
+      const before = structuredClone(group);
+      bridge.app.groups = [group];
+      const { runner, navigate } = mount({ groupId: group.id });
+      const key = `mafia-play-negotiation10-${mode}@1.0.0`;
+      fieldControl(runner.value, 'Scenario').props.onChange({ target: { value: key } });
+      runner.render();
+      expect(bridge.draft.value).toMatchObject({
+        scenarioKey: key,
+        mode: 'standard',
+        presetId: 'negotiation10',
+        groupScenarioChosen: true,
+        players: before.value.players,
+        counts: {
+          boss: 1,
+          negotiator: 1,
+          mafia: 1,
+          doctor: 1,
+          detective: 1,
+          sniper: 1,
+          armored: 1,
+          reporter: 1,
+          citizen: 2,
+        },
+      });
+      expect(createButton(runner.value).props.disabled).toBe(false);
+      createButton(runner.value).props.onClick();
+      await runner.settle();
+      const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+      expect(submitted.players).toEqual(before.value.players);
+      expect(submitted.scenario).toMatchObject({
+        id: `mafia-play-negotiation10-${mode}`,
+        version: '1.0.0',
+        execution: 'manual',
+        provenance: { unresolved: [] },
+      });
+      expect(submitted.scenario.guide.sections).toHaveLength(24);
+      expect(submitted.presetId).toBe('negotiation10');
+      expect(group).toEqual(before);
+      expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+    },
+  );
+
   it('refuses mismatching presets and favorites even through captured handlers without losing names', () => {
     const group = savedGroup();
     bridge.app.groups = [group];
@@ -549,6 +595,8 @@ describe('game setup interaction flow', () => {
       'mafia-play-jester6-night@1.0.0',
       'mafia-play-jester6-any-vote@1.0.0',
       'mafia-play-dadestan10@1.0.0',
+      'mafia-play-negotiation10-once@1.0.0',
+      'mafia-play-negotiation10-unlimited@1.0.0',
     ]);
     expect(projectScenarios.some((scenario) => scenario.id === 'moderator-workshop')).toBe(false);
   });

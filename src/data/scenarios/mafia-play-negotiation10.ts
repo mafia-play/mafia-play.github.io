@@ -1,8 +1,8 @@
-// Unregistered draft. Post-Boss recruitment target authority awaits the owner.
-import type { RoleDefinition, RuleSource, ScenarioDefinition, ScenarioGuideV1 } from '../../../domain/types';
+import type { RoleDefinition, RuleSource, ScenarioDefinition, ScenarioGuideV1 } from '../../domain/types';
 
 const ownerRecord = 'docs/negotiation10-table-decisions.md';
 const followupRecord = 'research/decisions/negotiation10-table-2026-12-29.json';
+const authorityRecord = 'research/decisions/negotiation10-authority-2026-12-29.json';
 
 export const mafiaPlayNegotiation10Sources: readonly RuleSource[] = [
   {
@@ -80,6 +80,13 @@ export const mafiaPlayNegotiation10Sources: readonly RuleSource[] = [
     title: 'Mafia Play: manual application and pinned variants',
     url: null,
     locator: `${ownerRecord}; manual application mapping reviewed December 29. Separate once-only/unlimited IDs, exact ten-card presets, four manual phases, private ledger, physical approval voting and explicit outcomes. One completed-night ruling records set-role mafia, set-team mafia and then all same-night status changes together. Public day-armor loss uses role-only citizen plus a permanent private no-recruitment marker. Obvious dead/self/known-teammate recipient selections are corrected before commitment without disclosing hidden eligibility. Manual charges are notes, not executable abilities. These are application guards and recording instructions, not extra publisher rules.`,
+    accessedAt: null,
+  },
+  {
+    id: 'MPN10-12',
+    title: 'Mafia Play: Negotiator chooses the recipient after Boss exits',
+    url: null,
+    locator: `${authorityRecord}, NEG10-20261229-RECRUITMENT-AUTHORITY; owner answer received December 29, 2026: after Boss exits, Negotiator has final recruitment-recipient choice, including when ordinary Mafia remains. Others may advise; survivor agreement is not required for recruitment. This answer does not change the ordinary-shot agreement rule in MPN10-07. A living Boss approving the request remains the separate named source clause in MPN10-S1.`,
     accessedAt: null,
   },
   {
@@ -282,9 +289,9 @@ function makeNegotiation10Guide(mode: ArmorMode): ScenarioGuideV1 {
         'recruitment-gate',
         'فعال‌شدن تنها تلاش جذب',
         'Unlock the single recruitment attempt',
-        'تا زمانی که هیچ مافیایی خارج نشده، جذب فعال نیست؛ رسیدن به شب سوم یا بعدتر آن را باز نمی‌کند. پس از خروج دست‌کم یکی از سه مافیای آغازین، مذاکره‌کننده زنده با تلاش خرج‌نشده می‌تواند درخواست بدهد. تنها مافیای باقی‌مانده بودن او مانع نیست.\nتیم فقط یک تلاش در کل بازی دارد، موفق یا ناموفق. درخواست جذب جای تیر مشترک همان شب را می‌گیرد؛ شکست تیر را برنمی‌گرداند. تا وقتی درخواست ثبت نشده، گذشتن از جذب به‌معنای خرج‌کردن تلاش نیست. رئیس حاضر باید با درخواست موافق باشد.',
-        'Recruitment is locked while no Mafia has exited; reaching night three or later does not unlock it. After at least one of the three initial Mafia exits, a living Negotiator with an unused attempt may request it. Being the lone surviving Mafia is allowed.\nThe team has one attempt for the whole game, successful or failed. A request replaces that night’s joint shot; failure does not restore the shot. Passing without making a request does not spend the attempt. A present Boss must approve the request.',
-        ['MPN10-07', 'MPN10-08', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
+        'تا زمانی که هیچ مافیایی خارج نشده، جذب فعال نیست؛ رسیدن به شب سوم یا بعدتر آن را باز نمی‌کند. پس از خروج دست‌کم یکی از سه مافیای آغازین، مذاکره‌کننده زنده با تلاش خرج‌نشده می‌تواند درخواست بدهد. تنها مافیای باقی‌مانده بودن او مانع نیست.\nتیم فقط یک تلاش در کل بازی دارد، موفق یا ناموفق. درخواست جذب جای تیر مشترک همان شب را می‌گیرد؛ شکست تیر را برنمی‌گرداند. تا وقتی درخواست ثبت نشده، گذشتن از جذب به‌معنای خرج‌کردن تلاش نیست. رئیس حاضر باید با درخواست موافق باشد. پس از خروج رئیس، انتخاب نهایی گیرنده جذب با مذاکره‌کننده است، حتی اگر مافیای ساده هم مانده باشد؛ دیگران مشورت می‌دهند و توافق همه شرط جذب نیست. توافق بازمانده‌ها همچنان فقط برای تیر عادی لازم است.',
+        'Recruitment is locked while no Mafia has exited; reaching night three or later does not unlock it. After at least one of the three initial Mafia exits, a living Negotiator with an unused attempt may request it. Being the lone surviving Mafia is allowed.\nThe team has one attempt for the whole game, successful or failed. A request replaces that night’s joint shot; failure does not restore the shot. Passing without making a request does not spend the attempt. A present Boss must approve the request. After Boss exits, Negotiator has final recipient choice even when ordinary Mafia remains; others may advise, but recruitment does not require survivor agreement. The agreement rule still applies to the ordinary team shot.',
+        ['MPN10-07', 'MPN10-08', 'MPN10-12', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
       ),
       section(
         'recruitment-protocol',
@@ -292,7 +299,7 @@ function makeNegotiation10Guide(mode: ArmorMode): ScenarioGuideV1 {
         'Announce request and result without names',
         'قبل از قطعی‌کردن درخواست، انتخاب آشکارا مرده، خود مذاکره‌کننده یا هم‌تیمی شناخته‌شده را تصحیح کنید؛ این اصلاح، اجازه آزمودن پنهانی نقش هدف نیست. با ثبت درخواست معتبر، به همه بگویید جذب انجام می‌شود و تلاش را خرج‌شده ثبت کنید. پس از انتخاب گیرنده و بستن چشم مافیا، گرداننده روال بی‌صدای نوشتاری یا علامت خصوصی را اجرا می‌کند. شهروند ساده یا زره‌پوشی که زره روزش علنی نیفتاده، قابل جذب است؛ شهروند نقش‌دار و فرد با سابقه افتادن علنی زره روز جذب نمی‌شود.\nتبدیل موفق قطعی است و گیرنده حق رد ندارد. فقط گیرنده موفق خصوصی باخبر می‌شود؛ هدف ناموفق اطلاع خصوصی نمی‌گیرد. درخواست و سپس موفقیت یا شکست را عمومی اعلام کنید، اما نام هدف یا مذاکره‌کننده را نگویید. خبرنگار از همین درخواست، حتی ناموفق، فعال می‌شود.',
         'Before committing the request, correct an obviously dead recipient, Negotiator themself or a known teammate; this guard is not a way to probe a recipient’s hidden role. On a valid request, tell everyone recruitment is taking place and mark the attempt spent. After recipient selection and Mafia closing their eyes, use the moderator’s quiet written or private-signal procedure. Ordinary Town and Armored without public day-armor loss can be recruited; powered Town and anyone with recorded public day-armor loss cannot.\nSuccessful conversion is compulsory; the recipient cannot refuse. Privately notify only a successful recipient, with no private notice to a failed target. Publicly announce the request and then success or failure, without target or Negotiator names. Reporter activates from this request even if it fails.',
-        ['MPN10-05', 'MPN10-08', 'MPN10-11', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
+        ['MPN10-05', 'MPN10-08', 'MPN10-11', 'MPN10-12', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
       ),
       section(
         'conversion',
@@ -344,9 +351,9 @@ function makeNegotiation10Guide(mode: ArmorMode): ScenarioGuideV1 {
         'examples-recruitment',
         'مثال‌های جذب و پاسخ خصوصی',
         'Worked recruitment and private-result cases',
-        'مثال ۷: یک مافیا قبلاً خارج شده، تلاش سالم است و تیم پزشک را هدف می‌گیرد. جذب شکست می‌خورد؛ تلاش خرج شده، تیر مشترک نداریم و خبرنگار از همین شب فعال است. پرسیدن همان هدف ناموفق پاسخ منفی دارد.\nمثال ۸: شهروند ساده با موفقیت جذب می‌شود و کارآگاه و خبرنگار همان شب او را می‌پرسند؛ هر دو مثبت‌اند. تک‌تیرانداز هم او را می‌زند و پزشک نجاتش می‌دهد؛ جذب باقی است و او زنده، مافیای ساده و از شب بعد هم‌تیمی‌ها را می‌شناسد.\nمثال ۹: در حالت یک‌بار، زره شب خصوصی قبلاً خرج شده ولی زره روز سالم است؛ جذب او موفق است. همان شب هیچ زرهی نگه نمی‌دارد؛ تیر نجات‌نیافته تک‌تیرانداز می‌تواند او را خارج کند. مرگ همان‌شب، پاسخ مثبتِ ثبت‌شده کارآگاه یا خبرنگار را لغو نمی‌کند.',
-        'Case 7: one Mafia has previously exited, the attempt is unused and Mafia choose Doctor. Recruitment fails; the attempt is spent, the joint shot is absent and Reporter activates that night. Querying the failed recipient gives negative.\nCase 8: ordinary Town is successfully recruited and Detective and Reporter both query that player that night; both are positive. Sniper also fires and Doctor saves the recruit. Conversion remains; the surviving ordinary Mafia recognizes teammates from the following night.\nCase 9: in once-only mode the private night charge was spent but day armor is intact, so recruitment succeeds. The recruit retains no armor that night; an unsaved Sniper shot can kill them. Same-night death does not cancel a recorded positive Detective or Reporter answer.',
-        ['MPN10-03', 'MPN10-05', 'MPN10-06', 'MPN10-08', 'MPN10-09', 'MPN10-S1', 'MPN10-S2'],
+        'مثال ۷: رئیس قبلاً خارج شده و تلاش سالم است. مافیای ساده فرد دیگری را پیشنهاد می‌دهد، اما مذاکره‌کننده پزشک را هدف نهایی می‌گذارد؛ این انتخاب برای جذب نیاز به توافق ندارد. جذب شکست می‌خورد؛ تلاش خرج شده، تیر مشترک نداریم و خبرنگار از همین شب فعال است. پرسیدن همان هدف ناموفق پاسخ منفی دارد.\nمثال ۸: شهروند ساده با موفقیت جذب می‌شود و کارآگاه و خبرنگار همان شب او را می‌پرسند؛ هر دو مثبت‌اند. تک‌تیرانداز هم او را می‌زند و پزشک نجاتش می‌دهد؛ جذب باقی است و او زنده، مافیای ساده و از شب بعد هم‌تیمی‌ها را می‌شناسد.\nمثال ۹: در حالت یک‌بار، زره شب خصوصی قبلاً خرج شده ولی زره روز سالم است؛ جذب او موفق است. همان شب هیچ زرهی نگه نمی‌دارد؛ تیر نجات‌نیافته تک‌تیرانداز می‌تواند او را خارج کند. مرگ همان‌شب، پاسخ مثبتِ ثبت‌شده کارآگاه یا خبرنگار را لغو نمی‌کند.',
+        'Case 7: Boss has exited and the attempt is unused. Ordinary Mafia suggests someone else, but Negotiator makes Doctor the final recipient; this recruitment choice needs no agreement. Recruitment fails; the attempt is spent, the joint shot is absent and Reporter activates that night. Querying the failed recipient gives negative.\nCase 8: ordinary Town is successfully recruited and Detective and Reporter both query that player that night; both are positive. Sniper also fires and Doctor saves the recruit. Conversion remains; the surviving ordinary Mafia recognizes teammates from the following night.\nCase 9: in once-only mode the private night charge was spent but day armor is intact, so recruitment succeeds. The recruit retains no armor that night; an unsaved Sniper shot can kill them. Same-night death does not cancel a recorded positive Detective or Reporter answer.',
+        ['MPN10-03', 'MPN10-05', 'MPN10-06', 'MPN10-08', 'MPN10-09', 'MPN10-12', 'MPN10-S1', 'MPN10-S2'],
       ),
       section(
         'examples-outcomes',
@@ -399,7 +406,7 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
     engineContract: '1.0.0',
     id: once ? 'mafia-play-negotiation10-once' : 'mafia-play-negotiation10-unlimited',
     familyId: 'mafia-play-negotiation10',
-    version: '0.1.0',
+    version: '1.0.0',
     name: {
       fa: once ? 'مذاکره ۱۰نفره؛ زره شب یک‌بار' : 'مذاکره ۱۰نفره؛ زره شب نامحدود',
       en: once ? 'Negotiation10: once-only night armor' : 'Negotiation10: unlimited night armor',
@@ -430,9 +437,9 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
         'mafia',
         'boss',
         1,
-        'تصمیم نهایی یک تیر مشترک با توست: یک زنده حتی خود یا هم‌تیمی، یا گذشتن. درخواست جذب با موافقت تو جای تیر آن شب را می‌گیرد. کارآگاه همیشه تو را منفی می‌بیند. در این ترکیب شات عادی مافیا و تیر تک‌تیرانداز روی تو بی‌اثرند؛ خروجت با رأی است. پس از خروج فقط تیمت گفته می‌شود.',
-        'You decide the one joint shot at any living player, including self or a teammate, or pass. An approved recruitment request replaces that night’s shot. Detective always sees you negative. Neither the ordinary Mafia shot nor Sniper removes you in this deck; voting is your exit route. An ordinary exit reveals only your team.',
-        ['MPN10-07', 'MPN10-08', 'MPN10-10', 'MPN10-S1', 'MPN10-S7'],
+        'تصمیم نهایی یک تیر مشترک با توست: یک زنده حتی خود یا هم‌تیمی، یا گذشتن. درخواست جذب با موافقت تو جای تیر آن شب را می‌گیرد؛ پس از خروج تو، انتخاب نهایی گیرنده با مذاکره‌کننده است. کارآگاه همیشه تو را منفی می‌بیند. در این ترکیب شات عادی مافیا و تیر تک‌تیرانداز روی تو بی‌اثرند؛ خروجت با رأی است. پس از خروج فقط تیمت گفته می‌شود.',
+        'You decide the one joint shot at any living player, including self or a teammate, or pass. An approved recruitment request replaces that night’s shot; after you exit, Negotiator has final recipient choice. Detective always sees you negative. Neither the ordinary Mafia shot nor Sniper removes you in this deck; voting is your exit route. An ordinary exit reveals only your team.',
+        ['MPN10-07', 'MPN10-08', 'MPN10-10', 'MPN10-12', 'MPN10-S1', 'MPN10-S7'],
       ),
       role(
         'negotiator',
@@ -441,9 +448,9 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
         'mafia',
         'negotiator',
         1,
-        'پس از خروج دست‌کم یک مافیا، حتی وقتی تنها مانده‌ای، یک تلاش جذب برای کل تیم دارید. درخواست با رضایت رئیس حاضر و به‌جای تیر مشترک است؛ شکست هم تلاش و تیر آن شب را برنمی‌گرداند. شهروند ساده و زره‌پوشِ بدون افتادن علنی زره روز قابل جذب‌اند. جذب موفق همان شب قطعی به مافیای ساده است؛ شناسایی تیم از شب بعد. انتخاب و نامت عمومی نشود.',
-        'After at least one Mafia exits, even when alone, the team has one recruitment attempt. A present Boss must approve; a request replaces the joint shot and failure restores neither attempt nor shot. Ordinary Town and Armored without public day-armor loss are recruitable. Success is compulsory ordinary-Mafia conversion that night, with team recognition from the following night. Keep your name and target private.',
-        ['MPN10-05', 'MPN10-08', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
+        'پس از خروج دست‌کم یک مافیا، حتی وقتی تنها مانده‌ای، یک تلاش جذب برای کل تیم دارید. درخواست با رضایت رئیس حاضر و به‌جای تیر مشترک است؛ شکست هم تلاش و تیر آن شب را برنمی‌گرداند. پس از خروج رئیس، انتخاب نهایی گیرنده با خودت است، حتی با حضور مافیای ساده؛ دیگران مشورت می‌دهند و توافق همه لازم نیست. شهروند ساده و زره‌پوشِ بدون افتادن علنی زره روز قابل جذب‌اند. جذب موفق همان شب قطعی به مافیای ساده است؛ شناسایی تیم از شب بعد. انتخاب و نامت عمومی نشود.',
+        'After at least one Mafia exits, even when alone, the team has one recruitment attempt. A present Boss must approve; a request replaces the joint shot and failure restores neither attempt nor shot. After Boss exits, you have final recipient choice even when ordinary Mafia remains; others may advise, without requiring agreement. Ordinary Town and Armored without public day-armor loss are recruitable. Success is compulsory ordinary-Mafia conversion that night, with team recognition from the following night. Keep your name and target private.',
+        ['MPN10-05', 'MPN10-08', 'MPN10-12', 'MPN10-S1', 'MPN10-S2', 'MPN10-S3'],
       ),
       role(
         'mafia',
@@ -452,9 +459,9 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
         'mafia',
         'mafia',
         1,
-        'شب با تیم بیدار شو و برای تنها تیر مشترک پیشنهاد بده؛ تصمیم با رئیس است. پس از رئیس، بازمانده‌ها باید توافق کنند و بدون توافق شاتی نداریم. تیر جدا یا قدرت جذب نداری. اگر با جذب این نقش را گرفتی، از همان شب مافیا هستی و زره یا قدرت پیشین نداری؛ تیم را از شب بعد می‌شناسی. کارآگاه مثبت و خبرنگار فقط در صورت جذب مثبت می‌بیند.',
-        'Wake with the team and suggest the one joint shot; Boss decides. After Boss exits, survivors must agree or take no shot. You have no separate shot or recruitment power. If recruited into this role, you are Mafia that night without prior armor or powers and recognize the team from the following night. Detective sees positive; Reporter sees positive only for a recruit.',
-        ['MPN10-07', 'MPN10-08', 'MPN10-09', 'MPN10-S1'],
+        'شب با تیم بیدار شو و برای تنها تیر مشترک پیشنهاد بده؛ تصمیم با رئیس است. پس از رئیس، بازمانده‌ها برای تیر عادی باید توافق کنند و بدون توافق شاتی نداریم. برای گیرنده جذب می‌توانی مشورت بدهی، اما پس از خروج رئیس انتخاب نهایی با مذاکره‌کننده است و به توافق تو نیاز ندارد. تیر جدا یا قدرت جذب نداری. اگر با جذب این نقش را گرفتی، از همان شب مافیا هستی و زره یا قدرت پیشین نداری؛ تیم را از شب بعد می‌شناسی. کارآگاه مثبت و خبرنگار فقط در صورت جذب مثبت می‌بیند.',
+        'Wake with the team and suggest the one joint shot; Boss decides. After Boss exits, survivors must agree on an ordinary shot or take none. You may advise on a recruitment recipient, but after Boss exits Negotiator decides without needing your agreement. You have no separate shot or recruitment power. If recruited into this role, you are Mafia that night without prior armor or powers and recognize the team from the following night. Detective sees positive; Reporter sees positive only for a recruit.',
+        ['MPN10-07', 'MPN10-08', 'MPN10-09', 'MPN10-12', 'MPN10-S1'],
       ),
       role(
         'doctor',
@@ -463,7 +470,7 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
         'town',
         'doctor',
         1,
-        'با دست‌کم ۸ زنده در ابتدای شب، حداکثر دو زنده متفاوت؛ با ۷ یا کمتر حداکثر یک زنده از هر تیم را نجات بده یا بگذر. دو انتخاب خود در کل بازی داری که حتی بدون تیر خرج می‌شوند؛ تکرار هدف در شب بعد مجاز است. نجات همه تیرهای عادی همان شب به هدف را می‌گیرد، با مرگ همان‌شب تو باطل نمی‌شود و پیش از زره حساب می‌شود. جریمه شهروندزدن تک‌تیرانداز را نمی‌گیرد.',
+        'با دست‌کم ۸ زنده در ابتدای شب، حداکثر دو زنده متفاوت؛ با ۷ یا کمتر، حداکثر یک زنده در مجموع را نجات بده یا بگذر. هدف می‌تواند از هر تیم باشد. دو انتخاب خود در کل بازی داری که حتی بدون تیر خرج می‌شوند؛ تکرار هدف در شب بعد مجاز است. نجات همه تیرهای عادی همان شب به هدف را می‌گیرد، با مرگ همان‌شب تو باطل نمی‌شود و پیش از زره حساب می‌شود. جریمه شهروندزدن تک‌تیرانداز را نمی‌گیرد.',
         'At night start, 8 or more living allows up to two distinct living targets; 7 or fewer allows one. Choose any team or pass. Two self-choices are available for the whole game and spend even without a shot; later nights may repeat targets. Rescue stops every ordinary shot to each target that night, survives your same-night death and precedes armor. It does not stop Sniper’s Town-target penalty.',
         ['MPN10-03', 'MPN10-05', 'MPN10-06'],
       ),
@@ -619,7 +626,7 @@ function makeNegotiation10(mode: ArmorMode): ScenarioDefinition {
       kind: 'adaptation',
       declaredRulesStatus: 'guide',
       sources: mafiaPlayNegotiation10Sources,
-      unresolved: ['Post-Boss recruitment target authority awaits the actual owner answer.'],
+      unresolved: [],
     },
     guide: makeNegotiation10Guide(mode),
   };

@@ -1,0 +1,26 @@
+{
+  "format": "mafia-play-owner-table-decisions",
+  "version": 1,
+  "receivedDate": "2026-12-29",
+  "timeZone": "America/Los_Angeles",
+  "scope": "The owner's fixed ten-card Negotiation table, both night-armor variants. This additive answer closes recruitment-target authority after Boss exits; it does not certify other publisher editions.",
+  "priorDecisionPacket": "research/decisions/negotiation10-table-2026-12-29.json",
+  "priorDecisionPacketSha256": "dc0230dfbe3bf377be1cfd56deac059a90aef11559244b55c16324dbb653bef5",
+  "questionLanguageContext": "The preceding question asked who has final recruitment-target choice after Boss exits, Negotiator or surviving-Mafia agreement. The exact received Persian answer is retained below; English clauses describe only that selected rule.",
+  "decisions": [
+    {
+      "id": "NEG10-20261229-RECRUITMENT-AUTHORITY",
+      "answerFa": "بعد از خروج رئیس، انتخاب نهایی هدف جذب با خود مذاکره‌کننده باشه.",
+      "accepted": true,
+      "clauses": {
+        "recruitmentTargetAuthorityAfterBossExit": "negotiator-final-choice",
+        "survivingMafiaAgreementRequiredForRecruitmentTarget": false
+      },
+      "implementationContext": "Other surviving Mafia may discuss the target, but cannot require agreement or veto Negotiator's final recruitment choice. Existing living-Boss approval of a request is a named source clause, not newly attributed to this answer. The separate ordinary-shot agreement rule and all prior attempt, eligibility, conversion, armor, protection, death, disclosure, ballot and outcome choices remain unchanged."
+    }
+  ],
+  "priorAcceptedRecordsRewritten": false,
+  "historicalQuestionStatesChanged": false,
+  "publisherEquivalenceClaimed": false,
+  "automaticExecutionClaimed": false
+}

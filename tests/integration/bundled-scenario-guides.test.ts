@@ -5,10 +5,16 @@ import { oneNightBaseGuideEntry } from '../../src/data/guides/one-night-base-gui
 import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-reference';
 import { negotiationSourceReferenceEntry } from '../../src/data/guides/negotiation-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
+import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
+import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../src/data/scenarios/mafia-play-jester6';
 import { mafiaPlayDadestan10 } from '../../src/data/scenarios/mafia-play-dadestan10';
+import {
+  mafiaPlayNegotiation10Once,
+  mafiaPlayNegotiation10Unlimited,
+} from '../../src/data/scenarios/mafia-play-negotiation10';
 import { BundledScenarioGuides } from '../../src/features/BundledScenarioGuides';
 import { ScenarioGuideContent } from '../../src/features/ScenarioGuideContent';
 import { Button } from '../../src/ui/components';
@@ -35,6 +41,9 @@ function text(value: ReactNode): string {
   if (typeof value === 'string' || typeof value === 'number') return String(value);
   if (Array.isArray(value)) return value.map(text).join(' ');
   return isValidElement<Props>(value) ? text(value.props.children) : '';
+}
+function relatedActions(value: ReactNode) {
+  return elements(value).find((node) => node.props.className === 'guide-related-actions');
 }
 function mount() {
   const navigate = vi.fn();
@@ -64,22 +73,86 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
-  it('opens the Negotiation reference in both languages without offering game setup', () => {
+  it('retains thirteen known choices in their support groups while allowing more source references', () => {
+    const view = mount();
+    const options = elements(view.runner.value).filter(
+      (node) => node.props.className === 'guide-choice-options',
+    );
+    expect(options).toHaveLength(3);
+    const groups = options.map((group) =>
+      elements(group.props.children)
+        .filter((node) => node.type === Button)
+        .map(text),
+    );
+    const previousManual = [
+      plotkinWerewolfBase,
+      looneyWerewolfBase,
+      mafiaPersianRussianBase,
+      mafiaPlayClassic10,
+      mafiaPlayJester6Night,
+      mafiaPlayJester6AnyVote,
+      mafiaPlayDadestan10,
+    ];
+    const expected = [
+      [...previousManual, mafiaPlayNegotiation10Once, mafiaPlayNegotiation10Unlimited].map(
+        (profile) => profile.name.en,
+      ),
+      [oneNightStarterGuideEntry.guide.title.en, oneNightBaseGuideEntry.guide.title.en],
+      [rofaghaCapoReferenceEntry.guide.title.en, negotiationSourceReferenceEntry.guide.title.en],
+    ];
+    expect(expected.map((group) => group.length)).toEqual([9, 2, 2]);
+    for (const [index, names] of expected.entries())
+      for (const name of names) {
+        expect(groups[index]!.filter((value) => value === name)).toHaveLength(1);
+        expect(groups.filter((_group, other) => other !== index).flat()).not.toContain(name);
+      }
+    const known = new Set(expected.flat());
+    expect(known.size).toBe(13);
+    expect(groups.flat().filter((name) => known.has(name))).toHaveLength(13);
+  });
+
+  it('opens the source comparison and routes both related Negotiation tables in both languages', () => {
     const view = mount();
     view.choose(negotiationSourceReferenceEntry.guide.title.en);
     expect(view.content().props.guide).toBe(negotiationSourceReferenceEntry.guide);
     expect(text(view.runner.value)).toContain('Negotiation source reference');
+    expect(text(view.runner.value)).toContain('choose a Mafia Play ten-player table');
     expect(text(view.runner.value)).not.toContain('Set up a game');
     expect(text(view.runner.value)).not.toContain('day-one procedure');
     const markup = renderGuide(view.content().props);
     expect(markup).toContain('convert tonight, recognize next night');
     expect(markup).toContain('two-living-Mafia requirement');
+    const actions = relatedActions(view.runner.value)!;
+    expect(actions.props['aria-label']).toBe('Set up Negotiation');
+    const buttons = elements(actions.props.children).filter((node) => node.type === Button);
+    expect(buttons.map(text)).toEqual([
+      mafiaPlayNegotiation10Once.name.en,
+      mafiaPlayNegotiation10Unlimited.name.en,
+    ]);
+    for (const button of buttons) button.props.onClick();
+    expect(view.navigate.mock.calls).toEqual([
+      ['/new?scenario=mafia-play-negotiation10-once%401.0.0'],
+      ['/new?scenario=mafia-play-negotiation10-unlimited%401.0.0'],
+    ]);
     locale.language = 'fa';
     view.runner.render();
     expect(view.content().props.guide).toBe(negotiationSourceReferenceEntry.guide);
     expect(text(view.runner.value)).toContain('مرجع مذاکره');
+    expect(text(view.runner.value)).toContain('یکی از دو نسخه ده‌نفره مافیابازی');
     expect(text(view.runner.value)).not.toContain('آماده‌سازی بازی');
-    expect(view.navigate).not.toHaveBeenCalled();
+    const translatedActions = relatedActions(view.runner.value)!;
+    expect(translatedActions.props['aria-label']).toBe('آماده‌سازی مذاکره');
+    const translated = elements(translatedActions.props.children).filter((node) => node.type === Button);
+    expect(translated.map(text)).toEqual([
+      mafiaPlayNegotiation10Once.name.fa,
+      mafiaPlayNegotiation10Unlimited.name.fa,
+    ]);
+    view.navigate.mockClear();
+    for (const button of translated) button.props.onClick();
+    expect(view.navigate.mock.calls).toEqual([
+      ['/new?scenario=mafia-play-negotiation10-once%401.0.0'],
+      ['/new?scenario=mafia-play-negotiation10-unlimited%401.0.0'],
+    ]);
   });
   it('offers the Dadsetan table guide and retains its explicit choices in both languages', () => {
     const view = mount();
@@ -97,6 +170,45 @@ describe('bundled guide choices', () => {
     expect(text(selected)).toBe(mafiaPlayDadestan10.name.fa);
     expect(text(view.runner.value)).toContain('آماده‌سازی بازی');
   });
+
+  it.each([
+    {
+      mode: 'once',
+      profile: mafiaPlayNegotiation10Once,
+      route: '/new?scenario=mafia-play-negotiation10-once%401.0.0',
+    },
+    {
+      mode: 'unlimited',
+      profile: mafiaPlayNegotiation10Unlimited,
+      route: '/new?scenario=mafia-play-negotiation10-unlimited%401.0.0',
+    },
+  ])(
+    'offers the $mode Negotiation guide and exact setup route across language changes',
+    ({ profile, route }) => {
+      const view = mount();
+      view.choose(profile.name.en);
+      expect(view.content().props.guide).toBe(profile.guide);
+      expect(view.content().props.sources).toBe(profile.provenance.sources);
+      expect(view.content().props.guide.sections).toHaveLength(24);
+      expect(text(view.runner.value)).toContain('Manual moderation');
+      expect(relatedActions(view.runner.value)).toBeUndefined();
+      elements(view.runner.value)
+        .find((node) => node.type === Button && text(node) === 'Set up a game')!
+        .props.onClick();
+      expect(view.navigate).toHaveBeenCalledExactlyOnceWith(route);
+      locale.language = 'fa';
+      view.runner.render();
+      expect(view.content().props.guide).toBe(profile.guide);
+      const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
+      expect(selected).toHaveLength(1);
+      expect(text(selected[0])).toBe(profile.name.fa);
+      view.navigate.mockClear();
+      elements(view.runner.value)
+        .find((node) => node.type === Button && text(node) === 'آماده‌سازی بازی')!
+        .props.onClick();
+      expect(view.navigate).toHaveBeenCalledExactlyOnceWith(route);
+    },
+  );
 
   it('keeps the two Jester guides distinct while switching variants and language', () => {
     const view = mount();
@@ -139,12 +251,14 @@ describe('bundled guide choices', () => {
     expect(text(view.runner.value)).not.toContain('Set up a game');
     expect(text(view.runner.value)).not.toContain('three center cards');
     expect(text(view.runner.value)).not.toContain('Manual moderation');
+    expect(relatedActions(view.runner.value)).toBeUndefined();
     expect(view.navigate).not.toHaveBeenCalled();
     locale.language = 'fa';
     view.runner.render();
     expect(view.content().props.guide).toBe(rofaghaCapoReferenceEntry.guide);
     expect(text(view.runner.value)).toContain('مرجع نقش‌ها و روز اول');
     expect(text(view.runner.value)).toContain('قواعد نامشخص رای‌گیری، شب و پایان بازی');
+    expect(relatedActions(view.runner.value)).toBeUndefined();
     const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
     expect(selected).toHaveLength(1);
     expect(text(selected[0])).toBe(rofaghaCapoReferenceEntry.guide.title.fa);
@@ -176,6 +290,7 @@ describe('bundled guide choices', () => {
     expect(text(view.runner.value)).toContain('Physical-card play');
     expect(text(view.runner.value)).toContain('three center cards');
     expect(text(view.runner.value)).not.toContain('Set up a game');
+    expect(relatedActions(view.runner.value)).toBeUndefined();
     expect(view.navigate).not.toHaveBeenCalled();
     const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
     expect(selected).toHaveLength(1);
@@ -203,6 +318,8 @@ describe('bundled guide choices', () => {
     expect(view.content().props.guide).toBe(oneNightStarterGuideEntry.guide);
     expect(view.content().props.guide.sections).toHaveLength(22);
     expect(view.content().props.sources).toBe(oneNightStarterGuideEntry.sources);
+    expect(text(view.runner.value)).not.toContain('Set up a game');
+    expect(relatedActions(view.runner.value)).toBeUndefined();
     expect(view.navigate).not.toHaveBeenCalled();
   });
 });

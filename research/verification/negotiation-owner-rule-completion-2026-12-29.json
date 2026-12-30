@@ -1,0 +1,83 @@
+{
+  "format": "mafia-play-negotiation-owner-rule-completion/1",
+  "completedDate": "2026-12-29",
+  "timeZone": "America/Los_Angeles",
+  "scope": "The fixed ten-card Mafia Play owner table, with separate once-only and unlimited night armor. This closes only the selected owner-table rules, not other publisher editions, larger decks or full-release acceptance.",
+  "priorCoverage": {
+    "file": "research/verification/negotiation-owner-rule-closure-2026-12-29.json",
+    "sha256": "270d61d370ea29a8c742a87048a875c8a30909124b5df1ca5bbbdb201dd75b00",
+    "coveredAliases": 32
+  },
+  "authorityDecision": {
+    "file": "research/decisions/negotiation10-authority-2026-12-29.json",
+    "sha256": "2b004620172b4e054b3dcfd56447ee9237f7bd6c4eb23bf2e56d15ae0db27eee",
+    "decisionId": "NEG10-20261229-RECRUITMENT-AUTHORITY"
+  },
+  "completedAlias": {
+    "questionId": "NEG10-P3-03",
+    "replyAlias": "N3.3",
+    "originalAnswerNeeds": [
+      "Boss consent",
+      "Recruitment target authority and succession",
+      "No-agreement/proposal cost"
+    ],
+    "answerEn": "After Boss exits, Negotiator chooses the final recruitment recipient even when ordinary Mafia remains; survivor agreement is not required for this target. Ordinary-shot consensus is unchanged. All other parts of this alias retain the prior received/source rules."
+  },
+  "coveredQuestionIds": [
+    "NEG10-P1-01",
+    "NEG10-P1-02",
+    "NEG10-P1-03",
+    "NEG10-P1-04",
+    "NEG10-P1-05",
+    "NEG10-P1-06",
+    "NEG10-P1-07",
+    "NEG10-P1-08",
+    "NEG10-P2-01",
+    "NEG10-P2-02",
+    "NEG10-P2-03",
+    "NEG10-P2-04",
+    "NEG10-P2-05",
+    "NEG10-P2-06",
+    "NEG10-P2-07",
+    "NEG10-P2-08",
+    "NEG10-P2-09",
+    "NEG10-P2-10",
+    "NEG10-P3-01",
+    "NEG10-P3-02",
+    "NEG10-P3-03",
+    "NEG10-P3-04",
+    "NEG10-P3-05",
+    "NEG10-P3-06",
+    "NEG10-P3-07",
+    "NEG10-P3-08",
+    "NEG10-P3-09",
+    "NEG10-P3-10",
+    "NEG10-P3-11",
+    "NEG10-P3-12",
+    "NEG10-P3-13",
+    "NEG10-P3-14",
+    "NEG10-P3-15"
+  ],
+  "counts": {
+    "mappedAliases": 33,
+    "coveredAliasesForThisOwnerTable": 33,
+    "pendingOwnerClauses": 0
+  },
+  "definitions": [
+    {
+      "id": "mafia-play-negotiation10-once",
+      "version": "1.0.0",
+      "execution": "manual"
+    },
+    {
+      "id": "mafia-play-negotiation10-unlimited",
+      "version": "1.0.0",
+      "execution": "manual"
+    }
+  ],
+  "priorAcceptedRecordsRewritten": false,
+  "historicalQuestionStatesChanged": false,
+  "publisherEditionEquivalenceClaimed": false,
+  "automaticExecutionClaimed": false,
+  "physicalOrHumanAcceptanceClaimed": false
+}

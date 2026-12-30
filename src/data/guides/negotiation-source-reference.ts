@@ -6,7 +6,7 @@ export const negotiationSourceReferenceSources: readonly RuleSource[] = [
     title: 'Mafia Play: accepted ten-player Negotiation choices',
     url: null,
     locator:
-      'docs/negotiation10-table-decisions.md; research/decisions/negotiation10-table-2026-12-29.json. December 3 fixed deck and powers, plus three exact December 29 owner answers for armor, shared night policy and disclosure. Post-Boss recruitment target authority remains pending, separate from accepted shot consensus.',
+      'docs/negotiation10-table-decisions.md; research/decisions/negotiation10-table-2026-12-29.json. December 3 fixed deck and powers, plus three exact December 29 owner answers for armor, shared night policy and disclosure. The later additive target-authority answer has its own NREF-18 reference; the original three-card packet is preserved.',
     accessedAt: '2026-12-03',
   },
   {
@@ -137,6 +137,14 @@ export const negotiationSourceReferenceSources: readonly RuleSource[] = [
       'Whole role body and visible FAQ read in-session December 29, 2026. First vote-caused exit breaks armor without removal and reveals Armored; ordinary Town then has no night armor or recruitment. The linked scenario introduction instead describes two hits and last-life recruitment; the conflict is retained.',
     accessedAt: null,
   },
+  {
+    id: 'NREF-18',
+    title: 'Mafia Play: final recruitment choice after Boss exits',
+    url: null,
+    locator:
+      'research/decisions/negotiation10-authority-2026-12-29.json, NEG10-20261229-RECRUITMENT-AUTHORITY. Exact owner answer received December 29, 2026: Negotiator has final recruitment-target choice after Boss exits, including with another Mafia present. Ordinary-shot survivor agreement is unchanged. No publisher-equivalence claim.',
+    accessedAt: null,
+  },
 ];
 
 export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
@@ -213,10 +221,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Recruitment request and cost',
       },
       body: {
-        fa: 'در گرگینه و MDS، فرصت مذاکره یک تلاش در کل بازی است. پرسش‌های متداول گرگینه می‌گوید انتخاب شهروند نقش‌دار و شکست مذاکره فرصت را برنمی‌گرداند. متن نقش مذاکره‌کننده گرگینه، قابلیت را پس از خروج یک یا دو مافیا باز می‌کند. مافیا پرشین حضور مذاکره‌کننده و یک هم‌تیمی را شرط می‌گذارد، تایید رئیس را لازم می‌داند و پس از درخواست، شات همان شب را حذف می‌کند. شرط دو مافیای زنده آن متن، اجازه تنهاییِ پذیرفته‌شده میز مالک را عوض نمی‌کند. در نسخه یک‌تلاش، پس از شکست یا موفقیت تلاش دوم نداریم و مذاکره جای شات معمول همان تیم است.',
-        en: 'Gorgine and MDS grant one recruitment attempt for the whole game. Gorgine FAQ does not refund a failed powered-Town selection. Its linked Negotiator article unlocks the ability after one or two Mafia exits. Mafia Persian requires Negotiator plus one teammate, Boss approval and loss of the team shot after a request. Its two-living-Mafia requirement does not replace the accepted owner permission for lone recruitment. In the one-attempt version there is no second try after failure or success, and recruitment replaces that team ordinary shot.',
+        fa: 'در گرگینه و MDS، فرصت مذاکره یک تلاش در کل بازی است. پرسش‌های متداول گرگینه می‌گوید انتخاب شهروند نقش‌دار و شکست مذاکره فرصت را برنمی‌گرداند. متن نقش مذاکره‌کننده گرگینه، قابلیت را پس از خروج یک یا دو مافیا باز می‌کند. مافیا پرشین حضور مذاکره‌کننده و یک هم‌تیمی را شرط می‌گذارد، تایید رئیس را لازم می‌داند و پس از درخواست، شات همان شب را حذف می‌کند. شرط دو مافیای زنده آن متن، اجازه تنهاییِ پذیرفته‌شده میز مالک را عوض نمی‌کند. در نسخه یک‌تلاش، پس از شکست یا موفقیت تلاش دوم نداریم و مذاکره جای شات معمول همان تیم است.\nپاسخ تازه مالک برای هر دو نسخه ده‌نفره روشن است: پس از خروج رئیس، انتخاب نهایی هدف جذب با مذاکره‌کننده است، حتی اگر مافیای ساده هم مانده باشد. نظر دیگران حق وتو ایجاد نمی‌کند. قانون توافق بازمانده‌ها همچنان برای شات عادی است.',
+        en: 'Gorgine and MDS grant one recruitment attempt for the whole game. Gorgine FAQ does not refund a failed powered-Town selection. Its linked Negotiator article unlocks the ability after one or two Mafia exits. Mafia Persian requires Negotiator plus one teammate, Boss approval and loss of the team shot after a request. Its two-living-Mafia requirement does not replace the accepted owner permission for lone recruitment. In the one-attempt version there is no second try after failure or success, and recruitment replaces that team ordinary shot.\nThe new owner answer fixes both ten-player variants: after Boss exits, Negotiator has final recipient choice even with ordinary Mafia remaining. Advice does not create a veto. Survivor agreement still governs the ordinary shot.',
       },
-      ruleRefs: ['NREF-01', 'NREF-04', 'NREF-10', 'NREF-11', 'NREF-13'],
+      ruleRefs: ['NREF-01', 'NREF-04', 'NREF-10', 'NREF-11', 'NREF-13', 'NREF-18'],
     },
     {
       id: 'conversion-and-recognition',
@@ -417,10 +425,10 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
         en: 'Using the reference in a full session',
       },
       body: {
-        fa: 'پاسخ تازه مالک، زره یک‌بار، تقدم نجات، لحظه شمارش سهم پزشک، مرگ عامل، جواب خصوصی، هدف‌های شب، ردنشدن جذب و افشا را برای میز ده‌نفره روشن کرده است. اختیار انتخاب هدف جذب پس از خروج رئیس هنوز یک سؤال اجرایی باز است؛ قانون توافقِ شات جواب آن نیست. این مرجع برای مقایسه بندهاست و دک بزرگ‌تر یا اجرای کامل همه نسخه‌ها را تأیید نمی‌کند. در بازی ذخیره‌شده، راهنمای همان تعریف و انتخاب زره ملاک است.',
-        en: 'The new owner answers settle once-only armor, rescue priority, Doctor count timing, actor death, private results, night targets, compulsory recruitment and disclosure for the ten-player table. Recruitment-target authority after Boss exits remains one open procedure question; shot consensus does not answer it. This reference compares clauses and certifies neither larger decks nor every full publisher edition. A saved game uses its own pinned definition, guide and armor choice.',
+        fa: 'قواعد میز ده‌نفره مافیابازی اکنون برای هر دو انتخاب زره شب کامل ثبت شده‌اند. پس از خروج رئیس، مذاکره‌کننده هدف نهایی جذب را تعیین می‌کند؛ توافق شات عادی جداست. برای بازی، نسخه زره شب یک‌بار یا نامحدود را از سناریوهای بازی انتخاب کن و راهنمای همان تعریف را دنبال کن. این مرجع برای مقایسه منابع می‌ماند و دک بزرگ‌تر یا همه اجراهای ناشران را تأیید نمی‌کند. راهنما و انتخاب زره بازی ذخیره‌شده ثابت می‌مانند. قواعد مرگ عامل و زره یک‌بار در راهنمای همان نسخه قرار دارند.',
+        en: 'The Mafia Play ten-player table is now fully recorded for both night-armor choices. After Boss exits, Negotiator chooses the final recruitment recipient; ordinary-shot agreement is separate. To play, select the once-only or unlimited night-armor definition from Game scenarios and follow its guide. This reference remains a source comparison and certifies neither larger decks nor every publisher edition. A saved game keeps its pinned guide and armor choice. Actor death and once-only armor use follow that definition’s instructions.',
       },
-      ruleRefs: ['NREF-01', 'NREF-04', 'NREF-09', 'NREF-14'],
+      ruleRefs: ['NREF-01', 'NREF-04', 'NREF-09', 'NREF-14', 'NREF-18'],
     },
     {
       id: 'source-scope',
@@ -452,7 +460,7 @@ export const negotiationSourceReferenceGuide: ScenarioGuideV1 = {
 export const negotiationSourceReferenceEntry = {
   id: 'negotiation-source-reference',
   scenarioId: 'fa_negotiation',
-  version: 'sources-2026-12-29-reference-2',
+  version: 'sources-2026-12-29-reference-3',
   support: 'source-reference',
   scope: {
     fa: 'مرجع جذب، ترتیب شب و استعلام‌ها با مثال‌های محدود و نام نسخه.',

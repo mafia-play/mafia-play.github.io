@@ -2,6 +2,10 @@
 
 This log preserves actual development checkpoints. Earlier counts, gaps and browser observations are historical. Current published reviewed source is `f478587`, artifact `5acc896`, build `005069df482305d58d28`, deployed December 29, 2026. Later documentation commits do not change that runtime.
 
+## Negotiation owner-table activation, December 29, 2026
+
+The received authority answer closes the remaining alias without changing the earlier three-card packet or 32-of-33 evidence. Both ten-player night-armor variants are registered as manual version 1.0.0 definitions, with exact decks, pinned bilingual guides and no executable power/ballot/win claims. The comparison reference links directly to both setup paths. One additive Q38 review raises history to 411 while retaining the original states. The [activation checkpoint](../quality/negotiation-activation-2026-12-29.md) records 148 passing focused tests and TypeScript, including named choices, variant-change review, encrypted Backup and replay. Production browser/offline checks and publication remain subsequent work at this checkpoint.
+
 ## Negotiation follow-up verified publication, December 29, 2026
 
 Manual Pages run `52608914203` published the prepared source `f478587` artifact `5acc896`. All 61 HTTPS sizes/hashes match. Ordinary client closing/reopening activated the new entry without Reset. All seventeen prior visible collection labels remained; a fresh synthetic encrypted-v2 restore added an eighteenth and replayed twelve events before/after HTTPS reload. The new combined preview, private/public boundary, both reference languages, six pass-eight answers and 58-file readiness passed. Actions is disabled again, with no build/test CI. The [live receipt](../quality/negotiation-live-2026-12-29.md) retains actual scope, label-check limits and incomplete full-release gates. The two unregistered drafts remain unavailable for setup pending the actual authority answer.

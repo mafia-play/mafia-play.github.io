@@ -5,6 +5,10 @@ import { mafiaPersianRussianBase } from '../../data/scenarios/mafia-persian-russ
 import { mafiaPlayClassic10 } from '../../data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../data/scenarios/mafia-play-jester6';
 import { mafiaPlayDadestan10 } from '../../data/scenarios/mafia-play-dadestan10';
+import {
+  mafiaPlayNegotiation10Once,
+  mafiaPlayNegotiation10Unlimited,
+} from '../../data/scenarios/mafia-play-negotiation10';
 import type { ScenarioDefinition } from '../../domain/types';
 import { scenarioKey } from './packages';
 
@@ -18,6 +22,8 @@ export const projectScenarios: readonly ScenarioDefinition[] = [
   mafiaPlayJester6Night,
   mafiaPlayJester6AnyVote,
   mafiaPlayDadestan10,
+  mafiaPlayNegotiation10Once,
+  mafiaPlayNegotiation10Unlimited,
 ];
 const legacyProjectScenarios: readonly ScenarioDefinition[] = [workshopScenario];
 export const projectBuilderId = (s: ScenarioDefinition) => `project:${scenarioKey(s)}`;

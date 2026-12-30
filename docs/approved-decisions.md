@@ -30,6 +30,8 @@ On 2026-12-02, the user requested practical language for real use instead of a t
 
 On December 29, 2026, the owner replaced the large response-batch approach with source-first work using agents. Research transcripts, rulebooks, creator clarifications and relevant played examples before asking the owner another question. This changes execution order, not product scope, cost, accepted rules or release commitments. A genuine unresolved table/edition choice still needs an answer; a source gap is not permission to invent one.
 
+The owner's final ten-player Negotiation answer assigns recruitment-recipient choice to Negotiator after Boss exits, including when ordinary Mafia remains. Surviving-Mafia agreement still applies separately to the ordinary team shot. Both pinned armor variants may now be completed and registered as manual scenarios. The [exact additive answer](../research/decisions/negotiation10-authority-2026-12-29.json) preserves the earlier three-card packet and closes the last owner-table alias; this does not certify another publisher edition or waive verification before publishing.
+
 ## Recovered baseline
 
 The earlier 30-page report and six-sheet version-zero workbook were recovered. Stable identifiers, sizes and SHA-256 values are recorded in `research/baseline/provenance.json`. The sheet JSON files are readable extractions of those same records, without a claim that the rules are complete.

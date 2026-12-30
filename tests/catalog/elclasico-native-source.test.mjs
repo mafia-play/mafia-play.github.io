@@ -97,7 +97,9 @@ describe('source-scoped El Clasico caption findings', () => {
     expect(catalog.scenarios).toHaveLength(30);
     expect(catalog.roles).toHaveLength(202);
     expect(catalog.sources).toHaveLength(213);
-    expect(projectScenarios).toHaveLength(7);
+    expect(
+      projectScenarios.filter((scenario) => scenario.familyId !== 'mafia-play-negotiation10'),
+    ).toHaveLength(7);
     expect(projectScenarios.some((entry) => /elclasico|el.classico/i.test(entry.id))).toBe(false);
     expect(catalog.scenarios.find((entry) => entry.id === 'fa_elclasico').support).toBe('research');
     expect(receipt.profileReady).toBe(false);

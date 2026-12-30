@@ -44,8 +44,8 @@ const guides = [
       entry: negotiationSourceReferenceEntry,
       label: { fa: 'مرجع مذاکره', en: 'Negotiation source reference' },
       summary: {
-        fa: 'جذب، استعلام و ترتیب شب را با مثال و نام نسخه بخوان. انتخاب‌های ثبت‌شده مافیابازی از تفاوت منابع جدا هستند؛ برای اجرای کامل، برخوردهای نامشخص همان میز باید روشن شوند.',
-        en: 'Read recruitment, inquiries and night order through examples and named editions. Accepted Mafia Play choices stay separate from source differences; a full session also needs its remaining interaction rules.',
+        fa: 'برای بازی، یکی از دو نسخه ده‌نفره مافیابازی را با زره شب دلخواهت انتخاب کن. این مرجع، مثال‌ها و تفاوت منابع را برای مقایسه نگه می‌دارد؛ راهنمای همان بازی، قواعد میزت است.',
+        en: 'To play, choose a Mafia Play ten-player table with your preferred night armor. This reference retains examples and source differences for comparison; follow the guide pinned to your game.',
       },
     },
   ].map(({ entry, label, summary }) => ({
@@ -65,6 +65,10 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
   const chooserRef = useRef<HTMLDetailsElement>(null);
   const chooserSummaryRef = useRef<HTMLElement>(null);
   const current = guides.find((entry) => entry.id === selected) || guides[0];
+  const relatedScenarios =
+    current.kind === 'reference' && current.id === negotiationSourceReferenceEntry.id
+      ? projectScenarios.filter((scenario) => scenario.familyId === 'mafia-play-negotiation10')
+      : [];
   const label = (value: { fa: string; en: string }) => value[prefs.language] || value.fa || value.en;
   return (
     <section className="panel" aria-label={t('راهنمای سناریوها', 'Scenario guides')}>
@@ -124,7 +128,22 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
         </Badge>
       </p>
       {current.kind === 'reference' ? (
-        <p>{t(current.referenceSummary.fa, current.referenceSummary.en)}</p>
+        <>
+          <p>{t(current.referenceSummary.fa, current.referenceSummary.en)}</p>
+          {relatedScenarios.length > 0 && (
+            <div className="guide-related-actions" aria-label={t('آماده‌سازی مذاکره', 'Set up Negotiation')}>
+              {relatedScenarios.map((scenario) => (
+                <Button
+                  key={scenario.id}
+                  icon="plus"
+                  onClick={() => navigate(scenarioSetupPath(`${scenario.id}@${scenario.version}`))}
+                >
+                  {label(scenario.name)}
+                </Button>
+              ))}
+            </div>
+          )}
+        </>
       ) : current.kind === 'physical' ? (
         <p>
           {t(

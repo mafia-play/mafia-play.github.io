@@ -41,6 +41,16 @@
   min-block-size: 3rem;
   white-space: normal;
 }
+.guide-related-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+.guide-related-actions .button {
+  white-space: normal;
+  min-inline-size: 0;
+}
 @media print {
   .guide-chooser {
     display: none;
