@@ -11,6 +11,7 @@ import negotiationNightFollowup from '../../../research/verification/negotiation
 import negotiationAuthorityFollowup from '../../../research/verification/negotiation-authority-followup-2026-12-29.json';
 import bazporsFollowup from '../../../research/verification/bazpors-question-followup-2026-12-29.json';
 import hannibalArchitectFollowup from '../../../research/verification/hannibal-architect-followup-2026-12-29.json';
+import publisherRulebooksFollowup from '../../../research/verification/publisher-rulebooks-followup-2026-12-30.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -113,6 +114,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-hannibal-architect-2026-12-29',
     pass: 11,
     data: hannibalArchitectFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-publisher-rulebooks-2026-12-30',
+    pass: 12,
+    data: publisherRulebooksFollowup as ReviewBundleInput,
   },
 ];
 

@@ -53,11 +53,11 @@ Evidence/decision lane: Use the accepted [owner record](classic10-table-rules.md
 
 Original questions 26 through 28.
 
-Current: Research dossier only. A Cafe Mafia nineteen-card deck is advertised, but the full v2 rolebook has not been read. Gorgine describes a broader family, not the same fixed edition.
+Current: The actual seven-page Cafe Mafia v2.0-labelled PDF is now fully visually read. Its heading names 24 players; the adjacent post separately advertises nineteen cards. A 26-section bilingual source reference and eight cases are available in source. Gorgine describes a broader family, not the same fixed edition.
 
-Finish: Select the exact subversion and read its actual rolebook. Freeze its deck/copy limits, opening, ordinary ballots/ties, wake/effect order and wins. Complete the role-specific block/conversion/NATO/Freemason/Spy exceptions before treating the family name as a game.
+Finish: Select and complete an exact subversion. The book answers defense entry, defender voting and several role/death clauses, but does not supply the full ordinary exit threshold/tie, all-size deck/copy matrix, complete wake/effect order or team-win priority. Finish the remaining block/NATO/transfer/protection collisions before creating a playable definition.
 
-Evidence/decision lane: First obtain [Cafe Mafia v2 PDF, post 4136](https://t.me/cafe_mafia_channel/4136), then compare [the advertised nineteen-card deck](https://t.me/cafe_mafia_channel/4137). The filename/size and deck post are access leads, not a rolebook reading. If another subversion is intended, name it explicitly before implementation. [Dated evidence and limits](../research/verification/scenario-launch-first-half-2026-12-02.md).
+Evidence/decision lane: [Actual reading evidence](../quality/publisher-rulebooks-2026-12-30.md) records all seven PDF pages, the separate roster, hashes, independent review and original Q26-Q28 additions. The earlier metadata-only finding remains historical. A different subversion needs its own source contract; no complete 24-to-19 equivalence is inferred.
 
 ### fa_zodiac: Zodiac
 
@@ -133,11 +133,11 @@ Evidence/decision lane: Continue the [recorded teaching](https://www.youtube.com
 
 Original questions 76 through 83.
 
-Current: Research dossier only. The complete available Rofagha teaching captions establish a ten-card role/day-one scope. The December 29 review adds all 834 available native Don teaching rows and 18 visible Rofagha creator replies, with exact source locators. The lessons are separate editions and the updated PDF remains unread.
+Current: The actual 15-page Rofagha PDF is now fully visually read by two independent reviewers, with an additional five-page integrator check. A 20-section bilingual source reference and eight cases accompany original Q76-Q83 additions. Earlier Don/Rofagha teaching and creator replies remain separate source variants.
 
-Finish: Obtain/read the updated PDF, then freeze the exact ten-card or separate larger deck. Complete the general vote-threshold formula, adjusted-vote floor, second-election/exit ties, common targets and first-representative rights. Preserve Don/Rofagha Doctor and mine differences, contradictory Rofagha Mafia-target mine replies, Don's unclear saved-victim fate and Guide wording ambiguity. Complete remaining neutral-shot/multiple-hit, Guardian, later-ballot, effect-order and win cases. Don's first-election ties, Lawyer death cases, Rebel-before-first-ballot window and observed vote examples are now sourced within their bounds.
+Finish: Freeze and complete the exact ten-card or separate larger deck. The PDF answers Guardian nonself/repeated-other targeting, Guide's consecutive-recipient prohibition, two Doctor self-saves and betrayal timing. Preserve differing earlier lessons and mine replies. Ordinary vote formulas/ties, adjusted-vote floor, common targets, election rights, complete night/death/consumption precedence and wins remain incomplete. Known Lawyer and Mine Layer departure branches stay answered within their source scope.
 
-Evidence/decision lane: Root revisited [updated post 228](https://t.me/Rofagha_Kanal/228) on December 29; the visible 3.2 MB tile again yielded no PDF bytes. The [Don teaching](https://www.youtube.com/watch?v=Sxw8r0VFv_M) and individually linked creator replies are actually read evidence, not a substitute for that file. Continue with an actual publisher-provided copy and preserve internal contradictions. [Current evidence and limits](source-first-rule-review-2026-12-29.md).
+Evidence/decision lane: [Actual PDF reading and limits](../quality/publisher-rulebooks-2026-12-30.md) supersede the December 29 no-bytes attempt as current access evidence. The edited May 15, 2024 post date does not establish a numbered edition. The PDF and earlier lessons are not merged into a universal rulebook.
 
 ### fa_commando: Ranger (Commando, Salamat)
 
@@ -339,8 +339,8 @@ Shared Q170 through Q177 require complete deck/copy tables, opening/wake order, 
 
 ## Next increments
 
-1. Complete final production-build, offline and live verification for the registered Negotiation variants and the Bazpors/Hannibal references. Preserve the accepted owner table, exact variant pins and historical source matrix; research other editions separately instead of reopening the closed 33-alias owner queue.
-2. Obtain the actual Representative updated PDF and Cafe Mafia v2 rolebook. The Representative access attempt on December 29 still produced no PDF bytes; neither file's metadata is a rules pass.
+1. Verify the current source increments in the final production build, offline and live update. The Negotiation/Bazpors/Hannibal December 29 publication is completed evidence, not unfinished publication work. Preserve the closed 33-alias owner table.
+2. Continue from the actual full Representative and Cafe rulebook readings. Finish the specific missing edition clauses above; retrieving either PDF is no longer an open access task.
 3. Continue edition-specific source work on the remaining queue, using the precise missing branches above. Keep the new El Clasico caption findings source-scoped; complete ballots/endings before offering setup.
 4. Implement and verify center-card and identity/disclosure contracts for virtual One Night play. Preserve the existing physical-card guide scopes while that work proceeds.
 5. Complete each new profile's bilingual guide, independent expectations and relevant UI/storage/replay/privacy tests. Commit/push each completed increment on main as the owner, keep build/test CI off and publish only checked snapshots through the approved manual Pages path.

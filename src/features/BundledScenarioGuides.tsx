@@ -4,6 +4,8 @@ import { rofaghaCapoReferenceEntry } from '../data/guides/rofagha-capo-reference
 import { negotiationSourceReferenceEntry } from '../data/guides/negotiation-source-reference';
 import { bazporsSourceReferenceEntry } from '../data/guides/bazpors-source-reference';
 import { hannibalSourceReferenceEntry } from '../data/guides/hannibal-source-reference';
+import { representativeSourceReferenceEntry } from '../data/guides/representative-source-reference';
+import { cafeClassicSourceReferenceEntry } from '../data/guides/cafe-classic-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -64,6 +66,22 @@ const guides = [
       summary: {
         fa: 'پیشنهاد ریاست، نقش طرفدار و برخوردهای توانایی‌ها را طبق درس ده‌نفره لجندری بخوان. مثال‌ها و مرزهای منبع روشن‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Read the opening offer, Fan and ability interactions from the Legendary ten-player lesson. Examples keep their source limits; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: representativeSourceReferenceEntry,
+      label: { fa: 'مرجع نماینده', en: 'Representative source reference' },
+      summary: {
+        fa: 'نقش‌ها، انتخاب نماینده و تفاوت قواعد را با ارجاع به صفحات کتاب رفقا بخوان. قواعد نامشخص رای و پایان بازی جدا آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Read roles, Representative elections and rule differences with page references to the Rofagha book. Missing ballot and ending rules are listed separately; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: cafeClassicSourceReferenceEntry,
+      label: { fa: 'مرجع کلاسیک پیشرفته', en: 'Advanced Classic source reference' },
+      summary: {
+        fa: 'قواعد کتاب نسخه ۲ کافه مافیا و ترکیب جداگانه نوزده‌نفره را مقایسه کن. تفاوت ترکیب و سهم توانایی‌ها روشن است؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Compare the Cafe Mafia version 2 book with its separately posted nineteen-player roster. Deck and ability quotas retain their source limits; this reference is not a complete scenario for dealing.',
       },
     },
   ].map(({ entry, label, summary }) => ({

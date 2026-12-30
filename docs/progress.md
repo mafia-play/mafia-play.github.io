@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Actual publisher rulebooks and offline references, December 30, 2026
+
+The actual 15-page Representative and seven-page Cafe Mafia PDFs are retrieved and fully read, with independent source comparisons and exact hashes. Learn gains 20/26-section bilingual references and sixteen worked cases, for seventeen choices in source. Eleven additive question reviews preserve all earlier records and classifications, bringing history to 425 across twelve passes. All 87 focused integrator tests in six files pass. [Evidence and remaining rules](../quality/publisher-rulebooks-2026-12-30.md) retain the separate roster/edition boundaries, genuine ballot/order/win gaps and lack of support promotion. Publication and full integrated browser/build checks remain separate steps.
+
 ## Cancelled journal pagination, December 30, 2026
 
 Statistics and Game History now stop reading more journal pages after effect cleanup. The real helper probe changed from three later reads and a returned partial-scope result to zero later reads and a fixed AbortError. All ten focused helper/consumer tests pass in the integrator run. [Evidence](../quality/history-read-cancellation-2026-12-30.md) records scope changes, stale errors, compatible callers and the non-interruptible current read. Larger-history timing and actual browser/device performance remain separate checks.

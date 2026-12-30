@@ -1,0 +1,415 @@
+{
+  "format": "mafia-play-representative-source-readings/1",
+  "reviewDate": "2026-12-30",
+  "timeZone": "America/Los_Angeles",
+  "scope": "New actual publisher PDF reading for a bilingual source reference. Fifteen rendered pages were read visually; earlier lesson/reply variants remain separately attributed. No complete playable or automatic profile is certified.",
+  "sources": [
+    {
+      "sourceId": "RREF-01",
+      "clauseSourceIds": [
+        "RREF-01",
+        "RREF-02",
+        "RREF-03",
+        "RREF-04",
+        "RREF-05",
+        "RREF-06",
+        "RREF-07",
+        "RREF-08",
+        "RREF-09",
+        "RREF-10",
+        "RREF-11"
+      ],
+      "suggestedReviewSourceId": "REP-ROFAGHA-PDF-20261230",
+      "url": "https://t.me/Rofagha_Kanal/228",
+      "titleAsDisplayed": "سناریو نماینده - رفقا.pdf",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/Rofagha-Representative-2024-05-15.pdf",
+      "bytes": 3313894,
+      "sha256": "09e2e3bdbe00e96c8cd7959ab69f7d3cc97b6a94546ef438b3ebd219b3a99dfe",
+      "pageCount": 15,
+      "imageOnlyPageNumbers": [12, 14],
+      "originalAccessDate": "2026-12-30",
+      "fullVisualReadDate": "2026-12-30",
+      "visualReadPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "postDisplayedDate": "2024-05-15",
+      "postEditedLabel": true,
+      "pdfMetadataTitle": "سناریو نماینده - رفقا",
+      "officialEditionNumber": null,
+      "postDateIsRuleEditionNumber": false,
+      "attribution": "Cover credits preparation for the Rofagha Mafia group and scenario design to Don Club.",
+      "acquisition": "Root downloaded the actual public-channel attachment using its in-session Telegram attachment icon; child did not use a desktop browser, external HTTP client or proxy.",
+      "readScope": "All fifteen rendered pages: cover, publisher page, nine role types including two ordinary Town, first-day procedure, betrayal, and both image-only section dividers. Automatic extraction was secondary because Persian glyph order is noisy and two pages have no extracted text.",
+      "limits": "The PDF has no numbered edition metadata, full ordinary-ballot formula, full night/effect order or formal victory table. Its mine/Doctor and self-save clauses differ from separately captured lesson/reply evidence. No amendment chronology or publisher equivalence is inferred.",
+      "newRemoteAccess": true,
+      "allPagesVisuallyRead": true,
+      "rootIndependentVisualReviewPages": [6, 7, 9, 10, 15],
+      "independentFullBookReadClaimed": true,
+      "independentVisualReadPages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+      "independentGuideReview": {
+        "reviewDate": "2026-12-30",
+        "sectionsChecked": 20,
+        "examplesChecked": 8,
+        "materialSourceBlockerFound": false,
+        "limits": "The reviewer separately read the entire actual PDF and compared the actual guide. This does not claim new audio/video verification or independent re-verification of every historical reply."
+      },
+      "receipt": {
+        "capturePath": ".local-work/todo-completion-2026-12-30/research/representative-post-download-visible.txt",
+        "bytes": 579,
+        "sha256": "cc4bb2da97d295978e9c9875ca1830512568f6d28a442fcc08f9b9034e23c99e"
+      },
+      "publicPostCapture": {
+        "capturePath": ".local-work/todo-completion-2026-12-30/research/representative-post-228-visible.txt",
+        "bytes": 2043,
+        "sha256": "b369067804152bc27779d6bb9ea10c32ffed450cfb2c5b78068ba250c067d611"
+      }
+    },
+    {
+      "sourceId": "RREF-12",
+      "reviewSourceId": "REP-ROFAGHA-NATIVE-20261202",
+      "url": "https://www.youtube.com/watch?v=g8Y5AaqvAIc",
+      "capturePath": ".local-work/sources/representative-2026-12-02/rofagha-representative-native.txt",
+      "bytes": 15585,
+      "sha256": "4d9f9089afa871d97b144310239c1fa0e767bfebf72f3fc37999c248fda57cad",
+      "originalAccessDate": "2026-12-02",
+      "localRereadDate": "2026-12-30",
+      "publishedDate": "2024-05-12",
+      "captionRows": 124,
+      "firstTimestamp": "00:00",
+      "lastTimestamp": "14:46",
+      "readScope": "All 124 available Persian automatic-caption rows, locally reread. Roster, team NATO, personal neutral shot and differing Doctor/first-night mine statements remain attributed to this lesson.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "limits": "This lesson says the scenario is still in development. Its one Doctor self-save and mine suppression wording cannot overwrite the actual PDF two-self-save/no-suppression clauses."
+    },
+    {
+      "sourceId": "RREF-13",
+      "clauseSourceIds": ["RREF-13", "RREF-14", "RREF-15", "RREF-16", "RREF-17", "RREF-18"],
+      "reviewSourceId": "F29-REP-ROFAGHA-CREATOR-REPLIES",
+      "url": "https://www.youtube.com/watch?v=g8Y5AaqvAIc",
+      "capturePath": ".local-work/research-2026-12-29/first-half/representative-comment-permalinks.json",
+      "bytes": 26853,
+      "sha256": "e9d51db90d07bef20705023224192431971b987dc7b4a6a0e8fefc25faab3048",
+      "originalAccessDate": "2026-12-29",
+      "localRereadDate": "2026-12-30",
+      "readScope": "All eighteen actually displayed channel-account replies were reread locally, plus four relevant parent questions. The artifact has 68 total captured comment/reply records, not 68 publisher answers. Six exact channel-reply locators are used in this guide.",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "allVideoCommentsRead": false,
+      "hiddenReadMoreTextClaimed": false,
+      "exactReplyDatesEstablished": false,
+      "limits": "The guide does not treat relative ages or edited labels as an amendment order. Two own-channel Mafia-mine replies directly contradict. Doctor suppresses mine only in the named reply variant; neutral-shot Doctor rescue does not establish resource refunds."
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceIds": ["RREF-01"],
+      "locators": ["pp. 1-15"],
+      "basis": "Complete actual PDF scope, with absent full-game contracts kept explicit"
+    },
+    {
+      "sectionId": "source-boundaries",
+      "sourceIds": ["RREF-01", "RREF-12", "RREF-13"],
+      "locators": ["p. 1", "earlier lesson 00:00-14:46", "displayed Doctor/mine reply"],
+      "basis": "Source identity and explicit edition differences, not an inferred amendment order"
+    },
+    {
+      "sectionId": "roster",
+      "sourceIds": [
+        "RREF-02",
+        "RREF-03",
+        "RREF-04",
+        "RREF-05",
+        "RREF-06",
+        "RREF-07",
+        "RREF-08",
+        "RREF-09",
+        "RREF-12"
+      ],
+      "locators": ["pp. 3-11", "earlier lesson 01:14-01:31"],
+      "basis": "Named PDF roles and explicit two ordinary Town; the earlier lesson expressly gives ten cards"
+    },
+    {
+      "sectionId": "boss",
+      "sourceIds": ["RREF-02"],
+      "locators": ["p. 3"],
+      "basis": "Shot/inquiry authority and own-Representative betrayal restriction"
+    },
+    {
+      "sectionId": "rebel",
+      "sourceIds": ["RREF-03", "RREF-08"],
+      "locators": ["pp. 4, 9"],
+      "basis": "Another Mafia exit activates Rebel; pre-first-ballot window and prior-night Guardian protection"
+    },
+    {
+      "sectionId": "hacker",
+      "sourceIds": ["RREF-04"],
+      "locators": ["p. 5"],
+      "basis": "Directed Town-to-Town action block and no notice"
+    },
+    {
+      "sectionId": "mine",
+      "sourceIds": ["RREF-05", "RREF-12", "RREF-18"],
+      "locators": ["p. 6", "earlier lesson 06:37-07:37", "displayed fixed-placement reply"],
+      "basis": "One placement, ordinary-shot activation and sacrifice; first-night restriction remains separately attributed"
+    },
+    {
+      "sectionId": "mine-and-doctor",
+      "sourceIds": ["RREF-05", "RREF-13"],
+      "locators": ["p. 6, Doctor note", "displayed Doctor/mine reply"],
+      "basis": "Actual PDF and channel reply conflict is retained without merging"
+    },
+    {
+      "sectionId": "guide",
+      "sourceIds": ["RREF-06", "RREF-02"],
+      "locators": ["pp. 3, 7"],
+      "basis": "One inquiry recipient, Mafia exposure and explicit same-recipient consecutive-night ban"
+    },
+    {
+      "sectionId": "lawyer",
+      "sourceIds": ["RREF-07"],
+      "locators": ["p. 8"],
+      "basis": "Voted defense entry and absent forced-entry/cost branches"
+    },
+    {
+      "sectionId": "lawyer-death",
+      "sourceIds": ["RREF-07"],
+      "locators": ["p. 8"],
+      "basis": "Shot-ward next-night retry and following-day-only protection after Lawyer departure"
+    },
+    {
+      "sectionId": "guardian",
+      "sourceIds": ["RREF-08", "RREF-03"],
+      "locators": ["pp. 4, 9"],
+      "basis": "Personal immunity, explicit nonself active recipient, repeated other recipient and Rebel-alone branch"
+    },
+    {
+      "sectionId": "doctor",
+      "sourceIds": ["RREF-09", "RREF-12"],
+      "locators": ["p. 10", "earlier lesson 06:11-06:24"],
+      "basis": "PDF two self-saves versus earlier lesson one; no universal charge contract"
+    },
+    {
+      "sectionId": "day-one-election",
+      "sourceIds": ["RREF-10"],
+      "locators": ["pp. 12-13"],
+      "basis": "Day-one two-election directions; no unstated tie or later-day rules"
+    },
+    {
+      "sectionId": "betrayal",
+      "sourceIds": ["RREF-11", "RREF-02"],
+      "locators": ["pp. 3, 13, 15"],
+      "basis": "Before-target private modifier and after-vote public announcement"
+    },
+    {
+      "sectionId": "defense",
+      "sourceIds": ["RREF-10", "RREF-11"],
+      "locators": ["pp. 13, 15"],
+      "basis": "Target defense and required minimum without an invented numeric threshold"
+    },
+    {
+      "sectionId": "team-powers",
+      "sourceIds": ["RREF-05", "RREF-12", "RREF-14"],
+      "locators": ["p. 6", "earlier lesson 02:12-03:01", "displayed neutral-shot reply"],
+      "basis": "PDF neutral-shot mention versus separate lesson supplies and Doctor reply; no universal power contract"
+    },
+    {
+      "sectionId": "source-differences",
+      "sourceIds": ["RREF-15", "RREF-16", "RREF-17", "RREF-18"],
+      "locators": ["four exact displayed channel replies"],
+      "basis": "Mine persistence/day-exit branch and direct Mafia-target contradiction"
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceIds": ["RREF-05", "RREF-06", "RREF-07", "RREF-08", "RREF-11", "RREF-14"],
+      "locators": ["pp. 3, 4, 6, 7, 8, 9, 13, 15", "displayed neutral-shot reply"],
+      "basis": "Eight bounded instruction expectations; one signed-vote arithmetic consequence is labeled"
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceIds": ["RREF-01", "RREF-06", "RREF-08", "RREF-10", "RREF-11"],
+      "locators": ["pp. 1-15"],
+      "basis": "Full-reading absence assessment and preserved other-edition boundaries"
+    }
+  ],
+  "exampleEvidence": [
+    {
+      "exampleId": "representative-guide-repeat",
+      "sourceId": "RREF-06",
+      "pages": [7],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-guardian-repeat",
+      "sourceId": "RREF-08",
+      "pages": [4, 9],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-lawyer-shot-ward",
+      "sourceId": "RREF-07",
+      "pages": [8],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-lawyer-source-exit",
+      "sourceId": "RREF-07",
+      "pages": [8],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-ordinary-mine",
+      "sourceId": "RREF-05",
+      "pages": [6],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-pdf-doctor-mine",
+      "sourceId": "RREF-05",
+      "pages": [6],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "representative-betrayal-timing",
+      "sourceId": "RREF-11",
+      "pages": [3, 13, 15],
+      "basis": "consequence-of-explicit-clauses"
+    },
+    {
+      "exampleId": "representative-reply-neutral-rescue",
+      "sourceId": "RREF-14",
+      "pages": [],
+      "basis": "direct-source-clause"
+    }
+  ],
+  "questionImpacts": [
+    {
+      "originalNumber": 76,
+      "questionIds": ["CORE-Q060"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "در ده‌نفره ناتویی قابلیت تیم است یا فقط نقش ناتوی افزوده در دوازده‌نفره آن را دارد؟ با حذف ناتو قابلیت باقی می‌ماند؟",
+      "preservedState": "version-dependent",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "directAnswersEn": [
+        "The PDF depicts Boss, Rebel, Hacker, Mine Layer, Guide, Lawyer, Guardian, Doctor and two ordinary Town, matching the separately read ten-card lesson roster.",
+        "NATO and Soldier are not extra role cards in this depicted roster. The PDF does not print a complete NATO power contract.",
+        "Page 10 gives Doctor two self-saves; page 7 expressly prohibits the same Guide recipient on consecutive nights. These PDF clauses are not substituted for the earlier lesson or Don caption wording."
+      ],
+      "remainingEn": "Shared NATO entitlement and succession retain their separately attributed lesson evidence. NATO legal targets, wrong-guess/failure charging and protection are not completed by this PDF. A larger Soldier/NATO deck remains a different profile."
+    },
+    {
+      "originalNumber": 77,
+      "questionIds": ["CORE-Q061"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "رای خیانت دقیقا یک رای است؟ امکان منفی‌شدن آرا، تغییر نصاب، تساوی پس از تغییر و هم‌هدف‌شدن دو نماینده چگونه حل می‌شود؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [3, 13, 15],
+      "directAnswersEn": [
+        "Boss cannot place betrayal on Boss own Representative position.",
+        "During midday, before targets are known, Mafia consultation chooses plus or minus one on one Representative target.",
+        "The moderator announces betrayal publicly after voting, separating private choice from public disclosure."
+      ],
+      "remainingEn": "No zero floor or negative-tally policy, shared-target double-Representative formula, resulting exit tie or complete Boss-absent authority rule is printed."
+    },
+    {
+      "originalNumber": 78,
+      "questionIds": ["CORE-Q062"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "نماینده‌ها فقط روز اول‌اند یا هر روز انتخاب می‌شوند؟ اگر دور دوم مساوی شود، نماینده اول حق رای دارد و هدف می‌تواند نماینده دیگر یا خودش باشد؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [12, 13],
+      "directAnswersEn": [
+        "The written procedure is explicitly day one: select two Representatives instead of an ordinary ballot.",
+        "First choices proceed from speaking head to tail; second choices reverse from tail to head; the highest tally selects the Representative."
+      ],
+      "remainingEn": "The PDF supplies no complete election-tie rule, first Representative round-two voting/candidacy rights, self-voting, self-targeting or later-day procedure. Don first-election tie clauses remain separately attributed and are not silently appended to this PDF."
+    },
+    {
+      "originalNumber": 79,
+      "questionIds": ["CORE-Q063"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "در انفجار مین کدام عضو مافیا قربانی می‌شود؟ اگر دون یا مین‌گذار همان شب بمیرد، ناتویی استفاده شود یا چند حمله برسد چه نتیجه‌ای دارد؟",
+      "preservedState": "version-dependent",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [6],
+      "directAnswersEn": [
+        "Mine Layer places one mine during a night phase. The page does not expressly say first night only.",
+        "An ordinary Mafia shot at the mined target, excluding the neutral shot, activates the mine; Mafia chooses an additional member to sacrifice.",
+        "The described ordinary two-victim outcome is announced next day without a specified order or role disclosure.",
+        "The PDF expressly says Doctor rescue does not prevent mine activation. This differs from the separately captured channel reply that suppresses activation."
+      ],
+      "remainingEn": "Do not invent every damage/rescue precedence or same-night decision-maker-death branch. Neutral-shot failed/saved-use charging and a full NATO interaction remain absent. The two directly contradictory channel replies about a Mafia mine target remain preserved. Fixed first-night placement and persistence after Mine Layer departure have separate reply evidence, not this page."
+    },
+    {
+      "originalNumber": 80,
+      "questionIds": ["CORE-Q064"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "هکر توانایی همان شب را می‌خواند یا شب بعد را؟ بلاک متقابل، توانایی چندهدفه، شات تیمی و مشخص بودن گیرنده جواب چگونه مدیریت می‌شوند؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [5],
+      "directAnswersEn": [
+        "Hacker blocks a Town actor action toward another Town player each night; actor and destination are directional.",
+        "The moderator does not notify the affected powered Town actor of the block."
+      ],
+      "remainingEn": "This supplies no independent inquiry result for Hacker, all multi-target charging, invalid/Mafia destination contract or team-shot interaction. Mutual-Hacker cases are not required by the one-Hacker depicted deck."
+    },
+    {
+      "originalNumber": 81,
+      "questionIds": ["CORE-Q065"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "سرباز خودش را می‌تواند انتخاب کند؟ شلیک گیرنده با حفاظت، فایربک، هک و تغییر تیم چه تعاملی دارد و مصرف تیر چه زمانی قطعی است؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [3, 4, 5, 6, 7, 8, 9, 10, 11],
+      "directAnswersEn": [
+        "The depicted role set has no Soldier card. Soldier self-selection, distributed-shot charging and converted-recipient cases are not missing clauses of this ten-card source roster."
+      ],
+      "remainingEn": "The original question remains applicable to a selected larger deck that actually contains Soldier. This PDF does not resolve those powers or establish equivalence to the bot twelve-player profile."
+    },
+    {
+      "originalNumber": 82,
+      "questionIds": ["CORE-Q066"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "وکیل ورود با تارگت نماینده را هم متوقف می‌کند یا فقط ورود با رای عادی؟ محافظ از چه زمانی تا چه زمانی جلوی یاغی را می‌گیرد؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [4, 8, 9],
+      "directAnswersEn": [
+        "Lawyer prevents the ward next-day defense entry through reaching the vote minimum.",
+        "If the ward becomes a night victim, Lawyer may choose another ward the next night. If Lawyer leaves after selection, the registered ward remains protected only the following day.",
+        "Guardian always has personal Rebel immunity and selects one other player, expressly excluding self, each night.",
+        "Guardian may repeat that other recipient on consecutive nights. Rebel leaves alone against Guardian or the previous-night protected recipient."
+      ],
+      "remainingEn": "Separate forced Representative entry versus voted entry, some invalid targets and complete use charging remain unprinted. The duration of a recipient shield after Guardian death is not fully defined. Page 7 settles Guide repetition only for this PDF; it does not erase Don caption ambiguity."
+    },
+    {
+      "originalNumber": 83,
+      "questionIds": ["CORE-Q067"],
+      "scenarioId": "fa_representative",
+      "originalQuestionFa": "نصاب خروج و ترتیب کامل شب چیست؟ بعد از انفجار یاغی یا مین، برد چه زمانی بررسی می‌شود؟",
+      "preservedState": "partial",
+      "currentReviewFile": "research/verification/source-clause-followup-2026-12-29.json",
+      "directAnswerPages": [4, 6, 13, 15],
+      "directAnswersEn": [
+        "Rebel declaration is before the first ballot; the PDF itself does not state the full subsequent effect/ending path.",
+        "First-day targets defend and betrayal counts toward the required exit minimum, but the numerical minimum is not supplied.",
+        "The ordinary mine case has next-day unordered, no-role-disclosure victim announcements."
+      ],
+      "remainingEn": "No complete ordinary entry/exit formula, denominator, voter rights/ties, full wake/effect order, formal victory predicate or linked-exit checkpoint is present. Do not create these from gameplay examples, Classic defaults or the new Negotiation owner table."
+    }
+  ],
+  "priorQuestionFileSha256": "d1e89c1baabdc060d7c8b4d156e8b3af3edeb0fca346885e1a0704aec5716a7c",
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false,
+  "independentReviewScope": "The author and a separate source reviewer each visually read all fifteen actual PDF pages. The source reviewer compared all twenty bilingual guide sections and eight cases with no material source blocker. Root additionally visually checked pages 6, 7, 9, 10 and 15. These reads do not establish new audio/video verification or independent re-verification of every historical reply."
+}

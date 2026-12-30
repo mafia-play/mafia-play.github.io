@@ -6,6 +6,8 @@ import { rofaghaCapoReferenceEntry } from '../../src/data/guides/rofagha-capo-re
 import { negotiationSourceReferenceEntry } from '../../src/data/guides/negotiation-source-reference';
 import { bazporsSourceReferenceEntry } from '../../src/data/guides/bazpors-source-reference';
 import { hannibalSourceReferenceEntry } from '../../src/data/guides/hannibal-source-reference';
+import { representativeSourceReferenceEntry } from '../../src/data/guides/representative-source-reference';
+import { cafeClassicSourceReferenceEntry } from '../../src/data/guides/cafe-classic-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -75,6 +77,27 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it.each([
+    ['en', representativeSourceReferenceEntry],
+    ['fa', representativeSourceReferenceEntry],
+    ['en', cafeClassicSourceReferenceEntry],
+    ['fa', cafeClassicSourceReferenceEntry],
+  ] as const)('opens the newly read publisher reference without dealing (%s)', (language, entry) => {
+    locale.language = language;
+    const view = mount();
+    view.choose(entry.guide.title[language]);
+    expect(view.content().props.guide).toBe(entry.guide);
+    expect(view.content().props.sources).toBe(entry.sources);
+    expect(relatedActions(view.runner.value)).toBeUndefined();
+    expect(view.navigate).not.toHaveBeenCalled();
+    expect(text(view.runner.value)).not.toContain(language === 'fa' ? 'آماده‌سازی بازی' : 'Set up a game');
+    const markup = renderGuide(view.content().props);
+    const scope = entry.guide.sections[0]!;
+    expect(markup).toContain(scope.title[language]);
+    expect(markup).toContain(scope.body[language].split('\n')[0]);
+    expect(markup).not.toContain(scope.title[language === 'fa' ? 'en' : 'fa']);
+  });
+
   it.each(['en', 'fa'] as const)(
     'opens the bounded Hannibal lesson without a dealing action (%s)',
     (language) => {

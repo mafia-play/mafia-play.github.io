@@ -1,0 +1,303 @@
+{
+  "reviewDate": "2026-12-30",
+  "scope": "Eleven additive original-question reviews based on two actually retrieved publisher PDFs and the separately read Cafe roster. Preserve all earlier answers, classifications, source conflicts and accepted owner tables.",
+  "sources": [
+    {
+      "id": "REP-ROFAGHA-PDF-20261230",
+      "url": "https://t.me/Rofagha_Kanal/228",
+      "title": "Rofagha Representative: actual publisher PDF from post 228",
+      "accessedAt": "2026-12-30",
+      "access": "Actual attachment downloaded through the in-session browser; two independent source reviewers each visually read all 15 rendered pages. The integrator independently inspected complete pages 6, 7, 9, 10 and 15.",
+      "reviewedScope": "Complete printed PDF, including image-only divider pages 12 and 14; page-specific rule comparison against preserved lesson and creator-reply variants.",
+      "limits": "No numbered edition metadata. May 15, 2024 is the edited post date. The file omits complete ordinary ballots, night precedence and victory tables. Earlier lesson/reply variants are not rewritten.",
+      "artifactPath": ".local-work/todo-completion-2026-12-30/research/Rofagha-Representative-2024-05-15.pdf",
+      "artifactSha256": "09e2e3bdbe00e96c8cd7959ab69f7d3cc97b6a94546ef438b3ebd219b3a99dfe",
+      "artifactBytes": 3313894,
+      "pages": 15,
+      "fullVisualRead": true,
+      "fullAudioVerified": false
+    },
+    {
+      "id": "CAFE-CLASSIC-PDF-20261230",
+      "url": "https://t.me/cafe_mafia_channel/4136",
+      "title": "Cafe Mafia Classic Advanced: actual v2.0-labelled PDF",
+      "accessedAt": "2026-12-30",
+      "access": "Actual attachment downloaded through the in-session browser. The source reviewer and integrator each visually read all seven complete rendered pages.",
+      "reviewedScope": "All seven pages, including size-dependent quotas, protection/death branches, Nero and Game Notes. The printed heading names a 24-player deck.",
+      "limits": "The filename carries v2.0. The book is not the separate nineteen-card roster and does not supply a full exit ballot, all collision priorities or a full team-win/checkpoint table.",
+      "artifactPath": ".local-work/todo-completion-2026-12-30/research/Cafe-Mafia-Classic-Advanced-v2.0.pdf",
+      "artifactSha256": "95c45e84e3f583d62690ba9098110541f9147c5382a26145d243972dd8e36b43",
+      "artifactBytes": 946024,
+      "pages": 7,
+      "fullVisualRead": true,
+      "fullAudioVerified": false
+    },
+    {
+      "id": "CAFE-CLASSIC-ROSTER-20261230",
+      "url": "https://t.me/cafe_mafia_channel/4137",
+      "title": "Cafe Mafia: separately posted nineteen-card Advanced Classic roster",
+      "accessedAt": "2026-12-30",
+      "access": "Actual adjacent public channel post read in the in-session browser and preserved as a post-only text capture.",
+      "reviewedScope": "Six Mafia, twelve Town and Nero, with the explicitly printed quotas; compared separately against the PDF.",
+      "limits": "A roster with quotas is not a complete rulebook or a generic scaling/copying formula. It does not establish full equivalence with the 24-player heading.",
+      "artifactPath": ".local-work/todo-completion-2026-12-30/research/cafe-post-4137-deck-visible.txt",
+      "artifactSha256": "f7e9cea8a69c640242017a805199482503e4a7e268705c7b09683e80167cc3f5",
+      "artifactBytes": 611
+    }
+  ],
+  "questions": [
+    {
+      "number": 26,
+      "questionIds": ["CORE-Q007"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "برای کلاسیک پیشرفته، کدام نسخه و کدام سازنده را مبنا قرار دهیم؟ لینک یا نام دقیق آموزش آن چیست؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "Cafe Mafia v2.0-labelled seven-page book and separately posted nineteen-card roster, without Gorgine edition equivalence",
+      "answerFa": "فایل واقعی کلاسیک پیشرفته کافه مافیا با نام نسخه ۲ از پست ۴۱۳۶ دریافت و هر هفت صفحه آن تصویری کامل خوانده شد؛ سربرگ فایل دک ۲۴نفره است و پست ۴۱۳۷ جدا دک ۱۹نفره می‌دهد. این‌ها شاهد واقعی همین ناشر هستند، نه راهنمای گرگینه یا فقط متادیتای پیوست.",
+      "answerEn": "The actual Cafe Mafia Classic Advanced v2-labelled file from post 4136 was acquired and all seven pages visually read. Its heading says 24 players; adjacent post 4137 separately supplies nineteen cards. These are actual Cafe source bodies, not Gorgine or attachment metadata alone.",
+      "remainingFa": "این خواندن، انتخاب نسخه اجرایی توسط کاربر یا یکسانی کامل همه قواعد دک۲۴ و اعلان ۱۹نفره را ثابت نمی‌کند. رأی خروج و چند تقدم کلیدی در خود فایل کامل نیستند.",
+      "remainingEn": "Reading the file does not itself establish owner selection or complete equivalence between the 24-player file and nineteen-card announcement. The file still lacks a full exit ballot and several precedence rules.",
+      "evidence": [
+        {
+          "sourceId": "CAFE-CLASSIC-PDF-20261230",
+          "locator": "Printed PDF pages 1, 2, 3, 4, 5, 6, 7",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "CAFE-CLASSIC-ROSTER-20261230",
+          "locator": "Complete public nineteen-card post, with explicitly listed quotas",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "کتاب واقعی هفت‌صفحه‌ای و متن همان اعلان خوانده شدند. ترکیب نوزده‌نفره و سربرگ بیست‌وچهارنفره یکی فرض نشده‌اند؛ قواعد گرگینه هم جدا می‌مانند. همه صوت‌ها یا بازی‌های ممکن این ناشر بررسی نشده‌اند.",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 27,
+      "questionIds": ["CORE-Q008"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "در همان نسخه کلاسیک پیشرفته، ترکیب نقش‌ها برای هر تعداد بازیکن چیست و کدام نقش‌ها می‌توانند تکراری باشند؟",
+      "verificationState": "partial",
+      "ruleProfile": "Cafe Mafia v2.0-labelled seven-page book and separately posted nineteen-card roster, without Gorgine edition equivalence",
+      "answerFa": "فهرست نوزده کارت همان ۶ مافیا، ۱۲ شهر و نرون است. سهم‌های صریح اعلان شامل دو خودنجات پزشک، سه تیر اسنایپر، سه تیر اصلی تفنگدار، سه افزودن ماسون، سه ناتویی و یک بافت سه‌نفره است. PDF ظرفیت پزشک و چند منبع دیگر را به اندازه وابسته می‌کند و نقش‌های بیشتری از این اعلان دارد.",
+      "answerEn": "The nineteen-card roster is six Mafia, twelve Town and Nero. Explicit post quotas include two Doctor self-saves, three Sniper shots, three Gunsmith true rounds, three Mason additions, three NATO guesses and one three-person weave. The PDF gives size-dependent Doctor and other capacities and includes roles absent from that roster.",
+      "remainingFa": "جدول همه تعدادها، مجوز تکرار کارت‌ها و تبدیل کامل سربرگ ۲۴نفره به نسخه۱۹نفره ارائه نشده‌اند. پنج شرحِ بیرون از اعلان، سرمایه‌گذار، عقده‌ای، شهروند ساده، مافیای ساده و قلدرند.",
+      "remainingEn": "A deck matrix for every size, generic role-copy rights and a complete 24-to-19 adaptation are not supplied. Investor, Aghdei, ordinary Town, ordinary Mafia and Bully are absent from the nineteen-card post.",
+      "evidence": [
+        {
+          "sourceId": "CAFE-CLASSIC-PDF-20261230",
+          "locator": "Printed PDF pages 1, 2, 3, 4, 5, 6, 7",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "CAFE-CLASSIC-ROSTER-20261230",
+          "locator": "Complete public nineteen-card post, with explicitly listed quotas",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "کتاب واقعی هفت‌صفحه‌ای و متن همان اعلان خوانده شدند. ترکیب نوزده‌نفره و سربرگ بیست‌وچهارنفره یکی فرض نشده‌اند؛ قواعد گرگینه هم جدا می‌مانند. همه صوت‌ها یا بازی‌های ممکن این ناشر بررسی نشده‌اند.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 28,
+      "questionIds": ["CORE-Q009"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "برای نقش‌های مشترک مانند ناتو، ناتاشا، فراماسون و کیلر، نسخه توانایی و استثناهای اتصال/بلاک/مرگ زنجیره‌ای کدام است؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "Cafe Mafia v2.0-labelled seven-page book and separately posted nineteen-card roster, without Gorgine edition equivalence",
+      "answerFa": "در PDF کافه، ریدلر شبی یک حدس دارد؛ همه حدس‌های درست یک جایزه و همه غلط‌ها خروج خودش را می‌دهند و اعلان ۱۹نفره سه ناتویی دارد. جاسوس با افزودن به ماسون مرگ گروهی نمی‌دهد و از مرگ معمول مستثناست، اما با ورود نرون می‌میرد. بافت عنکبوت پس از خروج پیش از فعال‌شدن، دو شب بعدی می‌ماند. پادو خودش نقش مافیای خارج‌شده را انتخاب می‌کند و تروریست شناسایی‌شده مستثناست.",
+      "answerEn": "Cafe Riddler guesses once per night, earns a bonus for all-success guesses and exits on all failures; the nineteen-card post grants three guesses. Spy addition causes no group death and Spy survives ordinary Masonic death, but not Nero-triggered death. An untriggered Spider weave lasts two following nights after Spider exits. Pado chooses an exited Mafia role, excluding an identified Terrorist.",
+      "remainingFa": "جمع یا جایگزینی ناتویی و شات، همه بلاک‌ها و مشورت گروه، انتقال منابع و مصونیت، برخورد حفاظت و مرگ هم‌زمان و تقدم پیوندها و برد هنوز کامل نیستند. نام مشترک، نسخه گرگینه یا کیلر را با نرون یکسان نمی‌کند.",
+      "remainingEn": "NATO-versus-shot combination, every block/consultation rule, resource/immunity transfer, protection/simultaneous-death collisions and link/victory precedence remain incomplete. Shared names do not make Gorgine or a generic Killer identical to Cafe Nero.",
+      "evidence": [
+        {
+          "sourceId": "CAFE-CLASSIC-PDF-20261230",
+          "locator": "Printed PDF pages 2, 3, 4, 5, 6, 7",
+          "accessedAt": "2026-12-30"
+        },
+        {
+          "sourceId": "CAFE-CLASSIC-ROSTER-20261230",
+          "locator": "Complete public nineteen-card post, with explicitly listed quotas",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "کتاب واقعی هفت‌صفحه‌ای و متن همان اعلان خوانده شدند. ترکیب نوزده‌نفره و سربرگ بیست‌وچهارنفره یکی فرض نشده‌اند؛ قواعد گرگینه هم جدا می‌مانند. همه صوت‌ها یا بازی‌های ممکن این ناشر بررسی نشده‌اند.",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 76,
+      "questionIds": ["CORE-Q060"],
+      "scenarioId": "fa_representative",
+      "questionFa": "در ده‌نفره ناتویی قابلیت تیم است یا فقط نقش ناتوی افزوده در دوازده‌نفره آن را دارد؟ با حذف ناتو قابلیت باقی می‌ماند؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "کتاب رفقا ده کارت را نشان می‌دهد: رئیس، یاغی، هکر، مین‌گذار، راهنما، وکیل، محافظ، دکتر و دو شهروند ساده. ناتو و سرباز کارت جداگانه این ترکیب نیستند و قرارداد کامل ناتویی هم در کتاب نیامده است. سهم دو خودنجات دکتر و منع انتخاب گیرنده یکسان راهنما در دو شب پیاپی در همین PDF صریح‌اند؛ آن‌ها را جایگزین گفته متفاوت درس‌های قبلی نمی‌کنیم.",
+      "answerEn": "The PDF depicts Boss, Rebel, Hacker, Mine Layer, Guide, Lawyer, Guardian, Doctor and two ordinary Town, matching the separately read ten-card lesson roster. NATO and Soldier are not extra role cards in this depicted roster. The PDF does not print a complete NATO power contract. Page 10 gives Doctor two self-saves; page 7 expressly prohibits the same Guide recipient on consecutive nights. These PDF clauses are not substituted for the earlier lesson or Don caption wording.",
+      "remainingFa": "هدف‌های ناتویی، ترکیب آن با شات، هزینه شکست و همه برخوردهای حفاظت کامل نیستند. حق تیمی و جانشینی ناتویی باید با همان درس یا نسخه خودش سنجیده شود؛ دک دارای سرباز نسخه دیگری است.",
+      "remainingEn": "Shared NATO entitlement and succession retain their separately attributed lesson evidence. NATO legal targets, wrong-guess/failure charging and protection are not completed by this PDF. A larger Soldier/NATO deck remains a different profile.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 3, 4, 5, 6, 7, 8, 9, 10, 11",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 77,
+      "questionIds": ["CORE-Q061"],
+      "scenarioId": "fa_representative",
+      "questionFa": "رای خیانت دقیقا یک رای است؟ امکان منفی‌شدن آرا، تغییر نصاب، تساوی پس از تغییر و هم‌هدف‌شدن دو نماینده چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "طبق صفحه‌های ۳ و ۱۵، رئیس نمی‌تواند روی جایگاه نمایندگی خودش خیانت بگذارد. مافیا در خواب نیم‌روزی، پیش از مشخص‌شدن هدف‌های نماینده‌ها، با مشورت یک واحد کم یا زیاد کردن رای یک هدف را انتخاب می‌کند. گرداننده وجود رای خیانت را پس از رای‌گیری به همه اعلام می‌کند. زمان انتخاب خصوصی با زمان اعلان عمومی یکسان نیست.",
+      "answerEn": "Boss cannot place betrayal on Boss own Representative position. During midday, before targets are known, Mafia consultation chooses plus or minus one on one Representative target. The moderator announces betrayal publicly after voting, separating private choice from public disclosure.",
+      "remainingFa": "کف صفر یا امکان رای منفی، فرمول هم‌هدف‌شدن نماینده‌ها، تساوی پس از تغییر و اختیار کامل پس از خروج رئیس در کتاب روشن نیستند.",
+      "remainingEn": "No zero floor or negative-tally policy, shared-target double-Representative formula, resulting exit tie or complete Boss-absent authority rule is printed.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 3, 13, 15",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 78,
+      "questionIds": ["CORE-Q062"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نماینده‌ها فقط روز اول‌اند یا هر روز انتخاب می‌شوند؟ اگر دور دوم مساوی شود، نماینده اول حق رای دارد و هدف می‌تواند نماینده دیگر یا خودش باشد؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "روال صفحه ۱۳ با عنوان روز اول آمده است: به جای رای عادی، دو نماینده انتخاب می‌شوند. دور اول از ابتدای صحبت به انتها و دور دوم در جهت معکوس پیش می‌رود و بیشترین رای، نماینده را مشخص می‌کند. کتاب این روال را به همه روزها تعمیم نمی‌دهد و تمام حقوق دور دوم یا تساوی را تعیین نمی‌کند.",
+      "answerEn": "The written procedure is explicitly day one: select two Representatives instead of an ordinary ballot. First choices proceed from speaking head to tail; second choices reverse from tail to head; the highest tally selects the Representative.",
+      "remainingFa": "تساوی انتخاب، حق رای و نامزدی نماینده اول در دور دوم، خودرای و خودهدف و روال روزهای بعد کامل نیستند. بند تساوی درس دن فقط با نام همان منبع نگه داشته می‌شود.",
+      "remainingEn": "The PDF supplies no complete election-tie rule, first Representative round-two voting/candidacy rights, self-voting, self-targeting or later-day procedure. Don first-election tie clauses remain separately attributed and are not silently appended to this PDF.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 12, 13",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 79,
+      "questionIds": ["CORE-Q063"],
+      "scenarioId": "fa_representative",
+      "questionFa": "در انفجار مین کدام عضو مافیا قربانی می‌شود؟ اگر دون یا مین‌گذار همان شب بمیرد، ناتویی استفاده شود یا چند حمله برسد چه نتیجه‌ای دارد؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "صفحه ۶ یک جای‌گذاری مین در شب را مجاز می‌داند، بدون قید چاپ‌شده «فقط شب اول». شات معمول مافیا به هدف مین‌دار، به جز شات خنثی، مین را فعال می‌کند و مافیا یک قربانی اضافه از تیم خودش انتخاب می‌کند. دو کشته شب در روز بعد بدون ترتیب و افشای نقش اعلام می‌شوند. نجات دکتر مانع فعال‌شدن مین نیست. این بند با پاسخ قدیمی‌تر درباره متوقف‌شدن فعال‌سازی با نجات متفاوت است و با نام همین منبع نگه داشته می‌شود.",
+      "answerEn": "Mine Layer places one mine during a night phase. The page does not expressly say first night only. An ordinary Mafia shot at the mined target, excluding the neutral shot, activates the mine; Mafia chooses an additional member to sacrifice. The described ordinary two-victim outcome is announced next day without a specified order or role disclosure. The PDF expressly says Doctor rescue does not prevent mine activation. This differs from the separately captured channel reply that suppresses activation.",
+      "remainingFa": "بقای مین پس از خروج مین‌گذار در شواهد قبلی معلوم است و کنار گذاشته نمی‌شود. تمام حالت‌های مرگ هم‌زمان تصمیم‌گیرنده‌ها، مصرف در هدف نامعتبر، هزینه یا برگشت شات خنثی و تمام تقدم‌های نجات و خسارت هنوز کامل نیستند. دو گفته متفاوت درباره مین روی مافیا و گفته قدیمی دکتر حذف نمی‌شوند.",
+      "remainingEn": "Do not invent every damage/rescue precedence or same-night decision-maker-death branch. Neutral-shot failed/saved-use charging and a full NATO interaction remain absent. The two directly contradictory channel replies about a Mafia mine target remain preserved. Fixed first-night placement and persistence after Mine Layer departure have separate reply evidence, not this page.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 6",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "version-dependent"
+    },
+    {
+      "number": 80,
+      "questionIds": ["CORE-Q064"],
+      "scenarioId": "fa_representative",
+      "questionFa": "هکر توانایی همان شب را می‌خواند یا شب بعد را؟ بلاک متقابل، توانایی چندهدفه، شات تیمی و مشخص بودن گیرنده جواب چگونه مدیریت می‌شوند؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "صفحه ۵ هک را جهت‌دار می‌نویسد: هکر در هر شب می‌تواند عمل یک بازیگر شهروند به سمت شهروند دیگر را از کار بیندازد و بازیگر از این غیرفعال‌شدن باخبر نمی‌شود. این متن، هر اثری از هر تیم یا تمام برخوردهای نجات و مرگ را زیر یک بلاک عمومی تعریف نمی‌کند.",
+      "answerEn": "Hacker blocks a Town actor action toward another Town player each night; actor and destination are directional. The moderator does not notify the affected powered Town actor of the block.",
+      "remainingFa": "حق گذشتن، خودهدف، هزینه و مصرف در انتخاب نامعتبر، همه پاسخ‌های استعلام و برخورد هک با ناتویی، حفاظت یا مرگ هم‌زمان کامل نیستند.",
+      "remainingEn": "This supplies no independent inquiry result for Hacker, all multi-target charging, invalid/Mafia destination contract or team-shot interaction. Mutual-Hacker cases are not required by the one-Hacker depicted deck.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 5",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 81,
+      "questionIds": ["CORE-Q065"],
+      "scenarioId": "fa_representative",
+      "questionFa": "سرباز خودش را می‌تواند انتخاب کند؟ شلیک گیرنده با حفاظت، فایربک، هک و تغییر تیم چه تعاملی دارد و مصرف تیر چه زمانی قطعی است؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "کتاب رفقا همین ترکیب ده‌کارت را دارد و ناتو یا سرباز جداگانه در آن نیست. بنابراین از این کتاب نمی‌توان قواعد سرباز یا سهم و مشورت ناتوی افزوده در دوازده‌نفره را نتیجه گرفت. نبودن کارت جداگانه به تنهایی، قرارداد ناتویی تیمی را کامل نمی‌کند؛ شواهد درس‌های قبلی جدا باقی می‌مانند.",
+      "answerEn": "The depicted role set has no Soldier card. Soldier self-selection, distributed-shot charging and converted-recipient cases are not missing clauses of this ten-card source roster.",
+      "remainingFa": "ترکیب دقیق دوازده‌نفره، انتخاب هدف سرباز، قابلیت ناتویی و مشورت یا جانشینی آن در آن نسخه هنوز به شاهد همان نسخه نیاز دارند.",
+      "remainingEn": "The original question remains applicable to a selected larger deck that actually contains Soldier. This PDF does not resolve those powers or establish equivalence to the bot twelve-player profile.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 3, 4, 5, 6, 7, 8, 9, 10, 11",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 82,
+      "questionIds": ["CORE-Q066"],
+      "scenarioId": "fa_representative",
+      "questionFa": "وکیل ورود با تارگت نماینده را هم متوقف می‌کند یا فقط ورود با رای عادی؟ محافظ از چه زمانی تا چه زمانی جلوی یاغی را می‌گیرد؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "صفحه ۹ صریح است: محافظ خودش را انتخاب نمی‌کند، ولی می‌تواند یک فرد دیگر را در شب‌های پیاپی محافظت کند. یاغی اگر محافظ یا فرد حفاظت‌شده شب قبل را هدف بگیرد، فقط خودش خارج می‌شود. صفحه ۸ می‌گوید با شات‌شدن موکل، وکیل شب بعد انتخاب تازه دارد؛ با خروج خود وکیل، حفاظت ثبت‌شده فقط تا روز بعد می‌ماند. این متن همه تقدم‌های مرگ و هزینه استفاده را تعیین نمی‌کند.",
+      "answerEn": "Lawyer prevents the ward next-day defense entry through reaching the vote minimum. If the ward becomes a night victim, Lawyer may choose another ward the next night. If Lawyer leaves after selection, the registered ward remains protected only the following day. Guardian always has personal Rebel immunity and selects one other player, expressly excluding self, each night. Guardian may repeat that other recipient on consecutive nights. Rebel leaves alone against Guardian or the previous-night protected recipient.",
+      "remainingFa": "مصرف یا تکرار کامل وکالت، برخورد ورود اجباری به دفاع، همه حالت‌های مرگ هم‌زمان و تقدم قدرت‌ها هنوز کامل نیستند. منع خودانتخابی محافظ همین PDF دیگر یک پرسش بی‌جواب نیست.",
+      "remainingEn": "Separate forced Representative entry versus voted entry, some invalid targets and complete use charging remain unprinted. The duration of a recipient shield after Guardian death is not fully defined. Page 7 settles Guide repetition only for this PDF; it does not erase Don caption ambiguity.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 4, 8, 9",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    },
+    {
+      "number": 83,
+      "questionIds": ["CORE-Q067"],
+      "scenarioId": "fa_representative",
+      "questionFa": "نصاب خروج و ترتیب کامل شب چیست؟ بعد از انفجار یاغی یا مین، برد چه زمانی بررسی می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "Rofagha Representative publisher post 228 PDF, unnumbered edition; earlier teaching/reply variants remain separate",
+      "answerFa": "کتاب واقعی همه پانزده صفحه را دارد و اکنون کامل خوانده شده است. نقش‌ها، انتخاب نماینده روز اول و زمان رای خیانت در آن آمده‌اند، اما جدول کامل رای عادی، ترتیب کامل اثرهای شب و شرط و زمان برد را چاپ نکرده است. این خواندن، خلأهای همان کتاب را مشخص می‌کند و مجوز پرکردنشان با قواعد کلاسیک یا یک ناشر دیگر نیست.",
+      "answerEn": "Rebel declaration is before the first ballot; the PDF itself does not state the full subsequent effect/ending path. First-day targets defend and betrayal counts toward the required exit minimum, but the numerical minimum is not supplied. The ordinary mine case has next-day unordered, no-role-disclosure victim announcements.",
+      "remainingFa": "نصاب و تساوی خروج در همه تعدادها، ترتیب کامل شب، لغو و مصرف با مرگ، نتیجه هم‌زمان و برد یا کی‌آس در نسخه کامل هنوز روشن نیستند. هیچ سناریوی قابل تقسیم یا اجرای خودکار از این مرجع ساخته نشده است.",
+      "remainingEn": "No complete ordinary entry/exit formula, denominator, voter rights/ties, full wake/effect order, formal victory predicate or linked-exit checkpoint is present. Do not create these from gameplay examples, Classic defaults or the new Negotiation owner table.",
+      "evidence": [
+        {
+          "sourceId": "REP-ROFAGHA-PDF-20261230",
+          "locator": "Printed PDF pages 4, 6, 13, 15",
+          "accessedAt": "2026-12-30"
+        }
+      ],
+      "evidenceLimitsFa": "فایل واقعی دریافت و همه صفحه‌ها تصویری خوانده شدند. این شاهد فقط همان کتاب است؛ تاریخ پست، شماره نسخه نیست و خواندن کتاب به معنی تایید صوت درس‌ها یا کامل‌بودن همه قواعد نیست.",
+      "priorVerificationState": "partial"
+    }
+  ],
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "sourceBaselineRewritten": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false
+}

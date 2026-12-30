@@ -1,0 +1,290 @@
+{
+  "format": "mafia-play-cafe-classic-source-readings/1",
+  "reviewDate": "2026-12-30",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Public-safe provenance and clause mapping for a source reference. All seven actual PDF pages were visually read; the adjacent file announcement and nineteen-card roster were separately read. No third-party page image, full extracted rulebook, real player data or private download URL is tracked.",
+  "sources": [
+    {
+      "sourceId": "CAFREF-01",
+      "reviewSourceId": "CAFE-V2-PDF-20261230",
+      "url": "https://t.me/cafe_mafia_channel/4136",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/Cafe-Mafia-Classic-Advanced-v2.0.pdf",
+      "sha256": "95c45e84e3f583d62690ba9098110541f9147c5382a26145d243972dd8e36b43",
+      "bytes": 946024,
+      "acquisitionDate": "2026-12-30",
+      "independentReadDate": "2026-12-30",
+      "acquisitionMethod": "Downloaded through the root in-session browser, then read locally by the source-reference author.",
+      "pageCount": 7,
+      "visuallyReviewedPages": [1, 2, 3, 4, 5, 6, 7],
+      "renderDirectory": ".local-work/todo-completion-2026-12-30/research/cafe-pages/",
+      "renderMethod": "Poppler pdftoppm, complete pages at 130 dpi; Doctor and Gunsmith paragraphs also inspected at 200/180 dpi.",
+      "extractedTextPath": ".local-work/todo-completion-2026-12-30/research/cafe-rulebook-layout.txt",
+      "readScope": "Every visible rule paragraph, page heading and Game Notes bullet on pages 1-7. Page 1 Hacker/Doctor/Bodyguard/Cowboy; page 2 Sniper/Commander/Gunsmith; page 3 Mason/Tyler/Vest Maker/Priest/Investor; page 4 Spider/Aghdei/ordinary Town; page 5 Godfather/Terrorist/Saboteur/Riddler/Spy/Pado; page 6 ordinary Mafia/Bully; page 7 Nero and ordinary defense/conduct clauses.",
+      "pdfHeadingPlayers": 24,
+      "pdfMetadataCreationDate": "2021-09-11",
+      "metadataDateIsVerifiedPublicationDate": false,
+      "encryptedPdf": false,
+      "pdfJavaScriptReported": false,
+      "renderWarnings": "Poppler reported missing Symbol and ArialUnicode display fonts. All Persian rule paragraphs were legible in the rendered pages and were read visually; extraction alone was not used as proof of complete reading.",
+      "limits": "No full ordinary exit ballot, complete opening/wake/effect order, general actor-death rule or complete team-victory precedence was found. Page headings say 24 people, separately from the adjacent nineteen-card post. No audio, video or separate role-card review is claimed.",
+      "newRemoteAccessByReadingAgent": false,
+      "fullPdfVisualRead": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false
+    },
+    {
+      "sourceId": "CAFREF-02",
+      "reviewSourceId": "CAFE-POST-4136-20261230",
+      "url": "https://t.me/cafe_mafia_channel/4136",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/cafe-post-4136-download-visible.txt",
+      "sha256": "126381b491016d592a00a4f5d0257c4500b6bdbcc02b925a8811976d797c318d",
+      "bytes": 86,
+      "acquisitionDate": "2026-12-30",
+      "independentReadDate": "2026-12-30",
+      "readScope": "All visible captured attachment text: forwarded file label, v2.0 filename and displayed 923.9 KB size.",
+      "limits": "Attachment metadata is not rule content or a separate independent authority. No original post publication date was verified.",
+      "newRemoteAccessByReadingAgent": false
+    },
+    {
+      "sourceId": "CAFREF-03",
+      "reviewSourceId": "CAFE-POST-4137-20261230",
+      "url": "https://t.me/cafe_mafia_channel/4137",
+      "capturePath": ".local-work/todo-completion-2026-12-30/research/cafe-post-4137-deck-visible.txt",
+      "sha256": "f7e9cea8a69c640242017a805199482503e4a7e268705c7b09683e80167cc3f5",
+      "bytes": 611,
+      "acquisitionDate": "2026-12-30",
+      "independentReadDate": "2026-12-30",
+      "readScope": "All visible deck text: the nineteen-player heading, six Mafia names, twelve Town names, Nero and every bracketed quota.",
+      "advertisedPlayers": 19,
+      "advertisedTeamCounts": { "mafia": 6, "town": 12, "independent": 1 },
+      "limits": "The roster is known. It does not by itself prove a complete nineteen-player adaptation of every 24-player PDF clause, every additional size or generic role-copy rights. The Don label is preserved beside the PDF Godfather label.",
+      "newRemoteAccessByReadingAgent": false
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceIds": ["CAFREF-01", "CAFREF-02", "CAFREF-03"],
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "basis": "Actual complete visual PDF read and separately read adjacent posts, reference-only boundary"
+    },
+    {
+      "sectionId": "edition-and-deck",
+      "sourceIds": ["CAFREF-01", "CAFREF-02", "CAFREF-03"],
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "basis": "Repeated 24-person heading versus exact nineteen-card roster and its bracketed quotas; no extra copy matrix invented"
+    },
+    {
+      "sectionId": "hacker",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [1],
+      "basis": "Three-name aggregate query; Town/Godfather/pre-ignition Nero white; any one/two/three nonwhite Mafia makes a nonwhite list"
+    },
+    {
+      "sectionId": "doctor",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [1],
+      "basis": "Printed 4/3/2/1 bands, opening-announced self quota and nineteen-card two-self-save label; rescue against Sniper fire hitting Mafia, not proof of rescue of firing Sniper from fireback"
+    },
+    {
+      "sectionId": "bodyguard-and-cowboy",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [1],
+      "basis": "Night-immortal Bodyguard may rise against Terrorist; Cowboy self-plus-one before vote, Terrorist keeps reaction and victim side including Godfather disclosed"
+    },
+    {
+      "sectionId": "sniper-and-commander",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [2],
+      "basis": "One nightly shot, approval/rejection communicated, one replacement after rejection, Commander target skips approval with fireback, Commander continues after Sniper exit"
+    },
+    {
+      "sectionId": "gunsmith-distribution",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [2],
+      "basis": "Limited true rounds/unlimited blanks, two deliveries with at most one true, self blank only; first unsabotaged true is mortar and sabotaged-first branch makes second the mortar"
+    },
+    {
+      "sectionId": "mortar-interruption",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [2],
+      "basis": "Immediate removal/night, further day actions barred, vest resistance and delayed shot-victim side inquiry"
+    },
+    {
+      "sectionId": "gun-cost-and-return",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [2, 6],
+      "basis": "Withheld true shot burns; same-night shot holder returns round; Mafia-fired true round removes Bully, distinct from ordinary team-shot immunity"
+    },
+    {
+      "sectionId": "mason-and-tyler",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [3],
+      "basis": "Introduction recognition, one addition per subsequent night, Tyler succession, no role disclosure in group and ordinary non-Spy Mafia Masonic-death branch"
+    },
+    {
+      "sectionId": "spy-and-masonic-death",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [3, 5, 7],
+      "basis": "Spy addition does not cause group death; Spy survives normal Masonic death but not Nero-triggered Masonic death"
+    },
+    {
+      "sectionId": "vest-maker",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [3],
+      "basis": "One/two nightly vests by starting size, no self, no night protection, upcoming day vote/gun/sabotage protection, Cowboy/Terrorist bypass"
+    },
+    {
+      "sectionId": "priest",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [3],
+      "basis": "One extra one-minute closing speech and day-departure revival except Terrorist/Cowboy, returned role ordinary Town"
+    },
+    {
+      "sectionId": "investor",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [3],
+      "basis": "Two lifetime/one nightly uses, powered target informed that night, one extra act; explicit Doctor example three saves becomes six"
+    },
+    {
+      "sectionId": "spider",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [4],
+      "basis": "One/two weaves by size; any departure triggers others, changes before act, untriggered weave survives Spider exit for two next nights"
+    },
+    {
+      "sectionId": "aghdei-and-ordinary-town",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [4],
+      "basis": "Nightly Aghdei link and actor-departure consequence; both Aghdei and ordinary Town absent from advertised nineteen"
+    },
+    {
+      "sectionId": "godfather",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [5],
+      "basis": "Night-shot authority, Hacker white, Sniper immunity and ordinary shot does not kill Bully; Don/Godfather nomenclature kept visible"
+    },
+    {
+      "sectionId": "terrorist",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [1, 2, 3, 5],
+      "basis": "Exit countdown/carry, Bully possible, Cowboy preserves power, vest bypass, Bodyguard may rise and explicit mortar interruption"
+    },
+    {
+      "sectionId": "saboteur",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [2, 3, 5, 6],
+      "basis": "Two sabotage targets, own death with true round, Bully exception, day vest/withheld shot clauses; isolated Natasha diagnostic remains undefined"
+    },
+    {
+      "sectionId": "riddler",
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [5],
+      "basis": "One guess per night, correct target exits, all-success bonus/all-failure self-exit, nineteen-card quota three; no imported shot replacement"
+    },
+    {
+      "sectionId": "pado",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [5],
+      "basis": "Pado chooses exited Mafia role, continues abilities, cannot take identified Terrorist; all resource-transfer semantics not invented"
+    },
+    {
+      "sectionId": "bully-and-ordinary-mafia",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [2, 6],
+      "basis": "Hidden teammates, ordinary Mafia shot/sabotage immunity, defense-linked force, once activation, target changes and explicit normal-exit-vote nonconsumption"
+    },
+    {
+      "sectionId": "nero",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [1, 3, 5, 7],
+      "basis": "Oil one nightly, pre-ignition night immortality/white query, ignition removes oiled and makes mortal, three printed independent-win situations and Nero Masonic-death exception"
+    },
+    {
+      "sectionId": "ballots-and-conduct",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [7],
+      "basis": "Floor-half defense entry; every defender votes even two; defense likes permitted, number gestures forbidden/silenced and stated role-attribution discipline"
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceIds": ["CAFREF-01"],
+      "pages": [1, 2, 3, 5, 7],
+      "basis": "Eight original bounded examples, direct clauses or explicitly labelled consequences, with no full-night or winner automation"
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceIds": ["CAFREF-01", "CAFREF-02", "CAFREF-03"],
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "basis": "Full-reading absence assessment and exact source/edition boundaries, no invented shared-name equivalence"
+    }
+  ],
+  "questionImplications": [
+    {
+      "number": 26,
+      "questionIds": ["CORE-Q007"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "برای کلاسیک پیشرفته، کدام نسخه و کدام سازنده را مبنا قرار دهیم؟ لینک یا نام دقیق آموزش آن چیست؟",
+      "retainedVerificationState": "version-dependent",
+      "newEvidence": true,
+      "sourceIds": ["CAFREF-01", "CAFREF-02", "CAFREF-03"],
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "answerFa": "فایل واقعی کلاسیک پیشرفته کافه مافیا با نام نسخه ۲ از پست ۴۱۳۶ دریافت و هر هفت صفحه آن تصویری کامل خوانده شد؛ سربرگ فایل دک ۲۴نفره است و پست ۴۱۳۷ جدا دک ۱۹نفره می‌دهد. این‌ها شاهد واقعی همین ناشر هستند، نه راهنمای گرگینه یا فقط متادیتای پیوست.",
+      "answerEn": "The actual Cafe Mafia Classic Advanced v2-labelled file from post 4136 was acquired and all seven pages visually read. Its heading says 24 players; adjacent post 4137 separately supplies nineteen cards. These are actual Cafe source bodies, not Gorgine or attachment metadata alone.",
+      "remainingFa": "این خواندن، انتخاب نسخه اجرایی توسط کاربر یا یکسانی کامل همه قواعد دک۲۴ و اعلان ۱۹نفره را ثابت نمی‌کند. رأی خروج و چند تقدم کلیدی در خود فایل کامل نیستند.",
+      "remainingEn": "Reading the file does not itself establish owner selection or complete equivalence between the 24-player file and nineteen-card announcement. The file still lacks a full exit ballot and several precedence rules.",
+      "rootIntegrationBoundary": "Use an additive question review. Preserve the original question, alias, scenario and version-dependent state; do not claim the file remains unread."
+    },
+    {
+      "number": 27,
+      "questionIds": ["CORE-Q008"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "در همان نسخه کلاسیک پیشرفته، ترکیب نقش‌ها برای هر تعداد بازیکن چیست و کدام نقش‌ها می‌توانند تکراری باشند؟",
+      "retainedVerificationState": "partial",
+      "newEvidence": true,
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "answerFa": "فهرست نوزده کارت همان ۶ مافیا، ۱۲ شهر و نرون است. سهم‌های صریح اعلان شامل دو خودنجات پزشک، سه تیر اسنایپر، سه تیر اصلی تفنگدار، سه افزودن ماسون، سه ناتویی و یک بافت سه‌نفره است. PDF ظرفیت پزشک و چند منبع دیگر را به اندازه وابسته می‌کند و نقش‌های بیشتری از این اعلان دارد.",
+      "answerEn": "The nineteen-card roster is six Mafia, twelve Town and Nero. Explicit post quotas include two Doctor self-saves, three Sniper shots, three Gunsmith true rounds, three Mason additions, three NATO guesses and one three-person weave. The PDF gives size-dependent Doctor and other capacities and includes roles absent from that roster.",
+      "remainingFa": "جدول همه تعدادها، مجوز تکرار کارت‌ها و تبدیل کامل سربرگ ۲۴نفره به نسخه۱۹نفره ارائه نشده‌اند. پنج شرحِ بیرون از اعلان، سرمایه‌گذار، عقده‌ای، شهروند ساده، مافیای ساده و قلدرند.",
+      "remainingEn": "A deck matrix for every size, generic role-copy rights and a complete 24-to-19 adaptation are not supplied. Investor, Aghdei, ordinary Town, ordinary Mafia and Bully are absent from the nineteen-card post.",
+      "rootIntegrationBoundary": "Keep the known nineteen-card roster answered. Do not turn the PDF heading into an inferred generic count matrix or a new preset."
+    },
+    {
+      "number": 28,
+      "questionIds": ["CORE-Q009"],
+      "scenarioId": "fa_advanced",
+      "questionFa": "برای نقش‌های مشترک مانند ناتو، ناتاشا، فراماسون و کیلر، نسخه توانایی و استثناهای اتصال/بلاک/مرگ زنجیره‌ای کدام است؟",
+      "retainedVerificationState": "version-dependent",
+      "newEvidence": true,
+      "sourceIds": ["CAFREF-01", "CAFREF-03"],
+      "pages": [2, 3, 4, 5, 6, 7],
+      "answerFa": "در PDF کافه، ریدلر شبی یک حدس دارد؛ همه حدس‌های درست یک جایزه و همه غلط‌ها خروج خودش را می‌دهند و اعلان ۱۹نفره سه ناتویی دارد. جاسوس با افزودن به ماسون مرگ گروهی نمی‌دهد و از مرگ معمول مستثناست، اما با ورود نرون می‌میرد. بافت عنکبوت پس از خروج پیش از فعال‌شدن، دو شب بعدی می‌ماند. پادو خودش نقش مافیای خارج‌شده را انتخاب می‌کند و تروریست شناسایی‌شده مستثناست.",
+      "answerEn": "Cafe Riddler guesses once per night, earns a bonus for all-success guesses and exits on all failures; the nineteen-card post grants three guesses. Spy addition causes no group death and Spy survives ordinary Masonic death, but not Nero-triggered death. An untriggered Spider weave lasts two following nights after Spider exits. Pado chooses an exited Mafia role, excluding an identified Terrorist.",
+      "conflictsOrEditionDifferences": [
+        "Gorgine single NATO replacing the shot must not replace Cafe three-guess quota or fill Cafe shot-combination gap.",
+        "Cafe explicitly gives the Nero exception to Spy survival; the ordinary Spy exemption must not erase it.",
+        "Cafe page 7 permits every defender to vote even two, unlike the accepted Mafia Play Classic table.",
+        "Cafe Hacker white/nonwhite aggregate answers are not single-target Detective answers.",
+        "The PDF isolated Natasha diagnostic does not define a standalone Natasha ability, and no shared Killer identity is established."
+      ],
+      "remainingFa": "جمع یا جایگزینی ناتویی و شات، همه بلاک‌ها و مشورت گروه، انتقال منابع و مصونیت، برخورد حفاظت و مرگ هم‌زمان و تقدم پیوندها و برد هنوز کامل نیستند. نام مشترک، نسخه گرگینه یا کیلر را با نرون یکسان نمی‌کند.",
+      "remainingEn": "NATO-versus-shot combination, every block/consultation rule, resource/immunity transfer, protection/simultaneous-death collisions and link/victory precedence remain incomplete. Shared names do not make Gorgine or a generic Killer identical to Cafe Nero.",
+      "rootIntegrationBoundary": "Add source-specific clauses and narrow the residual text. Preserve Gorgine evidence as its own alternative, and preserve the original question and version-dependent state."
+    }
+  ],
+  "independentAudit": {
+    "rootIntegratorFullVisualReadConfirmed": true,
+    "rootReadScope": "Root explicitly confirmed reading all seven complete rendered page images on December 30, 2026. This is a second full PDF visual read, not an audio/video claim or final guide approval.",
+    "authorPrecisionReread": "Enlarged Doctor and Gunsmith paragraphs were reread. Doctor rescue is bounded to the printed Sniper-against-Mafia clause, not an invented fireback rescue. A sabotaged first true round makes the second round the mortar; no universal conversion to ordinary ammunition is claimed.",
+    "finalGuideIndependentReviewClaimed": false
+  },
+  "exampleCount": 8,
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false
+}
