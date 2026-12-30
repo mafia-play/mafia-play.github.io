@@ -147,6 +147,7 @@ describe('bundled guide choices', () => {
     expect(markup).toContain('convert tonight, recognize next night');
     expect(markup).toContain('two-living-Mafia requirement');
     const actions = relatedActions(view.runner.value)!;
+    expect(actions.props.role).toBe('group');
     expect(actions.props['aria-label']).toBe('Set up Negotiation');
     const buttons = elements(actions.props.children).filter((node) => node.type === Button);
     expect(buttons.map(text)).toEqual([

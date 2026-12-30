@@ -140,7 +140,11 @@ export function BundledScenarioGuides({ navigate }: { navigate: (path: string) =
         <>
           <p>{t(current.referenceSummary.fa, current.referenceSummary.en)}</p>
           {relatedScenarios.length > 0 && (
-            <div className="guide-related-actions" aria-label={t('آماده‌سازی مذاکره', 'Set up Negotiation')}>
+            <div
+              className="guide-related-actions"
+              role="group"
+              aria-label={t('آماده‌سازی مذاکره', 'Set up Negotiation')}
+            >
               {relatedScenarios.map((scenario) => (
                 <Button
                   key={scenario.id}
