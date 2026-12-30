@@ -52,7 +52,7 @@ Repository/owner, hosting destination, MIT for original code/art and the free ma
 - [x] Retrieve/read both actual publisher PDFs, add their bilingual references and eleven additive original-question reviews. Preserve incomplete ballot/order/win contracts. [Evidence](../quality/publisher-rulebooks-2026-12-30.md).
 - [x] Read complete available played captions, retain distinct Representative tie procedures and numerical vote points, and add Q78/Q83 without a universal formula or death policy. [Evidence](../quality/representative-played-2026-12-30.md).
 - [x] Replace the deployment action's Node 20 pin with the reviewed official Node 24 release, retaining manual-only deployment and CI off. [Evidence](../quality/pages-runtime-2026-12-30.md).
-- [ ] Finish the new production build, actual browser encrypted large-history restore/replay, host-absent recovery and verified manual Pages update. Keep the current live artifact until those checks pass.
+- [ ] Publish the locally verified update and check the real HTTPS result. The final build, complete 100-player/335-event encrypted restore/replay, host-absent recovery, reload, guides and research export pass within their [recorded scope](../quality/todo-completion-local-2026-12-30.md). Keep the current live artifact until manual publication and HTTPS checks pass.
 
 - [x] Add one-command role/team conversion with team preview, private projections, stale-writer refusal, Backup and replay coverage; publish the verified UI.
 - [x] Record the three exact Negotiation follow-up answers, eleven bounded reading receipts and six additive pass-eight answers, preserving original questions and states.

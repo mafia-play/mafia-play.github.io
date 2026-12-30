@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Complete large-history local recovery, December 30, 2026
+
+Source `5d71013` passes all 2,251 tests in 169 files, TypeScript/build/formatting, 59 essential hashes, 300 contrast checks and static paths for build `d6e028799c20336c9c4b`. The final in-session browser exported encrypted gzip v2, refused a wrong phrase, cancelled/retried checking and restored the complete 100-player/335-event game with the verified host absent. All original local collections remained; prefix and full Worker replay, cursor cancellation, reload/unlock and expected statistics passed. Both new references work in both languages, and the actual offline export preserves 178 latest/427 historical reviews. [Evidence](../quality/todo-completion-local-2026-12-30.md) records the export tool timeout, exact hashes and unperformed device/human criteria. The 62-file prepared artifact and its 70 tests pass; publication is separate.
+
 ## Exact Backup preparation byte counts, December 30, 2026
 
 Large-history profiling found repeated UTF-8 byte-array allocation during bounded JSON checks. ASCII now uses its exact character count; every non-ASCII string keeps native encoding, including malformed surrogates. No validation, budget or storage format changed. The same 335-event Node fixture reduced observed parse/revalidation/replay preparation from 6.64/4.74/3.09 seconds to 2.44/1.58/0.98 seconds. Independent encoding/boundary review, all 137 storage/replay checks and all 2,251 tests pass. [Evidence](../quality/backup-preparation-2026-12-30.md) preserves remaining timer delay and the separate browser/device requirements.
