@@ -1,5 +1,9 @@
 # Implementation progress and recorded evidence
 
+## Exact Backup preparation byte counts, December 30, 2026
+
+Large-history profiling found repeated UTF-8 byte-array allocation during bounded JSON checks. ASCII now uses its exact character count; every non-ASCII string keeps native encoding, including malformed surrogates. No validation, budget or storage format changed. The same 335-event Node fixture reduced observed parse/revalidation/replay preparation from 6.64/4.74/3.09 seconds to 2.44/1.58/0.98 seconds. Independent encoding/boundary review, all 137 storage/replay checks and all 2,251 tests pass. [Evidence](../quality/backup-preparation-2026-12-30.md) preserves remaining timer delay and the separate browser/device requirements.
+
 ## Implemented-profile catalog synchronization, December 30, 2026
 
 The release catalog now records both accepted Negotiation 1.0.0 armor variants, preserving all fourteen earlier candidates and every other catalog field. All nine bundled manual profiles resolve to exact catalog IDs and existing definitions. Seven focused checks cover prior-record preservation, manual support, owner/source evidence and unresolved release commitments. Sixteen candidates do not finalize the release scope or certify automatic rules; committed counts and approval remain unset. [Evidence](../quality/catalog-sync-2026-12-30.md) records the distinction.

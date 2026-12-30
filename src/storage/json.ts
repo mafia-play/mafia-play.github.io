@@ -18,6 +18,7 @@ export const LIMITS = Object.freeze({
 });
 const forbiddenKeys = new Set(['__proto__', 'prototype', 'constructor']);
 const encoder = new TextEncoder();
+const nonAscii = /[^\x00-\x7f]/;
 export const AGGREGATE_JSON_OPTIONS = Object.freeze({ maxNodes: LIMITS.aggregateNodes });
 export interface JsonSafetyOptions {
   maxStringBytes?: number;
@@ -26,7 +27,8 @@ export interface JsonSafetyOptions {
 }
 
 export function byteLength(text: string): number {
-  return encoder.encode(text).byteLength;
+  // ASCII units are single UTF-8 bytes; other input keeps native surrogate handling.
+  return nonAscii.test(text) ? encoder.encode(text).byteLength : text.length;
 }
 
 export function assertJson(value: unknown, options: JsonSafetyOptions = {}): asserts value is JsonValue {
