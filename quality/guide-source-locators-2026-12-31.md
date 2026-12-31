@@ -1,0 +1,7 @@
+# Guide source locators, December 31, 2026
+
+The guide reader previously displayed each source title and link but omitted its attached locator and access date. Readers could not see the supplied page, timestamp or reading-scope evidence in the offline disclosure. The reader now shows that existing metadata inside each collapsed Sources for this section entry. It preserves the original text, line breaks and dates; missing or blank locators and null dates produce no invented claim.
+
+The locator uses automatic text direction and the date uses bidi isolation. Metadata is rendered as escaped text, with source links still restricted by the existing safe-link helper. The same disclosure participates in the existing print open/restore behavior. Search still covers only the displayed guide title/body, and source data is not modified.
+
+An independent review read the full changed component/CSS and the reader tests. Its original Persian and English reproductions now both pass. All 45 reader, chooser and editor tests in three files, TypeScript and changed-file formatting pass. Tests include hostile locator/date strings, null and blank fields, exact supplied dates, language labels, scoped filtering and print-listener cleanup. The private receipt is `.local-work/scenario-guides-2026-12-31/root/guide-locator-tests.json`. This completes the local rendering fix; final browser layout follows integration, while real paper, screen-reader and device acceptance remain open.

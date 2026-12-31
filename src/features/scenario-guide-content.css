@@ -100,6 +100,14 @@
   margin-block-start: 0.5rem;
 }
 
+.guide-sources p {
+  margin-block: 0.4rem 0;
+}
+
+.guide-source-locator {
+  white-space: pre-wrap;
+}
+
 .guide-reader-empty {
   padding-block: 0.75rem;
 }

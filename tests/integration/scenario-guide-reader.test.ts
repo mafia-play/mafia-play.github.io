@@ -123,6 +123,44 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe('interactive scenario guide reader', () => {
+  it.each(['en', 'fa'] as const)('shows exact source locators and supplied access dates (%s)', (language) => {
+    locale.language = language;
+    const locator = 'Pages 4-5; 15:23-15:31\nPreserved caption text, not verified audio.';
+    const dated = { ...source, locator, accessedAt: '2026-12-01' };
+    const original = structuredClone(dated);
+    const view = mount(guide, [dated]);
+    const disclosure = view.all().find((node) => node.props.className === 'guide-sources')!;
+    expect(disclosure.props.open).toBeUndefined();
+    const location = elements(disclosure).find((node) => node.props.className === 'guide-source-locator')!;
+    expect(text(location)).toBe(locator);
+    expect(location.props.dir).toBe('auto');
+    const date = elements(disclosure).find((node) => node.props.className === 'guide-source-date')!;
+    expect(text(date)).toContain(language === 'fa' ? 'تاریخ دسترسی' : 'Accessed');
+    expect(text(date)).toContain('2026-12-01');
+    expect(elements(date).find((node) => node.type === 'bdi')!.props.children).toBe('2026-12-01');
+    expect(dated).toEqual(original);
+  });
+
+  it('keeps source metadata inert and omits dates or locators that were not supplied', () => {
+    const hostile = {
+      ...source,
+      locator: '<img src=x onerror=alert(1)>\njavascript:alert(2)',
+      accessedAt: '<script>alert(3)</script>',
+    };
+    const view = mount(guide, [hostile]);
+    const html = renderToStaticMarkup(view.runner.value);
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+    expect(html).toContain('&lt;script&gt;alert(3)&lt;/script&gt;');
+    expect(html).not.toContain('<img');
+    expect(html).not.toContain('<script');
+    expect(view.all().filter((node) => node.type === 'a')).toHaveLength(guide.sections.length);
+    const undated = mount(guide, [{ ...source, locator: '   ', accessedAt: null }]);
+    expect(undated.all().some((node) => node.props.className === 'guide-source-locator')).toBe(false);
+    expect(undated.all().some((node) => node.props.className === 'guide-source-date')).toBe(false);
+    const withoutLocation = mount(guide, [{ ...source, locator: null, accessedAt: null }]);
+    expect(withoutLocation.all().some((node) => node.props.className === 'guide-source-locator')).toBe(false);
+  });
+
   it('finds terms across the title and body while keeping the entire guide available', () => {
     const view = mount();
     view.query('doctor SAVE');

@@ -175,6 +175,16 @@ export function ScenarioGuideContent({
                         ) : (
                           source.title
                         )}
+                        {source.locator?.trim() && (
+                          <p className="guide-source-locator" dir="auto">
+                            {source.locator}
+                          </p>
+                        )}
+                        {source.accessedAt && (
+                          <p className="guide-source-date">
+                            {t('تاریخ دسترسی', 'Accessed')}: <bdi>{source.accessedAt}</bdi>
+                          </p>
+                        )}
                       </li>
                     );
                   })}
