@@ -22,7 +22,7 @@ describe('Representative declared played-event points', () => {
   it('retains the complete earlier books and selects only two additive partial answers', () => {
     expect(followup.questions.map((row) => row.number)).toEqual([78, 83]);
     expect(questionReviewHistory.filter((row) => row.reviewPass <= 12)).toHaveLength(425);
-    expect(questionReviewHistory).toHaveLength(427);
+    expect(questionReviewHistory.filter((row) => row.reviewPass <= 13)).toHaveLength(427);
     for (const pin of followup.frozenPriorInputs) {
       const bytes = readFileSync(new URL(`../../${pin.file}`, import.meta.url));
       expect(createHash('sha256').update(bytes).digest('hex')).toBe(pin.sha256);

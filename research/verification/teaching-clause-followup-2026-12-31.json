@@ -1,0 +1,276 @@
+{
+  "reviewDate": "2026-12-31",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Five substantive source-bounded current-answer corrections after complete local source readings and independent clause review. Older records and all partial states remain intact.",
+  "historicalInputReviews": 427,
+  "frozenPriorInputs": [
+    {
+      "file": "research/verification/questions-001-090-2026-12-01.json",
+      "sha256": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb"
+    },
+    {
+      "file": "research/verification/questions-091-178-2026-12-01.json",
+      "sha256": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ZODIAC-CAPTION-REREAD-20261231",
+      "title": "Mafia ba Sherlock: preserved full Zodiac teaching captions",
+      "url": "https://www.youtube.com/watch?v=I2jU1ArttzQ",
+      "accessedAt": "2026-12-31",
+      "originalAccessedAt": "2026-12-01",
+      "access": "Local reread of preserved rendered text or automatic captions; no fresh network retrieval or audio verification.",
+      "reviewedScope": "Author and one guide reviewer read all 53 segments, 00:00-27:01. A separate correction reviewer checked 20 relevant segments at 08:55-09:56, 11:29-15:39 and 19:46-24:58. Additive questions use the stated bomb, Professional and Ocean windows.",
+      "limits": "One independent instructor, not verified official season identity, audio or complete card images. No full deck, ordinary ballot, double-hit rescue, dead-target charge or full victory order is established.",
+      "artifactPath": ".local-work/research-tmp/transcript-service/I2jU1ArttzQ.txt",
+      "artifactSha256": "2be8384c48004b1b8e382aef22b1946be40e98a0a8380051f001e370eaffb83a",
+      "artifactBytes": 36823,
+      "reviewedInThisPass": true,
+      "freshNetworkAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "relationship": "preserved-independent-instructor-captions",
+      "captionSegments": 53
+    },
+    {
+      "id": "GF-TG-REREAD-20261231",
+      "title": "Mafia Persian bot: preserved Godfather article and correct-role condition",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/godfather/",
+      "accessedAt": "2026-12-31",
+      "originalAccessedAt": "2026-12-01",
+      "access": "Local reread of preserved rendered text or automatic captions; no fresh network retrieval or audio verification.",
+      "reviewedScope": "Author locally reread all 8,563 decoded body characters. Independent review checked the Sixth Sense and Watson paragraphs. Sixth Sense is at decoded characters [5958,6502), lines 94-95; Watson at [7990,8193), lines 109-110.",
+      "limits": "This is the bot article, not official Filmnet identity or a merger with the independent native lesson. The native lesson does not state same-night target-power suppression. Initial/current role, blocking, Face Off, revival and all same-night actor-death precedence remain unresolved.",
+      "artifactPath": ".local-work/research-first-private/tg-godfather.json",
+      "artifactSha256": "447aaeb1f6cf64bf44e2b2750d1dd4f14949969e514493644e16d08d7912fabb",
+      "artifactBytes": 18039,
+      "reviewedInThisPass": true,
+      "freshNetworkAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "relationship": "preserved-implementation-publisher-article",
+      "decodedTextCharacters": 8563
+    },
+    {
+      "id": "MY12-QH-REREAD-20261231",
+      "title": "MafiaTube Mythic12: conflicting Terrorist countdown clauses",
+      "url": "https://www.youtube.com/watch?v=QH700C8VTTY",
+      "accessedAt": "2026-12-31",
+      "originalAccessedAt": "2026-12-01",
+      "access": "Local reread of preserved rendered text or automatic captions; no fresh network retrieval or audio verification.",
+      "reviewedScope": "Author read all 737 preserved rows through 42:03.920. Independent review checked the substantive role/recap windows. Eight seconds: 15:23-15:31. Five seconds plus completed lone-exit statement: 33:28-33:43. Earlier source reading omitted the latter recap window.",
+      "limits": "Automatic captions retain the same source profile. No verified audio, official amendment, exact tied-exit result or selected five/eight-second default. The complete partial question is not resolved.",
+      "artifactPath": ".local-work/research-tmp/QH700C8VTTY.json",
+      "artifactSha256": "d79ccb90577b1e63dcd1c8b3a4d0f46a228fa50901526613ba8daf57c3743044",
+      "artifactBytes": 108157,
+      "reviewedInThisPass": true,
+      "freshNetworkAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "relationship": "preserved-independent-teaching-captions",
+      "captionRows": 737
+    },
+    {
+      "id": "INHERITED-GORG-ZODIAC",
+      "url": "https://gorgine.com/scenarios/zodiac/",
+      "title": "راهنمای زودیاک گرگینه و FAQ محافظ، تفنگدار و اوشن",
+      "relationship": "platform-published-guide",
+      "accessedAt": "2026-12-01",
+      "access": "Inherited historical Gorgine scenario/FAQ reading from December 1, 2026; not reopened or reread in this pass. direct-http-text-read",
+      "reviewedScope": "رای‌گیری، تفنگدار، اوشن و FAQ؛ خطوط68 تا73،123 تا130 و201 تا230",
+      "limits": "شرح همین سایت است؛ تعداد تفنگ و برخی متن‌های جانبی با نسخه برنامه یکی نیستند. همه فصل‌های زودیاک فرض نشده است.",
+      "retrievedTextSha256": "5dcff10cdab2408c4f4d6360903528a2548a55447fa179b7d1a91dc1f2cdce0f",
+      "retrievedHtmlSha256": "8d0ef30a97fe1a8784e7e25be48ae60cc68eb583be77987b5f6a0fa41de30d2f",
+      "freshContentRead": true,
+      "evidencePass": "pass2-new-content",
+      "officialEditionNumber": null,
+      "originalSourceId": "A2-GORG-ZODIAC",
+      "inheritedFrom": "verification-001-090-2026-12-01:A2-GORG-ZODIAC",
+      "reviewedInThisPass": false,
+      "freshNetworkAccess": false
+    }
+  ],
+  "questions": [
+    {
+      "number": 32,
+      "questionIds": ["CORE-Q013"],
+      "scenarioId": "fa_zodiac",
+      "questionFa": "اگر یک نفر دو تیر بخورد، یک نجات دکتر هر دو را خنثی می‌کند؟ در برگشت تیر حرفه‌ای و برخورد تیر زودیاک با محافظ، چه کسی حذف می‌شود و دکتر می‌تواند جلوی آن را بگیرد؟",
+      "verificationState": "partial",
+      "ruleProfile": "zodiac-gorgine-night-day-and-sherlock-professional-comparison",
+      "answerFa": "گرگینه بازتاب محافظ را فقط برای تیر شب زودیاک می‌گوید؛ تفنگ جنگی روز در دست زودیاک، محافظ را حذف می‌کند. در درس شرلوک، اگر حرفه‌ای به شهروند شلیک کند، خودش خارج می‌شود حتی اگر دکتر همان شب خود حرفه‌ای را نجات داده باشد؛ مدرس این خروج را جریمه معرفی می‌کند. اگر هدف حرفه‌ای یک مافیای نجات‌یافته با دکتر باشد، از این تیر به‌تنهایی، هدف و حرفه‌ای خارج نمی‌شوند. این بندها فقط روایت همین مدرسند و جای حکم جداگانه گرگینه درباره تیر شب و تفنگ روز را نمی‌گیرند.",
+      "remainingFa": "نجات در برابر دو تیر، سرنوشت خود هدف شهروندِ حرفه‌ای در این توضیح، و امکان نجات از واکنش محافظ به تیر شب زودیاک هنوز در همین درس صریح نیستند؛ تطبیق همه این حالت‌ها با یک ویرایش رسمی هم انجام نشده است.",
+      "implementationImplicationFa": "جریمه حذف با خسارت تیر تفکیک شود.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorReviewPass": 2,
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidence": [
+        {
+          "sourceId": "ZODIAC-CAPTION-REREAD-20261231",
+          "locator": "12:31-13:32: Doctor can save Mafia hit by Professional; both Professional and that saved Mafia remain. Mafia have no inherent armor against Professional or Zodiac shots in this lesson.; 14:04-15:39: Professional's Town-shot self-exit persists even with Doctor on Professional; the instructor calls it a penalty, not ordinary night-shot damage. Joint survival after a Professional shot is not proof of Zodiac.",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "INHERITED-GORG-ZODIAC",
+          "locator": "Inherited FAQ: Zodiac live day gun versus Bodyguard; separate from the Sherlock Professional/Doctor clauses.",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "evidenceLimitsFa": "متن خودکارِ نگهداری‌شده محلی بازخوانی شده است؛ دریافت تازه، شنیدن صدا، بررسی همه تصاویر یا یکسان‌بودن با تمام فصل‌ها ادعا نمی‌شود. شاهد گرگینه، هرجا آمده، همان خوانش تاریخی است و در این مرحله دوباره بررسی نشده است.",
+      "limitsEn": "Do not infer the Town target's separate fate, Doctor stopping the Bodyguard reaction, a double-hit save policy, or a general refund/charge policy. Preserve partial state and retain existing Gorgine source evidence as inherited."
+    },
+    {
+      "number": 33,
+      "questionIds": ["CORE-Q014"],
+      "scenarioId": "fa_zodiac",
+      "questionFa": "اگر هدف بمب همان شب حذف شود، بمب مصرف می‌شود؟ اگر محافظ مسدود و خودش هدف بمب باشد چه می‌شود؟ حدس اشتباه کد چه خروجی و چه تقدم با رای ایجاد می‌کند؟",
+      "verificationState": "partial",
+      "ruleProfile": "zodiac-sherlockmafia-I2jU1ArttzQ-transcript-guide",
+      "answerFa": "در درس شرلوک، بلاک مانع حدس رمز هدف بمب نیست. محافظِ بلاک‌شده برای بمب خودش رمز خصوصی نمی‌گیرد و باید حدس بزند. خروج ناشی از رمز غلطِ بمب پس از خواب نیمروزی و پیش از رأی عادی روز است. اگر محافظ داوطلبانه جای هدف دیگری رمز بگوید و اشتباه کند، خودش خارج می‌شود و گرداننده نقش محافظ و فداکاری او را اعلام می‌کند؛ هدف اصلی به‌خاطر همان بمب خارج نمی‌شود. افشای نقش در حالت رمز غلطِ بمب روی خود محافظ، در این بخش تصریح نشده است.",
+      "remainingFa": "مصرف بمب روی هدفی که همان شب مرده، افشای نقش در خطای رمز بمب روی خود محافظ، و برخورد این خروج با سایر اثرها هنوز روشن نیستند؛ روایت مدرس با همه نسخه‌های رسمی یکی فرض نشده است.",
+      "implementationImplicationFa": "حکم اپ به عنوان بند مستقیم طراح ثبت نشود.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorReviewPass": 2,
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidence": [
+        {
+          "sourceId": "ZODIAC-CAPTION-REREAD-20261231",
+          "locator": "08:55-09:56: The bomb is announced during the day; a midday sleep precedes ordinary voting, and a wrong code causes exit before that vote.; 11:29-12:31: A blocked bomb target can still guess the code.; 22:21-23:55: The substitution example transfers this bomb's wrong-code exit to Bodyguard; the instructor explicitly announces Bodyguard's role and sacrifice for a failed voluntary substitution.; 23:55-24:58: Bodyguard normally receives the own-bomb code privately; Trickster removes that private-code advantage and Bodyguard must guess. This own-bomb explanation does not separately state public role disclosure on a wrong guess.",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "evidenceLimitsFa": "متن خودکارِ نگهداری‌شده محلی بازخوانی شده است؛ دریافت تازه، شنیدن صدا، بررسی همه تصاویر یا یکسان‌بودن با تمام فصل‌ها ادعا نمی‌شود. شاهد گرگینه، هرجا آمده، همان خوانش تاریخی است و در این مرحله دوباره بررسی نشده است.",
+      "limitsEn": "Do not turn an unstated own-bomb disclosure policy into either a public or a secret disclosure rule. Do not infer that Doctor can prevent a wrong-code exit, a blocked substitution rule, or an immediate win check before other pending effects."
+    },
+    {
+      "number": 34,
+      "questionIds": ["CORE-Q015"],
+      "scenarioId": "fa_zodiac",
+      "questionFa": "با مرگ اوشن گروه باقی می‌ماند؟ نقش یاران برای هم افشا می‌شود؟ انتخاب بازیکن کشته‌شونده یا هدف تکراری چگونه مصرف توانایی را تغییر می‌دهد؟",
+      "verificationState": "partial",
+      "ruleProfile": "zodiac-sherlockmafia-ocean-after-death-and-gorgine-FAQ",
+      "answerFa": "مدرس شرلوک ادامه بیداری دو عضو گروه پس از مرگ اوشن را صریح می‌گوید؛ افشای نقش برایشان ممنوع است. گرگینه مرگ گروهی یا جایگزینی دعوت مصرف‌شده را رد می‌کند. در همین درس، ادامه بیداری گروهِ از قبل تشکیل‌شده حتی با دعوت اشتباهی مافیا یا زودیاک هم بیان شده است. این ادامه، مجوز افشای نقش یا مدرک شهروندبودن اعضا نیست؛ ادامه بیداری به‌خودی‌خود سهم تازه‌ای بیان نمی‌کند.",
+      "remainingFa": "مصرف انتخاب تکراری یا هدفی که پیش از تشکیل گروه همان شب می‌میرد کامل نیست؛ رفتار مدرس قاعده تمام فصل‌ها فرض نشده است.",
+      "implementationImplicationFa": "گروه خصوصی می‌تواند پس از مرگ بنیان‌گذار ادامه یابد؛ افشای نقش با مجوز مشورت یکی نیست.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorReviewPass": 2,
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidence": [
+        {
+          "sourceId": "ZODIAC-CAPTION-REREAD-20261231",
+          "locator": "19:46-20:48: A hostile invitee joins the conversation and Ocean exits in the morning; this can be confused with another cause of Ocean's night death.; 20:48-21:20: Two correctly invited Town survivors continue meeting after Ocean dies, without role disclosure or role signals.; 21:20-21:50: The instructor explicitly extends the established-group continuation to a mistaken Mafia or independent invitation and repeats the two-use limit.",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "INHERITED-GORG-ZODIAC",
+          "locator": "Inherited FAQ: no group death or replacement of a spent invitation. This is not a new Sherlock refund ruling.",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "evidenceLimitsFa": "متن خودکارِ نگهداری‌شده محلی بازخوانی شده است؛ دریافت تازه، شنیدن صدا، بررسی همه تصاویر یا یکسان‌بودن با تمام فصل‌ها ادعا نمی‌شود. شاهد گرگینه، هرجا آمده، همان خوانش تاریخی است و در این مرحله دوباره بررسی نشده است.",
+      "limitsEn": "No new claim about a group forming after Ocean dies before recognition, dead or repeated targets, replacement invitations, per-use refunds or source-wide official equivalence. Retain the Gorgine FAQ as inherited evidence, not a new reread."
+    },
+    {
+      "number": 53,
+      "questionIds": ["CORE-Q036"],
+      "scenarioId": "fa_godfather_nost",
+      "questionFa": "حس ششم در برابر بلاک، تغییرچهره ابتدای شب، احیا و مرگ خود پدرخوانده چه تقدمی دارد؟ حدس نقش اولیه ملاک است یا نقش فعلی؟",
+      "verificationState": "partial",
+      "ruleProfile": "godfather-mp-nost",
+      "answerFa": "طبق متن بات مافیا پرشین، با حدس درستِ نقش، حس ششم نجات دکتر واتسون را دور می‌زند و توانایی هدف را برای همان شب می‌گیرد.",
+      "remainingFa": "جدول بلاک، تغییرچهره، احیا و مرگ پدرخوانده کامل نیست.",
+      "implementationImplicationFa": "حدس نقش جاری پیش از تثبیت تقدم خودکار نشود.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorReviewPass": 2,
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidence": [
+        {
+          "sourceId": "GF-TG-REREAD-20261231",
+          "locator": "Sixth Sense paragraph, decoded chars [5958,6502), lines 94-95: correct-role guard and same-night power suppression. Watson, chars [7990,8193), lines 109-110: rescue bypass.",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "evidenceLimitsFa": "این شرط از متن نگهداری‌شده بات مافیا پرشین است. آموزش مستقل مافیابازان دورزدن نجات با حدس درست را می‌گوید، اما گرفتن توانایی هدف را بیان نمی‌کند. خوانش محلی، دریافت تازه یا حل کامل تقدم بلاک، تغییرچهره، احیا و مرگ همان شب نیست."
+    },
+    {
+      "number": 96,
+      "questionIds": ["EXT-Q-MY12-06"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "تساوی رای خروج و ترور هنگام دفاع یا پس از شروع رای دوم چه حکمی دارند؟",
+      "verificationState": "partial",
+      "ruleProfile": "mythic12-mafiatube-QH700C8VTTY",
+      "answerFa": "در درس مافیاتیوب، ترور پیش از آغاز رأی خروج، حتی در دفاع، روز را تمام می‌کند؛ نصاب ورود و خروج نصف تعداد زنده‌ها گرد به بالاست. کپشن بخش نقش در ۱۵:۲۳ تا ۱۵:۳۱ هشت ثانیه برای انتخاب هدف می‌گوید، اما مرور ۳۳:۲۸ تا ۳۳:۴۳ همان درس پنج ثانیه می‌گوید و با اتمام فرصت، خروج تنها خود تروریست را شرح می‌دهد.",
+      "remainingFa": "تساوی رأی خروج همچنان تصریح نشده است. مهلت پنج یا هشت ثانیه در دو بخش همین کپشن تعارض دارد و بدون توضیح معتبرِ همین روایت، یکی به‌عنوان عدد قطعی انتخاب نمی‌شود.",
+      "implementationImplicationFa": "آغاز رأی خروج مرز توانایی روز بماند؛ تساوی و مهلتِ حل‌نشده، پیش‌فرض اجرایی نگیرند. عددهای متفاوت کپشن و شاخه خروجِ تنها پس از اتمام فرصت جدا ثبت شوند.",
+      "priorReviewId": "verification-091-178-2026-12-01",
+      "priorReviewPass": 2,
+      "priorVerificationState": "partial",
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidenceLimitsFa": "تمام ۷۳۷ قطعه متن خودکارِ نگهداری‌شده، در ۳۱ دسامبر دوباره محلی خوانده شد. دریافت قبلی مربوط به ۱ دسامبر است؛ صدا، تصویر و توضیحات یا نظرهای تازه صفحه ویدیو در این بازخوانی بررسی نشده‌اند. این شاهد تازه‌ای از مرجع مستقل دیگر نیست.",
+      "evidence": [
+        {
+          "sourceId": "MY12-QH-REREAD-20261231",
+          "locator": "05:49-07:17: ceil-half ballots. 15:23-15:31: eight-second target choice. 15:30-16:09: pre-exit-vote boundary. 33:21-33:43: immediate night after the act, five-second recap and completed lone-Terrorist exit statement; the five-second clause begins at 33:28.",
+          "accessedAt": "2026-12-31"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "reviewed": 5,
+    "verified": 0,
+    "partial": 5,
+    "unresolved": 0
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false
+}

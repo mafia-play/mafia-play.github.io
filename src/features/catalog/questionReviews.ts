@@ -13,6 +13,7 @@ import bazporsFollowup from '../../../research/verification/bazpors-question-fol
 import hannibalArchitectFollowup from '../../../research/verification/hannibal-architect-followup-2026-12-29.json';
 import publisherRulebooksFollowup from '../../../research/verification/publisher-rulebooks-followup-2026-12-30.json';
 import representativePlayedFollowup from '../../../research/verification/representative-played-followup-2026-12-30.json';
+import teachingClauseFollowup from '../../../research/verification/teaching-clause-followup-2026-12-31.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -125,6 +126,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-representative-played-2026-12-30',
     pass: 13,
     data: representativePlayedFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-teaching-clauses-2026-12-31',
+    pass: 14,
+    data: teachingClauseFollowup as ReviewBundleInput,
   },
 ];
 
