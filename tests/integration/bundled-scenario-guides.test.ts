@@ -10,6 +10,7 @@ import { representativeSourceReferenceEntry } from '../../src/data/guides/repres
 import { cafeClassicSourceReferenceEntry } from '../../src/data/guides/cafe-classic-source-reference';
 import { zodiacSourceReferenceEntry } from '../../src/data/guides/zodiac-source-reference';
 import { mythic12SourceReferenceEntry } from '../../src/data/guides/mythic12-source-reference';
+import { godfatherNostradamusSourceReferenceEntry } from '../../src/data/guides/godfather-nostradamus-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -79,32 +80,31 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
-  it.each([zodiacSourceReferenceEntry, mythic12SourceReferenceEntry])(
-    'retains the $id lesson through language changes without enabling setup',
-    (entry) => {
-      const view = mount();
-      view.choose(entry.guide.title.en);
-      for (const language of ['en', 'fa'] as const) {
-        locale.language = language;
-        view.runner.render();
-        expect(view.content().props.guide).toBe(entry.guide);
-        expect(view.content().props.sources).toBe(entry.sources);
-        expect(relatedActions(view.runner.value)).toBeUndefined();
-        expect(view.navigate).not.toHaveBeenCalled();
-        expect(text(view.runner.value)).not.toContain(
-          language === 'fa' ? 'آماده‌سازی بازی' : 'Set up a game',
-        );
-        const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
-        expect(selected).toHaveLength(1);
-        expect(text(selected[0])).toBe(entry.guide.title[language]);
-        const markup = renderGuide(view.content().props);
-        const scope = entry.guide.sections[0]!;
-        expect(markup).toContain(scope.title[language]);
-        expect(markup).toContain(scope.body[language].split('\n')[0]);
-        expect(markup).not.toContain(scope.title[language === 'fa' ? 'en' : 'fa']);
-      }
-    },
-  );
+  it.each([
+    zodiacSourceReferenceEntry,
+    mythic12SourceReferenceEntry,
+    godfatherNostradamusSourceReferenceEntry,
+  ])('retains the $id lesson through language changes without enabling setup', (entry) => {
+    const view = mount();
+    view.choose(entry.guide.title.en);
+    for (const language of ['en', 'fa'] as const) {
+      locale.language = language;
+      view.runner.render();
+      expect(view.content().props.guide).toBe(entry.guide);
+      expect(view.content().props.sources).toBe(entry.sources);
+      expect(relatedActions(view.runner.value)).toBeUndefined();
+      expect(view.navigate).not.toHaveBeenCalled();
+      expect(text(view.runner.value)).not.toContain(language === 'fa' ? 'آماده‌سازی بازی' : 'Set up a game');
+      const selected = elements(view.runner.value).filter((node) => node.props['aria-pressed'] === true);
+      expect(selected).toHaveLength(1);
+      expect(text(selected[0])).toBe(entry.guide.title[language]);
+      const markup = renderGuide(view.content().props);
+      const scope = entry.guide.sections[0]!;
+      expect(markup).toContain(scope.title[language]);
+      expect(markup).toContain(scope.body[language].split('\n')[0]);
+      expect(markup).not.toContain(scope.title[language === 'fa' ? 'en' : 'fa']);
+    }
+  });
 
   it.each([
     ['en', representativeSourceReferenceEntry],

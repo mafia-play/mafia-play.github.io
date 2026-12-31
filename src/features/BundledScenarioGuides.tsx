@@ -8,6 +8,7 @@ import { representativeSourceReferenceEntry } from '../data/guides/representativ
 import { cafeClassicSourceReferenceEntry } from '../data/guides/cafe-classic-source-reference';
 import { zodiacSourceReferenceEntry } from '../data/guides/zodiac-source-reference';
 import { mythic12SourceReferenceEntry } from '../data/guides/mythic12-source-reference';
+import { godfatherNostradamusSourceReferenceEntry } from '../data/guides/godfather-nostradamus-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -100,6 +101,14 @@ const guides = [
       summary: {
         fa: 'قواعد آموزش مافیاتوب و اجرای لجندری را با نام هر منبع مقایسه کن. نجات، محافظ و تروریست مثال‌های جدا دارند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Compare the MafiaTube lesson with the named Legendary match. Rescue, Bodyguard and Terrorist cases keep their source boundaries; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: godfatherNostradamusSourceReferenceEntry,
+      label: { fa: 'مرجع پدرخوانده نوستراداموس', en: 'Godfather Nostradamus source reference' },
+      summary: {
+        fa: 'انتخاب طرف نوستراداموس، نقش‌ها و پنج نوع کارت حرکت آخر را در درس مافیابازان بخوان. قواعد رأی و دیگر جزئیات نامشخص جدا آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Read Nostradamus side choice, roles and five last-move card types from the mafia bazan lesson. Ballots and other missing clauses remain explicit; this reference is not a complete scenario for dealing.',
       },
     },
   ].map(({ entry, label, summary }) => ({
