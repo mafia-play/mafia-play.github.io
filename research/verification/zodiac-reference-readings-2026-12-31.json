@@ -1,0 +1,316 @@
+{
+  "format": "mafia-play-zodiac-source-readings/1",
+  "reviewDate": "2026-12-31",
+  "timeZone": "UTC",
+  "scope": "A bilingual source reference for the independent Mafia ba Sherlock Zodiac teaching. The preserved full transcript was reread locally. This adds no playable definition, fresh video/audio claim or publisher-edition equivalence.",
+  "sources": [
+    {
+      "sourceId": "ZREF-01",
+      "reviewSourceId": "A2-YT-I2jU1ArttzQ-TEXT",
+      "url": "https://www.youtube.com/watch?v=I2jU1ArttzQ",
+      "sourceTitleOriginal": "آموزش کامل رول بوک و سناریو شب های مافیا (زودیاک) به همراه تاپ رنک شب های مافیا",
+      "channelAsPreviouslyRecorded": "مافیا با شرلوک",
+      "relationship": "independent-instructor",
+      "officialEditionNumber": null,
+      "capturePath": ".local-work/research-tmp/transcript-service/I2jU1ArttzQ.txt",
+      "sha256": "2be8384c48004b1b8e382aef22b1946be40e98a0a8380051f001e370eaffb83a",
+      "bytes": 36823,
+      "physicalLines": 115,
+      "timestampedSegments": 53,
+      "firstTimestamp": "00:00",
+      "lastTimestamp": "27:01",
+      "reportedDuration": "27:27",
+      "reportedWords": 4216,
+      "originalAccessDate": "2026-12-01",
+      "independentReadDate": "2026-12-31",
+      "language": "fa",
+      "textType": "Transcript-service export marked Persian auto-generated",
+      "readScope": "All 115 physical lines, including all 53 timestamped segments, the opening, every role explanation, strategy digressions, the distinct ending cases, shot-pass explanation, closing non-rule material and export footer. Segment timestamps are copied from the preserved export, not checked against audio frames.",
+      "limits": "No remote retrieval, browser use, full video watch, independent audio check or complete card-image review in this pass. The transcript does not freeze the deck, ordinary ballots, every cost/target condition, all linked exits or a complete priority/victory checkpoint table. Its self-description as a complete lesson does not certify a complete rules edition.",
+      "registeredSuccessfulReading": "research/verification/questions-001-090-2026-12-01.json#A2-YT-I2jU1ArttzQ-TEXT",
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false
+    }
+  ],
+  "historicalAccessDistinction": {
+    "failedLeadId": "A2-YT-I2jU1ArttzQ",
+    "failedLeadScope": "The registered public transcript-API attempt failed with IpBlocked and read metadata only. That record is not used as rule evidence.",
+    "successfulTextId": "A2-YT-I2jU1ArttzQ-TEXT",
+    "successfulTextScope": "The separately registered authorized transcript export was read December 1, 2026 and is the pinned artifact reread here.",
+    "failedLeadRewritten": false,
+    "additionalIndependentAuthorityClaimed": false
+  },
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceId": "ZREF-01",
+      "windows": ["00:00-27:01"],
+      "basis": "Full local transcript reading, export metadata and bounded source attribution"
+    },
+    {
+      "sectionId": "sides-and-roster",
+      "sourceId": "ZREF-01",
+      "windows": ["00:00-00:31", "06:53-08:25", "12:31-24:58", "26:30-27:01"],
+      "basis": "Named sides and roles; no numerical ordinary-Town roster. Mason/Spy are explicitly a digression about other games."
+    },
+    {
+      "sectionId": "zodiac-night-shots",
+      "sourceId": "ZREF-01",
+      "windows": ["00:31-02:09"],
+      "basis": "Unlimited ordinary night-shot immunity, even-night shot and Doctor/Bodyguard qualifications"
+    },
+    {
+      "sectionId": "zodiac-exit-routes",
+      "sourceId": "ZREF-01",
+      "windows": ["02:09-04:49"],
+      "basis": "Four named exits; majority wording does not provide a complete ordinary-ballot formula"
+    },
+    {
+      "sectionId": "zodiac-bodyguard-shot",
+      "sourceId": "ZREF-01",
+      "windows": ["01:36-02:41", "21:50-22:21"],
+      "basis": "Zodiac's own role shot at Bodyguard removes Zodiac; no blocked-reaction, Doctor-reaction or held-day-gun extension is supplied"
+    },
+    {
+      "sectionId": "mafia-authority",
+      "sourceId": "ZREF-01",
+      "windows": ["06:53-07:55", "25:28-26:30"],
+      "basis": "Al Capone, Bomber, Trickster shot succession and explicit targetless team-shot pass"
+    },
+    {
+      "sectionId": "bomb-placement",
+      "sourceId": "ZREF-01",
+      "windows": ["07:55-09:25", "09:56-10:28"],
+      "basis": "One bomb, Mafia/Town/Zodiac targets, one-through-four code and no refill after defusing"
+    },
+    {
+      "sectionId": "bomb-before-vote",
+      "sourceId": "ZREF-01",
+      "windows": ["08:25-09:56"],
+      "basis": "Day announcement, continued speeches, short midday wake and specified bomb exit before ordinary voting"
+    },
+    {
+      "sectionId": "trickster-window",
+      "sourceId": "ZREF-01",
+      "windows": ["09:56-11:29", "17:43-18:14"],
+      "basis": "Same-night/following-day block, live shot announced as practice and burned gun; the 17:43-18:14 clause assigns recognition of this blocked-live-gun outcome only to Gunsmith"
+    },
+    {
+      "sectionId": "blocked-bomb-guess",
+      "sourceId": "ZREF-01",
+      "windows": ["11:29-12:31", "23:55-24:58"],
+      "basis": "The mandatory code guess remains available; blocked own-target Bodyguard loses code disclosure"
+    },
+    {
+      "sectionId": "doctor",
+      "sourceId": "ZREF-01",
+      "windows": ["12:31-14:04"],
+      "basis": "One save nightly, one self-save, saved Mafia targets and lack of Mafia armor against the specified shots"
+    },
+    {
+      "sectionId": "detective",
+      "sourceId": "ZREF-01",
+      "windows": ["07:23-07:55", "13:32-14:38"],
+      "basis": "Bomber/Trickster positive, Al Capone/Zodiac negative and one check nightly"
+    },
+    {
+      "sectionId": "professional",
+      "sourceId": "ZREF-01",
+      "windows": ["12:31-15:39"],
+      "basis": "Two shots, saved-Mafia survival, Zodiac immunity and Town-shot self-exit despite Doctor on shooter"
+    },
+    {
+      "sectionId": "gunsmith",
+      "sourceId": "ZREF-01",
+      "windows": ["15:39-16:40", "17:43-18:45"],
+      "basis": "Three total guns, two practice and one live, at most one delivery nightly; tactical advice is not a deterministic role rule"
+    },
+    {
+      "sectionId": "gun-policy-gaps",
+      "sourceId": "ZREF-01",
+      "windows": ["10:28-11:29", "15:39-18:45"],
+      "basis": "Scope distinction between blocked firing and missing unused-gun/dead-holder rules; no other edition's expiry rule is imported"
+    },
+    {
+      "sectionId": "ocean-invitations",
+      "sourceId": "ZREF-01",
+      "windows": ["18:45-20:48", "21:20-21:50"],
+      "basis": "The later explicit one-person invitation explanation clarifies the noisy opening wording; two total uses, possible hostile contact and morning Ocean exit"
+    },
+    {
+      "sectionId": "ocean-privacy-and-continuation",
+      "sourceId": "ZREF-01",
+      "windows": ["19:46-20:48", "20:48-21:20", "21:20-21:50"],
+      "basis": "No role statement/signaling, continued surviving group, explicit continuation even with an invited Mafia player or Zodiac, and ordinary-shot alternative to explaining Ocean death"
+    },
+    {
+      "sectionId": "bodyguard-substitution",
+      "sourceId": "ZREF-01",
+      "windows": ["22:21-23:55"],
+      "basis": "Voluntary third-party substitution, correct/wrong branches and explicit role disclosure after failed sacrifice"
+    },
+    {
+      "sectionId": "bodyguard-own-bomb",
+      "sourceId": "ZREF-01",
+      "windows": ["11:29-12:31", "23:55-24:58"],
+      "basis": "Private own-bomb code disclosure unless blocked, without removal of the guess"
+    },
+    {
+      "sectionId": "endings-and-handshake",
+      "sourceId": "ZREF-01",
+      "windows": ["04:49-06:53", "24:26-26:30"],
+      "basis": "Two survivors in day, mutual-handshake branches, explicit two-Mafia/Zodiac case and no ordinary parity win while Zodiac remains"
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceId": "ZREF-01",
+      "windows": ["00:31-01:36", "10:28-12:31", "12:31-15:39", "17:43-18:14", "20:48-24:58", "04:49-06:53"],
+      "basis": "Eight bounded authored cases tied to the specified clauses; they are reference expectations, not engine Golden Tests"
+    },
+    {
+      "sectionId": "moderator-checkpoints",
+      "sourceId": "ZREF-01",
+      "windows": ["00:00-27:01"],
+      "basis": "Authored preparation advice and full-reading gap audit, without inventing missing table rules or resolution order"
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceId": "ZREF-01",
+      "windows": ["00:00-27:01"],
+      "basis": "Full-reading limitations plus existing registered edition questions; no fresh reread of other publishers is claimed"
+    }
+  ],
+  "workedExamples": [
+    {
+      "id": "zodiac-two-night-shots",
+      "sourceId": "ZREF-01",
+      "windows": ["00:31-01:36"],
+      "basis": "direct-source-clause",
+      "assumptions": "Only ordinary Mafia and Professional night shots; no Zodiac shot at Bodyguard, bomb or day event."
+    },
+    {
+      "id": "zodiac-doctor-saves-mafia",
+      "sourceId": "ZREF-01",
+      "windows": ["12:31-15:39"],
+      "basis": "direct-source-clause",
+      "assumptions": "Professional is unblocked, Doctor saved the Mafia target and no additional shot or exit occurs."
+    },
+    {
+      "id": "zodiac-professional-town-penalty",
+      "sourceId": "ZREF-01",
+      "windows": ["14:04-15:39"],
+      "basis": "direct-source-clause",
+      "assumptions": "Professional shoots Town and Doctor saved the shooter. The target's separate fate is not asserted."
+    },
+    {
+      "id": "zodiac-blocked-live-gun",
+      "sourceId": "ZREF-01",
+      "windows": ["10:28-11:29", "17:43-18:14"],
+      "basis": "direct-source-clause",
+      "assumptions": "A live gun is actually fired during the specified block day, not left unused."
+    },
+    {
+      "id": "zodiac-blocked-bodyguard-own-bomb",
+      "sourceId": "ZREF-01",
+      "windows": ["11:29-12:31", "23:55-24:58"],
+      "basis": "consequence-of-explicit-clauses",
+      "assumptions": "Bodyguard is blocked and is the bomb's own target, then guesses wrong, with no additional effect. The ordinary wrong-code rule is combined with the explicit lost-code-disclosure exception."
+    },
+    {
+      "id": "zodiac-bodyguard-substitution",
+      "sourceId": "ZREF-01",
+      "windows": ["22:21-23:55"],
+      "basis": "direct-source-clause",
+      "assumptions": "An unblocked Bodyguard substitutes for another target and guesses wrong, with no concurrent effect."
+    },
+    {
+      "id": "zodiac-ocean-group-continues",
+      "sourceId": "ZREF-01",
+      "windows": ["20:48-21:50"],
+      "basis": "direct-source-clause",
+      "assumptions": "Two correct Town contacts survive after Ocean is killed. No repeat/dead-target invitation case is added."
+    },
+    {
+      "id": "zodiac-two-mafia-handshake",
+      "sourceId": "ZREF-01",
+      "windows": ["04:49-06:53"],
+      "basis": "direct-source-clause",
+      "assumptions": "The exact taught three-player state and mutual Mafia pair. It is not an automatic parity result or a claim about every season."
+    }
+  ],
+  "registeredQuestionContext": [
+    {
+      "number": 29,
+      "questionIds": ["CORE-Q010"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "version-dependent",
+      "ruleProfile": "zodiac-mp-post944-season2-vs-older-program",
+      "guideContribution": "Names one teaching source and preserves the lack of proof that all program seasons, the Mafia Persian amendment and app guides are equivalent."
+    },
+    {
+      "number": 30,
+      "questionIds": ["CORE-Q011"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "version-dependent",
+      "ruleProfile": "zodiac-gorgine-guide-vs-farid-table",
+      "guideContribution": "Marks ordinary defense/exit formula, denominator, rounding and ties as absent from this lesson; imports no Classic formula."
+    },
+    {
+      "number": 31,
+      "questionIds": ["CORE-Q012"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "version-dependent",
+      "ruleProfile": "zodiac-mp-post944-season2-vs-program-and-gorgine",
+      "guideContribution": "Explains three-gun stock, one-per-night delivery and blocked firing while retaining unused-gun and dead-holder edition choices."
+    },
+    {
+      "number": 32,
+      "questionIds": ["CORE-Q013"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "zodiac-gorgine-night-vs-day-shot",
+      "guideContribution": "Adds readable source-scoped night immunity, saved-Mafia and Professional penalty cases; double-hit saves and Doctor/Bodyguard reaction collisions remain open."
+    },
+    {
+      "number": 33,
+      "questionIds": ["CORE-Q014"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "zodiac-sherlockmafia-I2jU1ArttzQ-transcript-guide",
+      "guideContribution": "Explains code guessing despite a block, own-target Bodyguard code loss, third-party sacrifice and described pre-vote timing. Dead-target bomb spending remains missing."
+    },
+    {
+      "number": 34,
+      "questionIds": ["CORE-Q015"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "zodiac-sherlockmafia-ocean-after-death-and-gorgine-FAQ",
+      "guideContribution": "Explains two uses, one invitation per activation night, group privacy and the two-survivor continuation example. Repeated/dying targets and failed charges remain missing."
+    },
+    {
+      "number": 35,
+      "questionIds": ["CORE-Q017"],
+      "scenarioId": "fa_zodiac",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "zodiac-sherlockmafia-ending-and-mafia-pass-guide",
+      "guideContribution": "Keeps the taught handshake and targetless Mafia pass separate from a complete priority table, zero-survivor rule and all victory checkpoints."
+    }
+  ],
+  "registeredQuestionFile": "research/verification/questions-001-090-2026-12-01.json",
+  "registeredReviewId": "verification-001-090-2026-12-01",
+  "registeredReviewPass": 2,
+  "secondaryContextNotRereadHere": [
+    "The Mafia Persian season-two amendment at https://t.me/mafia_persian_ch/944 remains separate registered context, not a newly read source for this guide.",
+    "Farid and Gorgine gun/end variants remain separate. Their full bodies were not reread in this pass and supply no new rule to this single-source reference."
+  ],
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false,
+  "rootRegistrationRequired": true
+}

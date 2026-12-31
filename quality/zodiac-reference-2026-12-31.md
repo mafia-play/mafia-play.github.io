@@ -1,0 +1,9 @@
+# Zodiac teaching reference, December 31, 2026
+
+Learn now offers a Zodiac reference with 23 bilingual sections and eight bounded examples. Bomb/code choices, blocked day guns, Ocean meetings, Bodyguard reactions and the separate ending cases stay attached to the Mafia ba Sherlock lesson. The source reference adds reading material, not a complete deck or a setup action.
+
+The author and an independent reviewer reread all 53 timestamped segments in the preserved automatic transcript. Its 36,823-byte SHA-256 remains `2be8384c48004b1b8e382aef22b1946be40e98a0a8380051f001e370eaffb83a`. This was a local text reread, not fresh retrieval, verified audio, card-image review or confirmation of a numbered television edition. The [reading manifest](../research/verification/zodiac-reference-readings-2026-12-31.json) maps every section to the actual caption windows.
+
+Review keeps the blocked live-gun result private to Gunsmith and preserves continued Ocean meetings after a hostile invitation. The two-Mafia-plus-Zodiac example leads to the taught handshake, without inventing a parity win. Doctor rescue, Professional's Town-shot penalty and Bodyguard's own-bomb code remain separate cases. Exact deck copies, ordinary ballots, missing charge/death branches and complete terminal priority stay unresolved.
+
+All 35 focused source/chooser tests in two files, TypeScript and changed-file formatting pass. The chooser check follows the same selected guide through English and Persian, verifies its source data and confirms that it offers no dealing action. The private test receipt is `.local-work/scenario-guides-2026-12-31/root/zodiac-guide-tests.json`. Learn now has eighteen choices: nine manual definitions, two physical-card guides and seven source references. Production, offline and live checks follow integration. No original question state, stored scenario, automatic capability or full-release acceptance result changes here.

@@ -6,6 +6,7 @@ import { bazporsSourceReferenceEntry } from '../data/guides/bazpors-source-refer
 import { hannibalSourceReferenceEntry } from '../data/guides/hannibal-source-reference';
 import { representativeSourceReferenceEntry } from '../data/guides/representative-source-reference';
 import { cafeClassicSourceReferenceEntry } from '../data/guides/cafe-classic-source-reference';
+import { zodiacSourceReferenceEntry } from '../data/guides/zodiac-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -82,6 +83,14 @@ const guides = [
       summary: {
         fa: 'قواعد کتاب نسخه ۲ کافه مافیا و ترکیب جداگانه نوزده‌نفره را مقایسه کن. تفاوت ترکیب و سهم توانایی‌ها روشن است؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Compare the Cafe Mafia version 2 book with its separately posted nineteen-player roster. Deck and ability quotas retain their source limits; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: zodiacSourceReferenceEntry,
+      label: { fa: 'مرجع زودیاک', en: 'Zodiac source reference' },
+      summary: {
+        fa: 'بمب، تفنگ روز، اوشن و محافظ را با مثال‌های آموزش مافیا با شرلوک بخوان. جزئیات نامشخص جدا آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Read bomb, day-gun, Ocean and Bodyguard cases from the Mafia ba Sherlock lesson. Missing clauses remain explicit; this reference is not a complete scenario for dealing.',
       },
     },
   ].map(({ entry, label, summary }) => ({
