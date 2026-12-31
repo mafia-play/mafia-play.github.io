@@ -1,0 +1,364 @@
+{
+  "format": "mafia-play-mythic12-source-readings/1",
+  "reviewDate": "2026-12-31",
+  "timeZone": "UTC",
+  "scope": "One bounded bilingual reference from complete local rereads of two already preserved automatic-caption files. No fresh acquisition, new independent publisher authority, complete playable edition or automatic profile is claimed.",
+  "sources": [
+    {
+      "sourceId": "MYREF-01",
+      "reviewSourceId": "MY-VIDEO",
+      "url": "https://www.youtube.com/watch?v=QH700C8VTTY",
+      "capturePath": ".local-work/research-tmp/QH700C8VTTY.json",
+      "sha256": "d79ccb90577b1e63dcd1c8b3a4d0f46a228fa50901526613ba8daf57c3743044",
+      "bytes": 108157,
+      "originalAccessDate": "2026-12-01",
+      "originalCaptureMethod": "youtube_transcript_api",
+      "independentReadDate": "2026-12-31",
+      "captionRows": 737,
+      "firstTimestamp": "00:02.080",
+      "lastTimestamp": "42:03.920",
+      "previousDocumentedReadingScope": "05:50-30:00 and 36:40-42:04",
+      "readScope": "Every available timestamped segment in the preserved artifact, including introduction, all role/table instruction, player talk and closing non-rule material where present.",
+      "fullPreservedCaptionRead": true,
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "separateWebsiteOrRulebookRead": false,
+      "limits": "Automatic captions can omit words, gestures, choices and exact speakers. Repeated website text in a teaching video is one teacher source, not a separately acquired publisher rulebook. Player claims are not moderator adjudications."
+    },
+    {
+      "sourceId": "MYREF-02",
+      "reviewSourceId": "MY-LEGENDARY-VIDEO",
+      "url": "https://www.youtube.com/watch?v=E0MEA2l60p8",
+      "capturePath": ".local-work/research-tmp/E0MEA2l60p8.json",
+      "sha256": "f551586b355ee601206ff1e5e679049ac7179951c44372508b3caab18bbb5cdf",
+      "bytes": 257597,
+      "originalAccessDate": "2026-12-01",
+      "originalCaptureMethod": "youtube_transcript_api",
+      "independentReadDate": "2026-12-31",
+      "captionRows": 1786,
+      "firstTimestamp": "00:00.120",
+      "lastTimestamp": "01:30:51.520",
+      "previousDocumentedReadingScope": "01:03-05:50",
+      "readScope": "Every available timestamped segment in the preserved artifact, including introduction, all role/table instruction, player talk and closing non-rule material where present.",
+      "fullPreservedCaptionRead": true,
+      "newRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "separateWebsiteOrRulebookRead": false,
+      "limits": "Automatic captions can omit words, gestures, choices and exact speakers. Repeated website text in a teaching video is one teacher source, not a separately acquired publisher rulebook. Player claims are not moderator adjudications."
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["00:02-42:03", "00:00-01:30:51"],
+      "basis": "Complete caption rereading and limits; no full playable definition"
+    },
+    {
+      "sectionId": "twelve-card-roster",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["14:33-15:17", "28:16-28:35", "01:03-02:33"],
+      "basis": "Spoken twelve-house roster; recognizing Mafia distinguished from Terrorist"
+    },
+    {
+      "sectionId": "source-profiles",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["05:27-40:43", "01:03-05:45"],
+      "basis": "Separately attributed teacher details and Legendary introductory clauses"
+    },
+    {
+      "sectionId": "opening",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["08:31-09:06"],
+      "basis": "Recognition before first voting day; no separate introduction day"
+    },
+    {
+      "sectionId": "claims-and-conduct",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["01:59-02:38", "04:53-05:27", "08:04-08:28", "17:38-18:12", "32:02-32:19", "33:15-33:47"],
+      "basis": "Open role claims except falsely claiming Terrorist; daily challenge and defense conduct"
+    },
+    {
+      "sectionId": "ordinary-ballots",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["05:49-07:17", "33:15-33:47"],
+      "basis": "Ceiling-half entry and exit thresholds, self votes and two-defender votes; no complete tie policy"
+    },
+    {
+      "sectionId": "three-player-ballot",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["07:17-08:04"],
+      "basis": "Scheduled three-player discussion, two-vote entry/exit and taught ordinary result"
+    },
+    {
+      "sectionId": "godfather",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["09:13-10:23", "02:36-02:59", "01:16:11-01:16:17"],
+      "basis": "Negative inquiry, Sniper immunity, once-only own will suppression and no inheritance"
+    },
+    {
+      "sectionId": "consort",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["10:54-11:55", "27:07-28:06", "03:01-03:19"],
+      "basis": "Repeated same-recipient blocking; Bodyguard does not release a blocked ability"
+    },
+    {
+      "sectionId": "shot-authority",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["09:13-09:22", "10:23-10:49", "11:57-12:27", "12:51-14:27", "24:32-26:26"],
+      "basis": "Separate choice authority and killer identity. Consort one-action restriction is stated when replacing exited Godfather as decision maker, not merely when personally executing the shot. Succession with a surviving Ninja is not separately explained."
+    },
+    {
+      "sectionId": "ninja",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["12:51-14:27", "24:32-25:34", "03:23-03:45"],
+      "basis": "Ninja retreats instead of carrying out the shared shot; no guard identity revelation"
+    },
+    {
+      "sectionId": "terrorist-identity",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["14:33-15:17", "18:25-19:06", "32:53-33:11"],
+      "basis": "Unrecognized Mafia associate, positive inquiry and Town-side numerical counting"
+    },
+    {
+      "sectionId": "terrorist-window",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["15:30-16:09", "16:41-17:03", "33:21-33:36"],
+      "basis": "Valid through defense but not after exit voting starts; immediate night and no will"
+    },
+    {
+      "sectionId": "terrorist-targets",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["16:12-17:32", "03:48-04:23"],
+      "basis": "Powered-Town/Mafia targets leave, ordinary Town remains; Godfather explicitly included by teacher"
+    },
+    {
+      "sectionId": "terrorist-time-conflict",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["15:23-15:28", "33:28-33:36"],
+      "basis": "Internal eight-second versus five-second conflict and taught lone exit after timeout"
+    },
+    {
+      "sectionId": "detective",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["18:25-19:14", "37:02-37:20"],
+      "basis": "One inquiry per night, three positive Mafia associates and negative Godfather/Town"
+    },
+    {
+      "sectionId": "sniper-resources",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["19:18-19:55", "21:00-22:11", "04:38-05:17"],
+      "basis": "Two total, one per night, second unlocked by completed Mafia kill; no-exit entitlement not stated"
+    },
+    {
+      "sectionId": "sniper-delayed-death",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["19:55-20:57", "21:00-21:40", "04:38-05:17"],
+      "basis": "Town kill causes following-night suicide; Doctor-saved recipient does not trigger it"
+    },
+    {
+      "sectionId": "doctor",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["23:03-23:26", "37:22-37:52", "05:37-05:45"],
+      "basis": "One nightly save, one self-save, Mafia and Sniper shot coverage including Mafia recipients"
+    },
+    {
+      "sectionId": "bodyguard-interception",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["13:02-14:27", "22:15-22:50", "23:31-23:49", "25:37-26:26", "27:07-28:06"],
+      "basis": "Ordinary attacker and guard both leave; recipient survives; no anti-block or complete Doctor collision rule"
+    },
+    {
+      "sectionId": "bodyguard-self-protection",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["23:49-24:16", "26:31-27:02", "38:28-39:27"],
+      "basis": "One doctor-like self-protection in taught updated profile, distinct from the teacher report of older website wording"
+    },
+    {
+      "sectionId": "played-boundaries",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": [
+        "05:27-05:45",
+        "14:03-14:27",
+        "32:22-32:53",
+        "43:26-44:05",
+        "47:14-47:18",
+        "52:01-52:17",
+        "01:14:05-01:14:35",
+        "01:16:11-01:16:17",
+        "01:27:51-01:30:51"
+      ],
+      "basis": "No public status inquiry, ordinary wills and named exceptions; bounded moderator announcements only, with private choices, gesture counts and complete ending unproved"
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["05:49-07:17", "16:12-17:32", "19:18-27:02", "04:38-05:17"],
+      "basis": "Eleven synthetic worked cases, each bounded to its separate actual source clause"
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["00:02-42:03", "00:00-01:30:51"],
+      "basis": "Complete-read negative boundary, not an inferred rule or a claim no other source can answer"
+    }
+  ],
+  "questionImplications": [
+    {
+      "number": 91,
+      "questionIds": ["EXT-Q-MY12-01"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "شروع نسخه هدف روز اول است یا شب صفر؟ شب شناخت از شب توانایی جدا شمرده می‌شود؟",
+      "historicalVerificationState": "verified",
+      "retainedVerificationState": "verified",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["08:31-09:06"],
+      "sourceSupportedClausesEn": "Confirms recognition before the first voting day. No additional active introduction night is supplied.",
+      "remainingEn": "Phase numbering is not imposed by the source; full night collection and effect order remain separate.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 92,
+      "questionIds": ["EXT-Q-MY12-02"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "نینجا مجری تیر تیم است یا تیر اضافه دارد؟",
+      "historicalVerificationState": "verified",
+      "retainedVerificationState": "verified",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["12:51-14:27", "24:32-25:34", "03:23-03:45"],
+      "sourceSupportedClausesEn": "Confirms Ninja executes the shared shot and retreats from the Bodyguard recipient, with no additional attack.",
+      "remainingEn": "The independent complete collision table and exceptional targeting remain outside this question.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 93,
+      "questionIds": ["EXT-Q-MY12-03"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "تروریست هم‌تیمی‌هایش را می‌شناسد؟ اگر تنها مافیای باقی‌مانده باشد، برای شرط برد مافیا حساب می‌شود؟",
+      "historicalVerificationState": "partial",
+      "retainedVerificationState": "partial",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["14:33-15:17", "32:53-33:11"],
+      "sourceSupportedClausesEn": "Confirms no mutual recognition, positive Detective result and Town-side numerical counting for Terrorist.",
+      "remainingEn": "Neither complete file explicitly settles the ending with Terrorist as the only Mafia associate left.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 94,
+      "questionIds": ["EXT-Q-MY12-04"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "در برخورد بادیگارد با مهاجم عادی یا اسنایپر، خود محافظ هم می‌میرد؟ نجات پزشک کدام مرگ را متوقف می‌کند؟",
+      "historicalVerificationState": "partial",
+      "retainedVerificationState": "partial",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["22:15-22:50", "23:31-24:16", "25:37-27:02"],
+      "sourceSupportedClausesEn": "Confirms guard and non-Ninja attacker both leave; a guarded recipient survives, including the Sniper case. Self-protection has no counterkill.",
+      "remainingEn": "Doctor protection of sacrifice/counterkill, simultaneous attackers and complete priority remain unstated.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 95,
+      "questionIds": ["EXT-Q-MY12-05"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "بلاک کنسرت روی پزشک، بادیگارد یا مجری تیر با اثر همان شب چگونه حل می‌شود؟",
+      "historicalVerificationState": "partial",
+      "retainedVerificationState": "partial",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["11:57-12:27", "27:07-28:06", "03:01-03:19"],
+      "sourceSupportedClausesEn": "Confirms repeated Consort blocking and no Bodyguard anti-block effect. When Consort replaces exited Godfather as decision maker, the teacher permits a block or a shot, not both in one night. This is not limited to personal shot execution.",
+      "remainingEn": "Succession while Ninja remains alive is not separately explained. Self, allied and executing-killer targets, blocked charging and all same-night-death branches remain unsettled.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 96,
+      "questionIds": ["EXT-Q-MY12-06"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "تساوی رای خروج و ترور هنگام دفاع یا پس از شروع رای دوم چه حکمی دارند؟",
+      "historicalVerificationState": "partial",
+      "retainedVerificationState": "partial",
+      "sourceIds": ["MYREF-01"],
+      "windows": ["05:49-08:04", "15:23-16:09", "33:21-33:47"],
+      "sourceSupportedClausesEn": "Full reread confirms ceiling-half ballots and the pre-exit-vote Terrorist window, and exposes the same lesson eight-second/five-second discrepancy.",
+      "remainingEn": "No complete exit-tie result is stated. A valid target deadline cannot be selected from conflicting captions alone.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 97,
+      "questionIds": ["EXT-Q-MY12-07"],
+      "scenarioId": "fa_mythic12",
+      "questionFa": "اگر اسنایپر اولین تیر را اشتباه بزند، همان شب حذف می‌شود یا شب بعد؟ نجات هدف یا برخورد با بادیگارد چه اثری بر تیر دوم دارد؟",
+      "historicalVerificationState": "partial",
+      "retainedVerificationState": "partial",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["19:18-22:50", "04:38-05:17"],
+      "sourceSupportedClausesEn": "Separately confirms next-night suicide after a Town kill, cancellation when Doctor saves that Town recipient, and Bodyguard mutual death. Legendary requires a completed Mafia kill for the second shot.",
+      "remainingEn": "Second-shot entitlement or refund after no elimination, rescue or block remains unspecified; actor-death and full following-night priority are not supplied.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 98,
+      "questionIds": ["EXT-Q-MY10-01"],
+      "scenarioId": "fa_mythic10",
+      "questionFa": "ده کارت دقیق میتیک ۱۰ نفره لجندری در نسخه مدنظر کدام‌اند؟",
+      "historicalVerificationState": "version-dependent",
+      "retainedVerificationState": "version-dependent",
+      "sourceIds": ["MYREF-02"],
+      "windows": ["01:03-02:33"],
+      "sourceSupportedClausesEn": "The actual spoken introduction gives twelve houses and twelve identities; no ten-card roster can be read from it.",
+      "remainingEn": "The distinct claimed ten-player edition is neither established nor disproved by this twelve-player lesson. Historical final-video description conflict stays attributed to its original ranged review.",
+      "wholeCompoundQuestionNewlyClosed": false
+    },
+    {
+      "number": 99,
+      "questionIds": ["EXT-Q-MY10-02"],
+      "scenarioId": "fa_mythic10",
+      "questionFa": "آموزش کامل میتیک ده‌نفره چه ترتیب شب، نصاب دفاع و خروج، قانون تساوی و شرایط بردی دارد؟",
+      "historicalVerificationState": "unresolved",
+      "retainedVerificationState": "unresolved",
+      "sourceIds": ["MYREF-01", "MYREF-02"],
+      "windows": ["00:02-42:03", "00:00-01:30:51"],
+      "sourceSupportedClausesEn": "The available lesson and match are useful twelve-player evidence, with named procedure and limits.",
+      "remainingEn": "They do not supply a verified ten-player deck, complete ten-player voting/ordering or its victory rules.",
+      "wholeCompoundQuestionNewlyClosed": false
+    }
+  ],
+  "sourceConflicts": [
+    {
+      "id": "terrorist-deadline",
+      "sourceId": "MYREF-01",
+      "windows": ["15:23-15:28", "33:28-33:36"],
+      "clausesEn": "Eight seconds in the role section versus five seconds in the same lesson recap. Timeout is taught as Terrorist leaving alone. No selected default."
+    },
+    {
+      "id": "bodyguard-self-protection-editions",
+      "sourceId": "MYREF-01",
+      "windows": ["23:49-24:16", "26:31-27:02", "38:28-39:27"],
+      "clausesEn": "Teacher permits one doctor-like self-protection and reports older website wording that forbids it. The website/bot/rulebook were not independently read. Legendary introductory silence does not establish equivalence."
+    },
+    {
+      "id": "twelve-versus-claimed-ten",
+      "sourceId": "MYREF-02",
+      "windows": ["01:03-02:33"],
+      "clausesEn": "Actual preserved narration has twelve houses and twelve identities. The separately preserved historical XttT0e_FkTA review records a ten-player description/twelve-player narration conflict; its raw panel was not available for a new reread and is not a new source here."
+    }
+  ],
+  "independentAudit": {
+    "authorFullReadConfirmed": true,
+    "secondFullReadConfirmed": false,
+    "syntheticExamplesContainActualParticipants": false,
+    "playerClaimsPromotedToModeratorRules": false,
+    "wholeQuestionStatePromotionRequested": false
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false,
+  "rootRegistrationRequired": true
+}

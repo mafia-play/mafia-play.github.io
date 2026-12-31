@@ -7,6 +7,7 @@ import { hannibalSourceReferenceEntry } from '../data/guides/hannibal-source-ref
 import { representativeSourceReferenceEntry } from '../data/guides/representative-source-reference';
 import { cafeClassicSourceReferenceEntry } from '../data/guides/cafe-classic-source-reference';
 import { zodiacSourceReferenceEntry } from '../data/guides/zodiac-source-reference';
+import { mythic12SourceReferenceEntry } from '../data/guides/mythic12-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -91,6 +92,14 @@ const guides = [
       summary: {
         fa: 'بمب، تفنگ روز، اوشن و محافظ را با مثال‌های آموزش مافیا با شرلوک بخوان. جزئیات نامشخص جدا آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Read bomb, day-gun, Ocean and Bodyguard cases from the Mafia ba Sherlock lesson. Missing clauses remain explicit; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: mythic12SourceReferenceEntry,
+      label: { fa: 'مرجع اساطیر ۱۲ نفره', en: 'Mythic12 source reference' },
+      summary: {
+        fa: 'قواعد آموزش مافیاتوب و اجرای لجندری را با نام هر منبع مقایسه کن. نجات، محافظ و تروریست مثال‌های جدا دارند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
+        en: 'Compare the MafiaTube lesson with the named Legendary match. Rescue, Bodyguard and Terrorist cases keep their source boundaries; this reference is not a complete scenario for dealing.',
       },
     },
   ].map(({ entry, label, summary }) => ({

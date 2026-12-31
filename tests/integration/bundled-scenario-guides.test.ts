@@ -9,6 +9,7 @@ import { hannibalSourceReferenceEntry } from '../../src/data/guides/hannibal-sou
 import { representativeSourceReferenceEntry } from '../../src/data/guides/representative-source-reference';
 import { cafeClassicSourceReferenceEntry } from '../../src/data/guides/cafe-classic-source-reference';
 import { zodiacSourceReferenceEntry } from '../../src/data/guides/zodiac-source-reference';
+import { mythic12SourceReferenceEntry } from '../../src/data/guides/mythic12-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -78,7 +79,7 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
-  it.each([zodiacSourceReferenceEntry])(
+  it.each([zodiacSourceReferenceEntry, mythic12SourceReferenceEntry])(
     'retains the $id lesson through language changes without enabling setup',
     (entry) => {
       const view = mount();
