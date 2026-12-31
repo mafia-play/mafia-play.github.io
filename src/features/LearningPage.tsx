@@ -3,6 +3,8 @@ import { Badge, Button, PageTitle } from '../ui/components';
 import { Icon } from '../ui/Icons';
 import { usePrefs } from '../ui/preferences';
 import { BundledScenarioGuides } from './BundledScenarioGuides';
+import { ClassicRoundLesson } from './ClassicRoundLesson';
+import { classic10Round } from '../data/guides/classic10-round';
 
 const lessons = [
   {
@@ -222,23 +224,39 @@ export function LearningPage({ navigate }: { navigate: (path: string) => void })
               {t(lesson.fa, lesson.en)}
             </button>
           ))}
+          <button
+            aria-current={selected === lessons.length ? 'page' : undefined}
+            onClick={() => setSelected(lessons.length)}
+          >
+            <Icon name="book" size={19} />
+            {t(classic10Round.title.fa, classic10Round.title.en)}
+          </button>
         </nav>
         <article className="panel lesson">
           <span className="eyebrow">{t('راهنمای مافیابازی', 'MAFIA PLAY GUIDE')}</span>
-          <h2>{t(lessons[selected].fa, lessons[selected].en)}</h2>
-          <ol>
-            {lessons[selected].items.map(([fa, en], index) => (
-              <li key={index}>{t(fa, en)}</li>
-            ))}
-          </ol>
-          <div className="actions">
-            <Button icon="plus" onClick={() => navigate('/new')}>
-              {t('آماده‌سازی بازی', 'Set up a game')}
-            </Button>
-            <Button variant="secondary" icon="cards" onClick={() => navigate('/roles')}>
-              {t('کتابخانه نقش‌ها', 'Role library')}
-            </Button>
-          </div>
+          {selected === lessons.length ? (
+            <>
+              <h2>{t(classic10Round.title.fa, classic10Round.title.en)}</h2>
+              <ClassicRoundLesson navigate={navigate} />
+            </>
+          ) : (
+            <>
+              <h2>{t(lessons[selected].fa, lessons[selected].en)}</h2>
+              <ol>
+                {lessons[selected].items.map(([fa, en], index) => (
+                  <li key={index}>{t(fa, en)}</li>
+                ))}
+              </ol>
+              <div className="actions">
+                <Button icon="plus" onClick={() => navigate('/new')}>
+                  {t('آماده‌سازی بازی', 'Set up a game')}
+                </Button>
+                <Button variant="secondary" icon="cards" onClick={() => navigate('/roles')}>
+                  {t('کتابخانه نقش‌ها', 'Role library')}
+                </Button>
+              </div>
+            </>
+          )}
         </article>
       </div>
       <section className="panel glossary">
