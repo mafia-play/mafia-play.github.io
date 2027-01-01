@@ -1,0 +1,373 @@
+{
+  "format": "mafia-play-ranger-source-readings/1",
+  "reviewDate": "2026-12-31",
+  "timeZone": "America/Los_Angeles",
+  "scope": "A practical bilingual source reference assembled from the freshly captured Mafia Persian Ranger article and its author-labelled replies. It supplies no playable definition, exact numbered deck, automatic resolution or support promotion.",
+  "sources": [
+    {
+      "sourceId": "RREF-01",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/",
+      "relationship": "bot-publisher-article-and-author-replies",
+      "questionFollowupSourceId": "verification-ranger-clauses-2026-12-31:RANGER-MP-ARTICLE-20261231",
+      "capturePath": ".local-work/scenario-completion-next/later/tg-commando-fresh-2026-12-31.json",
+      "rawCaptureBytes": 53654,
+      "rawCaptureSha256": "ee0cfcda716fbaf90d9e20f4649c796f5dab264369eeb50d0c87984d059a04f0",
+      "decodedTextCharacters": 15758,
+      "decodedTextUtf8Bytes": 26876,
+      "decodedTextSha256": "d41a1995d80b5fbcd4491ce6ae48b226fd13c7ec16fbc38728d85adeae14f6a1",
+      "commentNodes": 58,
+      "retrievedAtUtc": "2027-01-01T02:20:15.362Z",
+      "ruleSourceAccessedAt": "2027-01-01T02:20:15.362Z",
+      "localAccessDate": "2026-12-31",
+      "localTimeZone": "America/Los_Angeles",
+      "readScope": "Entire article body from navigation and role prose through all visible comments and footer, followed by all 58 captured comment nodes with each parentClass. Relevant visitor questions and dated author replies were checked together. Parent bypostauthor and comment-author-nagatheme identify the author; unrelated visitor comments do not.",
+      "readers": [
+        {
+          "role": "guide author",
+          "completed": true,
+          "scope": "Complete decoded article and all 58 nodes with parent author classes"
+        },
+        {
+          "role": "root integrator",
+          "completed": true,
+          "scope": "Complete fresh article and all 58 comment nodes, plus targeted question/reply pairs"
+        }
+      ],
+      "officialNumberedEdition": null,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "actualLessonCaptionsRead": false,
+      "hiddenOrDeletedCommentsRead": false,
+      "linkedArticleBodiesRead": false,
+      "rawSourceIncludedInProduct": false
+    }
+  ],
+  "referenceEntry": {
+    "id": "ranger-source-reference",
+    "scenarioId": "fa_commando",
+    "version": "sources-2026-12-31-reference-1",
+    "support": "source-reference",
+    "sectionCount": 24,
+    "exampleCount": 8,
+    "exactDeckConfigured": false,
+    "automaticAbilitiesConfigured": false,
+    "automaticBallotConfigured": false,
+    "automaticWinnerConfigured": false
+  },
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceId": "RREF-01",
+      "locators": ["Complete capture and all 58 parent-labelled comment nodes"],
+      "boundary": "One bot article, not several independent authorities or a numbered Salamat rulebook."
+    },
+    {
+      "sectionId": "roster-and-counts",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Differences from Negotiation",
+        "Role list and permitted counts",
+        "#comment-1102 question / #comment-1103 reply, 2023-07-17"
+      ],
+      "boundary": "Names and permitted counts are printed, but no complete per-count role-copy table or mandatory Plus/Saboteur preset."
+    },
+    {
+      "sectionId": "opening",
+      "sourceId": "RREF-01",
+      "locators": ["Beginning and introductions", "First day", "Differences from Negotiation"],
+      "boundary": "Intro day and recognition-only night precede ordinary day and active night."
+    },
+    {
+      "sectionId": "speech-and-disclosure",
+      "sourceId": "RREF-01",
+      "locators": ["First day", "Day phase", "Supplementary notes 2-4"],
+      "boundary": "Specific speech restrictions and differing vote/gun disclosures, not every speech duration or disclosure exception."
+    },
+    {
+      "sectionId": "ballot-rights",
+      "sourceId": "RREF-01",
+      "locators": ["First day", "#comment-1121 question item 3 / #comment-1124 reply item 3, 2023-11-27"],
+      "boundary": "Two-defender mutual-vote restriction and three-plus permission do not define all ballot rights or numeric thresholds."
+    },
+    {
+      "sectionId": "ties-and-history",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1108 question / #comment-1109 reply, 2023-09-12",
+        "#comment-1122 question item 1 / #comment-1125 reply item 1, 2023-11-27"
+      ],
+      "boundary": "The stated two-way second-ballot tie is above the threshold; equal history gives no exit. No three-vote-gap rule for this account."
+    },
+    {
+      "sectionId": "night-order",
+      "sourceId": "RREF-01",
+      "locators": ["Night wake-order paragraph", "#comment-1207 question / #comment-1212 reply, 2024-05-16"],
+      "boundary": "Guard, Hostage Taker, Mafia, Detective, Ranger, Doctor, Gunsmith is a wake order, not a full resolution/death-priority table."
+    },
+    {
+      "sectionId": "boss",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Boss and Detective role prose",
+        "Supplementary note 1",
+        "#comment-1096 question / #comment-1097 reply, 2023-05-05",
+        "#comment-1122 question item 6 / #comment-1125 reply item 6, 2023-11-27"
+      ],
+      "boundary": "Negative inquiry, allowed own-team shot, specific Ranger immunity and no day armor do not settle ordinary-shot damage to Boss or succession."
+    },
+    {
+      "sectionId": "nato",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Night phase and NATO role prose",
+        "#comment-1123 question / #comment-1126 reply, 2023-11-27"
+      ],
+      "boundary": "One NATO opportunity replacing the ordinary shot, public selection and stated wakes; no complete wrong/dead-target charge table."
+    },
+    {
+      "sectionId": "hostage-taker",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Hostage Taker and Guard role prose",
+        "Supplementary note 5",
+        "#comment-1124 reply item 2, 2023-11-27",
+        "#comment-1129 question / #comment-1130 reply, 2023-12-24",
+        "#comment-1295 question / #comment-1299 reply, 2024-09-08",
+        "#comment-1363 question / #comment-1377 reply, 2025-01-10"
+      ],
+      "boundary": "No consecutive repeat; matched guarding, early Guard action, removed direct Guard block and allowed held-gun day use remain separate."
+    },
+    {
+      "sectionId": "guard",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Supplementary note 8 and Guard role prose",
+        "#comment-1131 question / #comment-1133 reply, 2024-01-30",
+        "#comment-1136 question / #comment-1138 reply, 2024-02-17",
+        "#comment-1485 visitor reply, 2025-05-29"
+      ],
+      "boundary": "Two/one choices, day-only armor, public role/armor announcement for the specified live-gun hit, and loss of night guarding; visitor generalization is not the author ruling."
+    },
+    {
+      "sectionId": "detective",
+      "sourceId": "RREF-01",
+      "locators": ["Detective and Boss role prose", "Night phase"],
+      "boundary": "One check and Boss negative; no general self/dead/repeat or inquiry-after-death policy."
+    },
+    {
+      "sectionId": "doctor",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Doctor role prose and supplementary note 8",
+        "#comment-1114 question / #comment-1115 reply, 2023-11-01",
+        "#comment-1122 question item 3 / #comment-1125 reply item 3, 2023-11-27"
+      ],
+      "boundary": "Two/one choices and the saved Mafia target branch, not complete multi-shot protection or actor-death ordering."
+    },
+    {
+      "sectionId": "doctor-dated-conflict",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1116 question / #comment-1117 reply, 2023-11-05",
+        "#comment-1127 question item 2 / #comment-1128 reply item 2, 2023-12-15"
+      ],
+      "boundary": "The November reply uses shot about Doctor self and broad no-limit wording; December explicitly says two self-saves for the ten/twelve-player question. Both remain visible."
+    },
+    {
+      "sectionId": "ranger-trigger",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Ranger role prose and supplementary note 1",
+        "#comment-1122 question item 7 / #comment-1125 reply item 7, 2023-11-27",
+        "#comment-1181 question / #comment-1198 reply, 2024-04-30"
+      ],
+      "boundary": "Mafia shot activates, NATO does not; non-Boss Mafia, Town self-penalty and Boss branch do not specify every target or simultaneous death."
+    },
+    {
+      "sectionId": "ranger-protection",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1135 question / #comment-1137 reply, 2024-02-17",
+        "#comment-1114 question / #comment-1115 reply, 2023-11-01",
+        "#comment-1315 question / #comment-1318 reply, 2024-10-18"
+      ],
+      "boundary": "Hostaged shot Ranger can be saved; saved Mafia branch is stated; the awkward negative word in the Town-target reply does not reverse its explicit Ranger exit."
+    },
+    {
+      "sectionId": "ranger-dated-choice",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1102 question / #comment-1103 reply, 2023-07-17",
+        "#comment-1122 question item 4 / #comment-1125 reply item 4, 2023-11-27"
+      ],
+      "boundary": "Earlier must-shoot wording remains distinct from later unused-opportunity retention, already selected in Q85. No extra historical review is added."
+    },
+    {
+      "sectionId": "gunsmith-stock",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Gunsmith role prose",
+        "#comment-1181 question / #comment-1198 reply, 2024-04-30",
+        "#comment-1125 reply item 2, 2023-11-27",
+        "#comment-1218 question / #comment-1232 reply, 2024-07-02",
+        "#comment-1325 question / #comment-1334 reply, 2024-11-15"
+      ],
+      "boundary": "Two deliveries nightly; April ten/twelve/fifteen gun quantities do not specify their type. Finite equal blanks and the later explicitly live-gun delivery replies remain distinct; no universal formula is inferred."
+    },
+    {
+      "sectionId": "gun-receipt-and-expiry",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Supplementary note 9",
+        "#comment-1125 reply item 5, 2023-11-27",
+        "#comment-1100 question / #comment-1101 reply, 2023-06-18"
+      ],
+      "boundary": "One whole-game live receipt per person and unused next-day burn without refund do not settle death/invalid/self-target/reset cases."
+    },
+    {
+      "sectionId": "day-guns-and-armor",
+      "sourceId": "RREF-01",
+      "locators": [
+        "Day phase",
+        "#comment-1125 reply item 6, 2023-11-27",
+        "#comment-1299 reply, 2024-09-08",
+        "#comment-1138 reply, 2024-02-17",
+        "Supplementary note 8"
+      ],
+      "boundary": "Before-vote firing, final speech then side, Boss no day armor, hostaged recipient allowed and named Guard exception."
+    },
+    {
+      "sectionId": "last-three",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1104 question / #comment-1105 reply, 2023-09-06",
+        "#comment-1110 question / #comment-1111 reply, 2023-09-15"
+      ],
+      "boundary": "The described final-three stage disallows gun use despite possible delivery; the four-to-three vote proceeds to night. Neither supplies full handshake entry or resolution."
+    },
+    {
+      "sectionId": "morning-endings",
+      "sourceId": "RREF-01",
+      "locators": [
+        "#comment-1112 question / #comment-1113 reply, 2023-10-16",
+        "#comment-1132 question / #comment-1134 reply, 2024-01-30"
+      ],
+      "boundary": "Morning parity despite held gun stops play. The two-Town and Town/Mafia pairs are separately named outcomes; no universal win-priority table."
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceId": "RREF-01",
+      "locators": ["The eight individually located original cases exported alongside this guide"],
+      "boundary": "Generic source-derived cases contain no copied participant identities or invented round trace."
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceId": "RREF-01",
+      "locators": ["Complete article/comment reading and source-access boundaries"],
+      "boundary": "No edition merge, owner convention, source-state promotion, whole-profile completion or human/device/full-release acceptance."
+    }
+  ],
+  "exampleEvidence": [
+    {
+      "exampleId": "ranger-reacts-to-boss",
+      "sourceId": "RREF-01",
+      "locators": ["Article supplementary note 1"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-saved-mafia-target",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1115", "#comment-1125 item 3"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-hostaged-and-saved",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1137"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-hostaged-gun-holder",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1299"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-guard-live-day-shot",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1138", "Article supplementary note 8"],
+      "basis": "consequence-of-explicit-clauses"
+    },
+    {
+      "exampleId": "ranger-unused-gun-burns",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1101"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-final-three-gun",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1105"],
+      "basis": "direct-source-clause"
+    },
+    {
+      "exampleId": "ranger-morning-parity-gun",
+      "sourceId": "RREF-01",
+      "locators": ["#comment-1113"],
+      "basis": "direct-source-clause"
+    }
+  ],
+  "authorAttribution": {
+    "authorParentMarkers": ["bypostauthor", "comment-author-nagatheme"],
+    "visitorReplyExcludedFromAuthorRules": "comment-1485",
+    "awkwardTownTargetReply": {
+      "question": "comment-1315",
+      "reply": "comment-1318",
+      "boundary": "The negative answer word does not cancel the explicit Ranger-exit sentence. No full damage table is inferred."
+    },
+    "doctorConflict": {
+      "firstReply": "comment-1117",
+      "firstDate": "2023-11-05",
+      "laterReply": "comment-1128",
+      "laterDate": "2023-12-15",
+      "selectedGeneralDefault": null
+    },
+    "rangerShotConflict": {
+      "firstReply": "comment-1103",
+      "firstDate": "2023-07-17",
+      "laterReply": "comment-1125",
+      "laterDate": "2023-11-27",
+      "existingCurrentQuestion": 85,
+      "currentQuestionRewritten": false
+    }
+  },
+  "separateSourcesNotMerged": [
+    {
+      "source": "Gorgine Ranger guide",
+      "access": "Inherited historical evidence in the separate question follow-up, not reread as this guide authority.",
+      "boundary": "Unlimited blanks and its gun-return clauses are not used to fill this bot article."
+    },
+    {
+      "source": "MafiaTube KhT_BoiA9zU lesson",
+      "access": "Native transcript export encountered an advertisement and caption timeout; no actual lesson text read.",
+      "boundary": "Video description and chapters are not caption or audio evidence."
+    },
+    {
+      "source": "Owner-supplied transcript service",
+      "access": "In-session endpoint blocked by client; no rule content read. Credential omitted.",
+      "boundary": "No failed fetch is represented as a source body."
+    }
+  ],
+  "historicalIdentityPolicy": {
+    "questionsAddedByGuide": 0,
+    "originalQuestionIdsChanged": false,
+    "originalQuestionTextChanged": false,
+    "currentQuestionStatesChanged": false,
+    "acceptedOwnerChoicesChanged": false,
+    "relatedSeparateCorrection": "research/verification/ranger-question-followup-2026-12-31.json",
+    "onlySeparateCorrectionNumbers": [87, 90],
+    "noCompleteWinContractClaimed": true,
+    "scenarioSupportChanged": false
+  },
+  "acceptanceLimits": "A rendered-source reading and software tests do not supply physical Android/iOS runs, human moderator acceptance, full golden games or full-release approval. Root owns UI registration and publication."
+}

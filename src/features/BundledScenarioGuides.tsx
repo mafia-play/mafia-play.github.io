@@ -10,6 +10,7 @@ import { zodiacSourceReferenceEntry } from '../data/guides/zodiac-source-referen
 import { mythic12SourceReferenceEntry } from '../data/guides/mythic12-source-reference';
 import { godfatherNostradamusSourceReferenceEntry } from '../data/guides/godfather-nostradamus-source-reference';
 import { maskedSourceReferenceEntry } from '../data/guides/masked-source-reference';
+import { rangerSourceReferenceEntry } from '../data/guides/ranger-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -118,6 +119,14 @@ const guides = [
       summary: {
         fa: 'حق صحبت و رای رونانت، انتخاب تفنگ اونجر و روال شب را با نام هر آموزش بخوان. قواعد رای عادی و پایان بازی هنوز کامل نیستند.',
         en: 'Read Revenant’s day rights, Avenger’s gun and the night procedure with each lesson named. Ordinary ballots and game endings remain incomplete.',
+      },
+    },
+    {
+      entry: rangerSourceReferenceEntry,
+      label: { fa: 'مرجع تکاور', en: 'Ranger source reference' },
+      summary: {
+        fa: 'شلیک واکنشی تکاور، حفاظت نگهبان و تفنگ‌های روز را با پاسخ‌های تاریخ‌دار نویسنده بخوان. اختلاف سهم پزشک و قواعد نامشخص رای و پایان بازی جدا آمده‌اند.',
+        en: 'Read Ranger’s reaction shot, Guard protection and day guns with the author’s dated replies. Doctor-limit differences and missing ballot and ending rules stay explicit.',
       },
     },
   ].map(({ entry, label, summary }) => ({

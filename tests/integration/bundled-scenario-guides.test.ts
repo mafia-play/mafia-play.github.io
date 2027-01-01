@@ -12,6 +12,7 @@ import { zodiacSourceReferenceEntry } from '../../src/data/guides/zodiac-source-
 import { mythic12SourceReferenceEntry } from '../../src/data/guides/mythic12-source-reference';
 import { godfatherNostradamusSourceReferenceEntry } from '../../src/data/guides/godfather-nostradamus-source-reference';
 import { maskedSourceReferenceEntry } from '../../src/data/guides/masked-source-reference';
+import { rangerSourceReferenceEntry } from '../../src/data/guides/ranger-source-reference';
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
@@ -115,6 +116,7 @@ describe('bundled guide choices', () => {
     mythic12SourceReferenceEntry,
     godfatherNostradamusSourceReferenceEntry,
     maskedSourceReferenceEntry,
+    rangerSourceReferenceEntry,
   ])('retains the $id lesson through language changes without enabling setup', (entry) => {
     const view = mount();
     view.choose(entry.guide.title.en);
