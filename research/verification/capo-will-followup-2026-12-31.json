@@ -1,0 +1,235 @@
+{
+  "reviewDate": "2026-12-31",
+  "timeZone": "America/Los_Angeles",
+  "scope": "One substantive will-order correction, preserving the partial compound question and all source editions.",
+  "historicalInputReviews": 436,
+  "frozenPriorInputs": [
+    {
+      "id": "questions-001-090-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-001-090-2026-12-01.json",
+      "sha256": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+      "questionCount": 90
+    },
+    {
+      "id": "questions-091-178-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-091-178-2026-12-01.json",
+      "sha256": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-001-090-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-001-090-2026-12-01.json",
+      "sha256": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+      "questionCount": 90
+    },
+    {
+      "id": "verification-091-178-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-091-178-2026-12-01.json",
+      "sha256": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-onuw-primary-2026-12-01",
+      "pass": 3,
+      "file": "research/verification/one-night-primary-followup-2026-12-01.json",
+      "sha256": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930",
+      "questionCount": 3
+    },
+    {
+      "id": "verification-mythic-capo-primary-2026-12-01",
+      "pass": 4,
+      "file": "research/verification/mythic-capo-primary-followup-2026-12-01.json",
+      "sha256": "e89dd5d3fab6f5b6143a69d619ef4188af20846c575b6bb1815a144c38fe2464",
+      "questionCount": 9
+    },
+    {
+      "id": "verification-rofagha-capo-rulebook-2026-12-02",
+      "pass": 5,
+      "file": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "sha256": "f17ea28d47ef715f8542687fc7c9c228f16d5d2c8743d99fdb5ab51d05f00ecb",
+      "questionCount": 8
+    },
+    {
+      "id": "verification-el-clasico-caption-2026-12-14",
+      "pass": 6,
+      "file": "research/verification/el-clasico-question-followup-2026-12-14.json",
+      "sha256": "ac51233b611d4398a52053db2ef4a45b5b5b77cc1eff1e9680cf52cebae2b9b3",
+      "questionCount": 7
+    },
+    {
+      "id": "verification-source-clauses-2026-12-29",
+      "pass": 7,
+      "file": "research/verification/source-clause-followup-2026-12-29.json",
+      "sha256": "d1e89c1baabdc060d7c8b4d156e8b3af3edeb0fca346885e1a0704aec5716a7c",
+      "questionCount": 21
+    },
+    {
+      "id": "verification-negotiation-night-2026-12-29",
+      "pass": 8,
+      "file": "research/verification/negotiation-night-followup-2026-12-29.json",
+      "sha256": "c00db7e6ce2f66952ff307eeaa96cb7e7efb165f2ed716862b6d601fc7f3ae01",
+      "questionCount": 6
+    },
+    {
+      "id": "verification-negotiation-authority-2026-12-29",
+      "pass": 9,
+      "file": "research/verification/negotiation-authority-followup-2026-12-29.json",
+      "sha256": "3caf0492612d7ce1d27d9d37a6e75082aa5887a4885f335c99319f8ec4b42fd8",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-bazpors-followup-2026-12-29",
+      "pass": 10,
+      "file": "research/verification/bazpors-question-followup-2026-12-29.json",
+      "sha256": "73fcd23b31cdfbf7b01bdef4b1818d3e7dd534704ebacdea443d0e1cba85e702",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-hannibal-architect-2026-12-29",
+      "pass": 11,
+      "file": "research/verification/hannibal-architect-followup-2026-12-29.json",
+      "sha256": "5c647bd9d10ab30341c428da6653aab1f10b7f3b32fb8f27b65c5b320087d5ff",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-publisher-rulebooks-2026-12-30",
+      "pass": 12,
+      "file": "research/verification/publisher-rulebooks-followup-2026-12-30.json",
+      "sha256": "bfea7603787e340112ebb3abf9c56054ec67cba9831b6ffa30c52f231afe6ed3",
+      "questionCount": 11
+    },
+    {
+      "id": "verification-representative-played-2026-12-30",
+      "pass": 13,
+      "file": "research/verification/representative-played-followup-2026-12-30.json",
+      "sha256": "deef73aff9d00b9db9fe457660d35afef80d91b883866543c02ded05485b9bad",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-teaching-clauses-2026-12-31",
+      "pass": 14,
+      "file": "research/verification/teaching-clause-followup-2026-12-31.json",
+      "sha256": "26e966f6999e0effc0a51da7844539b3250acca0554ab2ad1c6a33929debac93",
+      "questionCount": 5
+    },
+    {
+      "id": "verification-ranger-clauses-2026-12-31",
+      "pass": 15,
+      "file": "research/verification/ranger-question-followup-2026-12-31.json",
+      "sha256": "ba98e8fdb981fbf933fa0a5dffd4619d2346878bde0dc32febca6ddb5441656d",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-masked-clauses-2026-12-31",
+      "pass": 16,
+      "file": "research/verification/masked-question-followup-2026-12-31.json",
+      "sha256": "091a1d6886f1e5ef2017f64cce4d687884ac4993d7ea94c6903344735be300ab",
+      "questionCount": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "CAPO-PDF-REREAD-20261231",
+      "url": "https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view",
+      "title": "Rofagha Capo preserved twelve-page rulebook",
+      "accessedAt": "2026-12-31",
+      "access": "Profile reviewer visually reread all twelve preserved pages. This question retains the already selected PDF clauses; root checked the existing source-bound answer and new will evidence.",
+      "reviewedScope": "All twelve pages by the source reviewer; selected trust/gun clauses on p12 and Don order on p3. The complete rereading record remains separate from the original December 2 acquisition.",
+      "limits": "No fresh PDF download, remote-byte identity, numbered publisher printing or complete ordinary ballot/ending claim.",
+      "artifactSha256": "1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+      "artifactBytes": 1633096,
+      "pages": 12,
+      "originalAcquisitionDate": "2026-12-02",
+      "freshNetworkAccess": false
+    },
+    {
+      "id": "CAPO-GORG-WILL-20261231",
+      "url": "https://gorgine.com/scenarios/capo/",
+      "title": "Gorgine Capo live-gun will and separate trust-tie reply",
+      "accessedAt": "2026-12-31",
+      "access": "Local reread of the preserved December 29 rendered capture, without a new remote request. The source reviewer read all 321 lines and six visible comments/replies; root independently checked the exact will paragraph.",
+      "reviewedScope": "Will paragraph at decoded characters [4368,4493) and the existing signed October 4, 2025 trust-tie reply. The page and Rofagha book remain separate.",
+      "limits": "Gorgine describes a recurring daily gun while the Rofagha PDF describes day one. This source does not establish the Rofagha trust tie or every will branch. No audio or official program equivalence.",
+      "artifactSha256": "01ce3e1b472fab2f7efa01b632d007cca590d06873186f150c07ed3850bccd01",
+      "artifactBytes": 18467,
+      "originalAcquisitionDate": "2026-12-29",
+      "freshNetworkAccess": false
+    },
+    {
+      "id": "CAPO-PLAYED-REREAD-20261231",
+      "url": "https://www.youtube.com/watch?v=ZutG6ku6qqU",
+      "title": "Rofagha Capo played event, complete available native captions",
+      "accessedAt": "2026-12-31",
+      "access": "Root retrieved the native automatic-caption export in the in-session browser. The source reviewer read all 974 rows; root independently read the new will and recap windows.",
+      "reviewedScope": "All available rows 00:05-1:44:01 by the source reviewer. This question uses only 47:05-48:00; it is a finite blank-first branch.",
+      "limits": "One played event, not a second independent authority or complete official lesson. No audio or full visual video review. Damaged exit/Yakuza phrases do not establish rules.",
+      "artifactSha256": "bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a",
+      "artifactBytes": 126648,
+      "captionRows": 974,
+      "publishedAt": "2024-10-13",
+      "duration": "1:44:06",
+      "freshNetworkAccess": true,
+      "fullAudioVerified": false
+    }
+  ],
+  "questions": [
+    {
+      "number": 44,
+      "questionIds": ["CORE-Q027"],
+      "scenarioId": "fa_capo",
+      "questionFa": "تساوی رای معتمد، امکان خودرای، مرگ معتمد و ترتیب دفاع/شلیک/اعلام سمت در روز اول چگونه حل می‌شود؟",
+      "verificationState": "partial",
+      "ruleProfile": "capo-rofagha-reference-and-gorgine-2025-replies-separated",
+      "answerFa": "ص۱۲ رفقا در پایان روز اول، معرفی معتمد به ترتیب صحبت و انتخاب صاحب بیشترین اعتماد را می‌گوید؛ رأی اعتماد به خود ممنوع است. معتمد دو نفر را به دفاع می‌آورد و یک تیر جنگی و یک مشقی دارد. در خواب نیمروزی مافیا ترتیب تیرها را به گرداننده می‌گوید؛ ص۳ تصمیم ترتیب را به دن نسبت می‌دهد. پس از دفاع، شلیک‌ها الزامی معرفی شده‌اند؛ حداکثر یک تیر هوایی مجاز است و یک نفر را نمی‌توان دوبار زد. خروج با تیر با اعلام سمت و ورود به شب همراه است.\n\nدر پاسخ امضاشده گرگینه در ۴ اکتبر ۲۰۲۵، برای تساوی بیشترین رای اعتماد، رای‌گیری فقط میان همان افراد تکرار می‌شود تا یک نفر به‌تنهایی بیشترین رای را بگیرد. این پاسخ نسخه گرگینه است؛ از آن، قانون تساوی دفترچه رفقا یا قاعده همه روزهای بازی ساخته نمی‌شود.\n\nدر متن گرگینه، گیرنده گلوله جنگی ابتدا وصیت می‌کند و خارج می‌شود و سپس گرداننده تیم او را اعلام می‌کند. در اجرای رفقا در ۴۷:۰۵ تا ۴۸:۰۰ نیز پس از مشقیِ اول، گیرنده تیر دوم وصیت می‌کند؛ سپس تیمش اعلام و شب آغاز می‌شود. این اجرای مشاهده‌شده، حکم تساوی معتمد یا سرنوشت تیر دوم پس از کشنده‌بودن تیر اول را تعیین نمی‌کند.",
+      "remainingFa": "در نسخه رفقا، تساوی اعتماد، مرگ دارنده اعتماد و مصرف گلوله دوم پس از کشنده‌بودن گلوله اول هنوز کامل نیستند. ترتیب وصیت و اعلام تیم در اجرای دیده‌شده و متن گرگینه معلوم است، ولی به همه شاخه‌های رفقا یا روزهای بعد تعمیم داده نمی‌شود. رأی اعتماد تکراری گرگینه، قاعده رأی عادی روزهای بعد نیست.",
+      "implementationImplicationFa": "وصیت، اعلام تیم و شروع شب را در همین شاخه جدا ثبت کنید؛ از این شاهد نصاب رأی یا نتیجه تیر جنگیِ اول ساخته نشود.",
+      "priorReviewId": "verification-source-clauses-2026-12-29",
+      "priorReviewPass": 7,
+      "priorVerificationState": "partial",
+      "newEvidence": true,
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "evidence": [
+        {
+          "sourceId": "CAPO-PDF-REREAD-20261231",
+          "locator": "PDF p12 trust/gun and p3 gun order; earlier selected clauses retained; no source equivalence or new ballot formula",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "CAPO-GORG-WILL-20261231",
+          "locator": "Conditions for the Capo gun, decoded characters [4368,4493): will and departure before team announcement. Separately retain the signed October 4, 2025 trust-tie reply.",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "CAPO-PLAYED-REREAD-20261231",
+          "locator": "47:05-48:00: blank-first position, requested will, then Mafia team disclosure and night. Bounded observation only.",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "evidenceLimitsFa": "کپشن خودکار اجرای رفقا، صوتِ تأییدشده یا قاعده‌نامه کامل نیست. ترتیب دیده‌شده فقط شاخه مشقیِ اول را نشان می‌دهد. متن گرگینه و دفترچه رفقا دو روایت جدا هستند؛ روزهای دیگر و تیر جنگیِ اول از این شاهد کامل نمی‌شوند."
+    }
+  ],
+  "counts": {
+    "reviewed": 1,
+    "verified": 0,
+    "partial": 1,
+    "unresolved": 0
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false
+}

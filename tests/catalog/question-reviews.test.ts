@@ -44,7 +44,8 @@ afterEach(() => {
 
 describe('numbered research findings', () => {
   it('selects the latest scoped pass and preserves earlier passes', () => {
-    expect(questionReviewHistory).toHaveLength(436);
+    expect(questionReviewHistory).toHaveLength(437);
+    expect(questionReviewHistory.filter((review) => review.reviewPass <= 16)).toHaveLength(436);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 15)).toHaveLength(434);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 14)).toHaveLength(432);
     expect(questionReviewHistory.filter((review) => review.reviewPass <= 13)).toHaveLength(427);
@@ -436,7 +437,7 @@ describe('numbered research findings', () => {
     expect(output.reviewAsOf).toBe(questionReviewAsOf);
     expect(filename).toBe(`mafia-research-all-${questionReviewAsOf}.json`);
     expect(output.latestReviews).toHaveLength(178);
-    expect(output.reviewHistory).toHaveLength(436);
+    expect(output.reviewHistory).toHaveLength(437);
     expect(new Set(output.reviewHistorySources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
         questionReviewHistory.flatMap((review) => review.evidence.map((evidence) => evidence.sourceId)),
@@ -511,10 +512,15 @@ describe('numbered research findings', () => {
       output.latestReviews
         .filter((review: { reviewPass: number }) => review.reviewPass === 7)
         .map((review: { number: number }) => review.number),
-    ).toEqual([44, 45, 48]);
-    expect(output.reviewHistory).toHaveLength(34);
+    ).toEqual([45, 48]);
+    expect(output.latestReviews.find((review: { number: number }) => review.number === 44)).toMatchObject({
+      reviewId: 'verification-capo-will-2026-12-31',
+      reviewPass: 17,
+      verificationState: 'partial',
+    });
+    expect(output.reviewHistory).toHaveLength(35);
     expect(new Set(output.reviewHistory.map((review: { reviewPass: number }) => review.reviewPass))).toEqual(
-      new Set([1, 2, 4, 5, 7]),
+      new Set([1, 2, 4, 5, 7, 17]),
     );
     expect(new Set(output.reviewSources.map((source: { id: string }) => source.id))).toEqual(
       new Set(
