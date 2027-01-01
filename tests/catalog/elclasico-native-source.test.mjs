@@ -97,9 +97,17 @@ describe('source-scoped El Clasico caption findings', () => {
     expect(catalog.scenarios).toHaveLength(30);
     expect(catalog.roles).toHaveLength(202);
     expect(catalog.sources).toHaveLength(213);
-    expect(
-      projectScenarios.filter((scenario) => scenario.familyId !== 'mafia-play-negotiation10'),
-    ).toHaveLength(7);
+    expect(projectScenarios.map((scenario) => scenario.id)).toEqual(
+      expect.arrayContaining([
+        'plotkin-werewolf-base',
+        'looney-werewolf-base',
+        'mafia-persian-russian-base',
+        'mafia-play-classic10',
+        'mafia-play-jester6-night',
+        'mafia-play-jester6-any-vote',
+        'mafia-play-dadestan10',
+      ]),
+    );
     expect(projectScenarios.some((entry) => /elclasico|el.classico/i.test(entry.id))).toBe(false);
     expect(catalog.scenarios.find((entry) => entry.id === 'fa_elclasico').support).toBe('research');
     expect(receipt.profileReady).toBe(false);
