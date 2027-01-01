@@ -192,7 +192,8 @@ describe('five teaching-clause answer corrections', () => {
         reviewId: id,
       })),
     );
-    expect(questionReviewSources.filter((source) => source.reviewId !== reviewId)).toEqual(previousSources);
+    const priorIds = new Set<string>(priorBundles.map((input) => input.id));
+    expect(questionReviewSources.filter((source) => priorIds.has(source.reviewId))).toEqual(previousSources);
   });
 
   it('selects exactly the five original partial identities without rewriting their prior records', () => {
@@ -243,10 +244,16 @@ describe('five teaching-clause answer corrections', () => {
     }
   });
 
-  it('preserves every other latest answer and the three existing verified lesson answers', () => {
+  it('preserves every other answer through pass fourteen and the three verified lesson answers', () => {
     const changed = new Set([32, 33, 34, 53, 96]);
     expect(questionReviews).toHaveLength(previousLatest.size);
-    for (const question of questionReviews) {
+    const atThisPass = new Map(
+      questionReviewHistory
+        .filter((question) => question.reviewPass <= 14)
+        .map((question) => [question.number, question]),
+    );
+    expect(atThisPass.size).toBe(previousLatest.size);
+    for (const question of atThisPass.values()) {
       const previous = previousLatest.get(question.number)!;
       expect(question.verificationState).toBe(previous.verificationState);
       if (!changed.has(question.number)) expect(question).toEqual(previous);

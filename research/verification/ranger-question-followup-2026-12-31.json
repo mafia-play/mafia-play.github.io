@@ -1,0 +1,393 @@
+{
+  "reviewDate": "2026-12-31",
+  "reviewTimeZone": "America/Los_Angeles",
+  "purpose": "Two substantive omitted Ranger clauses, with no original-state promotion or complete profile claim",
+  "sources": [
+    {
+      "id": "RANGER-MP-ARTICLE-20261231",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/",
+      "title": "Mafia Persian Ranger article and author-labelled replies, fresh rendered reading",
+      "accessedAt": "2026-12-31",
+      "access": "Root retrieved the rendered article and 58 visible comment nodes in the in-session browser; this reviewer independently read the entire supplied body and every comment node.",
+      "reviewedScope": "All article/role prose, all 58 rendered comment nodes and footer. Relevant bypostauthor replies: comment-1125 items 2/5 (2023-11-27), comment-1101 (2023-06-18), comment-1105 (2023-09-06) and comment-1113 with question comment-1112 (2023-10-16/13).",
+      "limits": "Fresh publisher-bot article access, not a new official Salamat numbered rulebook or independent video authority. UTC retrieval was 2027-01-01T02:20:15.362Z, local December 31 in America/Los_Angeles. The source retains differing dated Doctor and conditional-shot wording; no silent selection or whole-edition completion is inferred. No audio, video captions, hidden/deleted comments or unseen link bodies were read through this capture.",
+      "accessTimeZone": "America/Los_Angeles",
+      "retrievedAtUtc": "2027-01-01T02:20:15.362Z",
+      "rawCaptureBytes": 53654,
+      "rawCaptureSha256": "ee0cfcda716fbaf90d9e20f4649c796f5dab264369eeb50d0c87984d059a04f0",
+      "decodedTextUtf8Bytes": 26876,
+      "decodedTextSha256": "d41a1995d80b5fbcd4491ce6ae48b226fd13c7ec16fbc38728d85adeae14f6a1",
+      "commentCount": 58
+    },
+    {
+      "id": "RANGER-GORG-INHERITED",
+      "url": "https://gorgine.com/scenarios/ranger/",
+      "title": "Existing selected Gorgine Ranger guide and FAQ reading",
+      "accessedAt": "2026-12-01",
+      "access": "Inherited registered reading, not newly accessed or reread in this pass.",
+      "reviewedScope": "The existing pass-two answer records the Gorgine gun inventory, self-gift, dead-recipient return and day-use window. Its historical source scope names lines 91-153 and 187-195.",
+      "limits": "Only the prior registered evidence and answer are preserved here. This fresh pass does not independently reread Gorgine or resolve its Guard-page conflict. Its unlimited blanks are not merged with the finite bot stock.",
+      "reviewedInThisPass": false,
+      "inheritedFromReviewFile": "research/verification/questions-001-090-2026-12-01.json",
+      "inheritedFromSourceId": "verification-001-090-2026-12-01:A2-GORG-RANGER"
+    }
+  ],
+  "questions": [
+    {
+      "number": 87,
+      "questionIds": ["CORE-Q071"],
+      "scenarioId": "fa_commando",
+      "questionFa": "تفنگ مشقی نامحدود است یا با واقعی برابر؟ عمر تفنگ در دست گیرنده، خودهدف‌گیری، یک تفنگ واقعی برای هر نفر و اثر مرگ تفنگدار دقیقا چیست؟",
+      "verificationState": "version-dependent",
+      "ruleProfile": "commando-gorgine-guns-vs-mp-finite-blanks",
+      "answerFa": "در شاهد قبلیِ گرگینه، مشقی نامحدود، منع دادن تفنگ جنگی به خود، برگشت تفنگ گیرنده کشته‌شده شب و استفاده تا پیش از رأی روز بعد ثبت شده است. در متن بات مافیا پرشین، نکته ۹ و پاسخ نویسنده در ۲۷ نوامبر ۲۰۲۳ می‌گویند هر بازیکن در کل بازی فقط یک بار تفنگ جنگی می‌گیرد و موجودی مشقی برابر جنگی است. پاسخ ۱۸ ژوئن ۲۰۲۳، استفاده‌نکردن از جنگی در روز بعد را سوختن تفنگ می‌داند؛ این تفنگ به موجودی تفنگدار برنمی‌گردد. پاسخ ۶ سپتامبر ۲۰۲۳ نیز می‌گوید تفنگدار می‌تواند تفنگ بدهد، اما در مرحله سه‌نفره یا کی‌آسِ توصیف‌شده، بازیکنان نمی‌توانند از تفنگ استفاده کنند و آن را بی‌اثر می‌نامد.",
+      "remainingFa": "مشقی نامحدود گرگینه با سهم محدود بات یک نسخه نیست. خودتیراندازی، اثر مرگ خود تفنگدار و همه برخوردهای مرگ، هدف نامعتبر یا بازگشت تفنگ در همین بات کامل نیستند. پاسخ مرحله سه‌نفره، جدول کامل پایان و همه ترتیب‌های شلیک روز را تعیین نمی‌کند؛ هیچ سهم تازه یا بازنشانی پس از احیا یا تعویض نقش از آن نتیجه نمی‌شود.",
+      "implementationImplicationFa": "فقط بندهای مستندِ همین منبع افزوده شوند؛ نسخه‌ها و ابهام‌های باقی‌مانده جدا بمانند و اجرای خودکار یا قاعده پیش‌فرض ایجاد نشود.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorVerificationState": "version-dependent",
+      "newEvidence": true,
+      "reviewDisposition": "Additive source-clause clarification with original identity and state preserved",
+      "evidenceLimitsFa": "مقاله و همه ۵۸ گره دیدگاه در مرورگر درون‌جلسه‌ای تازه دریافت و متن کامل و نسبت پاسخ‌ها به نویسنده جداگانه بازخوانی شدند. زمان دریافت در UTC، اول ژانویه و در لس‌آنجلس، ۳۱ دسامبر است. صوت یا زیرنویس ویدیو در این شاهد دریافت نشده؛ متن گرگینه فقط از شاهد ثبت‌شده قبلی حفظ شده است.",
+      "evidence": [
+        {
+          "sourceId": "RANGER-GORG-INHERITED",
+          "locator": "Inherited selected pass-two Gorgine gun clauses; no new Gorgine read",
+          "accessedAt": "2026-12-01"
+        },
+        {
+          "sourceId": "RANGER-MP-ARTICLE-20261231",
+          "locator": "Article point 9; #comment-1125, author reply 2023-11-27 12:08, items 2 and 5; bypostauthor and comment-author-nagatheme",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "RANGER-MP-ARTICLE-20261231",
+          "locator": "#comment-1100 question and #comment-1101 author reply 2023-06-18 02:34: unused next-day live gun burns",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "RANGER-MP-ARTICLE-20261231",
+          "locator": "#comment-1104 question and #comment-1105 author reply 2023-09-06 09:08: described final-three/handshake gun restriction",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "substantiveDeltaEn": "Adds the bot whole-game recipient cap, finite blank stock, unused-gun cost and explicit final-three gun restriction; preserves Gorgine as inherited separate evidence.",
+      "priorReviewPass": 2,
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "accessAttemptsInThisPass": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=KhT_BoiA9zU",
+          "method": "native in-session transcript export",
+          "results": ["ad-playing", "caption-timeout"],
+          "ruleContentRead": false
+        },
+        {
+          "sourceUrl": "https://youtube-transcript.ai/",
+          "method": "owner-supplied transcript endpoint in the in-session browser",
+          "result": "blocked-by-client",
+          "ruleContentRead": false,
+          "credentialOmitted": true
+        }
+      ]
+    },
+    {
+      "number": 90,
+      "questionIds": ["CORE-Q074"],
+      "scenarioId": "fa_commando",
+      "questionFa": "اگر آخرین شلیک واکنشی یا شلیک روز همزمان برابری را عوض کند، برد در کدام نقطه قطعی می‌شود؟",
+      "verificationState": "unresolved",
+      "ruleProfile": "commando-mp-current",
+      "answerFa": "در یک شاخه، پاسخ نویسنده بات روشن است: پرسش ۱۳ اکتبر ۲۰۲۳ فرض می‌کند تعداد شهر و مافیا در صبح برابر شده و تفنگ جنگی هم به شهروند داده شده است. پاسخ ۱۶ اکتبر می‌گوید بازی ادامه پیدا نمی‌کند. پس تفنگِ هنوز شلیک‌نشده، آن وضعیت صبح را به فرصت اضافه روز تبدیل نمی‌کند. این پاسخ، ترتیب همه واکنش‌ها یا مرگ‌های هم‌زمان همان شب را تعیین نمی‌کند.",
+      "remainingFa": "پرسش مرکب همچنان حل نشده است: تقدم تیر واکنشی، زره و نجات، سنجش پس از چند خروج هم‌زمان و حالت بی‌بازمانده در همین نسخه کامل نیست. پایان‌دادن به فرضِ صبحِ برابر را به همه وضعیت‌های میان حل اثرها تعمیم نمی‌دهیم و از این پاسخ به‌تنهایی برنده مشخصی نمی‌سازیم.",
+      "implementationImplicationFa": "فقط بندهای مستندِ همین منبع افزوده شوند؛ نسخه‌ها و ابهام‌های باقی‌مانده جدا بمانند و اجرای خودکار یا قاعده پیش‌فرض ایجاد نشود.",
+      "priorReviewId": "verification-001-090-2026-12-01",
+      "priorVerificationState": "unresolved",
+      "newEvidence": true,
+      "reviewDisposition": "Additive source-clause clarification with original identity and state preserved",
+      "evidenceLimitsFa": "مقاله و همه ۵۸ گره دیدگاه در مرورگر درون‌جلسه‌ای تازه دریافت و متن کامل و نسبت پاسخ‌ها به نویسنده جداگانه بازخوانی شدند. زمان دریافت در UTC، اول ژانویه و در لس‌آنجلس، ۳۱ دسامبر است. صوت یا زیرنویس ویدیو در این شاهد دریافت نشده؛ متن گرگینه فقط از شاهد ثبت‌شده قبلی حفظ شده است.",
+      "evidence": [
+        {
+          "sourceId": "RANGER-MP-ARTICLE-20261231",
+          "locator": "#comment-1112 question dated 2023-10-13 and #comment-1113 author reply 2023-10-16 09:42; morning parity despite a Town-held live gun; bypostauthor and comment-author-nagatheme",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "substantiveDeltaEn": "Adds the explicit stop at a completed equal morning despite a held day gun; leaves the compound reactive-shot/armor/win-order question unresolved.",
+      "priorReviewPass": 2,
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      },
+      "accessAttemptsInThisPass": [
+        {
+          "sourceUrl": "https://www.youtube.com/watch?v=KhT_BoiA9zU",
+          "method": "native in-session transcript export",
+          "results": ["ad-playing", "caption-timeout"],
+          "ruleContentRead": false
+        },
+        {
+          "sourceUrl": "https://youtube-transcript.ai/",
+          "method": "owner-supplied transcript endpoint in the in-session browser",
+          "result": "blocked-by-client",
+          "ruleContentRead": false,
+          "credentialOmitted": true
+        }
+      ]
+    }
+  ],
+  "historicalInputReviews": 432,
+  "frozenPriorInputs": [
+    {
+      "id": "questions-001-090-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-001-090-2026-12-01.json",
+      "sha256": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+      "questionCount": 90
+    },
+    {
+      "id": "questions-091-178-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-091-178-2026-12-01.json",
+      "sha256": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-001-090-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-001-090-2026-12-01.json",
+      "sha256": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+      "questionCount": 90
+    },
+    {
+      "id": "verification-091-178-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-091-178-2026-12-01.json",
+      "sha256": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-onuw-primary-2026-12-01",
+      "pass": 3,
+      "file": "research/verification/one-night-primary-followup-2026-12-01.json",
+      "sha256": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930",
+      "questionCount": 3
+    },
+    {
+      "id": "verification-mythic-capo-primary-2026-12-01",
+      "pass": 4,
+      "file": "research/verification/mythic-capo-primary-followup-2026-12-01.json",
+      "sha256": "e89dd5d3fab6f5b6143a69d619ef4188af20846c575b6bb1815a144c38fe2464",
+      "questionCount": 9
+    },
+    {
+      "id": "verification-rofagha-capo-rulebook-2026-12-02",
+      "pass": 5,
+      "file": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "sha256": "f17ea28d47ef715f8542687fc7c9c228f16d5d2c8743d99fdb5ab51d05f00ecb",
+      "questionCount": 8
+    },
+    {
+      "id": "verification-el-clasico-caption-2026-12-14",
+      "pass": 6,
+      "file": "research/verification/el-clasico-question-followup-2026-12-14.json",
+      "sha256": "ac51233b611d4398a52053db2ef4a45b5b5b77cc1eff1e9680cf52cebae2b9b3",
+      "questionCount": 7
+    },
+    {
+      "id": "verification-source-clauses-2026-12-29",
+      "pass": 7,
+      "file": "research/verification/source-clause-followup-2026-12-29.json",
+      "sha256": "d1e89c1baabdc060d7c8b4d156e8b3af3edeb0fca346885e1a0704aec5716a7c",
+      "questionCount": 21
+    },
+    {
+      "id": "verification-negotiation-night-2026-12-29",
+      "pass": 8,
+      "file": "research/verification/negotiation-night-followup-2026-12-29.json",
+      "sha256": "c00db7e6ce2f66952ff307eeaa96cb7e7efb165f2ed716862b6d601fc7f3ae01",
+      "questionCount": 6
+    },
+    {
+      "id": "verification-negotiation-authority-2026-12-29",
+      "pass": 9,
+      "file": "research/verification/negotiation-authority-followup-2026-12-29.json",
+      "sha256": "3caf0492612d7ce1d27d9d37a6e75082aa5887a4885f335c99319f8ec4b42fd8",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-bazpors-followup-2026-12-29",
+      "pass": 10,
+      "file": "research/verification/bazpors-question-followup-2026-12-29.json",
+      "sha256": "73fcd23b31cdfbf7b01bdef4b1818d3e7dd534704ebacdea443d0e1cba85e702",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-hannibal-architect-2026-12-29",
+      "pass": 11,
+      "file": "research/verification/hannibal-architect-followup-2026-12-29.json",
+      "sha256": "5c647bd9d10ab30341c428da6653aab1f10b7f3b32fb8f27b65c5b320087d5ff",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-publisher-rulebooks-2026-12-30",
+      "pass": 12,
+      "file": "research/verification/publisher-rulebooks-followup-2026-12-30.json",
+      "sha256": "bfea7603787e340112ebb3abf9c56054ec67cba9831b6ffa30c52f231afe6ed3",
+      "questionCount": 11
+    },
+    {
+      "id": "verification-representative-played-2026-12-30",
+      "pass": 13,
+      "file": "research/verification/representative-played-followup-2026-12-30.json",
+      "sha256": "deef73aff9d00b9db9fe457660d35afef80d91b883866543c02ded05485b9bad",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-teaching-clauses-2026-12-31",
+      "pass": 14,
+      "file": "research/verification/teaching-clause-followup-2026-12-31.json",
+      "sha256": "26e966f6999e0effc0a51da7844539b3250acca0554ab2ad1c6a33929debac93",
+      "questionCount": 5
+    }
+  ],
+  "counts": {
+    "reviewed": 2,
+    "verified": 0,
+    "partial": 0,
+    "unresolved": 1,
+    "versionDependent": 1
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false,
+  "readingEvidence": {
+    "readingDate": "2026-12-31",
+    "timeZone": "America/Los_Angeles",
+    "retrievedAtUtc": "2027-01-01T02:20:15.362Z",
+    "source": {
+      "id": "RANGER-MP-ARTICLE-20261231",
+      "url": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/",
+      "title": "Mafia Persian Ranger article and author-labelled replies, fresh rendered reading",
+      "accessedAt": "2026-12-31",
+      "access": "Root retrieved the rendered article and 58 visible comment nodes in the in-session browser; this reviewer independently read the entire supplied body and every comment node.",
+      "reviewedScope": "All article/role prose, all 58 rendered comment nodes and footer. Relevant bypostauthor replies: comment-1125 items 2/5 (2023-11-27), comment-1101 (2023-06-18), comment-1105 (2023-09-06) and comment-1113 with question comment-1112 (2023-10-16/13).",
+      "limits": "Fresh publisher-bot article access, not a new official Salamat numbered rulebook or independent video authority. UTC retrieval was 2027-01-01T02:20:15.362Z, local December 31 in America/Los_Angeles. The source retains differing dated Doctor and conditional-shot wording; no silent selection or whole-edition completion is inferred. No audio, video captions, hidden/deleted comments or unseen link bodies were read through this capture.",
+      "accessTimeZone": "America/Los_Angeles",
+      "retrievedAtUtc": "2027-01-01T02:20:15.362Z",
+      "rawCaptureBytes": 53654,
+      "rawCaptureSha256": "ee0cfcda716fbaf90d9e20f4649c796f5dab264369eeb50d0c87984d059a04f0",
+      "decodedTextUtf8Bytes": 26876,
+      "decodedTextSha256": "d41a1995d80b5fbcd4491ce6ae48b226fd13c7ec16fbc38728d85adeae14f6a1",
+      "commentCount": 58
+    },
+    "privateCapture": ".local-work/scenario-completion-next/later/tg-commando-fresh-2026-12-31.json",
+    "readScope": "Entire fresh article body and all 58 individual captured comment nodes, with author attribution checked independently from visitor content.",
+    "relevantCommentMap": [
+      {
+        "commentId": "comment-1125",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1125",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-11-27 در 12:08 ب.ظ",
+        "clausesEn": "Finite blanks equal live stock; one live-gun receipt per player; unused conditional-shot retention; Boss has no day armor.",
+        "publicUse": "Q87 items 2/5 only; other known clauses are retained, not new review rows."
+      },
+      {
+        "commentId": "comment-1101",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1101",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-06-18 در 2:34 ق.ظ",
+        "clausesEn": "Unused next-day live gun burns.",
+        "publicUse": "Q87 narrow stock/use clause."
+      },
+      {
+        "commentId": "comment-1105",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1105",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-09-06 در 9:08 ق.ظ",
+        "clausesEn": "Gunsmith may distribute, but guns cannot be used in the described final-three/handshake stage.",
+        "publicUse": "Q87 stage-specific validity clause; no complete ending procedure."
+      },
+      {
+        "commentId": "comment-1113",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1113",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-10-16 در 9:42 ق.ظ",
+        "clausesEn": "Play does not continue at morning parity despite a Town-held live gun.",
+        "publicUse": "Q90 stop-play branch only."
+      },
+      {
+        "commentId": "comment-1117",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1117",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-11-05 در 8:34 ق.ظ",
+        "clausesEn": "Doctor repeats are allowed; the same reply has broad no-limit wording while referring to self with the word shot.",
+        "publicUse": "Apparent Doctor wording inconsistency, not an unqualified unlimited-self-save rule."
+      },
+      {
+        "commentId": "comment-1128",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1128",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-12-15 در 10:43 ق.ظ",
+        "clausesEn": "Doctor may self-save twice, answering a question about ten/twelve players.",
+        "publicUse": "Explicit dated two-self-save statement, not silently merged with November 5 wording."
+      },
+      {
+        "commentId": "comment-1103",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1103",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2023-07-17 در 12:18 ق.ظ",
+        "clausesEn": "Earlier July 17 reply says an activated Ranger must shoot.",
+        "publicUse": "Historical conflict with later November 27 unused-shot retention; no change to verified Q85."
+      },
+      {
+        "commentId": "comment-1377",
+        "permalink": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1377",
+        "attributionEvidence": "Both bypostauthor and comment-author-nagatheme are present on the captured comment parent.",
+        "visibleDate": "2025-01-10 در 3:30 ب.ظ",
+        "clausesEn": "January 10, 2025 reply says direct Guard-to-Hostage-Taker blocking was removed.",
+        "publicUse": "Already selected Q84 edition conflict; no repeated review."
+      }
+    ],
+    "apparentInternalConflicts": [
+      {
+        "topic": "Doctor self-save",
+        "first": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1117",
+        "second": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1128",
+        "boundary": "Preserve November 5 broad no-limit/self-shot wording and December 15 explicit two-self-save answer as differing dated statements. No default is selected."
+      },
+      {
+        "topic": "Ranger declining a reaction shot",
+        "first": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1103",
+        "second": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1125",
+        "boundary": "Earlier must-shoot wording and later unused-shot retention are distinct dated replies. The current verified Q85 is not reopened or relabelled as new research."
+      },
+      {
+        "topic": "Town target saved by Doctor",
+        "first": "https://tgmafia.com/mafia-game/mafia-scenario/salamat-takavar/#comment-1318",
+        "boundary": "The reply combines a negative answer word with a statement that Ranger exits. Do not convert the isolated negative word into the opposite outcome or claim all target/protection branches are solved."
+      }
+    ],
+    "sourceBoundaries": [
+      "No claim that this bot article is an official numbered television rulebook.",
+      "The 2021 MafiaTube lesson remains a separate source. Only its visible expanded description/chapters have been supplied so far; no actual caption body is claimed here.",
+      "Gorgine gun clauses remain inherited registered evidence, not a fresh local reread or a filler for bot silence.",
+      "Raw body/comments/contact content stay private. This manifest contains original summaries and exact locators, not copied full articles."
+    ],
+    "changesRequested": "Only the two private additive Q87/Q90 candidates, with exact identities and original states preserved; no support or release decision."
+  }
+}

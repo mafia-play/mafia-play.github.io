@@ -1,0 +1,11 @@
+# Ranger gun and ending clauses
+
+Recorded December 31, 2026, America/Los_Angeles. The fresh Mafia Persian article and all 58 rendered comment nodes were read in-session, then independently checked against their question/reply pairs and author-labelled parent elements. The retained capture is 53,654 bytes, SHA-256 `ee0cfcda716fbaf90d9e20f4649c796f5dab264369eeb50d0c87984d059a04f0`. Its UTC retrieval on January 1 is still December 31 locally. Raw article, visitor details and browser exports remain private.
+
+The [additive review](../research/verification/ranger-question-followup-2026-12-31.json) corrects only Q87 and Q90. Q87 now records the bot's one live gun per recipient across the game, finite blank stock, unused next-day gun cost and the described final-three/handshake restriction. Q90 records the explicit stop at a completed equal morning despite a Town-held live gun. These clauses do not supply every reactive-shot, protection, simultaneous-death or ending branch. Q87 remains version-dependent and Q90 unresolved.
+
+Gorgine's different gun rules retain their inherited December 1 date and source namespace; they were not reopened in this pass. The dated Doctor and conditional-shot wording remains separate. The 2021 MafiaTube lesson has a visible chapter list, but native transcript retrieval timed out and the supplied transcript service was blocked by the browser. No caption body, audio review or bypass is claimed.
+
+All **47 focused tests in three files** pass. They independently pin all sixteen preceding files, reconstruct all 432 earlier review rows and source objects, retain original IDs/text/states and verify the exact two selected answers and inherited provenance. Whole-project TypeScript, changed-file formatting and whitespace checks pass. The private result is `.local-work/scenario-completion-next/root/ranger-followup-focused.json`.
+
+The reader now retains 434 historical records over fifteen passes and seventeen bundles, with 331 namespaced review sources. The 178 original numbers, raw classifications, accepted owner tables, catalog support and automatic execution claims are unchanged. This increment is source and reader work; final offline/browser publication is recorded separately. Build/test CI remains off.

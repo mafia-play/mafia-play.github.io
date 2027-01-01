@@ -14,6 +14,7 @@ import hannibalArchitectFollowup from '../../../research/verification/hannibal-a
 import publisherRulebooksFollowup from '../../../research/verification/publisher-rulebooks-followup-2026-12-30.json';
 import representativePlayedFollowup from '../../../research/verification/representative-played-followup-2026-12-30.json';
 import teachingClauseFollowup from '../../../research/verification/teaching-clause-followup-2026-12-31.json';
+import rangerClauseFollowup from '../../../research/verification/ranger-question-followup-2026-12-31.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -131,6 +132,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-teaching-clauses-2026-12-31',
     pass: 14,
     data: teachingClauseFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-ranger-clauses-2026-12-31',
+    pass: 15,
+    data: rangerClauseFollowup as ReviewBundleInput,
   },
 ];
 
