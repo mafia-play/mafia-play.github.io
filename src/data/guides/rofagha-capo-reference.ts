@@ -3,6 +3,8 @@ import type { RuleSource, ScenarioGuideV1 } from '../../domain/types';
 const pdfUrl = 'https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view';
 const pdfSha256 = '1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10';
 const reviewedAt = '2026-12-03T06:10:59.000Z';
+const playedUrl = 'https://www.youtube.com/watch?v=ZutG6ku6qqU';
+const playedSha256 = 'bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a';
 
 export const rofaghaCapoReferenceSources: readonly RuleSource[] = [
   {
@@ -89,6 +91,203 @@ export const rofaghaCapoReferenceSources: readonly RuleSource[] = [
       'Private moderator notes and the three worked-example sections in this reference; project-authored, not publisher presets, additional game rules or an executable scenario',
     accessedAt: reviewedAt,
   },
+  {
+    id: 'RCR-12',
+    title: 'Rofagha: complete available Capo event captions, October 13, 2024',
+    url: playedUrl,
+    locator:
+      'Played Sunday Funday season-two event eight, published October 13, 2024; visible duration 1:44:06. In-session native Persian automatic-caption export retrieved January 1, 2027 at 02:16:07 UTC, December 31 in Los Angeles. All 974 available rows, 00:05-1:44:01, read in order; 126,648 bytes; SHA-256 bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a. Blank-first will/disclosure 47:05-48:00; poison announcement 48:36-48:44; private antidote vote 1:16:10-1:16:23; moderator action recap 1:17:28-1:17:55; eight-alive discussion and four-vote phrase 1:05:37-1:05:43 and 1:08:37-1:09:16. The historical opening-only RCR-02 reading stays dated and separate. This is one played source, not another independent authority, verified audio, full visual review or complete rules edition. The exit tally at 1:14:59 and final Yakuza phrase are damaged; neither supplies a rule.',
+    accessedAt: null,
+  },
+  {
+    id: 'RCR-13',
+    title: 'Mafia Play: bounded PDF and played-source cases',
+    url: null,
+    locator:
+      'Seven original or anonymized cases in this reference and research/verification/rofagha-capo-complete-readings-2026-12-31.json. Four PDF-based teaching positions remain separate from three attributed played-source cases. Structured expectations are inert documentation, not automatic execution, an official match transcript or a complete procedural profile.',
+    accessedAt: null,
+  },
+];
+
+interface ReferenceCase {
+  readonly id: string;
+  readonly title: { readonly fa: string; readonly en: string };
+  readonly position: { readonly fa: string; readonly en: string };
+  readonly result: { readonly fa: string; readonly en: string };
+  readonly limits: { readonly fa: string; readonly en: string };
+  readonly expected: Readonly<Record<string, string | number | boolean>>;
+  readonly ruleRefs: readonly string[];
+  readonly locators: readonly string[];
+  readonly basis: 'authored-from-pdf' | 'anonymized-played-case' | 'declared-point';
+}
+
+export const rofaghaCapoReferenceCases: readonly ReferenceCase[] = [
+  {
+    id: 'capo-trust-plurality',
+    title: { fa: 'اعتماد بدون نصاب ساختگی', en: 'Trust by the highest total' },
+    position: {
+      fa: 'در مثال تألیفیِ ده صندلی، C چهار اعتماد و D دو اعتماد دارد و هیچ‌کس به خودش اعتماد نداده است.',
+      en: 'In the authored ten-seat position C has four trust votes, D has two, and nobody chooses self.',
+    },
+    result: {
+      fa: 'C با بیشترین اعتمادِ بدون تساوی انتخاب می‌شود؛ لازم نیست برای این مثال حدنصاب شش بسازیم.',
+      en: 'C has the unique highest total. No six-vote threshold is introduced.',
+    },
+    limits: {
+      fa: 'این مثال، تساوی اعتماد یا رأی عادی روز بعد را حل نمی‌کند.',
+      en: 'This settles neither tied trust nor the next ordinary ballot.',
+    },
+    expected: { players: 10, highestVotes: 4, nextVotes: 2, selfVotes: 0, trusted: 'C' },
+    ruleRefs: ['RCR-10', 'RCR-11'],
+    locators: ['PDF p12'],
+    basis: 'authored-from-pdf',
+  },
+  {
+    id: 'capo-even-antidote',
+    title: { fa: 'رأی موافق با هشت رأی‌دهنده', en: 'An even antidote denominator' },
+    position: {
+      fa: 'نه نفر مانده‌اند و گیرنده زهر با عطار فرق دارد. فقط همان گیرنده از رأی و مخرج کنار است.',
+      en: 'Nine remain and the poisoned recipient is not Apothecary. Only that recipient is excluded.',
+    },
+    result: {
+      fa: 'هشت رأی‌دهنده، شامل عطار، داریم و پنج رأی موافق همان نصف به‌علاوه یک است. اختیارِ ندادن پادزهر پس از این رأی موافق باقی است.',
+      en: 'Eight voters include Apothecary; five favorable votes are half plus one. Apothecary still has the stated favorable-branch veto.',
+    },
+    limits: {
+      fa: 'مخرج فرد و رأی ناموافق با عطار حاضر از این مثال تعیین نمی‌شوند.',
+      en: 'Odd rounding and a negative vote with Apothecary present remain open.',
+    },
+    expected: {
+      present: 9,
+      excluded: 1,
+      eligible: 8,
+      favorableVotes: 5,
+      threshold: 5,
+      apothecaryIncluded: true,
+    },
+    ruleRefs: ['RCR-09', 'RCR-11'],
+    locators: ['PDF p10'],
+    basis: 'authored-from-pdf',
+  },
+  {
+    id: 'capo-forced-self-save',
+    title: { fa: 'خودنجات تحمیل‌شده', en: 'A forced self-save preserves the ordinary use' },
+    position: {
+      fa: 'آهنگر هنوز خودنجات عادی را خرج نکرده است و ساحره نجات همان شب او را به خودش برمی‌گرداند.',
+      en: 'Blacksmith has not spent the ordinary self-save when Witch redirects the night save to Blacksmith.',
+    },
+    result: {
+      fa: 'یک نجات روی خود آهنگر انجام می‌شود و یک فرصت عادی برای بعد باقی می‌ماند.',
+      en: 'One save reaches Blacksmith; the one ordinary self-save remains available later.',
+    },
+    limits: {
+      fa: 'این استثنا، دو نجات در یک شب یا حفاظت از زهر ایجاد نمی‌کند.',
+      en: 'This creates neither two simultaneous saves nor poison immunity.',
+    },
+    expected: { savesThisNight: 1, ordinarySelfSavesRemaining: 1, secondSaveCreated: false },
+    ruleRefs: ['RCR-07', 'RCR-11'],
+    locators: ['PDF p7'],
+    basis: 'authored-from-pdf',
+  },
+  {
+    id: 'capo-spent-inheritance',
+    title: { fa: 'ارث با مصرف قبلی', en: 'Inherited use stays spent' },
+    position: {
+      fa: 'وارث، آهنگر را انتخاب کرده است. آهنگر پس از خرج خودنجات عادی از بازی خارج می‌شود.',
+      en: 'Heir chose Blacksmith, who spent the ordinary self-save before departing.',
+    },
+    result: {
+      fa: 'وارث نقش آهنگر را بدون شارژ تازه خودنجات می‌گیرد.',
+      en: 'Heir receives Blacksmith without a new self-save charge.',
+    },
+    limits: {
+      fa: 'مرگ هم‌زمان یا تغییر نقش پیوند در این موقعیت بررسی نمی‌شود.',
+      en: 'This position does not decide simultaneous death or a changed anchor role.',
+    },
+    expected: { inheritedRole: 'blacksmith', ordinarySelfSavesRemaining: 0, resourceReset: false },
+    ruleRefs: ['RCR-08', 'RCR-11'],
+    locators: ['PDF p8'],
+    basis: 'authored-from-pdf',
+  },
+  {
+    id: 'capo-played-blank-first-will',
+    title: { fa: 'وصیت پیش از اعلان تیم در اجرای دیده‌شده', en: 'The played will precedes team disclosure' },
+    position: {
+      fa: 'در بازنویسی بی‌نامِ اجرای رفقا، معتمد ابتدا مدافع A را می‌زند و تیر مشقی است. تیر بعد به مدافع B می‌رسد.',
+      en: 'In an anonymized account of the Rofagha event, the trustee first shoots defender A with a blank. The next shot reaches defender B.',
+    },
+    result: {
+      fa: 'گرداننده از B وصیت می‌خواهد. پس از صحبت او، تیم مافیا اعلام و شب آغاز می‌شود.',
+      en: 'The moderator asks B for a will. After that speech, Mafia side is announced and night begins.',
+    },
+    limits: {
+      fa: 'این ترتیبِ همان اجرای مشقیِ اول است؛ وصیت همه خروج‌ها، تساوی اعتماد، تیر جنگیِ اول یا برد تیمی را تعیین نمی‌کند.',
+      en: 'This is the observed blank-first branch, not a universal will rule, trust tie, live-first remainder or team-win condition.',
+    },
+    expected: {
+      firstShot: 'blank',
+      firstTargetExits: false,
+      secondTargetSide: 'mafia',
+      willBeforeTeamDisclosure: true,
+      nightAfterTeamDisclosure: true,
+      liveFirstRemainderResolved: false,
+    },
+    ruleRefs: ['RCR-12', 'RCR-13'],
+    locators: ['47:05-48:00'],
+    basis: 'anonymized-played-case',
+  },
+  {
+    id: 'capo-played-reflected-poison',
+    title: { fa: 'زهر برگشته و نجات آهنگر در یک شب', en: 'Reflected poison alongside a Blacksmith save' },
+    position: {
+      fa: 'طبق گزارش پایانی گرداننده، ساحره عطار را گرفته، زهر انتخابی عطار به خودش برگشته و آهنگر نیز همان شب عطار را نجات داده است. هدف تیر عادی مافیا فرد دیگری بوده است.',
+      en: 'The moderator recap says Witch selected Apothecary, the chosen poison returned to Apothecary, and Blacksmith also saved Apothecary that night. The ordinary Mafia victim was another player.',
+    },
+    result: {
+      fa: 'صبح فقط ورود زهر اعلام شد. پیش از شب بعد، همان عطار به‌عنوان گیرنده زهر معرفی و رأی خصوصی پادزهر خواسته شد. آن نجات، وجود زهر را در این اجرای دیده‌شده پاک نکرد.',
+      en: 'Dawn announced poison without the recipient name. Before the next night, that Apothecary was named as poisoned and private antidote votes requested. The save did not erase the poison status in this observed case.',
+    },
+    limits: {
+      fa: 'این نمونه، حفاظت در برابر مرگ بعدیِ زهر، نتیجه رأی، مصرف در مرگ هدف یا ترتیب عمومی همه اثرهای شب را حل نمی‌کند. فراخوان کلی رأی، منعِ رأی‌دادن گیرنده در PDF را بازنویسی نمی‌کند.',
+      en: 'This settles no protection against the later poison death, vote result, dead-target charge or universal night order. The general vote call does not rewrite the PDF recipient exclusion.',
+    },
+    expected: {
+      reflectedPoisonRecipient: 'apothecary',
+      ordinarySaveRecipient: 'apothecary',
+      ordinaryShotVictimDifferent: true,
+      poisonPresenceAnnounced: true,
+      recipientNamedLater: true,
+      antidoteVoteRequested: true,
+    },
+    ruleRefs: ['RCR-12', 'RCR-13'],
+    locators: ['48:36-48:44', '1:16:10-1:16:23', '1:17:28-1:17:55'],
+    basis: 'anonymized-played-case',
+  },
+  {
+    id: 'capo-eight-alive-number',
+    title: { fa: 'عدد چهار در یک روز هشت‌نفره', en: 'Four is named in an eight-alive round' },
+    position: {
+      fa: 'در این روزِ اجرا، هشت نفر زنده‌اند و گرداننده پیش از شمارش نامزدها عبارت «چهار رأی» را می‌گوید.',
+      en: 'Eight players remain in this played day, and the moderator says four votes before counting candidates.',
+    },
+    result: {
+      fa: 'عددِ گفته‌شده برای همین موقعیت ثبت می‌شود، بدون ساختن جدول همه تعدادها یا مخرج رأی خروج.',
+      en: 'Retain that announced number for this position without constructing an all-count formula or exit denominator.',
+    },
+    limits: {
+      fa: 'شمارِ اول رأی خروج در کپشن آسیب دیده است. از آن نتیجه قطعیِ سه در برابر چهار، تساوی، خودرأی یا فرمول عمومی ساخته نمی‌شود.',
+      en: 'The first exit tally is damaged. It does not establish an exact three-versus-four outcome, a tie rule, self-vote or universal formula.',
+    },
+    expected: {
+      livingPlayers: 8,
+      announcedVoteNumber: 4,
+      universalFormulaEstablished: false,
+      exactFirstExitTallyKnown: false,
+    },
+    ruleRefs: ['RCR-12', 'RCR-13'],
+    locators: ['1:05:37-1:05:43', '1:08:37-1:09:16'],
+    basis: 'declared-point',
+  },
 ];
 
 export const rofaghaCapoReferenceGuide: ScenarioGuideV1 = {
@@ -99,10 +298,10 @@ export const rofaghaCapoReferenceGuide: ScenarioGuideV1 = {
       id: 'scope',
       title: { fa: 'این مرجع چه چیزی را پوشش می‌دهد؟', en: 'Use this source reference' },
       body: {
-        fa: 'این مرجع، نقش‌ها و روز اول را از فایل دوازده‌صفحه‌ای کاپو رفقا توضیح می‌دهد. سناریوی قابل اجرای برنامه یا راهنمای کامل یک بازی نیست. برای اجرای یک بازی کامل، رای‌گیری روزهای بعد، ترتیب حل شب، قواعد کامل سوداگری و پایان بازی باید جداگانه مشخص باشند. مثال‌های این متن فقط همان موقعیت توضیح‌داده‌شده را تمرین می‌کنند و قاعده تازه‌ای به منبع اضافه نمی‌کنند.',
-        en: 'This reference explains the roles and first day in the twelve-page Rofagha Capo PDF. It is not an executable app scenario or a complete game procedure. Before playing a full game, obtain a separate complete rules profile for later-day ballots, night resolution, recruitment and victory. The worked examples cover only their stated positions and add no publisher rule.',
+        fa: 'این مرجع، نقش‌ها و روز اول را از فایل دوازده‌صفحه‌ای کاپو رفقا توضیح می‌دهد. سناریوی قابل اجرای برنامه یا راهنمای کامل یک بازی نیست. برای اجرای یک بازی کامل، رای‌گیری روزهای بعد، ترتیب حل شب، قواعد کامل سوداگری و پایان بازی باید جداگانه مشخص باشند. مثال‌های این متن فقط همان موقعیت توضیح‌داده‌شده را تمرین می‌کنند و قاعده تازه‌ای به منبع اضافه نمی‌کنند.\nسه نمونه با انتساب جدا از اجرای رفقا نیز آمده‌اند: ترتیب وصیت پس از تیر مشقی، زهرِ برگشته هم‌زمان با نجات آهنگر، و عدد رأی در یک روز هشت‌نفره. متن کامل کپشنِ موجود خوانده شده است؛ رفتار یک دور، توضیح همه قواعد نیست.',
+        en: 'This reference explains the roles and first day in the twelve-page Rofagha Capo PDF. It is not an executable app scenario or a complete game procedure. Before playing a full game, obtain a separate complete rules profile for later-day ballots, night resolution, recruitment and victory. The worked examples cover only their stated positions and add no publisher rule.\nThree separately attributed played-source cases cover the blank-first will, reflected poison alongside Blacksmith protection, and a vote number in one eight-alive round. All available captions were read; a finite round is not a complete procedural contract.',
       },
-      ruleRefs: ['RCR-01', 'RCR-11'],
+      ruleRefs: ['RCR-01', 'RCR-11', 'RCR-12', 'RCR-13'],
     },
     {
       id: 'roster',
@@ -258,6 +457,57 @@ export const rofaghaCapoReferenceGuide: ScenarioGuideV1 = {
       ruleRefs: ['RCR-07', 'RCR-08', 'RCR-11'],
     },
     {
+      id: 'played-will-order',
+      title: rofaghaCapoReferenceCases[4].title,
+      body: {
+        fa: [
+          rofaghaCapoReferenceCases[4].position.fa,
+          rofaghaCapoReferenceCases[4].result.fa,
+          rofaghaCapoReferenceCases[4].limits.fa,
+        ].join('\n'),
+        en: [
+          rofaghaCapoReferenceCases[4].position.en,
+          rofaghaCapoReferenceCases[4].result.en,
+          rofaghaCapoReferenceCases[4].limits.en,
+        ].join('\n'),
+      },
+      ruleRefs: ['RCR-12', 'RCR-13'],
+    },
+    {
+      id: 'played-poison-and-save',
+      title: rofaghaCapoReferenceCases[5].title,
+      body: {
+        fa: [
+          rofaghaCapoReferenceCases[5].position.fa,
+          rofaghaCapoReferenceCases[5].result.fa,
+          rofaghaCapoReferenceCases[5].limits.fa,
+        ].join('\n'),
+        en: [
+          rofaghaCapoReferenceCases[5].position.en,
+          rofaghaCapoReferenceCases[5].result.en,
+          rofaghaCapoReferenceCases[5].limits.en,
+        ].join('\n'),
+      },
+      ruleRefs: ['RCR-12', 'RCR-13'],
+    },
+    {
+      id: 'ordinary-vote-point',
+      title: rofaghaCapoReferenceCases[6].title,
+      body: {
+        fa: [
+          rofaghaCapoReferenceCases[6].position.fa,
+          rofaghaCapoReferenceCases[6].result.fa,
+          rofaghaCapoReferenceCases[6].limits.fa,
+        ].join('\n'),
+        en: [
+          rofaghaCapoReferenceCases[6].position.en,
+          rofaghaCapoReferenceCases[6].result.en,
+          rofaghaCapoReferenceCases[6].limits.en,
+        ].join('\n'),
+      },
+      ruleRefs: ['RCR-12', 'RCR-13'],
+    },
+    {
       id: 'before-full-play',
       title: {
         fa: 'پیش از یک بازی کامل چه چیزهایی لازم است؟',
@@ -267,16 +517,16 @@ export const rofaghaCapoReferenceGuide: ScenarioGuideV1 = {
         fa: 'یک برگه قواعد کامل و جدا لازم دارید: نصاب، رای‌دهندگان، نامزدها و تساویِ رای عادی روز؛ ترتیب بیداری و ترتیب حل اثرهای شب؛ هدف‌های مجاز و برخورد مرگ، زهر، حفاظت و نامیرایی؛ هزینه و شکست و زمان تبدیل در سوداگری؛ شرط برد و زمان بررسی آن؛ و شاخه‌های ناقص روز اول و پادزهر. برای این‌ها قاعده منبع یا انتخاب صریح میز را پیش از تقسیم کارت بنویسید. نام نقش، ترتیب صفحه‌های فایل یا یک دور نمونه، پاسخ این پرسش‌ها نیست.',
         en: 'A full game needs a separate complete rules card: ordinary-day thresholds, voters, candidates and ties; wake order and night effect order; legal targets and death/poison/protection/immunity interactions; recruitment cost, failure and conversion timing; victory conditions and checkpoints; and the incomplete day-one and antidote branches. Obtain the source rule or write an explicit table choice before dealing. Role names, PDF page order and one sample round do not supply those rules.',
       },
-      ruleRefs: ['RCR-01', 'RCR-11'],
+      ruleRefs: ['RCR-01', 'RCR-11', 'RCR-12'],
     },
     {
       id: 'source-boundary',
       title: { fa: 'همین فایل را با روایت دیگری یکی نکنیم', en: 'Keep the source versions separate' },
       body: {
-        fa: 'این متن، بازنویسی مستقلِ نکات فایل رفقاست و تصویر، متن کامل یا گویندگی ناشر را بازنشر نمی‌کند. فایل برای رفقا تهیه شده و روی جلد، طراحی به مجموعه دن کلاب نسبت داده شده است؛ شماره چاپ رسمی مشخص نیست. درس دن ۲۰۲۴، روایت برنامه ۲۰۲۵ و ترکیب‌های بزرگ‌تر را قواعد یکسان فرض نکنید. به‌ویژه تعداد افراد محروم از رای پادزهر، شرط انتقال پادزهر، وصیت و محدودیت تیر هوایی را از روایت دیگری به این مرجع نیاورید.',
-        en: 'This is an original paraphrase of the Rofagha file, without publisher art, full text or narration. The cover says it was prepared for Rofagha and credits design to Don Club; no numbered printing is established. Do not treat the 2024 Don lesson, 2025 program narration or larger decks as identical rules. In particular, do not import another source’s antidote voter exclusions, transfer condition, will or air-shot limits.',
+        fa: 'این متن، بازنویسی مستقلِ نکات فایل رفقاست و تصویر، متن کامل یا گویندگی ناشر را بازنشر نمی‌کند. فایل برای رفقا تهیه شده و روی جلد، طراحی به مجموعه دن کلاب نسبت داده شده است؛ شماره چاپ رسمی مشخص نیست. درس دن ۲۰۲۴، روایت برنامه ۲۰۲۵ و ترکیب‌های بزرگ‌تر را قواعد یکسان فرض نکنید. به‌ویژه تعداد افراد محروم از رای پادزهر، شرط انتقال پادزهر، وصیت و محدودیت تیر هوایی را از روایت دیگری به این مرجع نیاورید.\nنمونه‌های اجرای رفقا با زمان خودشان جدا آمده‌اند. دریافت تازه ۹۷۴ قطعه متنِ همان اجراست، نه مرجع مستقل دوم یا بررسی صدا. شمار ناقص رأی خروج و عبارت آسیب‌دیده یاکوزا را به قانونِ تساوی، شکست جذب یا برد تبدیل نکنید.',
+        en: 'This is an original paraphrase of the Rofagha file, without publisher art, full text or narration. The cover says it was prepared for Rofagha and credits design to Don Club; no numbered printing is established. Do not treat the 2024 Don lesson, 2025 program narration or larger decks as identical rules. In particular, do not import another source’s antidote voter exclusions, transfer condition, will or air-shot limits.\nThe Rofagha played cases retain their own timestamps. The new 974-row capture is the same event, not a second independent authority or audio review. Its damaged exit tally and Yakuza phrase establish no tie, failed-recruitment or victory rule.',
       },
-      ruleRefs: ['RCR-01'],
+      ruleRefs: ['RCR-01', 'RCR-12'],
     },
   ],
 };
@@ -284,11 +534,11 @@ export const rofaghaCapoReferenceGuide: ScenarioGuideV1 = {
 export const rofaghaCapoReferenceEntry = {
   id: 'rofagha-capo-role-reference',
   scenarioId: 'fa_capo',
-  version: 'pdf-1dab1815f052-reference-1',
+  version: 'pdf-1dab1815f052-reference-2',
   support: 'source-reference',
   scope: {
-    fa: 'مرجع نقش‌ها و مثال محدود روز اول؛ برای بازی کامل به قواعد جدا نیاز دارد.',
-    en: 'Role reference and bounded day-one examples; a full game needs separate rules.',
+    fa: 'مرجع نقش‌ها و هفت نمونه محدود از PDF و اجرای رفقا؛ برای بازی کامل به قواعد جدا نیاز دارد.',
+    en: 'Role reference with seven bounded PDF and played-source cases; a full game needs separate rules.',
   },
   referenceRoster: [
     { roleId: 'don', count: 1, side: 'mafia' },
@@ -324,7 +574,11 @@ export const rofaghaCapoReferenceEntry = {
     threshold: 5,
     branch: 'favorable-only',
   },
-  sourcePins: [{ sourceId: 'RCR-01', sha256: pdfSha256, bytes: 1633096 }],
+  cases: rofaghaCapoReferenceCases,
+  sourcePins: [
+    { sourceId: 'RCR-01', sha256: pdfSha256, bytes: 1633096 },
+    { sourceId: 'RCR-12', sha256: playedSha256, bytes: 126648 },
+  ],
   sources: rofaghaCapoReferenceSources,
   guide: rofaghaCapoReferenceGuide,
 } as const;

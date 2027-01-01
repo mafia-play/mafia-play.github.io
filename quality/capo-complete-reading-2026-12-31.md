@@ -1,0 +1,11 @@
+# Capo played-source guide follow-up
+
+Recorded December 31, 2026, America/Los_Angeles. The Rofagha reference keeps its stable identity and becomes `pdf-1dab1815f052-reference-2`, with 23 bilingual sections and seven structured cases. All twelve preserved PDF pages were visually reread. The new native export contains 974 available automatic-caption rows, 00:05-1:44:01, from the same Rofagha event previously read only in its introduction. The complete text was read in order; the root integrator independently checked the new will, poison/recap and announced-number windows. This is a played event, not a newly verified complete official lesson.
+
+The guide adds three bounded positions: a blank-first shot followed by a will and team disclosure; reflected Apothecary poison alongside that night's Blacksmith save; and four votes spoken in an eight-alive day. The last position deliberately has no universal threshold. The damaged exit tally and final Yakuza phrase remain uncertain. The concurrent save establishes the observed poison status, without deciding protection from its later death.
+
+All original PDF/source IDs and the PDF pin remain. The [new reading record](../research/verification/rofagha-capo-complete-readings-2026-12-31.json) retains the separate acquisition and rereading dates, exact hashes, chapter limits and earlier scope. The 126,648-byte native text has SHA-256 `bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a`. Raw captions and participant details stay private; the bundled cases use roles or anonymous positions.
+
+Root reran all **28 focused tests** successfully, with whole-project TypeScript, changed-file formatting and whitespace checks passing. Tests retain the earlier authored Town-victim example separately from the new played Mafia-victim example, verify the inert cases and source links, and refuse promotion to an executable scenario. The private result is `.local-work/scenario-completion-next/root/capo-reference-focused.json`.
+
+Ordinary voting, full night precedence, recruitment and terminal rules remain incomplete. This guide update adds no dealing profile, automatic rule or release acceptance. Browser/offline checks and publication have separate receipts; build/test CI remains off.

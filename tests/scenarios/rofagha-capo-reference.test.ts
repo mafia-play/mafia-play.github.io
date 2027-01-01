@@ -3,7 +3,9 @@ import {
   rofaghaCapoReferenceEntry as entry,
   rofaghaCapoReferenceGuide as guide,
   rofaghaCapoReferenceSources as sources,
+  rofaghaCapoReferenceCases as cases,
 } from '../../src/data/guides/rofagha-capo-reference';
+import readings from '../../research/verification/rofagha-capo-complete-readings-2026-12-31.json';
 import { manualScenario } from '../../src/data/manual-scenario';
 import { projectScenarios } from '../../src/features/catalog/builtins';
 import { createGame, projectPublicGame, replayGame, validateScenario } from '../../src/domain';
@@ -21,7 +23,7 @@ describe('Rofagha source reference and bounded examples', () => {
     expect(entry).toMatchObject({
       id: 'rofagha-capo-role-reference',
       scenarioId: 'fa_capo',
-      version: 'pdf-1dab1815f052-reference-1',
+      version: 'pdf-1dab1815f052-reference-2',
       support: 'source-reference',
     });
     for (const field of ['execution', 'phases', 'winRules', 'presets', 'startGame', 'route'])
@@ -56,9 +58,9 @@ describe('Rofagha source reference and bounded examples', () => {
   });
 
   it('closes every bilingual section over exact source locators with bounded inert text', () => {
-    expect(guide.sections).toHaveLength(20);
-    expect(new Set(guide.sections.map((item) => item.id)).size).toBe(20);
-    expect(new Set(sources.map((item) => item.id)).size).toBe(11);
+    expect(guide.sections).toHaveLength(23);
+    expect(new Set(guide.sections.map((item) => item.id)).size).toBe(23);
+    expect(new Set(sources.map((item) => item.id)).size).toBe(13);
     const ids = new Set(sources.map((item) => item.id));
     for (const item of guide.sections) {
       expect(item.ruleRefs.length).toBeGreaterThan(0);
@@ -90,6 +92,11 @@ describe('Rofagha source reference and bounded examples', () => {
         sourceId: 'RCR-01',
         sha256: '1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10',
         bytes: 1633096,
+      },
+      {
+        sourceId: 'RCR-12',
+        sha256: 'bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a',
+        bytes: 126648,
       },
     ]);
     const pdf = sources.find((item) => item.id === 'RCR-01')!;
@@ -270,5 +277,173 @@ describe('Rofagha source reference and bounded examples', () => {
     expect(JSON.stringify(projectPublicGame(created.nextState))).not.toMatch(
       /RCR-|rofagha|Apothecary|source-reference|guide/iu,
     );
+  });
+
+  it('records the complete new caption scope separately from the earlier introduction and audio', () => {
+    const native = readings.sources.find((source) => source.sourceId === 'RCR-12')!;
+    expect(native).toMatchObject({
+      url: 'https://www.youtube.com/watch?v=ZutG6ku6qqU',
+      artifactSha256: 'bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a',
+      artifactBytes: 126648,
+      captionRows: 974,
+      firstTimestamp: '00:05',
+      lastTimestamp: '1:44:01',
+      publicationDate: '2024-10-13',
+      visibleDuration: '1:44:06',
+      retrievedAtUtc: '2027-01-01T02:16:07.753Z',
+      retrievalDateLocal: '2026-12-31',
+      fullAvailableCaptionTextRead: true,
+      freshRemoteAccessByRoot: true,
+      childRemoteAccess: false,
+      fullAudioVerified: false,
+      fullVideoWatched: false,
+      completeCardImagesVerified: false,
+      newIndependentAuthority: false,
+      officialNumberedEdition: null,
+    });
+    expect(native.historicalScope).toContain('00:25-03:20');
+    expect(native.historicalScope).toContain('770-segment');
+    expect(native.readOrder).toContain('901-974');
+    expect(sources.find((source) => source.id === 'RCR-12')?.locator).toContain(
+      'not another independent authority',
+    );
+    expect(sources.find((source) => source.id === 'RCR-02')?.locator).toContain('previously read');
+    expect(readings.sources[0]).toMatchObject({
+      sourceId: 'RCR-01',
+      pages: 12,
+      allPagesVisuallyReread: true,
+      freshRemoteAccess: false,
+    });
+    expect(readings.independentReview.secondFullCaptionReadingClaimed).toBe(false);
+    for (const source of readings.sources)
+      for (const field of ['text', 'transcript', 'segments', 'html', 'audio'])
+        expect(source).not.toHaveProperty(field);
+  });
+
+  it('maps all twenty-three sections and seven cases to their own PDF or played locators', () => {
+    expect(entry.cases).toEqual(cases);
+    expect(cases).toHaveLength(7);
+    expect(new Set(cases.map((value) => value.id)).size).toBe(7);
+    expect(readings.caseCount).toBe(7);
+    expect(readings.inheritedAuthoredCases).toBe(4);
+    expect(readings.newAnonymizedPlayedCases).toBe(2);
+    expect(readings.newDeclaredPointCases).toBe(1);
+    expect(readings.sectionEvidence.map((value) => value.sectionId)).toEqual(
+      guide.sections.map((value) => value.id),
+    );
+    for (const mapping of readings.sectionEvidence) {
+      expect(mapping.ruleRefs).toEqual(section(mapping.sectionId).ruleRefs);
+      expect(mapping.locators.length).toBeGreaterThan(0);
+    }
+    expect(readings.caseEvidence.map((value) => value.caseId)).toEqual(cases.map((value) => value.id));
+    const ids = new Set(sources.map((source) => source.id));
+    for (const value of cases) {
+      const mapping = readings.caseEvidence.find((item) => item.caseId === value.id)!;
+      expect(mapping.ruleRefs).toEqual(value.ruleRefs);
+      expect(mapping.locators).toEqual(value.locators);
+      expect(mapping.basis).toBe(value.basis);
+      for (const id of value.ruleRefs) expect(ids.has(id)).toBe(true);
+      for (const text of [value.title, value.position, value.result, value.limits]) {
+        expect(text.fa.trim()).not.toBe('');
+        expect(text.en.trim()).not.toBe('');
+        expect(text.fa + text.en).not.toMatch(/<\/?(?:script|iframe|svg|img)|javascript:|[\u2013\u2014]/iu);
+      }
+    }
+  });
+
+  it.each([
+    ['capo-trust-plurality', { players: 10, highestVotes: 4, nextVotes: 2, selfVotes: 0, trusted: 'C' }],
+    [
+      'capo-even-antidote',
+      { present: 9, excluded: 1, eligible: 8, favorableVotes: 5, threshold: 5, apothecaryIncluded: true },
+    ],
+    ['capo-forced-self-save', { savesThisNight: 1, ordinarySelfSavesRemaining: 1, secondSaveCreated: false }],
+    [
+      'capo-spent-inheritance',
+      { inheritedRole: 'blacksmith', ordinarySelfSavesRemaining: 0, resourceReset: false },
+    ],
+    [
+      'capo-played-blank-first-will',
+      {
+        firstShot: 'blank',
+        firstTargetExits: false,
+        secondTargetSide: 'mafia',
+        willBeforeTeamDisclosure: true,
+        nightAfterTeamDisclosure: true,
+        liveFirstRemainderResolved: false,
+      },
+    ],
+    [
+      'capo-played-reflected-poison',
+      {
+        reflectedPoisonRecipient: 'apothecary',
+        ordinarySaveRecipient: 'apothecary',
+        ordinaryShotVictimDifferent: true,
+        poisonPresenceAnnounced: true,
+        recipientNamedLater: true,
+        antidoteVoteRequested: true,
+      },
+    ],
+    [
+      'capo-eight-alive-number',
+      {
+        livingPlayers: 8,
+        announcedVoteNumber: 4,
+        universalFormulaEstablished: false,
+        exactFirstExitTallyKnown: false,
+      },
+    ],
+  ] as const)('retains the independently specified bounded outcome for %s', (id, expected) => {
+    expect(cases.find((value) => value.id === id)?.expected).toEqual(expected);
+  });
+
+  it('attributes the will to the observed blank-first branch rather than every PDF exit', () => {
+    const value = cases.find((item) => item.id === 'capo-played-blank-first-will')!;
+    expect(value.basis).toBe('anonymized-played-case');
+    expect(value.locators).toEqual(['47:05-48:00']);
+    expect(section('played-will-order').body.en).toContain('After that speech, Mafia side is announced');
+    expect(value.limits.en).toContain('not a universal will rule');
+    expect(value.limits.en).toContain('live-first remainder');
+    expect(section('shots-and-exit').body.en).toContain('This passage states no will');
+    expect(entry.dayOneExample.victimSide).toBe('town');
+    expect(value.expected.secondTargetSide).toBe('mafia');
+  });
+
+  it('keeps poison application/status distinct from protection against the later poison death', () => {
+    const value = cases.find((item) => item.id === 'capo-played-reflected-poison')!;
+    expect(value.locators).toEqual(['48:36-48:44', '1:16:10-1:16:23', '1:17:28-1:17:55']);
+    expect(section('played-poison-and-save').body.en).toContain(
+      'save did not erase the poison status in this observed case',
+    );
+    expect(value.limits.en).toContain('no protection against the later poison death');
+    expect(value.limits.en).toContain('does not rewrite the PDF recipient exclusion');
+    for (const field of ['poisonDeathStopped', 'antidoteGranted', 'deadTargetRefunded', 'completeNightOrder'])
+      expect(value.expected).not.toHaveProperty(field);
+    expect(section('poison-disclosure').body.en).toContain('at that night’s start');
+  });
+
+  it('does not turn a spoken four or damaged final lines into voting, recruitment or victory rules', () => {
+    const value = cases.find((item) => item.id === 'capo-eight-alive-number')!;
+    expect(value.basis).toBe('declared-point');
+    expect(value.locators).toEqual(['1:05:37-1:05:43', '1:08:37-1:09:16']);
+    for (const field of ['entryThreshold', 'exitThreshold', 'denominator', 'firstExitVotes', 'tiedExit'])
+      expect(value.expected).not.toHaveProperty(field);
+    expect(value.limits.en).toContain('does not establish an exact three-versus-four outcome');
+    expect(readings.sourceClassification.damagedYakuza).toContain(
+      'No recruitment target/cost/failure/lone-Don',
+    );
+    expect(readings.sourceClassification.participantClaims).toContain('not converted into moderator rules');
+    expect(section('source-boundary').body.en).toContain('no tie, failed-recruitment or victory rule');
+    for (const field of [
+      'historicalQuestionStatesChanged',
+      'originalQuestionTextOrIdsChanged',
+      'newQuestionReviewRegisteredByAuthor',
+      'catalogSupportChanged',
+      'runtimeDefinitionAdded',
+      'automaticExecutionClaimed',
+      'publisherEditionEquivalenceClaimed',
+      'fullReleaseAcceptanceClaimed',
+    ] as const)
+      expect(readings[field]).toBe(false);
   });
 });

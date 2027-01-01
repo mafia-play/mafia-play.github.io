@@ -1,0 +1,258 @@
+{
+  "format": "mafia-play-rofagha-capo-complete-readings/1",
+  "reviewDateLocal": "2026-12-31",
+  "timeZone": "America/Los_Angeles",
+  "scope": "Version-two source reference with seven bounded PDF or played-source cases. Complete source reading is not a complete game, another independent publisher or automatic support.",
+  "referenceId": "rofagha-capo-role-reference",
+  "referenceVersion": "pdf-1dab1815f052-reference-2",
+  "scenarioId": "fa_capo",
+  "support": "source-reference",
+  "sources": [
+    {
+      "sourceId": "RCR-01",
+      "url": "https://drive.google.com/file/d/1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm/view",
+      "artifactPath": ".local-work/sources/rofagha-capo-2026-12-02/Rofagha-Capo-2024-10-13.pdf",
+      "artifactSha256": "1dab1815f0523574ef219e5edf3a8127244dc30d7c3da4222d940f3d98330b10",
+      "artifactBytes": 1633096,
+      "pages": 12,
+      "originalReadDateLocal": "2026-12-02",
+      "localRereadDate": "2026-12-31",
+      "allPagesVisuallyReread": true,
+      "freshRemoteAccess": false,
+      "scope": "All covers, role cards, day-one divider and trust procedure displayed. The entire preserved extracted text was also reread; presentation-form and ordering noise was checked against actual images. Page 10 supplies only the explicit favorable poison-vote branch.",
+      "limits": "Retained twelve-page book; no numbered printing, fresh download, current remote-file identity or Telegram/Drive byte comparison. Existing RCR-01 through RCR-11 keep their original source contract and date."
+    },
+    {
+      "sourceId": "RCR-12",
+      "url": "https://www.youtube.com/watch?v=ZutG6ku6qqU",
+      "channel": "Rofagha",
+      "channelUrl": "https://www.youtube.com/@Mafia.Rofagha",
+      "publicationDate": "2024-10-13",
+      "visibleDuration": "1:44:06",
+      "retrievedAtUtc": "2027-01-01T02:16:07.753Z",
+      "retrievalDateLocal": "2026-12-31",
+      "localReadDate": "2026-12-31",
+      "artifactPath": ".local-work/scenario-completion-next/capo/ZutG6ku6qqU-native-2026-12-31.txt",
+      "artifactSha256": "bb39339a1eaf1f8992ba4cad298b6f7e754818ea9bc55633a9083d201ec5c30a",
+      "artifactBytes": 126648,
+      "captionRows": 974,
+      "firstTimestamp": "00:05",
+      "lastTimestamp": "1:44:01",
+      "fullAvailableCaptionTextRead": true,
+      "readOrder": "All rows in order: 1-100, 101-200, 201-300, 301-400, 401-500, 501-600, 601-700, 701-800, 801-900, 901-974. Music labels and non-rule closing discussion were included.",
+      "historicalScope": "The historical source record read only the 00:25-03:20 introduction and reported a then-exposed 770-segment native panel, without a complete retained export. That dated fact is not rewritten.",
+      "freshRemoteAccessByRoot": true,
+      "childRemoteAccess": false,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "newIndependentAuthority": false,
+      "officialNumberedEdition": null,
+      "descriptionAgainLinksRetainedPdfId": "1STX_BsQ13P-Fbr2qS0K0n8pqNdGDepDm",
+      "limits": "Played event, not a complete official lesson. Formal introduction, moderator round instructions, participant claims and observed outcomes stay distinct. No complete ballot/exit denominator, night order, failed-use cost or victory condition is reconstructed."
+    }
+  ],
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "ruleRefs": ["RCR-01", "RCR-11", "RCR-12", "RCR-13"],
+      "locators": ["Complete PDF/caption scope or separately labeled application advice"]
+    },
+    {
+      "sectionId": "roster",
+      "ruleRefs": ["RCR-01", "RCR-02"],
+      "locators": ["Complete PDF/caption scope or separately labeled application advice"]
+    },
+    {
+      "sectionId": "private-recording",
+      "ruleRefs": ["RCR-11"],
+      "locators": ["Complete PDF/caption scope or separately labeled application advice"]
+    },
+    {
+      "sectionId": "don",
+      "ruleRefs": ["RCR-03"],
+      "locators": ["PDF p3"]
+    },
+    {
+      "sectionId": "witch",
+      "ruleRefs": ["RCR-04"],
+      "locators": ["PDF p4"]
+    },
+    {
+      "sectionId": "executioner",
+      "ruleRefs": ["RCR-02", "RCR-05"],
+      "locators": ["PDF p5"]
+    },
+    {
+      "sectionId": "detective-and-suspect",
+      "ruleRefs": ["RCR-06"],
+      "locators": ["PDF p6", "PDF p9"]
+    },
+    {
+      "sectionId": "blacksmith",
+      "ruleRefs": ["RCR-07"],
+      "locators": ["PDF p7"]
+    },
+    {
+      "sectionId": "heir",
+      "ruleRefs": ["RCR-08"],
+      "locators": ["PDF p8"]
+    },
+    {
+      "sectionId": "apothecary",
+      "ruleRefs": ["RCR-09", "RCR-11"],
+      "locators": ["PDF p10"]
+    },
+    {
+      "sectionId": "poison-disclosure",
+      "ruleRefs": ["RCR-09"],
+      "locators": ["PDF p10"]
+    },
+    {
+      "sectionId": "antidote-vote",
+      "ruleRefs": ["RCR-09"],
+      "locators": ["PDF p10"]
+    },
+    {
+      "sectionId": "trust-vote",
+      "ruleRefs": ["RCR-10"],
+      "locators": ["PDF p12"]
+    },
+    {
+      "sectionId": "defenders-and-order",
+      "ruleRefs": ["RCR-03", "RCR-10", "RCR-11"],
+      "locators": ["PDF p3", "PDF p12"]
+    },
+    {
+      "sectionId": "shots-and-exit",
+      "ruleRefs": ["RCR-10"],
+      "locators": ["PDF p12"]
+    },
+    {
+      "sectionId": "day-one-example",
+      "ruleRefs": ["RCR-10", "RCR-11"],
+      "locators": ["PDF p12"]
+    },
+    {
+      "sectionId": "antidote-example",
+      "ruleRefs": ["RCR-09", "RCR-11"],
+      "locators": ["PDF p10"]
+    },
+    {
+      "sectionId": "resource-examples",
+      "ruleRefs": ["RCR-07", "RCR-08", "RCR-11"],
+      "locators": ["PDF p7", "PDF p8"]
+    },
+    {
+      "sectionId": "played-will-order",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["47:05-48:00"]
+    },
+    {
+      "sectionId": "played-poison-and-save",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["48:36-48:44", "1:16:10-1:16:23", "1:17:28-1:17:55"]
+    },
+    {
+      "sectionId": "ordinary-vote-point",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["1:05:37-1:05:43", "1:08:37-1:09:16"]
+    },
+    {
+      "sectionId": "before-full-play",
+      "ruleRefs": ["RCR-01", "RCR-11", "RCR-12"],
+      "locators": ["Complete PDF/caption scope or separately labeled application advice"]
+    },
+    {
+      "sectionId": "source-boundary",
+      "ruleRefs": ["RCR-01", "RCR-12"],
+      "locators": ["Complete PDF/caption scope or separately labeled application advice"]
+    }
+  ],
+  "caseEvidence": [
+    {
+      "caseId": "capo-trust-plurality",
+      "basis": "authored-from-pdf",
+      "ruleRefs": ["RCR-10", "RCR-11"],
+      "locators": ["PDF p12"]
+    },
+    {
+      "caseId": "capo-even-antidote",
+      "basis": "authored-from-pdf",
+      "ruleRefs": ["RCR-09", "RCR-11"],
+      "locators": ["PDF p10"]
+    },
+    {
+      "caseId": "capo-forced-self-save",
+      "basis": "authored-from-pdf",
+      "ruleRefs": ["RCR-07", "RCR-11"],
+      "locators": ["PDF p7"]
+    },
+    {
+      "caseId": "capo-spent-inheritance",
+      "basis": "authored-from-pdf",
+      "ruleRefs": ["RCR-08", "RCR-11"],
+      "locators": ["PDF p8"]
+    },
+    {
+      "caseId": "capo-played-blank-first-will",
+      "basis": "anonymized-played-case",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["47:05-48:00"]
+    },
+    {
+      "caseId": "capo-played-reflected-poison",
+      "basis": "anonymized-played-case",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["48:36-48:44", "1:16:10-1:16:23", "1:17:28-1:17:55"]
+    },
+    {
+      "caseId": "capo-eight-alive-number",
+      "basis": "declared-point",
+      "ruleRefs": ["RCR-12", "RCR-13"],
+      "locators": ["1:05:37-1:05:43", "1:08:37-1:09:16"]
+    }
+  ],
+  "caseCount": 7,
+  "inheritedAuthoredCases": 4,
+  "newAnonymizedPlayedCases": 2,
+  "newDeclaredPointCases": 1,
+  "sourceClassification": {
+    "formalIntroduction": "00:25-03:20 supplies the already known ten-player role outline. It is not newly rediscovered by the complete reading.",
+    "observedWillOrder": "47:05-48:00 shows blank first, another recipient called to a will, then Mafia-side disclosure and night. The PDF itself still does not specify a will.",
+    "moderatorRecap": "1:17:28-1:17:55 explicitly reports Witch redirecting poison onto Apothecary and Blacksmith saving that player while another player was the ordinary shot victim. Linked announcements show that poison remained in play. This is not an eventual poison-death/protection rule.",
+    "boundedVoteNumber": "Eight alive and a four-vote phrase in one ordinary endorsement round. The expected data records the spoken number, not a general threshold or exit denominator.",
+    "damagedExitTally": "1:14:59 does not establish an exact first total, three-versus-four result or a tie procedure.",
+    "damagedYakuza": "1:17:55-1:18:05 states a Yakuza choice and finite Town outcome but leaves the next phrase damaged. No recruitment target/cost/failure/lone-Don or universal win rule follows.",
+    "participantClaims": "Strategy, projected teams and postgame player theories are not converted into moderator rules."
+  },
+  "retainedMissingEssentials": [
+    "Ordinary ballot formula/electorate/self-or-multiple voting/ties beyond the one eight-alive point",
+    "Complete same-night action/death/protection/poison/NATO order and failed-use charging",
+    "Yakuza sacrifice choice/cost, failure, recognition and lone-Don case",
+    "Rofagha trust ties and live-first remaining gun branch",
+    "Negative/odd-denominator poison vote with a living Apothecary, plus relevant poison protection/death cases",
+    "Heir self/changed-anchor and exact immortality/inheritance collision cases",
+    "Formal team-win condition, overrun and completed-effect checkpoint"
+  ],
+  "editionBoundaries": [
+    "Rofagha PDF and the named played event retain separate evidence scopes.",
+    "Don 2024 teaching and 2025 program rules are not imported.",
+    "Gorgine will/tie clauses belong to the separate question-reader comparison, not this reference source pool.",
+    "The before-night/midday played wording does not silently replace the written PDF night-start poison wording."
+  ],
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "newQuestionReviewRegisteredByAuthor": false,
+  "catalogSupportChanged": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false,
+  "fullReleaseAcceptanceClaimed": false,
+  "independentReview": {
+    "status": "root critical source windows reviewed; final tracked guide comparison pending",
+    "authorScope": "All 974 captions and all twelve PDF page images.",
+    "rootActualScope": ["47:05-48:00", "48:36-48:44", "1:16:10-1:17:55"],
+    "secondFullCaptionReadingClaimed": false
+  }
+}
