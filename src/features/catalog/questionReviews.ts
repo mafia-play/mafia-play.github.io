@@ -15,6 +15,7 @@ import publisherRulebooksFollowup from '../../../research/verification/publisher
 import representativePlayedFollowup from '../../../research/verification/representative-played-followup-2026-12-30.json';
 import teachingClauseFollowup from '../../../research/verification/teaching-clause-followup-2026-12-31.json';
 import rangerClauseFollowup from '../../../research/verification/ranger-question-followup-2026-12-31.json';
+import maskedClauseFollowup from '../../../research/verification/masked-question-followup-2026-12-31.json';
 
 export type QuestionVerificationState = 'verified' | 'partial' | 'unresolved' | 'version-dependent';
 
@@ -137,6 +138,11 @@ const bundles: { id: string; pass: number; data: ReviewBundleInput }[] = [
     id: 'verification-ranger-clauses-2026-12-31',
     pass: 15,
     data: rangerClauseFollowup as ReviewBundleInput,
+  },
+  {
+    id: 'verification-masked-clauses-2026-12-31',
+    pass: 16,
+    data: maskedClauseFollowup as ReviewBundleInput,
   },
 ];
 

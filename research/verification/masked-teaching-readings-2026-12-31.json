@@ -1,0 +1,457 @@
+{
+  "format": "mafia-play-masked-teaching-readings/1",
+  "reviewDate": "2026-12-31",
+  "timeZone": "America/Los_Angeles",
+  "utcReadDate": "2027-01-01",
+  "scope": "Original bilingual source reference with exact ten-card description and eight bounded cases. EMADIFY native captions, Mafibaaz written source and Gorgine article remain separate. No new playable profile or complete-rule claim.",
+  "sources": [
+    {
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "relationship": "Independent EMADIFY teaching, not verified Naqab authorization",
+      "channel": "EMADIFY",
+      "channelHandle": "@emadify",
+      "visiblePublicationDate": "2022-10-18",
+      "visibleDuration": "07:44",
+      "language": "fa",
+      "textType": "Native YouTube automatic captions",
+      "timestampedSegments": 83,
+      "firstTimestamp": "00:00",
+      "lastTimestamp": "07:41",
+      "readScope": "Every available caption row, including all roles, recruitment, Alpha/Beta, succession, Revenant rights/exit, Avenger and closing remarks.",
+      "rootIndependentReadScope": "Root independently read all 83 native caption rows from 00:00 through 07:41 after the source author read the complete body.",
+      "freshInSessionCapture": true,
+      "completeAvailableCaptionExportObtained": true,
+      "fullAudioVerified": false,
+      "fullVideoWatched": false,
+      "completeCardImagesVerified": false,
+      "limits": "Complete available automatic text is not verified audio, card imagery, a complete game contract or official publisher equivalence. The unavailable transcript UI did not prevent the separate native export from succeeding.",
+      "capturePath": ".local-work/scenario-completion-next/later/SiDOwlpaBSY-native-2026-12-31.txt",
+      "bytes": 12134,
+      "sha256": "bb039aaa6e11edf4c7ab90a0a3606eff8e41ab33649b5bbd51919dacd1df405d",
+      "localFullSuppliedTextRead": true
+    },
+    {
+      "sourceId": "MKREF-02",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "relationship": "Expanded description of the same EMADIFY teaching, not another authority",
+      "channel": "EMADIFY",
+      "channelHandle": "@emadify",
+      "visiblePublicationDate": "2022-10-18",
+      "visibleDuration": "07:44",
+      "retrievedAtUtc": "2027-01-01T02:26:17.817Z",
+      "readScope": "Entire expanded description, exact ten-card list, chapter links, channel and visible publication metadata.",
+      "rootIndependentReadScope": "Root read the expanded description and metadata in the actual in-session browser.",
+      "freshInSessionCapture": true,
+      "fullAudioVerified": false,
+      "limits": "The description gives the exact listed ten cards but no eleven-card recipe, complete ballots or terminal contract. Its game-origin attribution is not independently verified original-publisher authorization.",
+      "capturePath": ".local-work/scenario-completion-next/later/SiDOwlpaBSY-visible-metadata.json",
+      "bytes": 7018,
+      "sha256": "18836a2c4fba4f52e962fd01cedf64da2c8a63ff02f2df91b5ba9ac58a997e9b",
+      "localFullSuppliedTextRead": true
+    },
+    {
+      "sourceId": "MKREF-03",
+      "url": "https://www.youtube.com/watch?v=-6cr3Sa0yJI",
+      "relationship": "Independent Mafibaaz written teaching description",
+      "channel": "Mafibaaz",
+      "channelHandle": "@mafibaaz",
+      "visiblePublicationDate": "2023-06-19",
+      "visibleDuration": "16:35",
+      "retrievedAtUtc": "2027-01-01T02:26:44.648Z",
+      "readScope": "Entire expanded description and chapter list, including the seven-role wake list and the generic English Mafia paragraph.",
+      "rootIndependentReadScope": "Root read the entire expanded description in the actual in-session browser.",
+      "freshInSessionCapture": true,
+      "nativeTranscriptStatus": "timeout-no-body-read",
+      "completeAvailableCaptionExportObtained": false,
+      "fullAudioVerified": false,
+      "limits": "No transcript/audio body was obtained. The description is actual written source evidence for wake order, not proof of all effect precedence. The generic English text supplies no scenario-specific terminal formula.",
+      "capturePath": ".local-work/scenario-completion-next/later/-6cr3Sa0yJI-visible-metadata.json",
+      "bytes": 8201,
+      "sha256": "dc46f4b0ea46facb6ef802bc0b9abd62bd856eeec4f5d6652ebf34d879b18a38",
+      "localFullSuppliedTextRead": true
+    },
+    {
+      "sourceId": "MKREF-04",
+      "url": "https://www.youtube.com/watch?v=-6cr3Sa0yJI&lc=UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l",
+      "relationship": "Written reply by the same teaching channel, not a game-designer ruling",
+      "channel": "Mafibaaz",
+      "channelHandle": "@mafibaaz",
+      "retrievedAtUtc": "2027-01-01T02:27:00.192Z",
+      "visibleCommentsAndReplies": 9,
+      "readScope": "All nine visible comments/replies, reply author links and exact comment permalinks, including wake-list referral, the Jupiter/Masked collision and a separate conditional no-casualty deduction affirmation.",
+      "rootIndependentReadScope": "Root read the expanded nine-comment thread in the actual in-session browser; the source author independently read the full supplied capture.",
+      "freshInSessionCapture": true,
+      "exactReplyDatesVerified": false,
+      "displayedReplyAges": ["2 years ago", "3 years ago"],
+      "fullAudioVerified": false,
+      "limits": "Relative ages remain relative. Only the exact creator reply answers the exact collision; neither a channel heart nor another visitor reply is a creator rule. The separate no-casualty affirmation is not generalized to hidden effects, every publisher or a universal identity test.",
+      "capturePath": ".local-work/scenario-completion-next/later/-6cr3Sa0yJI-visible-comments.json",
+      "bytes": 12609,
+      "sha256": "e103284d29aa17ed92db253cb107fcbc0760e9f2693037578cad2896e148e8a5",
+      "localFullSuppliedTextRead": true
+    },
+    {
+      "sourceId": "MKREF-05",
+      "url": "https://gorgine.com/scenarios/masked-man/",
+      "relationship": "Separate Gorgine platform article",
+      "visiblePublicationDate": "2024-01-13",
+      "originalRegisteredAccessDate": "2026-12-01",
+      "registeredReviewSourceId": "verification-091-178-2026-12-01:MASK-TEXT",
+      "readScope": "All preserved article/role/supplementary text and the retained footer. No relevant signed rule replies or readable complete PDF were found in that preserved body.",
+      "freshInSessionCapture": false,
+      "fullAudioVerified": false,
+      "limits": "Local reread of a prior capture, not new remote access or official Naqab equivalence. Its generic leave-at-night wording is kept separate from EMADIFY’s more precise checkpoint; its before-vote gun cutoff is not silently imported.",
+      "capturePath": ".local-work/research-tmp/page-d10d6ed27042.txt",
+      "bytes": 17792,
+      "sha256": "f2c2413c0c2911176c322cafcffb018b102078bd2ac1be56c79a90a1b3d3814e",
+      "localFullSuppliedTextRead": true
+    }
+  ],
+  "historicalAccess": {
+    "priorEmadifySourceId": "EXT-MASKED-VIDEO",
+    "priorEmadifyScope": "Title/description/chapter metadata only; spoken rules not read at that checkpoint",
+    "newEmadifyCaptionBodyActuallyRead": true,
+    "priorMafibaazSourceId": "S06",
+    "priorMafibaazScope": "Written timing description, not a watched video",
+    "newMafibaazDescriptionAndCreatorCommentsActuallyRead": true,
+    "mafibaazSpokenBodyClaimed": false,
+    "priorSourcesRewritten": false,
+    "duplicateEmadifyDescriptionClaimedAsIndependentAuthority": false
+  },
+  "sectionEvidence": [
+    {
+      "sectionId": "scope",
+      "sourceIds": ["MKREF-01", "MKREF-02", "MKREF-03", "MKREF-04", "MKREF-05"],
+      "locators": ["Full actual reading scopes and explicit limits"],
+      "basis": "Each named authority remains separate; no executable definition is inferred."
+    },
+    {
+      "sectionId": "ten-card-roster",
+      "sourceIds": ["MKREF-02"],
+      "locators": ["Expanded description: three named Mafia and five named Town plus two ordinary Town"],
+      "basis": "Ten listed cards, with no extra-player recipe inferred."
+    },
+    {
+      "sectionId": "hidden-mafia",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["00:07-00:18", "00:53-01:38"],
+      "basis": "Negative Boss inquiry, hidden teammate identities and ordinary Mafia-shot immunity for Masked."
+    },
+    {
+      "sectionId": "night-shot-or-recruit",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["00:12-01:20"],
+      "basis": "One recruitment night replaces the team shot; ordinary Yakuza self-exit and Doctor/Avenger not waking."
+    },
+    {
+      "sectionId": "ordinary-town-recruitment",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["00:18-01:20", "04:10-04:25"],
+      "basis": "Yakuza self-exit, same-night positive inquiry and next-night recognition."
+    },
+    {
+      "sectionId": "masked-recruitment",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["00:40-01:10"],
+      "basis": "Unopposed Yakuza-to-Masked survival and next-night recognition; no Jupiter collision inserted."
+    },
+    {
+      "sectionId": "alpha",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["01:38-02:18"],
+      "basis": "Neutral inquiry and permanent queried-recipient prohibition; no failed-use charging inferred."
+    },
+    {
+      "sectionId": "beta",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["02:18-02:52"],
+      "basis": "Correct Town-role guess makes the recipient ordinary Town with private notification; wrong guess receives negative feedback."
+    },
+    {
+      "sectionId": "shot-succession",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["02:52-03:49"],
+      "basis": "Detailed Boss-already-out case announces and links Masked/recruit the following night."
+    },
+    {
+      "sectionId": "unused-powers",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["03:49-04:00"],
+      "basis": "An unused power remains available after joining the team; no spent-resource refill is supplied."
+    },
+    {
+      "sectionId": "detective",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["04:04-04:25"],
+      "basis": "Named positive/negative returns and same-night converted-recipient result."
+    },
+    {
+      "sectionId": "doctor",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["01:10-01:20", "04:25-04:38"],
+      "basis": "One nightly save, two self-saves and no Doctor call on recruitment night."
+    },
+    {
+      "sectionId": "jupiter",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["04:38-05:09"],
+      "basis": "One nightly recipient, ordinary-Town recruitment protection; exceptional targets remain unspecified."
+    },
+    {
+      "sectionId": "revenant-day",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["05:09-06:06"],
+      "basis": "Unsaved Mafia shot, public role, speech, both ballots, will and departure before night announcement."
+    },
+    {
+      "sectionId": "avenger-reward",
+      "sourceIds": ["MKREF-01"],
+      "locators": ["01:10-01:20", "06:06-06:33", "07:19-07:36"],
+      "basis": "Confirmed casualty condition, stated living-count guess quota and explicit delayed-Revenant exclusion."
+    },
+    {
+      "sectionId": "avenger-gun",
+      "sourceIds": ["MKREF-01", "MKREF-05"],
+      "locators": ["EMADIFY 06:26-07:19", "Gorgine Avenger paragraph: while present and before voting"],
+      "basis": "Conversation partner need not be shot; gun timing remains source-specific."
+    },
+    {
+      "sectionId": "mafibaaz-wake",
+      "sourceIds": ["MKREF-03", "MKREF-04"],
+      "locators": [
+        "Expanded description: seven-role wake list",
+        "Wake-order reply lc=Ugw7oDLfk_FHGQ017Sl4AaABAg.9u80OKlbLyX9u9mUTasCsL"
+      ],
+      "basis": "Written wake list and channel referral; no spoken-body or full resolution-order claim."
+    },
+    {
+      "sectionId": "mafibaaz-jupiter-collision",
+      "sourceIds": ["MKREF-04"],
+      "locators": ["Reply lc=UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l"],
+      "basis": "Exact Jupiter/Masked/Yakuza failure and Yakuza death, without wider recipient eligibility."
+    },
+    {
+      "sectionId": "source-differences",
+      "sourceIds": ["MKREF-01", "MKREF-04", "MKREF-05"],
+      "locators": [
+        "EMADIFY 05:09-06:06 and 06:26-07:19",
+        "Mafibaaz exact collision reply",
+        "Gorgine Jupiter/Yakuza/Revenant/Avenger paragraphs"
+      ],
+      "basis": "Keep comparable but unproven editions separate; no official or universal equivalence."
+    },
+    {
+      "sectionId": "worked-examples",
+      "sourceIds": ["MKREF-01", "MKREF-04"],
+      "locators": ["The eight independently scoped example locators"],
+      "basis": "Authored examples retain explicit assumptions and no winner/counting or invalid-charge field."
+    },
+    {
+      "sectionId": "remaining-scope",
+      "sourceIds": ["MKREF-01", "MKREF-02", "MKREF-03", "MKREF-04", "MKREF-05"],
+      "locators": ["All actual read scopes; missing clauses are not invented"],
+      "basis": "Full opening/ballots/ties/night-death-cost/terminal contracts remain incomplete."
+    }
+  ],
+  "exampleEvidence": [
+    {
+      "id": "masked-ordinary-town-recruitment",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["00:12-01:20"],
+      "basis": "direct-source-clause",
+      "limitsEn": "Team change, inquiry result and teammate recognition are distinct. This does not settle actor death, blocking or another role’s resource transfer.",
+      "expected": {
+        "yakuzaExits": true,
+        "teamShotOccurs": false,
+        "inquiryPositiveSameNight": true,
+        "recognitionNight": "next"
+      }
+    },
+    {
+      "id": "masked-unprotected-team-recognition",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["00:40-01:10"],
+      "basis": "direct-source-clause",
+      "limitsEn": "Mafibaaz’s Jupiter collision is a separate example and is not silently folded into this unopposed case.",
+      "expected": {
+        "yakuzaExits": false,
+        "maskedOriginalTeam": "mafia",
+        "recognitionNight": "next",
+        "townConverted": false
+      }
+    },
+    {
+      "id": "masked-alpha-query-freeze",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["01:38-02:18"],
+      "basis": "direct-source-clause",
+      "limitsEn": "This is the taught completed-inquiry case. It does not determine Alpha charging when Detective passes, the target dies or the action is void.",
+      "expected": {
+        "inquiryResult": "neutral",
+        "laterInquiryOnRecipientAllowed": false,
+        "recipientTeamRevealed": false
+      }
+    },
+    {
+      "id": "masked-beta-correct-role",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["02:18-02:52"],
+      "basis": "direct-source-clause",
+      "limitsEn": "Masked does not exchange abilities with the recipient. Submitted-action precedence, wrong-guess charging and every previous resource remain incomplete.",
+      "expected": {
+        "targetRole": "ordinary-town",
+        "targetTeam": "town",
+        "targetPrivatelyInformed": true,
+        "maskedReceivesConfirmation": true
+      }
+    },
+    {
+      "id": "masked-revenant-day-rights",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["05:09-06:06"],
+      "basis": "direct-source-clause",
+      "limitsEn": "These voting rights do not define parity counting or victory priority. An earlier vote or power removing Revenant is a separate collision.",
+      "expected": {
+        "maySpeak": true,
+        "mayVoteRoundOne": true,
+        "mayVoteRoundTwo": true,
+        "givesWill": true,
+        "exitCheckpoint": "before-night-announcement"
+      }
+    },
+    {
+      "id": "masked-avenger-revenant-no-gun",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["06:19-06:33", "07:19-07:36"],
+      "basis": "direct-source-clause",
+      "limitsEn": "This does not settle multiple casualties, several correct guesses or validity after the actor dies.",
+      "expected": {
+        "avengerReceivesGun": false,
+        "revenantImmediateNightCasualty": false
+      }
+    },
+    {
+      "id": "masked-avenger-different-recipient",
+      "sourceId": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "windows": ["06:33-07:19"],
+      "basis": "direct-source-clause",
+      "limitsEn": "This creates no self-shot or during-defense permission and resolves no exceptional immunity. The exact cutoff still needs the chosen edition’s rule.",
+      "expected": {
+        "differentRecipientAllowed": true,
+        "conversationPartnerMustBeShot": false,
+        "recipientTeamAnnounced": true
+      }
+    },
+    {
+      "id": "masked-mafibaaz-jupiter-collision",
+      "sourceId": "MKREF-04",
+      "url": "https://www.youtube.com/watch?v=-6cr3Sa0yJI&lc=UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l",
+      "windows": ["Creator reply to Jupiter/Masked/Yakuza question"],
+      "basis": "consequence-of-explicit-clauses",
+      "limitsEn": "This belongs to this channel’s exact collision. It does not establish Jupiter protection for every Mafia role, complete effect order or another publisher’s rule.",
+      "expected": {
+        "recruitmentSucceeds": false,
+        "yakuzaExits": true,
+        "maskedIntroducedByThisAttempt": false
+      }
+    }
+  ],
+  "roster": {
+    "sourceId": "MKREF-02",
+    "mafia": ["boss", "yakuza", "masked"],
+    "town": ["detective", "doctor", "jupiter", "revenant", "avenger", "ordinary-town", "ordinary-town"],
+    "cards": 10,
+    "elevenPlayerRecipeEstablished": false
+  },
+  "creatorReplyBoundary": {
+    "channelHandle": "@mafibaaz",
+    "originalQuestionId": "UgyoR0JpXmDVreknOuJ4AaABAg",
+    "creatorReplyId": "UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l",
+    "actualClauseEn": "Jupiter selects Masked and Yakuza selects the same Masked recipient: recruitment misses and Yakuza dies.",
+    "noCasualtyDeductionReplyId": "UgyNc6kycbZAixlWFrp4AaABAg.9rRgrGHQBkr9rVMLZGfA4y",
+    "noCasualtyDeductionLimitEn": "The channel affirms the user’s stated scenario-specific deduction, not a universal identity test under hidden/other effects.",
+    "exactReplyDatesKnown": false
+  },
+  "registeredQuestionContext": [
+    {
+      "number": 144,
+      "questionIds": ["EXT-Q-MASK-01"],
+      "scenarioId": "fa_masked",
+      "questionFa": "کدام ترتیب بیداری نقاب‌دار مبناست؟ تغییر نقش نقاب‌دار پیش از خرید حل می‌شود یا بعد از آن؟",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "selectedPassBeforeGuide": 2
+    },
+    {
+      "number": 145,
+      "questionIds": ["EXT-Q-MASK-02"],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر نقاب‌دار نقش هم‌تیمی خود را درست حدس بزند، تیمش هم شهروند می‌شود؟ توانایی‌های مصرف‌شده و حق رای همان دور چگونه منتقل می‌شوند؟",
+      "registeredStateBeforeGuide": "verified",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "selectedPassBeforeGuide": 2
+    },
+    {
+      "number": 146,
+      "questionIds": ["EXT-Q-MASK-03"],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر رئیس و یاکوزا حذف شده‌اند ولی مافیای خریداری‌شده زنده است، تیر به نقاب‌دار می‌رسد یا عضو تازه؟",
+      "registeredStateBeforeGuide": "verified",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "selectedPassBeforeGuide": 2
+    },
+    {
+      "number": 147,
+      "questionIds": ["EXT-Q-MASK-04"],
+      "scenarioId": "fa_masked",
+      "questionFa": "اگر کارآگاه شب مصرف نقاب عمل نکند یا هدف استعلام قبل از حل خارج شود، نقاب مصرف می‌شود؟",
+      "registeredStateBeforeGuide": "unresolved",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "selectedPassBeforeGuide": 2
+    },
+    {
+      "number": 148,
+      "questionIds": ["EXT-Q-MASK-05"],
+      "scenarioId": "fa_masked",
+      "questionFa": "تفنگ اونجر تا چه زمانی معتبر است؟ رونانت در روز مرگ تاخیری حق رای و دفاع دارد و در شمارش پایان زنده است؟",
+      "registeredStateBeforeGuide": "partial",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "selectedPassBeforeGuide": 2
+    },
+    {
+      "number": 149,
+      "questionIds": ["EXT-Q-MASK-06"],
+      "scenarioId": "fa_masked",
+      "questionFa": "نسخه ۱۱ نفره چه کارت افزوده‌ای دارد؟ در هر تعداد، نصاب دفاع، خروج و تساوی چیست؟",
+      "registeredStateBeforeGuide": "version-dependent",
+      "ruleProfile": "masked-edition-unresolved",
+      "selectedPassBeforeGuide": 2
+    }
+  ],
+  "completeProfileGaps": [
+    "Opening and recognition procedure",
+    "Ordinary voting thresholds, electorate/self/multiple-vote rights, ties and failed ballots",
+    "Alpha no-query/dead-query charging and all invalid-use charges/refunds",
+    "Complete night collection/resolution order and same-night actor/target death",
+    "Revenant victory counting and early removal collisions",
+    "Exact gun cutoff, invalid/self/immune targets and source death",
+    "All terminal checkpoints, concurrent exits and zero survivors",
+    "Exact edition/publisher equivalence and any eleven-player recipe"
+  ],
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextOrIdsChanged": false,
+  "sourceBaselineRewritten": false,
+  "publisherEquivalenceClaimed": false,
+  "completeProfileOrReleasePromoted": false,
+  "runtimeDefinitionAdded": false,
+  "automaticExecutionClaimed": false,
+  "rootRegistrationRequired": true
+}

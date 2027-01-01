@@ -9,6 +9,7 @@ import { cafeClassicSourceReferenceEntry } from '../data/guides/cafe-classic-sou
 import { zodiacSourceReferenceEntry } from '../data/guides/zodiac-source-reference';
 import { mythic12SourceReferenceEntry } from '../data/guides/mythic12-source-reference';
 import { godfatherNostradamusSourceReferenceEntry } from '../data/guides/godfather-nostradamus-source-reference';
+import { maskedSourceReferenceEntry } from '../data/guides/masked-source-reference';
 import { oneNightStarterGuideEntry } from '../data/one-night-guide';
 import { Badge, Button } from '../ui/components';
 import { usePrefs } from '../ui/preferences';
@@ -109,6 +110,14 @@ const guides = [
       summary: {
         fa: 'انتخاب طرف نوستراداموس، نقش‌ها و پنج نوع کارت حرکت آخر را در درس مافیابازان بخوان. قواعد رأی و دیگر جزئیات نامشخص جدا آمده‌اند؛ این مرجع، سناریوی کامل برای تقسیم نقش نیست.',
         en: 'Read Nostradamus side choice, roles and five last-move card types from the mafia bazan lesson. Ballots and other missing clauses remain explicit; this reference is not a complete scenario for dealing.',
+      },
+    },
+    {
+      entry: maskedSourceReferenceEntry,
+      label: { fa: 'مرجع نقابدار', en: 'Masked source reference' },
+      summary: {
+        fa: 'حق صحبت و رای رونانت، انتخاب تفنگ اونجر و روال شب را با نام هر آموزش بخوان. قواعد رای عادی و پایان بازی هنوز کامل نیستند.',
+        en: 'Read Revenant’s day rights, Avenger’s gun and the night procedure with each lesson named. Ordinary ballots and game endings remain incomplete.',
       },
     },
   ].map(({ entry, label, summary }) => ({

@@ -1,0 +1,307 @@
+{
+  "reviewDate": "2026-12-31",
+  "reviewTimeZone": "America/Los_Angeles",
+  "utcReadDate": "2027-01-01",
+  "purpose": "Two material Masked clarifications from newly read native captions and creator-written source; no complete-profile or state promotion",
+  "sources": [
+    {
+      "id": "MKREF-01",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "title": "EMADIFY: Masked teaching, complete available native Persian captions",
+      "accessedAt": "2026-12-31",
+      "access": "Root in-session capture, independently read in full locally",
+      "reviewedScope": "Every available caption row, including all roles, recruitment, Alpha/Beta, succession, Revenant rights/exit, Avenger and closing remarks.",
+      "limits": "Complete available automatic text is not verified audio, card imagery, a complete game contract or official publisher equivalence. The unavailable transcript UI did not prevent the separate native export from succeeding.",
+      "captureBytes": 12134,
+      "captureSha256": "bb039aaa6e11edf4c7ab90a0a3606eff8e41ab33649b5bbd51919dacd1df405d",
+      "accessTimeZone": "America/Los_Angeles",
+      "utcReadDate": "2027-01-01"
+    },
+    {
+      "id": "MKREF-02",
+      "url": "https://www.youtube.com/watch?v=SiDOwlpaBSY",
+      "title": "Same EMADIFY lesson: expanded description and exact ten-card roster",
+      "accessedAt": "2026-12-31",
+      "access": "Root in-session capture, independently read in full locally",
+      "reviewedScope": "Entire expanded description, exact ten-card list, chapter links, channel and visible publication metadata.",
+      "limits": "The description gives the exact listed ten cards but no eleven-card recipe, complete ballots or terminal contract. Its game-origin attribution is not independently verified original-publisher authorization.",
+      "captureBytes": 7018,
+      "captureSha256": "18836a2c4fba4f52e962fd01cedf64da2c8a63ff02f2df91b5ba9ac58a997e9b",
+      "accessTimeZone": "America/Los_Angeles",
+      "utcReadDate": "2027-01-01"
+    },
+    {
+      "id": "MKREF-03",
+      "url": "https://www.youtube.com/watch?v=-6cr3Sa0yJI",
+      "title": "Mafibaaz: written Masked wake order in the expanded video description",
+      "accessedAt": "2026-12-31",
+      "access": "Root in-session capture, independently read in full locally",
+      "reviewedScope": "Entire expanded description and chapter list, including the seven-role wake list and the generic English Mafia paragraph.",
+      "limits": "No transcript/audio body was obtained. The description is actual written source evidence for wake order, not proof of all effect precedence. The generic English text supplies no scenario-specific terminal formula.",
+      "captureBytes": 8201,
+      "captureSha256": "dc46f4b0ea46facb6ef802bc0b9abd62bd856eeec4f5d6652ebf34d879b18a38",
+      "accessTimeZone": "America/Los_Angeles",
+      "utcReadDate": "2027-01-01"
+    },
+    {
+      "id": "MKREF-04",
+      "url": "https://www.youtube.com/watch?v=-6cr3Sa0yJI&lc=UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l",
+      "title": "Mafibaaz creator reply: Jupiter and Yakuza both select Masked",
+      "accessedAt": "2026-12-31",
+      "access": "Root in-session capture, independently read in full locally",
+      "reviewedScope": "All nine visible comments/replies, reply author links and exact comment permalinks, including wake-list referral, the Jupiter/Masked collision and a separate conditional no-casualty deduction affirmation.",
+      "limits": "Relative ages remain relative. Only the exact creator reply answers the exact collision; neither a channel heart nor another visitor reply is a creator rule. The separate no-casualty affirmation is not generalized to hidden effects, every publisher or a universal identity test.",
+      "captureBytes": 12609,
+      "captureSha256": "e103284d29aa17ed92db253cb107fcbc0760e9f2693037578cad2896e148e8a5",
+      "accessTimeZone": "America/Los_Angeles",
+      "utcReadDate": "2027-01-01"
+    },
+    {
+      "id": "MKREF-05",
+      "url": "https://gorgine.com/scenarios/masked-man/",
+      "title": "Gorgine: preserved Masked article, separate platform profile",
+      "accessedAt": "2026-12-31",
+      "access": "Preserved Gorgine article locally reread; no fresh request",
+      "reviewedScope": "All preserved article/role/supplementary text and the retained footer. No relevant signed rule replies or readable complete PDF were found in that preserved body.",
+      "limits": "Local reread of a prior capture, not new remote access or official Naqab equivalence. Its generic leave-at-night wording is kept separate from EMADIFY’s more precise checkpoint; its before-vote gun cutoff is not silently imported.",
+      "captureBytes": 17792,
+      "captureSha256": "f2c2413c0c2911176c322cafcffb018b102078bd2ac1be56c79a90a1b3d3814e",
+      "accessTimeZone": "America/Los_Angeles",
+      "utcReadDate": "2027-01-01"
+    }
+  ],
+  "questions": [
+    {
+      "number": 144,
+      "questionIds": ["EXT-Q-MASK-01"],
+      "scenarioId": "fa_masked",
+      "questionFa": "کدام ترتیب بیداری نقاب‌دار مبناست؟ تغییر نقش نقاب‌دار پیش از خرید حل می‌شود یا بعد از آن؟",
+      "verificationState": "partial",
+      "answerFa": "در شرح قبلی گرگینه، بتا نقش شهروند هدف را همان شب ساده و قابل جذب می‌کند؛ نقش خود نقاب‌دار عوض نمی‌شود. کپشن امادیفای در ۰۲:۱۸ تا ۰۲:۵۲ نیز ساده‌شدن همان‌شب و اطلاع خصوصی به هدف و نقاب‌دار را می‌گوید. در روایت جداگانه مافیباز، توضیح نوشته‌شده ترتیب ژوپیتر، نقاب‌دار، مافیا با شات یا یاکوزایی، کارآگاه، پزشک، اونجر و رونانت را فهرست می‌کند. پاسخ خود کانال به حالت مشخصِ انتخاب نقاب‌دار توسط ژوپیتر و یاکوزایی با همان فرد، شکست یاکوزایی و مرگ یاکوزا را بیان می‌کند.",
+      "remainingFa": "فهرست بیداری، تقدم کامل حل بتا، خرید، نجات و همه مرگ‌ها نیست. بدنه گفتاری مافیباز در این شاهد در دست نیست؛ این ترتیب و برخورد را به گرگینه یا تمام نسخه‌های مجموعه نقاب منتقل نمی‌کنیم. مرگ عامل یا هدف و مصرف اقدام باطل همچنان قرارداد کامل ندارند.",
+      "implementationImplicationFa": "تقدم ساده شدن بر بررسی خرید از ترتیب بیداری جدا باشد.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "priorReviewId": "verification-091-178-2026-12-01",
+      "newEvidence": true,
+      "evidence": [
+        {
+          "sourceId": "MKREF-05",
+          "locator": "Preserved Gorgine article, Beta paragraph; same-night ordinary-Town conversion, locally reread without a new remote request",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-01",
+          "locator": "02:18-02:52, correct Beta and private feedback in the complete 83-row native caption body",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-03",
+          "locator": "Expanded description: seven-role written wake list; channel wake-order reply points to that description",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-04",
+          "locator": "Creator reply lc=UgyoR0JpXmDVreknOuJ4AaABAg.A-TujBap8x7A-i_Bdthm7l to Jupiter selecting Masked plus Yakuza selecting Masked; relative age only",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Substantive additive teaching clauses; original identity and state preserved",
+      "retainedRuleProfileLimitEn": "The legacy selector profile is preserved as the original question focus. New named channel clauses do not alter that Gorgine edition or establish publisher equivalence.",
+      "evidenceLimitsFa": "هر ۸۳ ردیف کپشن خودکار امادیفای و توضیح کامل آن، متن توضیح و هر ۹ نظر و پاسخ قابل‌مشاهده مافیباز خوانده شدند. بدنه گفتاری مافیباز دریافت نشده است. صدا و تصاویر همه کارت‌ها تأیید مستقل ندارند. سن نسبی نظرها به تاریخ دقیق تبدیل نشده و مقاله گرگینه بازخوانیِ فایل قبلی است، نه دریافت تازه.",
+      "priorReviewPass": 2,
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      }
+    },
+    {
+      "number": 148,
+      "questionIds": ["EXT-Q-MASK-05"],
+      "scenarioId": "fa_masked",
+      "questionFa": "تفنگ اونجر تا چه زمانی معتبر است؟ رونانت در روز مرگ تاخیری حق رای و دفاع دارد و در شمارش پایان زنده است؟",
+      "verificationState": "partial",
+      "answerFa": "در مقاله گرگینه، تفنگ اونجر تا حضورش در بازی و پیش از رأی، با یک دقیقه گفت‌وگو قابل استفاده است. در درس جداگانه امادیفای، رونانتِ شات‌خورده و نجات‌نگرفته در ۰۵:۰۹ تا ۰۶:۰۶ با اعلام عمومی نقش، حق صحبت و هر دو رأی را دارد؛ پس از رأی‌گیریِ توصیف‌شده، چه خروج دیگری باشد چه نباشد، وصیت می‌کند و پیش از اعلام فاز شب خارج می‌شود. در ۰۷:۱۹ تا ۰۷:۳۶ نیز حدس همین رونانت برای اونجر تفنگ نمی‌آورد، چون او کشته قطعی همان شب نیست. درس امادیفای همچنین اجازه می‌دهد اونجر پس از مشورت، فردی غیر از طرف گفت‌وگو را هدف بگیرد و تیم قربانی اعلام شود.",
+      "remainingFa": "حق رأی رونانت، شمارش او در برابری یا تقدم برد را ثابت نمی‌کند. خروج زودتر همان فرد با رأی یا قدرت دیگر و برخورد مرگ‌ها هنوز کامل نیستند. مهلت دقیق تفنگ نسبت به رأی و دفاع در درس امادیفای بیان نشده و قید پیش از رأی گرگینه به آن منتقل نمی‌شود؛ خودتیراندازی، هدف مصون و اعتبار اقدام عامل مرده هم کامل نیستند.",
+      "implementationImplicationFa": "مهلت آیتم از وضعیت مرگ معوق جدا باشد.",
+      "ruleProfile": "masked-gorgine-2024-01-13",
+      "priorReviewId": "verification-091-178-2026-12-01",
+      "newEvidence": true,
+      "evidence": [
+        {
+          "sourceId": "MKREF-05",
+          "locator": "Preserved Gorgine Avenger and Revenant paragraphs; before-vote gun window and broad delayed exit, locally reread",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-01",
+          "locator": "05:09-06:06: public Revenant role, speech and both ballots, will and exit before night announcement",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-01",
+          "locator": "06:26-07:19: held gun, minute of conversation, a different permitted recipient and public team result; exact ballot cutoff not supplied",
+          "accessedAt": "2026-12-31"
+        },
+        {
+          "sourceId": "MKREF-01",
+          "locator": "07:19-07:36: unsaved delayed Revenant is not the confirmed night casualty for Avenger reward",
+          "accessedAt": "2026-12-31"
+        }
+      ],
+      "priorVerificationState": "partial",
+      "reviewDisposition": "Substantive additive teaching clauses; original identity and state preserved",
+      "retainedRuleProfileLimitEn": "The legacy selector profile is preserved as the original question focus. New named channel clauses do not alter that Gorgine edition or establish publisher equivalence.",
+      "evidenceLimitsFa": "هر ۸۳ ردیف کپشن خودکار امادیفای و توضیح کامل آن، متن توضیح و هر ۹ نظر و پاسخ قابل‌مشاهده مافیباز خوانده شدند. بدنه گفتاری مافیباز دریافت نشده است. صدا و تصاویر همه کارت‌ها تأیید مستقل ندارند. سن نسبی نظرها به تاریخ دقیق تبدیل نشده و مقاله گرگینه بازخوانیِ فایل قبلی است، نه دریافت تازه.",
+      "priorReviewPass": 2,
+      "reviewBasis": {
+        "kind": "source-bounded-current-answer-correction",
+        "historicalStatePromoted": false,
+        "priorReviewRewritten": false,
+        "originalQuestionIdentityChanged": false,
+        "newOwnerRuleChosen": false,
+        "scenarioSupportChanged": false,
+        "automaticExecutionClaimed": false
+      }
+    }
+  ],
+  "historicalInputReviews": 434,
+  "frozenPriorInputs": [
+    {
+      "id": "questions-001-090-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-001-090-2026-12-01.json",
+      "sha256": "b80b3f104f8043c15852913639391cebc8568f7385e72b89d9b291169241b575",
+      "questionCount": 90
+    },
+    {
+      "id": "questions-091-178-2026-12-01",
+      "pass": 1,
+      "file": "research/reviews/questions-091-178-2026-12-01.json",
+      "sha256": "709bffa91814f2994c0526d1f612dfd66e7953b1dda93c92e7ec1d3e21111da3",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-001-090-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-001-090-2026-12-01.json",
+      "sha256": "820d4bf9e8621501f2e75a5c0132c86deeb57c02ea0b4b1fce41cff55f4835eb",
+      "questionCount": 90
+    },
+    {
+      "id": "verification-091-178-2026-12-01",
+      "pass": 2,
+      "file": "research/verification/questions-091-178-2026-12-01.json",
+      "sha256": "51213b59f104d8362abb867df61955edcc3b68fec1310ef46c5ead96e040a411",
+      "questionCount": 88
+    },
+    {
+      "id": "verification-onuw-primary-2026-12-01",
+      "pass": 3,
+      "file": "research/verification/one-night-primary-followup-2026-12-01.json",
+      "sha256": "710140d1301d25c1631dc6819e96b9be3b558590d87b75fa91938ad7eb494930",
+      "questionCount": 3
+    },
+    {
+      "id": "verification-mythic-capo-primary-2026-12-01",
+      "pass": 4,
+      "file": "research/verification/mythic-capo-primary-followup-2026-12-01.json",
+      "sha256": "e89dd5d3fab6f5b6143a69d619ef4188af20846c575b6bb1815a144c38fe2464",
+      "questionCount": 9
+    },
+    {
+      "id": "verification-rofagha-capo-rulebook-2026-12-02",
+      "pass": 5,
+      "file": "research/verification/rofagha-capo-rulebook-2026-12-02.json",
+      "sha256": "f17ea28d47ef715f8542687fc7c9c228f16d5d2c8743d99fdb5ab51d05f00ecb",
+      "questionCount": 8
+    },
+    {
+      "id": "verification-el-clasico-caption-2026-12-14",
+      "pass": 6,
+      "file": "research/verification/el-clasico-question-followup-2026-12-14.json",
+      "sha256": "ac51233b611d4398a52053db2ef4a45b5b5b77cc1eff1e9680cf52cebae2b9b3",
+      "questionCount": 7
+    },
+    {
+      "id": "verification-source-clauses-2026-12-29",
+      "pass": 7,
+      "file": "research/verification/source-clause-followup-2026-12-29.json",
+      "sha256": "d1e89c1baabdc060d7c8b4d156e8b3af3edeb0fca346885e1a0704aec5716a7c",
+      "questionCount": 21
+    },
+    {
+      "id": "verification-negotiation-night-2026-12-29",
+      "pass": 8,
+      "file": "research/verification/negotiation-night-followup-2026-12-29.json",
+      "sha256": "c00db7e6ce2f66952ff307eeaa96cb7e7efb165f2ed716862b6d601fc7f3ae01",
+      "questionCount": 6
+    },
+    {
+      "id": "verification-negotiation-authority-2026-12-29",
+      "pass": 9,
+      "file": "research/verification/negotiation-authority-followup-2026-12-29.json",
+      "sha256": "3caf0492612d7ce1d27d9d37a6e75082aa5887a4885f335c99319f8ec4b42fd8",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-bazpors-followup-2026-12-29",
+      "pass": 10,
+      "file": "research/verification/bazpors-question-followup-2026-12-29.json",
+      "sha256": "73fcd23b31cdfbf7b01bdef4b1818d3e7dd534704ebacdea443d0e1cba85e702",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-hannibal-architect-2026-12-29",
+      "pass": 11,
+      "file": "research/verification/hannibal-architect-followup-2026-12-29.json",
+      "sha256": "5c647bd9d10ab30341c428da6653aab1f10b7f3b32fb8f27b65c5b320087d5ff",
+      "questionCount": 1
+    },
+    {
+      "id": "verification-publisher-rulebooks-2026-12-30",
+      "pass": 12,
+      "file": "research/verification/publisher-rulebooks-followup-2026-12-30.json",
+      "sha256": "bfea7603787e340112ebb3abf9c56054ec67cba9831b6ffa30c52f231afe6ed3",
+      "questionCount": 11
+    },
+    {
+      "id": "verification-representative-played-2026-12-30",
+      "pass": 13,
+      "file": "research/verification/representative-played-followup-2026-12-30.json",
+      "sha256": "deef73aff9d00b9db9fe457660d35afef80d91b883866543c02ded05485b9bad",
+      "questionCount": 2
+    },
+    {
+      "id": "verification-teaching-clauses-2026-12-31",
+      "pass": 14,
+      "file": "research/verification/teaching-clause-followup-2026-12-31.json",
+      "sha256": "26e966f6999e0effc0a51da7844539b3250acca0554ab2ad1c6a33929debac93",
+      "questionCount": 5
+    },
+    {
+      "id": "verification-ranger-clauses-2026-12-31",
+      "pass": 15,
+      "file": "research/verification/ranger-question-followup-2026-12-31.json",
+      "sha256": "ba98e8fdb981fbf933fa0a5dffd4619d2346878bde0dc32febca6ddb5441656d",
+      "questionCount": 2
+    }
+  ],
+  "counts": {
+    "reviewed": 2,
+    "verified": 0,
+    "partial": 2,
+    "unresolved": 0
+  },
+  "historicalQuestionStatesChanged": false,
+  "originalQuestionTextAndIdsChanged": false,
+  "acceptedOwnerAnswersChanged": false,
+  "scenarioSupportChanged": false,
+  "automaticExecutionClaimed": false,
+  "publisherEditionEquivalenceClaimed": false
+}
