@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "buildId": "5f359707b8bbb2b5c73d",
+  "buildId": "5795360e5b97c15090f0",
   "assets": [
     {
-      "url": "./assets/BackupPanel-BZ05KgRe.js",
-      "sha256": "6ad20fd93ae9a6044be18d684a506017198446dd64598e982ff8e7cbdc3f610e",
+      "url": "./assets/BackupPanel-T2zLpxNk.js",
+      "sha256": "f19119f83a587eb1300a715ebcdfda992492990b5f14acf2e3f8a3d6ac473cb6",
       "size": 11362
     },
     {
@@ -13,8 +13,8 @@
       "size": 1712
     },
     {
-      "url": "./assets/BuilderPage-Dktx1dhb.js",
-      "sha256": "e10cf89d91dbd53ff3c9bedda2da1e809597665c94321eb481945537a65beb23",
+      "url": "./assets/BuilderPage-Dr4eoXqL.js",
+      "sha256": "040c248c466ac99aea2143e2ad8652c3c3cad8896d4f687e8f46a54f3b426fc6",
       "size": 128934
     },
     {
@@ -23,13 +23,13 @@
       "size": 668
     },
     {
-      "url": "./assets/GamePage-BKzhDEfh.js",
-      "sha256": "f8bc4dc949a6e6ec1b124d38f3be5960ce18616345741760d10ea56b5909d91b",
+      "url": "./assets/GamePage-DTYvKsDx.js",
+      "sha256": "e11da8f9f8999f186047ffa29fe07cb1554d089afe2771506a693a64a2110138",
       "size": 139903
     },
     {
-      "url": "./assets/GroupsPage-DUYDIKdm.js",
-      "sha256": "34f0c1a56e5a8eabb9ccf01c792340a50b6ca54fa7abd47500ad033004f9b8fc",
+      "url": "./assets/GroupsPage-49sFJB7q.js",
+      "sha256": "804d4fb5bd2f582ed7e004da002f14bed3bad35c10d0a20b300d331166d52b79",
       "size": 18075
     },
     {
@@ -38,9 +38,9 @@
       "size": 17388
     },
     {
-      "url": "./assets/LearningPage-ChrDHR9u.js",
-      "sha256": "ea3eb958264e235c7e57cefea2903e0da8a8c8a337d1b77faa55301ac046d7e6",
-      "size": 495528
+      "url": "./assets/LearningPage-KR2RbiCt.js",
+      "sha256": "1a47fec731463aa90d3220d25eb9dadf9371b8de2842dc5a4b5bf55e18040c1e",
+      "size": 593657
     },
     {
       "url": "./assets/LearningPage-UnXEHqZJ.css",
@@ -48,8 +48,8 @@
       "size": 1050
     },
     {
-      "url": "./assets/LibraryPage-gr40hGMG.js",
-      "sha256": "12561b9ee242e44e22fa57f92a8741abcd59e712aae9c8d282ecfdadfae063c4",
+      "url": "./assets/LibraryPage-CFO6JASy.js",
+      "sha256": "2b4109fd1a0216357ef824f7d38b066783a3e9dff61affb1996fecc601964c1b",
       "size": 924456
     },
     {
@@ -58,14 +58,9 @@
       "size": 13521
     },
     {
-      "url": "./assets/QuestionsPanel-PO42Le7f.js",
-      "sha256": "2df4dee698520c30c8453876572ac05763a362698b8c756f4c9b7c57a89256e2",
-      "size": 1145415
-    },
-    {
-      "url": "./assets/ScenarioGuideContent-B0Qdv2HI.js",
-      "sha256": "3eb7e0f6742f191fe6f34fa3820c1d7bc27ab4ae5b1fea50419c9bcceccb3a33",
-      "size": 4190
+      "url": "./assets/QuestionsPanel-CLwUo0xy.js",
+      "sha256": "adf690cb3bd94384722f23b7f3c117c0c8a8c81bcd9be50351b3438d61108d1f",
+      "size": 1193866
     },
     {
       "url": "./assets/ScenarioGuideContent-D8FI8Rgg.css",
@@ -73,13 +68,18 @@
       "size": 1908
     },
     {
-      "url": "./assets/SettingsPage-BaXSXgzd.js",
-      "sha256": "f7d0fc5dffc20a689453fc4fa196de644354b2a895a04426b7b2f2556a4620c0",
+      "url": "./assets/ScenarioGuideContent-lCKlcOUR.js",
+      "sha256": "7d2c62451d8ea79aff1a0a58ec66f301dd7f06c99be32ac22808517696b43401",
+      "size": 4190
+    },
+    {
+      "url": "./assets/SettingsPage-DxjXINJw.js",
+      "sha256": "64d358ba09d18c5b39754f0e1a59f3c6f6cf0f7681c635046b7b95df87e123f5",
       "size": 17133
     },
     {
-      "url": "./assets/SetupPage-C4tXBtB-.js",
-      "sha256": "e5d6af389a1bf255130d4740947ebef272bc76766206ed900176f1257f2ac07e",
+      "url": "./assets/SetupPage-BoD-atxG.js",
+      "sha256": "23f2ca4b29126d66a01dd9d3b7ad4276188069a9cb49552ae550431214f52e0a",
       "size": 64680
     },
     {
@@ -88,8 +88,8 @@
       "size": 454
     },
     {
-      "url": "./assets/StatsPage-CiJ2vjaV.js",
-      "sha256": "e2794fcaf4c6773e18639f70a5908faa626f13707f9331e88d6e47463ed97019",
+      "url": "./assets/StatsPage-8Svtydb5.js",
+      "sha256": "b6b2588a2bfe95a6f9feca4b86ac11f488d1a0fa0655b302e985257f2f25d094",
       "size": 26351
     },
     {
@@ -103,13 +103,13 @@
       "size": 7781
     },
     {
-      "url": "./assets/builtins-5YZv7JnK.js",
-      "sha256": "567c086317d320ada8e4e50eb807662c806757f9a8ecdcf97e387f5487901be4",
-      "size": 328048
+      "url": "./assets/builtins-DP-lbPWN.js",
+      "sha256": "6d1fb5bee3e9e1dc79e43ddf4a896225de9eefddf280079f040d0e0219603590",
+      "size": 364306
     },
     {
-      "url": "./assets/catalog-CKGjqyjE.js",
-      "sha256": "afe65752d2a427cb8bd6ce63eee307fb07df202f5209647bf92ba235ba2857a0",
+      "url": "./assets/catalog-Bv5yKvAE.js",
+      "sha256": "11651c8b22b26dccb995ab14c5f205d564376581206aefaebcdc9e35f66c5020",
       "size": 38090
     },
     {
@@ -128,8 +128,8 @@
       "size": 645231
     },
     {
-      "url": "./assets/index-Cmd7CR4Q.js",
-      "sha256": "b5a0869e403f3e2d9ad401b998e3a17eccebad67b8a9faf51629f50e900d37e8",
+      "url": "./assets/index-DADyMOvc.js",
+      "sha256": "9262a6806036054d4924dd976bba892d011b11adf1567d02805f529a9d21f19a",
       "size": 352272
     },
     {
@@ -178,13 +178,13 @@
       "size": 55377
     },
     {
-      "url": "./assets/setupBuilderTransfer-CMydqPjh.js",
-      "sha256": "6a13796c471b7f8cfe009536da091406525e68237645458c2973780bfb8dd82e",
+      "url": "./assets/setupBuilderTransfer-D1NCZJbj.js",
+      "sha256": "993ae2b45a054d88b98b1fa9e2fc8f64d56221651e22bf845d2162c8a01a03b1",
       "size": 7401
     },
     {
-      "url": "./assets/useDraft-rVbR28xh.js",
-      "sha256": "f72cd2c20bdb494dfc0c897c76d27c69727067ed08a808fafd097844e83b1878",
+      "url": "./assets/useDraft-D4U9ntu5.js",
+      "sha256": "9f8c7581fddd5da1e102c070b5d8a6999076b6589395cec8d73f872a786c8d2c",
       "size": 4413
     },
     {
@@ -229,7 +229,7 @@
     },
     {
       "url": "./index.html",
-      "sha256": "84a17cfd2ab41e62fbee20acffdfe3e1f3823552b6dea9aacf35fb71e32480fd",
+      "sha256": "a8a26ecb97f3a5236d86761a197df42af73af93eb2bd76c60f19fe826fa5a69b",
       "size": 2294
     },
     {
@@ -298,5 +298,5 @@
       "size": 618
     }
   ],
-  "totalBytes": 5549650
+  "totalBytes": 5732488
 }
