@@ -1,0 +1,136 @@
+import type { ScenarioDefinition } from '../../domain/types';
+import { looneyThreeWolvesGuide, looneyThreeWolvesSources } from '../guides/looney-three-wolves-guide';
+
+export const looneyWerewolfThreeWolves: ScenarioDefinition = {
+  schemaVersion: 1,
+  engineContract: '1.0.0',
+  id: 'looney-werewolf-three-wolves',
+  familyId: 'looney-werewolf',
+  version: '1.0.0',
+  name: {
+    fa: 'گرگینه لوونی؛ ۱۵ بازیکن و سه گرگینه',
+    en: 'Looney Werewolf: fifteen players, three Wolves',
+  },
+  description: {
+    fa: 'سه گرگینه، یک پیشگو و یازده روستایی، با یک گرداننده جدا. گزینه گرگ سومِ قاعده‌نامه در ترکیبی انتخاب شده که با هر دو خوانش شمار نفرات سازگار است. شب اول فعال، رأی و پایان دستی‌اند؛ راهنمای همین نسخه همراه بازی می‌ماند.',
+    en: 'Three Werewolves, one Seer and eleven Villagers, plus a separate moderator. This selects the printed third-Wolf option at a count valid under both headcount readings. The first night is active; voting and endings are manual, with this version guide kept in the game.',
+  },
+  requiredCapabilities: [
+    'setup.v1',
+    'allocation.v1',
+    'phase-graph.v1',
+    'manual-ruling.v1',
+    'predicate.v1',
+    'vote-record.v1',
+  ],
+  execution: 'manual',
+  teams: [
+    { id: 'village', name: { fa: 'روستا', en: 'Village' }, symbol: 'shield' },
+    { id: 'werewolves', name: { fa: 'گرگینه‌ها', en: 'Werewolves' }, symbol: 'moon' },
+  ],
+  roles: [
+    {
+      id: 'villager',
+      name: { fa: 'روستایی', en: 'Villager' },
+      description: {
+        fa: 'یکی از یازده روستایی، بدون نوبت ویژه شب. روز گفت‌وگو و رأی بده تا هر سه گرگینه حذف شوند. زنده‌ها می‌توانند نقش را راست یا دروغ ادعا کنند، اما کارت را نشان نمی‌دهند. با مرگ، کارتت را آشکار کن و ساکت بمان؛ فقط با زنده‌ماندن تا پایان برد روستا، برنده فردی هستی.',
+        en: 'One of eleven Villagers, with no special night turn. Discuss and vote to remove all three Wolves. Living players may make true or false claims but keep cards hidden. Reveal your card at death and remain silent. You win personally only by surviving to a Village victory.',
+      },
+      teamId: 'village',
+      iconId: 'citizen',
+      minCopies: 11,
+      maxCopies: 11,
+      requiresRoleIds: [],
+      excludesRoleIds: [],
+      abilities: [],
+      ruleRefs: ['L3W-02', 'L3W-03', 'L3W-05', 'L3W-06'],
+    },
+    {
+      id: 'werewolf',
+      name: { fa: 'گرگینه', en: 'Werewolf' },
+      description: {
+        fa: 'یکی از سه گرگینه. شب با گرگینه‌های زنده روی یک قربانی مشترک بی‌صدا توافق کن؛ حمله جداگانه نداری. سپس چشم‌ها را ببند تا پیشگو پیش از طلوع عمل کند. با برابری گرگینه‌های زنده و دیگر بازماندگان، باقی روستا در یورش پایانی حذف می‌شوند. فقط گرگینه‌های زنده در پایان برنده فردی‌اند.',
+        en: 'One of three Wolves. At night agree one shared victim silently with the living Wolves; you have no separate attack. Close your eyes so Seer can act before dawn. Equal living Wolf and other-survivor counts trigger the final overrun killing the remaining Village. Only surviving Wolves win personally.',
+      },
+      teamId: 'werewolves',
+      iconId: 'werewolf',
+      minCopies: 3,
+      maxCopies: 3,
+      requiresRoleIds: [],
+      excludesRoleIds: [],
+      abilities: [],
+      ruleRefs: ['L3W-02', 'L3W-03', 'L3W-04', 'L3W-05', 'L3W-06'],
+    },
+    {
+      id: 'seer',
+      name: { fa: 'پیشگو', en: 'Seer' },
+      description: {
+        fa: 'عضو روستا. پس از خواب گرگینه‌ها، یک بازیکن دیگر را نشان بده و خصوصی جواب گرگینه یا غیرگرگینه بگیر؛ سپس چشم‌ها را ببند. اگر همان شب قربانی شده‌ای، پرسش پیش از مرگ طلوع انجام می‌شود. در شب‌های پس از حذف عمل نداری. کارت زنده پنهان است؛ فقط با بقای خودت تا برد روستا، برنده فردی هستی.',
+        en: 'A Village player. After Wolves sleep, indicate one other player and privately receive Werewolf or not Werewolf, then close your eyes. If chosen as that night victim, your inquiry occurs before death at dawn. You do not act on later nights after elimination. Keep a living card hidden; only survival to a Village victory gives you a personal win.',
+      },
+      teamId: 'village',
+      iconId: 'seer',
+      minCopies: 1,
+      maxCopies: 1,
+      requiresRoleIds: [],
+      excludesRoleIds: [],
+      abilities: [],
+      ruleRefs: ['L3W-03', 'L3W-04', 'L3W-05', 'L3W-06'],
+    },
+  ],
+  phases: [
+    {
+      id: 'night',
+      name: { fa: 'شب؛ گرگینه‌ها، پیشگو و طلوع', en: 'Night; Wolves, Seer and dawn' },
+      publicLabel: { fa: 'شب', en: 'Night' },
+      kind: 'night',
+      wakeOrder: ['werewolf', 'seer'],
+      collectionOrder: [],
+      resolution: 'manual',
+      effectOrder: [],
+      transitions: [
+        { to: 'day', when: { op: 'literal', value: true }, ruleRefs: ['L3W-04', 'L3W-06', 'L3W-08'] },
+      ],
+      requiresAnnouncement: true,
+    },
+    {
+      id: 'day',
+      name: { fa: 'روز؛ گفت‌وگو و توافق اکثریت', en: 'Day; discussion and majority agreement' },
+      publicLabel: { fa: 'روز', en: 'Day' },
+      kind: 'day',
+      wakeOrder: [],
+      collectionOrder: [],
+      resolution: 'manual',
+      effectOrder: [],
+      transitions: [
+        { to: 'night', when: { op: 'literal', value: true }, ruleRefs: ['L3W-05', 'L3W-06', 'L3W-08'] },
+      ],
+      requiresAnnouncement: true,
+    },
+  ],
+  initialPhaseId: 'night',
+  presets: [
+    {
+      id: 'fifteen-three-wolves',
+      name: { fa: '۱۵ بازیکن و یک گرداننده؛ سه گرگینه', en: '15 players plus moderator; three Wolves' },
+      playerCount: 15,
+      roles: [
+        { roleId: 'werewolf', count: 3 },
+        { roleId: 'seer', count: 1 },
+        { roleId: 'villager', count: 11 },
+      ],
+    },
+  ],
+  winRules: [],
+  provenance: {
+    kind: 'adaptation',
+    sources: looneyThreeWolvesSources,
+    declaredRulesStatus: 'guide',
+    unresolved: [
+      'L3W-02: Moderator inclusion in the general printed 7-16 range and larger-than-fourteen threshold remains unspecified. The selected fifteen dealt players plus moderator fit both readings; this does not establish fourteen or sixteen dealt-player presets.',
+      'L3W-05: The precise majority denominator, self-vote, abstention, formal nomination and ordinary untimed deadlock procedure are not fully specified. Record any needed local convention before play; no automatic ballot is configured.',
+      'L3W-04: Wolf non-agreement and voluntarily omitting the victim have no complete source procedure. They do not become a silent no-kill default.',
+    ],
+  },
+  guide: looneyThreeWolvesGuide,
+};

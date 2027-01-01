@@ -14,6 +14,7 @@ import { godfatherNostradamusSourceReferenceEntry } from '../../src/data/guides/
 import { oneNightStarterGuideEntry } from '../../src/data/one-night-guide';
 import { plotkinWerewolfBase } from '../../src/data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
+import { looneyWerewolfThreeWolves } from '../../src/data/scenarios/looney-werewolf-three-wolves';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../src/data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../src/data/scenarios/mafia-play-jester6';
@@ -80,6 +81,34 @@ beforeEach(() => {
 });
 
 describe('bundled guide choices', () => {
+  it.each(['en', 'fa'] as const)(
+    'offers the three-Wolf guide as its own playable choice (%s)',
+    (language) => {
+      locale.language = language;
+      const view = mount();
+      view.choose(looneyWerewolfThreeWolves.name[language]);
+      expect(view.content().props.guide).toBe(looneyWerewolfThreeWolves.guide);
+      expect(view.content().props.sources).toBe(looneyWerewolfThreeWolves.provenance.sources);
+      expect(relatedActions(view.runner.value)).toBeUndefined();
+      const markup = renderGuide(view.content().props);
+      const round = looneyWerewolfThreeWolves.guide!.sections.find(
+        (section) => section.id === 'complete-round',
+      )!;
+      expect(markup).toContain(round.title[language]);
+      expect(markup).toContain(round.body[language].split('\n')[0]);
+      const setupLabel = language === 'en' ? 'Set up a game' : 'آماده‌سازی بازی';
+      elements(view.runner.value)
+        .find((node) => node.type === Button && text(node) === setupLabel)!
+        .props.onClick();
+      expect(view.navigate).toHaveBeenCalledExactlyOnceWith(
+        '/new?scenario=looney-werewolf-three-wolves%401.0.0',
+      );
+      view.choose(looneyWerewolfBase.name[language]);
+      expect(view.content().props.guide).toBe(looneyWerewolfBase.guide);
+      expect(view.content().props.guide).not.toBe(looneyWerewolfThreeWolves.guide);
+    },
+  );
+
   it.each([
     zodiacSourceReferenceEntry,
     mythic12SourceReferenceEntry,

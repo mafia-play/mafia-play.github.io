@@ -29,18 +29,21 @@ const variants = [
   },
 ];
 
-describe('release catalog synchronization with implemented owner tables', () => {
+describe('release catalog synchronization with implemented profiles', () => {
   it('preserves all fourteen prior candidates and every unrelated catalog field', () => {
     const { candidates, ...unchanged } = releaseCatalog;
     expect(digest(candidates.slice(0, 14))).toBe(
       '32c09a73d7bdce20c15797fc262e50f02d3c18ff65b583c9c6da63d6c8fddff0',
     );
     expect(digest(unchanged)).toBe('f20f5aa0445bf273e1b1ada26bc4f5885d35dcfc2d5011cefac6001cfc3822ea');
-    expect(candidates).toHaveLength(16);
-    expect(candidates.slice(14).map((candidate) => candidate.candidateId)).toEqual(
+    expect(candidates).toHaveLength(17);
+    expect(candidates.slice(14, 16).map((candidate) => candidate.candidateId)).toEqual(
       variants.map((variant) => variant.candidateId),
     );
-    expect(new Set(candidates.map((candidate) => candidate.candidateId)).size).toBe(16);
+    expect(digest(candidates.slice(0, 16))).toBe(
+      '9323c4f5787a40843c37dcbbacae46222c0323f3f03ca50e3e1a94949d18401d',
+    );
+    expect(new Set(candidates.map((candidate) => candidate.candidateId)).size).toBe(17);
   });
 
   it('does not finalize release scope, promote source editions or promise automatic support', () => {
@@ -71,8 +74,38 @@ describe('release catalog synchronization with implemented owner tables', () => 
       expect(existsSync(resolve(process.cwd(), current.definition))).toBe(true);
       return [current.definitionId];
     });
-    expect(claims).toHaveLength(9);
+    expect(claims).toHaveLength(10);
     expect(claims.sort()).toEqual(projectScenarios.map((value) => `${value.id}@${value.version}`).sort());
+  });
+
+  it('adds only the exact fifteen-player third-Wolf source adaptation', () => {
+    const candidate = releaseCatalog.candidates.at(-1);
+    expect(candidate).toMatchObject({
+      candidateId: 'looney-three-wolves-fifteen-2026-12-31',
+      baselineResearchIds: ['ayaw_looney'],
+      current: {
+        executableDefinition: true,
+        execution: 'manual',
+        support: 'manual-app-profile',
+        definitionId: 'looney-werewolf-three-wolves@1.0.0',
+        humanModeratorReview: false,
+        independentGoldenTests: false,
+      },
+      blockerQuestionIds: ['Q30', 'Q34'],
+      releaseApproved: false,
+    });
+    expect(candidate.current.researchLevel).toMatch(/^L1 /u);
+    expect(candidate.sourceRefs[0]).toMatchObject({
+      sha256: '8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26',
+      sizeBytes: 1468491,
+      pageCount: 2,
+    });
+    for (const file of [
+      candidate.current.definition,
+      candidate.current.guide,
+      candidate.current.sourceReview,
+    ])
+      expect(existsSync(resolve(process.cwd(), file)), file).toBe(true);
   });
 
   it.each(variants)(

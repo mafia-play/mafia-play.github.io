@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "id": "looney-three-wolves-readings-2026-12-31",
+  "readingDate": "2026-12-31",
+  "profile": {
+    "id": "looney-werewolf-three-wolves",
+    "version": "1.0.0",
+    "familyId": "looney-werewolf",
+    "definitionPath": "src/data/scenarios/looney-werewolf-three-wolves.ts",
+    "guidePath": "src/data/guides/looney-three-wolves-guide.ts",
+    "execution": "manual",
+    "supportClaim": "A bounded source-based manual app adaptation. No automatic power, ballot, ending, publisher endorsement or completed human acceptance is claimed.",
+    "dealtPlayers": 15,
+    "separateModerators": 1,
+    "deck": { "werewolf": 3, "seer": 1, "villager": 11 },
+    "selectedRecommendation": "Use the printed third-Wolf recommendation at a count valid under either unresolved moderator-count reading.",
+    "opening": "The main active first night, not the optional recognition-only recommendation.",
+    "day": "Untimed discussion and actual majority agreement, recorded manually. Source-silent counting conventions remain separate.",
+    "preservedExistingProfile": "looney-werewolf-base@1.0.0"
+  },
+  "source": {
+    "title": "Looney Labs: Are You a Werewolf? English rule sheet",
+    "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+    "originalAcquisitionDate": "2026-12-02",
+    "currentArtifactPath": ".local-work/sources/browser-assets/looney-fresh-2026-12-02/58d2f85574806ffb.pdf",
+    "bytes": 1468491,
+    "sha256": "8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26",
+    "pages": 2,
+    "renderedPaths": [
+      ".local-work/scenario-completion-next/looney/page-01.png",
+      ".local-work/scenario-completion-next/looney/page-02.png"
+    ],
+    "readingMethod": "Both complete rendered pages visually reread, including every column, the moderator script, all recommendations, the player-style note, advertisement and colophon.",
+    "textExtraction": "No extractable text on either page. No OCR or audio transcription is claimed.",
+    "publisherNumberedRevision": null,
+    "printedCopyright": "2001 to 2012, not a rule-revision date",
+    "readers": [
+      { "role": "profile and guide author", "scope": "Both complete pages", "completed": true },
+      {
+        "role": "root integrator",
+        "scope": "Both complete rendered pages independently read",
+        "completed": true
+      }
+    ],
+    "notClaimed": [
+      "Fresh remote retrieval in this pass",
+      "New publisher edition",
+      "Video or audio review",
+      "Physical card inspection",
+      "Human playtest"
+    ]
+  },
+  "countProof": {
+    "printedRange": { "minimum": 7, "maximum": 16 },
+    "thirdWolfCondition": "Group larger than fourteen, with moderator inclusion not explicitly specified.",
+    "ifModeratorExcluded": { "count": 15, "withinPrintedRange": true, "largerThanFourteen": true },
+    "ifModeratorIncluded": { "count": 16, "withinPrintedRange": true, "largerThanFourteen": true },
+    "limit": "This selected deck fits both readings. It does not determine whether fourteen dealt players use two or three Wolves, or whether sixteen dealt players plus moderator exceed the printed maximum. Neither preset is added."
+  },
+  "sourceClauses": [
+    {
+      "ref": "L3W-01",
+      "locator": "Both complete pages and p2 colophon",
+      "fact": "One retained official PDF is the primary rule body. Its visible copyright is not a numbered edition."
+    },
+    {
+      "ref": "L3W-02",
+      "locator": "p1 Number of Players and Setup; p2 Recommendations, Three Werewolves",
+      "fact": "The range is printed as 7-16. Three Wolf cards are included, but the recommendation ordinarily uses two unless the group is larger than fourteen. The selected fifteen dealt players plus moderator are valid under either count reading."
+    },
+    {
+      "ref": "L3W-03",
+      "locator": "p1 Setup and Summary first bullet",
+      "fact": "Shuffle the selected hidden identity cards, one per player, with one Seer and the remaining non-Wolves as Villagers. Players may make identity claims but do not show living cards. A moderator is needed separately."
+    },
+    {
+      "ref": "L3W-04",
+      "locator": "p1 Summary night bullet and complete Moderator script",
+      "fact": "Living Wolves agree one Village victim together. After Wolves close their eyes, Seer indicates another player and receives a private Wolf yes/no signal. Dawn reveals and eliminates the chosen victim afterward. A Seer chosen as that victim therefore receives the inquiry before death. No per-Wolf attack or instant pre-Seer death is added."
+    },
+    {
+      "ref": "L3W-05",
+      "locator": "p1 Day, Summary and Nothing Means Nothing",
+      "fact": "A majority agrees on one day elimination; the dead player reveals the card and stays silent. No full ballot denominator, self-vote, abstention, formal nomination, runoff or ordinary untimed-deadlock policy is printed."
+    },
+    {
+      "ref": "L3W-06",
+      "locator": "p1 Summary endings and Game Over",
+      "fact": "Zero Wolves gives Village victory. Exact equality between living Wolves and other survivors triggers an open overrun killing the remaining Village. Players still alive at the end win; an earlier dead teammate does not win personally. Equality is not replaced with greater-than-or-equal."
+    },
+    {
+      "ref": "L3W-07",
+      "locator": "p2 all Recommendations, Types of Hunters and footer",
+      "fact": "First-night no-kill, secret ten- or fifteen-minute timed days with no elimination at an unresolved alarm, night noise, odd counts and blank cards are separate recommendations. The new profile selects only the third-Wolf option. Detective and Avenger are player styles, not added roles; the advertisement is not a deck rule."
+    },
+    {
+      "ref": "L3W-08",
+      "locator": "This app profile and reading record",
+      "fact": "Fixed fifteen-player scope, notes, manual rulings, public announcements, personal winner selection and saved-version recovery are app instructions. Version 1.0.0 is not a publisher edition or automatic certification."
+    }
+  ],
+  "guideSectionLocators": [
+    { "id": "scope", "refs": ["L3W-01", "L3W-02", "L3W-08"] },
+    { "id": "deck-and-count", "refs": ["L3W-02", "L3W-03", "L3W-08"] },
+    { "id": "deal-and-privacy", "refs": ["L3W-03", "L3W-08"] },
+    { "id": "first-night", "refs": ["L3W-04", "L3W-07", "L3W-08"] },
+    { "id": "werewolf-choice", "refs": ["L3W-04", "L3W-08"] },
+    { "id": "seer", "refs": ["L3W-04", "L3W-08"] },
+    { "id": "dawn", "refs": ["L3W-04", "L3W-05", "L3W-06", "L3W-08"] },
+    { "id": "day", "refs": ["L3W-05", "L3W-07", "L3W-08"] },
+    { "id": "silence", "refs": ["L3W-05"] },
+    { "id": "endings", "refs": ["L3W-04", "L3W-05", "L3W-06"] },
+    { "id": "surviving-winners", "refs": ["L3W-06", "L3W-08"] },
+    { "id": "complete-round", "refs": ["L3W-03", "L3W-04", "L3W-05", "L3W-06", "L3W-08"] },
+    { "id": "village-example", "refs": ["L3W-04", "L3W-05", "L3W-06", "L3W-08"] },
+    { "id": "overrun-example", "refs": ["L3W-04", "L3W-06", "L3W-08"] },
+    { "id": "record-and-announce", "refs": ["L3W-04", "L3W-05", "L3W-06", "L3W-08"] },
+    { "id": "other-recommendations", "refs": ["L3W-02", "L3W-07"] },
+    { "id": "limits", "refs": ["L3W-02", "L3W-04", "L3W-05", "L3W-07", "L3W-08"] },
+    { "id": "recovery-and-rights", "refs": ["L3W-01", "L3W-08"] }
+  ],
+  "independentWorkedCases": [
+    {
+      "id": "count-safe-fifteen",
+      "expected": "Three Wolves, one Seer and eleven Villagers total fifteen dealt cards. With one moderator, both possible printed counts are above fourteen and at most sixteen."
+    },
+    {
+      "id": "doomed-seer",
+      "expected": "The shared victim is Seer D. D privately learns A is a Wolf before dawn, then dies and reveals Seer. Counts move from three Wolves/twelve Village to three/eleven, with no final speech."
+    },
+    {
+      "id": "complete-round",
+      "expected": "After the first-night Seer death, a clear majority removes Wolf A. Two Wolves and eleven Village remain, and the next night has no Seer turn."
+    },
+    {
+      "id": "surviving-village",
+      "expected": "After D, A, Villager E, B, Villager F and C leave in successive ordinary phases, no Wolves and nine Village survive. Only those nine win personally, not D/E/F."
+    },
+    {
+      "id": "three-to-three-overrun",
+      "expected": "Nine ordinary Village deaths without a Wolf death leave three Wolves against three Village. Stop ordinary phases, record the final overrun of those three Village, then select the three surviving Wolves as personal winners."
+    },
+    {
+      "id": "advisory-votes",
+      "expected": "Recorded vote totals do not configure a denominator, eliminate a target or complete the manual phase. A documented ruling remains required."
+    },
+    {
+      "id": "pinned-recovery",
+      "expected": "An encrypted gzip Backup restores the exact fifteen-player scenario, guide, accepted journal and private pending choice without a scenario library; reconstructed and resumed states agree with complete replay."
+    }
+  ],
+  "remainingSourceLimits": [
+    "General moderator inclusion in the printed count range and third-Wolf threshold remains unspecified outside this count-safe selection.",
+    "The complete ordinary ballot denominator, self-vote, abstention, formal nomination and untimed deadlock result remain unspecified.",
+    "The shared ordinary Village victim is printed; unusual targets, Wolf non-agreement and voluntarily omitting a victim do not have a complete procedure.",
+    "No automatic transition, count predicate, attack, observation or personal-winner validator is supplied by this manual data profile."
+  ],
+  "questionIdentityPolicy": {
+    "unchanged": true,
+    "scope": "No baseline, historical review, original text, stable ID or current classification is edited by adding this profile.",
+    "affectedOriginalQuestions": [
+      {
+        "number": 165,
+        "id": "EN-AYAW-O01",
+        "priorScopedState": "partial",
+        "newContribution": "A finite fifteen-player composition avoids, but does not answer, the general count ambiguity. Exact selected counts and third-Wolf rationale are now actionable."
+      },
+      {
+        "number": 166,
+        "id": "EN-AYAW-O02",
+        "priorScopedState": "partial",
+        "newContribution": "The majority agreement and optional timed-day distinction remain explicit. Missing ordinary ballot branches are not silently supplied."
+      },
+      {
+        "number": 167,
+        "id": "EN-AYAW-O03",
+        "priorScopedState": "partial",
+        "newContribution": "One shared Village victim and the ordinary night script apply to three Wolves as well. Non-agreement, optional pass and unusual-target branches remain bounded."
+      },
+      {
+        "number": 168,
+        "id": "EN-AYAW-O04",
+        "priorScopedState": "verified-profile-scoped",
+        "newContribution": "The retained complete script still supplies doomed-Seer timing and surviving-winner semantics. New fifteen-player examples are original applications, not a second independent authority."
+      },
+      {
+        "number": 169,
+        "id": "EN-AYAW-O05",
+        "priorScopedState": "verified-artifact-scoped",
+        "newContribution": "The same hash is reread. No new numbered publisher revision or remote retrieval is claimed."
+      }
+    ]
+  },
+  "acceptanceBoundary": "Source reading and software correctness checks do not replace physical Android/iOS runs, human moderator sessions, golden game acceptance or full-release approval. Runtime/catalog integration and publication are owned separately by the root integrator."
+}

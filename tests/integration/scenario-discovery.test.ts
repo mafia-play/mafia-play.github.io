@@ -89,6 +89,25 @@ describe('scenario discovery for a real game', () => {
     expect(bridge.scenarios).toEqual([]);
   });
 
+  it.each(['en', 'fa'] as const)(
+    'finds the larger Looney deck and opens its exact setup (%s)',
+    (language) => {
+      bridge.language = language;
+      const view = mount();
+      view.search('Looney');
+      expect(view.cards()).toHaveLength(2);
+      const card = view
+        .cards()
+        .find((node) => text(node).includes(language === 'en' ? 'three Wolves' : 'سه گرگینه'))!;
+      const label = language === 'en' ? 'Set up a game' : 'آماده‌سازی بازی';
+      view.button(label, card).props.onClick();
+      expect(view.navigate).toHaveBeenCalledExactlyOnceWith(
+        '/new?scenario=looney-werewolf-three-wolves%401.0.0',
+      );
+      expect(bridge.scenarios).toEqual([]);
+    },
+  );
+
   it('also offers personal versions with their exact identity', () => {
     bridge.scenarios = [
       {

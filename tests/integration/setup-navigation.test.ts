@@ -39,6 +39,7 @@ import { GroupsPage } from '../../src/features/GroupsPage';
 import { RolePicker } from '../../src/features/setup/RolePicker';
 import { workshopScenario } from '../../src/data/workshop-scenario';
 import { looneyWerewolfBase } from '../../src/data/looney-werewolf';
+import { looneyWerewolfThreeWolves } from '../../src/data/scenarios/looney-werewolf-three-wolves';
 import { mafiaPersianRussianBase } from '../../src/data/scenarios/mafia-persian-russian';
 import { findProjectScenario, projectScenarios } from '../../src/features/catalog/builtins';
 
@@ -92,6 +93,19 @@ afterEach(() => mounted.splice(0).forEach((runner) => runner.unmount()));
 describe('scenario links into setup', () => {
   const action = (runner: HookHarness<ReactNode>, label: string) =>
     elements(runner.value).find((node) => node.props.children === label)!;
+
+  it('prepares all fifteen seats from the exact three-Wolf scenario link', () => {
+    mount({ initialScenarioKey: 'looney-werewolf-three-wolves@1.0.0' });
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'looney-werewolf-three-wolves@1.0.0',
+      mode: 'standard',
+      presetId: 'fifteen-three-wolves',
+      counts: { werewolf: 3, seer: 1, villager: 11 },
+    });
+    expect(bridge.draft.value.players).toHaveLength(15);
+    expect(bridge.app.create).not.toHaveBeenCalled();
+    expect(bridge.app.command).not.toHaveBeenCalled();
+  });
 
   it('prepares the exact six-player variant on a fresh draft without creating a game', () => {
     mount({ initialScenarioKey: 'mafia-play-jester6-any-vote@1.0.0' });
@@ -590,6 +604,7 @@ describe('game setup interaction flow', () => {
       'custom-manual@1.0.0',
       'plotkin-werewolf-base@1.0.0',
       'looney-werewolf-base@1.0.0',
+      'looney-werewolf-three-wolves@1.0.0',
       'mafia-persian-russian-base@1.0.0',
       'mafia-play-classic10@1.0.0',
       'mafia-play-jester6-night@1.0.0',
@@ -762,6 +777,38 @@ describe('game setup interaction flow', () => {
     expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
     expect(submitted.players).toHaveLength(9);
     expect(submitted.presetId).toBe('example-9');
+    expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
+  });
+
+  it('keeps fifteen names and pins the separate three-Wolf Looney guide', async () => {
+    const { runner, navigate } = mount();
+    fieldControl(runner.value, 'Player count').props.onChange({ target: { value: '15' } });
+    runner.render();
+    bridge.draft.value.players = bridge.draft.value.players.map((player: { id: string }, index: number) => ({
+      ...player,
+      name: `TEST_ONLY Looney seat ${index + 1}`,
+    }));
+    const players = structuredClone(bridge.draft.value.players);
+    fieldControl(runner.value, 'Scenario').props.onChange({
+      target: { value: 'looney-werewolf-three-wolves@1.0.0' },
+    });
+    runner.render();
+    expect(bridge.draft.value).toMatchObject({
+      scenarioKey: 'looney-werewolf-three-wolves@1.0.0',
+      mode: 'standard',
+      presetId: 'fifteen-three-wolves',
+      counts: { werewolf: 3, seer: 1, villager: 11 },
+      players,
+    });
+    const create = elements(runner.value).find((element) => element.props.children === 'Create game')!;
+    expect(create.props.disabled).toBe(false);
+    create.props.onClick();
+    await runner.settle();
+    const submitted = (bridge.app.create as ReturnType<typeof vi.fn>).mock.calls[0][0];
+    expect(submitted.scenario).toEqual(looneyWerewolfThreeWolves);
+    expect(submitted.scenario.guide).not.toEqual(looneyWerewolfBase.guide);
+    expect(submitted.scenario.roles.map((role: { id: string }) => role.id)).not.toContain('moderator');
+    expect(submitted.players).toEqual(players);
     expect(navigate).toHaveBeenCalledExactlyOnceWith('/game/new-game');
   });
 

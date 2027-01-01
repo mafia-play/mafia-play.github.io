@@ -1,0 +1,13 @@
+# Fifteen-player Looney profile
+
+Recorded December 31, 2026, America/Los_Angeles. This increment adds `looney-werewolf-three-wolves@1.0.0` as a separate manual app profile. Its exact deck is three Werewolves, one Seer and eleven Villagers, with a moderator outside the fifteen-player roster. The existing `looney-werewolf-base@1.0.0` is unchanged.
+
+The author and root integrator independently read both pages of the preserved official-link PDF. Its 1,468,491 bytes have SHA-256 `8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26`. Page two permits the third-Wolf option above fourteen people. Fifteen dealt players plus the moderator fit both unresolved readings of the printed count. This establishes a usable selected composition without deciding every other group size. The [reading record](../research/verification/looney-three-wolves-readings-2026-12-31.json) separates publisher clauses, arithmetic and app instructions.
+
+The eighteen-section Persian/English guide covers the shared victim, Seer before dawn, reveal and silence, exact equality, final overrun and survivor-only personal winners. Its complete round and two ending examples have independently counted survivors. It selects the main active first night; the optional no-kill opening and timed day remain separate. Ballot counting and Wolf disagreement are explicitly source-silent local procedures, with no invented automatic default.
+
+Root verification passes all **129 tests in seven files**, whole-project TypeScript, formatting for all changed files and `git diff --check`. The focused run includes actual fifteen-player creation and exact-deck refusal, the doomed Seer, private/public projection, complete Village and overrun outcomes, journal replay, real atomic commits/reopening, encrypted gzip v2 Backup/Restore and continuation of the private next-night choice. The output is retained privately at `.local-work/scenario-completion-next/root/looney-focused.json`.
+
+Both-language discovery and Learn checks open the exact setup version. Setup keeps all fifteen synthetic names and submits the complete pinned definition. The catalog now has ten manual profiles and seventeen candidates; all sixteen earlier candidate objects and every unrelated catalog field remain unchanged. Release counts remain unset and the catalog remains unfinalized. Learn has twenty-one choices at this checkpoint, including the unchanged physical-card and source-reference groups.
+
+This receipt records local checks. Final production-browser/offline verification and any manual Pages publication have separate receipts. Physical Android/iOS runs, human moderator sessions and the wider full-release acceptance remain outstanding. Build/test CI stays off.

@@ -14,7 +14,7 @@ describe('Negotiation source reference', () => {
   it('keeps the reference outside executable definitions and validates every bilingual source link', () => {
     expect(entry.support).toBe('source-reference');
     expect(validateScenario(entry).valid).toBe(false);
-    expect(projectScenarios).toHaveLength(9);
+    expect(projectScenarios.some((profile) => profile.id === entry.id)).toBe(false);
     expect(projectScenarios.filter((value) => value.familyId === 'mafia-play-negotiation10')).toHaveLength(2);
     expect(guide.sections).toHaveLength(24);
     expect(sources).toHaveLength(18);

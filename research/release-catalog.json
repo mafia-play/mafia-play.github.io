@@ -941,6 +941,51 @@
         "publisherArtRedistributionPermission": false,
         "treatment": "Original summaries and accepted owner-table instructions; no publisher PDF, role-card artwork or full transcript is bundled."
       }
+    },
+    {
+      "candidateId": "looney-three-wolves-fifteen-2026-12-31",
+      "baselineResearchIds": ["ayaw_looney"],
+      "versionBasis": "The third-Werewolf option on page two of the preserved Looney Labs English rule sheet, selected for fifteen dealt players plus a separate moderator. This app version is separate from the unchanged two-Wolf base.",
+      "rulesEditionEstablished": "artifact_pinned_official_edition_date_unknown",
+      "proposedLabel": "Looney Werewolf: fifteen players, three Wolves",
+      "current": {
+        "researchLevel": "L1 with fully read primary rulebook and a scoped manual app guide",
+        "limitedIndependentEvidenceReview": true,
+        "humanModeratorReview": false,
+        "executableDefinition": true,
+        "execution": "manual",
+        "support": "manual-app-profile",
+        "definition": "src/data/scenarios/looney-werewolf-three-wolves.ts",
+        "definitionId": "looney-werewolf-three-wolves@1.0.0",
+        "guide": "src/data/guides/looney-three-wolves-guide.ts",
+        "sourceReview": "research/verification/looney-three-wolves-readings-2026-12-31.json",
+        "statementEn": "Fifteen dealt players use three Werewolves, one Seer and eleven Villagers. The manual guide retains a shared single night victim, Seer before dawn, exact equality, the final overrun and surviving personal winners. Source-silent ballot and Wolf-disagreement procedures remain explicit. This is not an automatic profile or a human playtest acceptance.",
+        "independentGoldenTests": false
+      },
+      "conditionalTarget": {
+        "statementEn": "Higher support and full-release acceptance require the remaining table procedures, real-device checks and human-moderator review. The profile does not settle every larger-group count or select the separate first-night and timed-day recommendations.",
+        "approved": false
+      },
+      "blockerQuestionIds": ["Q30", "Q34"],
+      "decisionEn": "Fifteen dealt players plus one moderator fit both readings of the printed headcount and third-Wolf threshold. Do not infer fourteen- or sixteen-dealt-player presets or replace the saved two-Wolf profile.",
+      "sourceRefs": [
+        {
+          "id": "L3W-01",
+          "url": "https://www.looneylabs.com/sites/default/files/literature/AYAW-Rules.pdf",
+          "title": "Looney Labs English Are You a Werewolf? rule sheet",
+          "accessedAt": "2026-12-02",
+          "accessType": "Preserved official-link PDF, both pages visually reread by the profile author and root integrator on 2026-12-31. No fresh remote download or independent audio review.",
+          "sha256": "8bcdfcfd56f84b05ede81b21625a9350682c55f75128b8187083f61d6e4e6d26",
+          "sizeBytes": 1468491,
+          "pageCount": 2
+        }
+      ],
+      "releaseApproved": false,
+      "permissionReview": {
+        "publisherTextRedistributionPermission": false,
+        "publisherArtRedistributionPermission": false,
+        "treatment": "Original bilingual summaries and examples with source locators. No publisher PDF, card artwork or complete script is bundled."
+      }
     }
   ],
   "researchQueues": [

@@ -1,6 +1,7 @@
 import { workshopScenario } from '../../data/workshop-scenario';
 import { plotkinWerewolfBase } from '../../data/plotkin-werewolf';
 import { looneyWerewolfBase } from '../../data/looney-werewolf';
+import { looneyWerewolfThreeWolves } from '../../data/scenarios/looney-werewolf-three-wolves';
 import { mafiaPersianRussianBase } from '../../data/scenarios/mafia-persian-russian';
 import { mafiaPlayClassic10 } from '../../data/scenarios/mafia-play-classic10';
 import { mafiaPlayJester6Night, mafiaPlayJester6AnyVote } from '../../data/scenarios/mafia-play-jester6';
@@ -17,6 +18,7 @@ import { scenarioKey } from './packages';
 export const projectScenarios: readonly ScenarioDefinition[] = [
   plotkinWerewolfBase,
   looneyWerewolfBase,
+  looneyWerewolfThreeWolves,
   mafiaPersianRussianBase,
   mafiaPlayClassic10,
   mafiaPlayJester6Night,
